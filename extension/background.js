@@ -20,16 +20,16 @@ chrome.runtime.onInstalled.addListener(details => {
     _ampGetDeviceId().then(deviceId => {
       chrome.tabs.create({ url: WELCOME_URL + '?amp_device_id=' + deviceId });
     });
-    ampTrack('Расш_установлено', {
-      версия:           chrome.runtime.getManifest().version,
-      язык_браузера:    chrome.i18n.getUILanguage(),
+    ampTrack('Расш_расширение_установлено', {
+      версия: chrome.runtime.getManifest().version,
+      язык:   chrome.i18n.getUILanguage(),
     });
   }
 
   if (details.reason === 'update') {
-    ampTrack('Расш_обновлено', {
-      новая_версия:       chrome.runtime.getManifest().version,
-      предыдущая_версия:  details.previousVersion,
+    ampTrack('Расш_расширение_обновлено', {
+      предыдущая_версия: details.previousVersion,
+      новая_версия:      chrome.runtime.getManifest().version,
     });
   }
 
@@ -42,8 +42,9 @@ chrome.runtime.onInstalled.addListener(details => {
 
 chrome.contextMenus.onClicked.addListener((info) => {
   if (info.menuItemId === 'pinyin-selection' && info.selectionText) {
-    ampTrack('Расш_контекстное_меню', {
+    ampTrack('Расш_контекстное_меню_нажато', {
       длина_текста: info.selectionText.length,
+      есть_контент: info.selectionText.length > 0,
     });
     chrome.storage.local.set({ pendingText: info.selectionText }, () => {
       chrome.action.openPopup().catch(() => {});
@@ -51,9 +52,8 @@ chrome.contextMenus.onClicked.addListener((info) => {
   }
 });
 
-// Relay analytics events from content.js (runs in page context, no direct access to ampTrack)
+// Relay ampTrack / ampIdentify calls from content.js
 chrome.runtime.onMessage.addListener((msg) => {
-  if (msg.type === 'AMP_TRACK') {
-    ampTrack(msg.event, msg.props || {});
-  }
+  if (msg.type === 'AMP_TRACK')    ampTrack(msg.event, msg.props || {});
+  if (msg.type === 'AMP_IDENTIFY') ampIdentify(msg.props || {});
 });

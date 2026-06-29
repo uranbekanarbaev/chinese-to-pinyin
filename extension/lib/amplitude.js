@@ -1,5 +1,6 @@
-const _AMP_API_KEY  = '916679c660861c2c9888b2f93f0675f2';
-const _AMP_ENDPOINT = 'https://api2.amplitude.com/2/httpapi';
+const _AMP_API_KEY     = '916679c660861c2c9888b2f93f0675f2';
+const _AMP_ENDPOINT    = 'https://api2.amplitude.com/2/httpapi';
+const _AMP_ID_ENDPOINT = 'https://api2.amplitude.com/identify';
 
 async function _ampGetDeviceId() {
   const KEY = 'amp_device_id';
@@ -33,5 +34,24 @@ async function ampTrack(eventType, properties = {}) {
     }).catch(() => {});
   } catch (e) {
     console.debug('[amplitude]', e);
+  }
+}
+
+// Update user-level properties (всего_аннотаций, любимый_формат, etc.)
+async function ampIdentify(userProperties) {
+  try {
+    const deviceId = await _ampGetDeviceId();
+    const identification = JSON.stringify([{
+      device_id:       deviceId,
+      user_properties: { $set: userProperties },
+    }]);
+    fetch(_AMP_ID_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      keepalive: true,
+      body: 'api_key=' + _AMP_API_KEY + '&identification=' + encodeURIComponent(identification),
+    }).catch(() => {});
+  } catch (e) {
+    console.debug('[amplitude identify]', e);
   }
 }

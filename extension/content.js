@@ -236,11 +236,13 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
       });
       break;
     }
-    case 'ANNOTATE_PAGE':
+    case 'ANNOTATE_PAGE': {
       if (msg.format) currentFormat = msg.format;
       annotatePage();
-      sendResponse({ ok: true });
+      const rubyCount = document.querySelectorAll(`ruby[${ANNOTATION_ATTR}]`).length;
+      sendResponse({ ok: true, count: rubyCount, domain: location.hostname });
       break;
+    }
     case 'REMOVE_ANNOTATIONS':
       removeAnnotations();
       sendResponse({ ok: true });
@@ -280,17 +282,21 @@ chrome.storage.sync.get(['autoAnnotate', 'pinyinFormat', 'pinyinColor'], data =>
   if (data.pinyinFormat) currentFormat = data.pinyinFormat;
   if (data.pinyinColor) pinyinColor = data.pinyinColor;
   if (data.autoAnnotate) {
+    const t0 = Date.now();
     annotatePage();
     const count = document.querySelectorAll(`ruby[${ANNOTATION_ATTR}]`).length;
     chrome.runtime.sendMessage({
       type: 'AMP_TRACK',
-      event: 'Расш_страница_аннотирована',
+      event: 'Расш_аннотация_получена',
       props: {
+        время_мс:          Date.now() - t0,
         кол_во_иероглифов: count,
         домен:             location.hostname,
         формат:            currentFormat,
         источник:          'авто',
       },
     });
+    // Update user properties via background relay
+    chrome.runtime.sendMessage({ type: 'AMP_IDENTIFY', props: { авто_аннотация_включена: true } });
   }
 });
