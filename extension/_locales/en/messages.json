@@ -1,0 +1,14 @@
+{
+  "name": {
+    "message": "Chinese to Pinyin"
+  },
+  "description": {
+    "message": "Hover over any character on a Mandarin page to see the chinese to pinyin reading and English meaning without leaving the site."
+  },
+  "actionTitle": {
+    "message": "Open Chinese to Pinyin"
+  },
+  "storeDesc": {
+    "message": "A browser extension that annotates Mandarin text on any webpage. Hover over a character to see its pronunciation and English meaning in a tooltip. One click annotates the entire page.\n\nKey features:\n- Hover phonetics with tone marks for all four tones\n- Full-page annotation covers every character at once\n- Simplified and Traditional Chinese both supported\n- Dictionary runs locally — no data leaves your device\n\nHow to use:\n1. Install the extension\n2. Open any Mandarin webpage\n3. Hover a character to see chinese to pinyin output\n4. Press the toolbar icon to annotate the full page"
+  }
+}

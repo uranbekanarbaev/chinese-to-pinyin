@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chinese to Pinyin</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <div class="logo">拼</div>
+    <div class="title-wrap">
+      <span class="title">Chinese to Pinyin</span>
+    </div>
+    <button id="settingsBtn" class="settings-btn" title="Settings">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+           stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6.5 1.5H9.5L10 3.2C10.55 3.42 11.05 3.72 11.48 4.1L13.1 3.5L14.5 5.9
+                 L13.2 7C13.27 7.32 13.3 7.66 13.3 8C13.3 8.34 13.27 8.68 13.2 9L14.5 10.1
+                 L13.1 12.5L11.48 11.9C11.05 12.28 10.55 12.58 10 12.8L9.5 14.5H6.5
+                 L6 12.8C5.45 12.58 4.95 12.28 4.52 11.9L2.9 12.5L1.5 10.1L2.8 9
+                 C2.73 8.68 2.7 8.34 2.7 8C2.7 7.66 2.73 7.32 2.8 7L1.5 5.9L2.9 3.5
+                 L4.52 4.1C4.95 3.72 5.45 3.42 6 3.2L6.5 1.5Z"/>
+        <circle cx="8" cy="8" r="2.2"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Settings panel -->
+  <div id="settingsPanel" class="settings-panel hidden">
+    <div class="settings-section">
+      <div class="settings-row-label">Pinyin Format</div>
+      <div class="format-selector" id="formatSelector">
+        <button class="format-btn active" data-format="symbol">pīnyīn</button>
+        <button class="format-btn" data-format="symbol-space">pīn yīn</button>
+        <button class="format-btn" data-format="none">拼 音</button>
+        <button class="format-btn" data-format="num">pin1yin1</button>
+      </div>
+    </div>
+    <div class="settings-section">
+      <div class="settings-row-label">Annotation color</div>
+      <div class="color-picker-wrap">
+        <button class="color-trigger" id="colorTrigger">
+          <span class="color-swatch auto-swatch" id="colorSwatch">A</span>
+          <span id="colorLabel">Auto (match text)</span>
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor"
+               stroke-width="1.5" stroke-linecap="round"><path d="M2 3.5l3 3 3-3"/></svg>
+        </button>
+        <div class="color-dropdown hidden" id="colorDropdown">
+          <button class="color-opt active" data-color="auto" data-label="Auto (match text)">
+            <span class="color-swatch auto-swatch">A</span>Auto (match text)
+          </button>
+          <button class="color-opt" data-color="#ffffff" data-label="White">
+            <span class="color-swatch" style="background:#ffffff;border:1px solid #d1d5db"></span>White
+          </button>
+          <button class="color-opt" data-color="#FCD34D" data-label="Yellow">
+            <span class="color-swatch" style="background:#FCD34D"></span>Yellow
+          </button>
+          <button class="color-opt" data-color="#60A5FA" data-label="Blue">
+            <span class="color-swatch" style="background:#60A5FA"></span>Blue
+          </button>
+          <button class="color-opt" data-color="#F87171" data-label="Coral">
+            <span class="color-swatch" style="background:#F87171"></span>Coral
+          </button>
+          <button class="color-opt" data-color="#4ADE80" data-label="Mint">
+            <span class="color-swatch" style="background:#4ADE80"></span>Mint
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- Text preview -->
+    <div class="card">
+      <div class="section-label">Type or paste text</div>
+      <textarea id="inputText" class="input-area"
+        placeholder="输入中文 or type pīnyīn…" rows="3" autofocus></textarea>
+      <div id="outputArea" class="output-area hidden"></div>
+      <div id="copyBtns" class="copy-row hidden">
+        <button id="copyPinyinBtn" class="copy-btn">Copy Pīnyīn</button>
+        <button id="copyCnBtn"     class="copy-btn">Copy 汉字</button>
+        <button id="copyBothBtn"   class="copy-btn">Copy Both</button>
+      </div>
+      <div class="input-footer">
+        <button id="clearBtn" class="btn-ghost">Clear</button>
+      </div>
+    </div>
+
+    <!-- Page annotation -->
+    <div class="card page-card">
+
+      <!-- Status banner -->
+      <div id="pageBanner" class="page-banner hidden">
+        <span class="banner-icon" id="bannerIcon">!</span>
+        <div class="banner-body">
+          <div class="banner-title" id="bannerTitle"></div>
+          <div class="banner-desc"  id="bannerDesc"></div>
+        </div>
+        <button class="banner-refresh hidden" id="bannerRefresh">Refresh</button>
+      </div>
+
+      <button id="annotateBtn" class="btn-primary">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+          <rect x="1" y="2" width="13" height="11" rx="2" stroke="currentColor" stroke-width="1.4" fill="none"/>
+          <line x1="3.5" y1="5.5" x2="11.5" y2="5.5" stroke="currentColor" stroke-width="1.3"/>
+          <line x1="3.5" y1="8"   x2="9.5"  y2="8"   stroke="currentColor" stroke-width="1.3"/>
+          <line x1="3.5" y1="10.5" x2="7"   y2="10.5" stroke="currentColor" stroke-width="1.3"/>
+        </svg>
+        Annotate Page
+      </button>
+
+      <button id="videoAnnotateBtn" class="btn-primary btn-video">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+          <rect x="1" y="3" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+          <path d="M10 5.8L14 3.5V11.5L10 9.2V5.8Z" stroke="currentColor" stroke-width="1.4"
+                fill="none" stroke-linejoin="round"/>
+        </svg>
+        Annotate Video Subtitles
+      </button>
+
+      <div class="auto-row">
+        <div class="auto-text">
+          <span class="auto-label">Auto-annotate all pages</span>
+          <span class="auto-desc">Pinyin appears automatically on every page</span>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="autoAnnotate">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div id="pageStatus" class="page-status hidden">
+        <span id="statusText">Page annotated</span>
+        <button id="removeBtn" class="link-btn">Remove</button>
+      </div>
+
+      <div id="videoStatus" class="page-status video-status hidden">
+        <span id="videoStatusText">Video subtitles annotated</span>
+        <button id="removeVideoBtn" class="link-btn">Remove</button>
+      </div>
+    </div>
+
+    <!-- Star rating -->
+    <div class="rating-footer">
+      <span class="rating-label">Rate us</span>
+      <div class="stars" id="starsWidget">
+        <button class="star" data-n="1">★</button>
+        <button class="star" data-n="2">★</button>
+        <button class="star" data-n="3">★</button>
+        <button class="star" data-n="4">★</button>
+        <button class="star" data-n="5">★</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="lib/pinyin-pro.js"></script>
+  <script src="lib/amplitude.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

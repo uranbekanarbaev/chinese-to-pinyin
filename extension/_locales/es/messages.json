@@ -1,0 +1,14 @@
+{
+  "name": {
+    "message": "Chino a Pinyin"
+  },
+  "description": {
+    "message": "Pasa el cursor sobre un carácter en mandarín para ver la pronunciación pinyin y el significado en inglés sin salir del sitio."
+  },
+  "actionTitle": {
+    "message": "Abrir Chino a Pinyin"
+  },
+  "storeDesc": {
+    "message": "Una extensión de navegador que anota texto en mandarín en cualquier página web. Pasa el cursor sobre un carácter para ver su pronunciación y significado en inglés en una ventana emergente. Un clic anota toda la página.\n\nCaracterísticas principales:\n- Fonética al pasar el cursor con marcas de tono para los cuatro tonos\n- La anotación de página completa cubre cada carácter a la vez\n- Compatible con chino simplificado y tradicional\n- El diccionario funciona localmente: ningún dato sale de tu dispositivo\n\nCómo usar:\n1. Instala la extensión\n2. Abre cualquier página web en mandarín\n3. Pasa el cursor sobre un carácter para ver la transcripción pinyin\n4. Pulsa el icono de la barra de herramientas para anotar la página completa"
+  }
+}
