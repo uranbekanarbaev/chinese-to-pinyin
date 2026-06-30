@@ -151,7 +151,7 @@ function updatePreview() {
     conversionDebounceTimer = setTimeout(() => {
       const count = Array.from(text).filter(c => CHINESE_RE.test(c)).length;
       if (count > 0) {
-        ampTrack('Расш_конвертация_текста', { кол_во_иероглифов: count, формат: currentFormat });
+        track('Расш_конвертация_текста', { кол_во_иероглифов: count, формат: currentFormat });
       }
     }, 1500);
   } else {
@@ -182,7 +182,7 @@ inputText.addEventListener('paste', e => {
 // ── Clear ──────────────────────────────────────────────────────────────────
 
 clearBtn.addEventListener('click', () => {
-  ampTrack('Расш_текст_очищен');
+  track('Расш_текст_очищен');
   clearTimeout(conversionDebounceTimer);
   inputText.value = '';
   outputArea.innerHTML = '';
@@ -202,7 +202,7 @@ function flashBtn(btn, original) {
 copyPinyinBtn.addEventListener('click', () => {
   const text = inputText.value.trim();
   const count = Array.from(text).filter(c => CHINESE_RE.test(c)).length;
-  ampTrack('Расш_результат_скопирован', { вид: 'пиньинь', кол_во_иероглифов: count });
+  track('Расш_результат_скопирован', { вид: 'пиньинь', кол_во_иероглифов: count });
   const py = pinyin(text, { toneType: 'symbol', separator: ' ' });
   navigator.clipboard.writeText(py);
   flashBtn(copyPinyinBtn, 'Copy Pīnyīn');
@@ -211,7 +211,7 @@ copyPinyinBtn.addEventListener('click', () => {
 copyCnBtn.addEventListener('click', () => {
   const text = inputText.value.trim();
   const count = Array.from(text).filter(c => CHINESE_RE.test(c)).length;
-  ampTrack('Расш_результат_скопирован', { вид: 'иероглифы', кол_во_иероглифов: count });
+  track('Расш_результат_скопирован', { вид: 'иероглифы', кол_во_иероглифов: count });
   navigator.clipboard.writeText(text);
   flashBtn(copyCnBtn, 'Copy 汉字');
 });
@@ -219,7 +219,7 @@ copyCnBtn.addEventListener('click', () => {
 copyBothBtn.addEventListener('click', () => {
   const text = inputText.value.trim();
   const count = Array.from(text).filter(c => CHINESE_RE.test(c)).length;
-  ampTrack('Расш_результат_скопирован', { вид: 'оба', кол_во_иероглифов: count });
+  track('Расш_результат_скопирован', { вид: 'оба', кол_во_иероглифов: count });
   const py = pinyin(text, { toneType: 'symbol', separator: ' ' });
   navigator.clipboard.writeText(`${text}\n${py}`);
   flashBtn(copyBothBtn, 'Copy Both');
@@ -235,7 +235,7 @@ formatSelector.addEventListener('click', e => {
     b.classList.toggle('active', b === btn)
   );
   chrome.storage.sync.set({ pinyinFormat: currentFormat });
-  ampTrack('Расш_настройка_формат_изменена', { значение: currentFormat });
+  track('Расш_настройка_формат_изменена', { значение: currentFormat });
   ampIdentify({ любимый_формат: currentFormat });
   updatePreview();
   sendToTab({ type: 'SET_FORMAT', format: currentFormat });
@@ -275,7 +275,7 @@ function showBanner(type, title, desc, withRefresh) {
   bannerRefresh.classList.toggle('hidden', !withRefresh);
   annotateBtn.style.cssText      = 'opacity:0.4;pointer-events:none';
   videoAnnotateBtn.style.cssText = 'opacity:0.4;pointer-events:none';
-  ampTrack('Расш_баннер_показан', { тип: type, заголовок: title });
+  track('Расш_баннер_показан', { тип: type, заголовок: title });
 }
 
 function hideBanner() {
@@ -285,7 +285,7 @@ function hideBanner() {
 }
 
 bannerRefresh.addEventListener('click', () => {
-  ampTrack('Расш_обновить_страницу');
+  track('Расш_обновить_страницу');
   chrome.tabs.query({ active: true, currentWindow: true }, tabs => {
     if (tabs[0]) chrome.tabs.reload(tabs[0].id);
   });
@@ -306,7 +306,7 @@ function _onAnnotationSuccess(count, domain) {
       const дней_с_первого = Math.floor(
         (Date.now() - new Date(firstDate).getTime()) / 86400000
       );
-      ampTrack('Расш_пользователь_активирован', {
+      track('Расш_пользователь_активирован', {
         запросов:        total,
         дней_с_первого,
       });
@@ -379,14 +379,14 @@ annotateBtn.addEventListener('click', async () => {
   if (resp && resp.annotated) {
     await sendToTab({ type: 'REMOVE_ANNOTATIONS' });
     setAnnotated(false);
-    ampTrack('Расш_аннотации_удалены');
+    track('Расш_аннотации_удалены');
   } else {
     const t0 = Date.now();
-    ampTrack('Расш_аннотация_запрошена', { формат: currentFormat });
+    track('Расш_аннотация_запрошена', { формат: currentFormat });
     const result = await sendToTab({ type: 'ANNOTATE_PAGE', format: currentFormat });
     if (result) {
       setAnnotated(true);
-      ampTrack('Расш_аннотация_получена', {
+      track('Расш_аннотация_получена', {
         время_мс:          Date.now() - t0,
         кол_во_иероглифов: result.count  || 0,
         домен:             result.domain || '',
@@ -395,7 +395,7 @@ annotateBtn.addEventListener('click', async () => {
       });
       _onAnnotationSuccess(result.count || 0, result.domain || '');
     } else {
-      ampTrack('Расш_аннотация_ошибка', { тип: 'нет_ответа_от_страницы' });
+      track('Расш_аннотация_ошибка', { тип: 'нет_ответа_от_страницы' });
     }
   }
 });
@@ -434,19 +434,19 @@ videoAnnotateBtn.addEventListener('click', async () => {
   if (resp && resp.videoAnnotated) {
     await sendToTab({ type: 'REMOVE_VIDEO_ANNOTATIONS' });
     setVideoAnnotated(false);
-    ampTrack('Расш_аннотация_видео_удалена');
+    track('Расш_аннотация_видео_удалена');
   } else {
     const t0 = Date.now();
-    ampTrack('Расш_аннотация_видео_запрошена', { формат: currentFormat });
+    track('Расш_аннотация_видео_запрошена', { формат: currentFormat });
     const result = await sendToTab({ type: 'ANNOTATE_VIDEO_SUBTITLES', format: currentFormat });
     if (result) {
       setVideoAnnotated(true);
-      ampTrack('Расш_аннотация_видео_получена', {
+      track('Расш_аннотация_видео_получена', {
         время_мс: Date.now() - t0,
         формат:   currentFormat,
       });
     } else {
-      ampTrack('Расш_аннотация_ошибка', { тип: 'нет_ответа_видео' });
+      track('Расш_аннотация_ошибка', { тип: 'нет_ответа_видео' });
     }
   }
 });
@@ -494,7 +494,7 @@ colorDropdown.addEventListener('click', e => {
   const opt = e.target.closest('.color-opt');
   if (!opt) return;
   colorDropdown.classList.add('hidden');
-  ampTrack('Расш_настройка_цвет_изменена', { значение: opt.dataset.color });
+  track('Расш_настройка_цвет_изменена', { значение: opt.dataset.color });
   applyColorSelection(opt.dataset.color, opt.dataset.label);
 });
 
@@ -505,7 +505,7 @@ document.addEventListener('click', () => colorDropdown.classList.add('hidden'));
 autoToggle.addEventListener('change', async () => {
   const value = autoToggle.checked;
   chrome.storage.sync.set({ autoAnnotate: value });
-  ampTrack('Расш_настройка_авто_аннотация_изменена', { значение: value });
+  track('Расш_настройка_авто_аннотация_изменена', { значение: value });
   ampIdentify({ авто_аннотация_включена: value });
   if (value) {
     await sendToTab({ type: 'ANNOTATE_PAGE', format: currentFormat });
@@ -534,7 +534,7 @@ starsWidget.addEventListener('mouseleave', () => {
 starsWidget.addEventListener('click', e => {
   const star = e.target.closest('.star');
   if (star) {
-    ampTrack('Расш_рейтинг_оставлен', { оценка: +star.dataset.n });
+    track('Расш_рейтинг_оставлен', { оценка: +star.dataset.n });
     chrome.tabs.create({ url: FORM_URL });
   }
 });
@@ -560,7 +560,7 @@ syncAnnotationState();
 chrome.storage.local.get('ctp_popup_opened', data => {
   chrome.storage.sync.get(['pinyinFormat', 'autoAnnotate'], settings => {
     const первый_раз = !data.ctp_popup_opened;
-    ampTrack('Расш_иконка_нажата', {
+    track('Расш_иконка_нажата', {
       первый_раз,
       формат_пиньиня: settings.pinyinFormat || 'symbol',
       авто_аннотация: !!settings.autoAnnotate,
@@ -573,7 +573,7 @@ chrome.storage.local.get('ctp_popup_opened', data => {
 
 chrome.storage.local.get(['pendingText'], data => {
   if (data.pendingText) {
-    ampTrack('Расш_контекстное_меню_нажато', {
+    track('Расш_контекстное_меню_нажато', {
       длина_текста: data.pendingText.length,
       есть_контент: data.pendingText.length > 0,
     });

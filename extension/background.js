@@ -1,4 +1,5 @@
 importScripts('lib/amplitude.js');
+importScripts('lib/ga4.js');
 
 const WELCOME_URL   = 'https://hsk-tutor.com/welcome-page/chinese-to-pinyin';
 const UNINSTALL_URL = 'https://hsk-tutor.com/uninstall-page/chinese-to-pinyin';
@@ -20,14 +21,14 @@ chrome.runtime.onInstalled.addListener(details => {
     _ampGetDeviceId().then(deviceId => {
       chrome.tabs.create({ url: WELCOME_URL + '?amp_device_id=' + deviceId });
     });
-    ampTrack('Расш_расширение_установлено', {
+    track('Расш_расширение_установлено', {
       версия: chrome.runtime.getManifest().version,
       язык:   chrome.i18n.getUILanguage(),
     });
   }
 
   if (details.reason === 'update') {
-    ampTrack('Расш_расширение_обновлено', {
+    track('Расш_расширение_обновлено', {
       предыдущая_версия: details.previousVersion,
       новая_версия:      chrome.runtime.getManifest().version,
     });
@@ -42,7 +43,7 @@ chrome.runtime.onInstalled.addListener(details => {
 
 chrome.contextMenus.onClicked.addListener((info) => {
   if (info.menuItemId === 'pinyin-selection' && info.selectionText) {
-    ampTrack('Расш_контекстное_меню_нажато', {
+    track('Расш_контекстное_меню_нажато', {
       длина_текста: info.selectionText.length,
       есть_контент: info.selectionText.length > 0,
     });
@@ -54,6 +55,6 @@ chrome.contextMenus.onClicked.addListener((info) => {
 
 // Relay ampTrack / ampIdentify calls from content.js
 chrome.runtime.onMessage.addListener((msg) => {
-  if (msg.type === 'AMP_TRACK')    ampTrack(msg.event, msg.props || {});
+  if (msg.type === 'AMP_TRACK')    track(msg.event, msg.props || {});
   if (msg.type === 'AMP_IDENTIFY') ampIdentify(msg.props || {});
 });
