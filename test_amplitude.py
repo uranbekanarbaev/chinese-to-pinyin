@@ -98,35 +98,37 @@ GA4_MEASUREMENT_ID = "G-9RS3KPD63T"
 #   → Measurement Protocol API secrets → Create
 GA4_API_SECRET = ""  # ← вставь сюда
 
-GA4_EVENTS = {
-    "Расш_расширение_установлено":            "ext_installed",
-    "Расш_расширение_обновлено":              "ext_updated",
-    "Расш_иконка_нажата":                     "ext_icon_clicked",
-    "Расш_контекстное_меню_нажато":           "ext_context_menu_clicked",
-    "Расш_аннотация_запрошена":               "ext_annotation_requested",
-    "Расш_аннотация_получена":                "ext_annotation_received",
-    "Расш_аннотация_ошибка":                  "ext_annotation_error",
-    "Расш_аннотации_удалены":                 "ext_annotations_removed",
-    "Расш_аннотация_видео_запрошена":         "ext_video_ann_requested",
-    "Расш_аннотация_видео_получена":          "ext_video_ann_received",
-    "Расш_аннотация_видео_удалена":           "ext_video_ann_removed",
-    "Расш_конвертация_текста":                "ext_text_converted",
-    "Расш_результат_скопирован":              "ext_result_copied",
-    "Расш_текст_очищен":                      "ext_text_cleared",
-    "Расш_настройка_формат_изменена":         "ext_setting_format",
-    "Расш_настройка_цвет_изменена":           "ext_setting_color",
-    "Расш_настройка_авто_аннотация_изменена": "ext_setting_auto",
-    "Расш_пользователь_активирован":          "ext_user_activated",
-    "Расш_рейтинг_оставлен":                  "ext_rating_submitted",
-    "Расш_баннер_показан":                    "ext_banner_shown",
-    "Расш_обновить_страницу":                 "ext_page_refresh_prompt",
-}
+# Same Russian event names as Amplitude — ga4Track() sends them directly
+GA4_EVENTS = [
+    "Расш_расширение_установлено",
+    "Расш_расширение_обновлено",
+    "Расш_иконка_нажата",
+    "Расш_контекстное_меню_нажато",
+    "Расш_аннотация_запрошена",
+    "Расш_аннотация_получена",
+    "Расш_аннотация_ошибка",
+    "Расш_аннотации_удалены",
+    "Расш_аннотация_видео_запрошена",
+    "Расш_аннотация_видео_получена",
+    "Расш_аннотация_видео_удалена",
+    "Расш_конвертация_текста",
+    "Расш_результат_скопирован",
+    "Расш_текст_очищен",
+    "Расш_настройка_формат_изменена",
+    "Расш_настройка_цвет_изменена",
+    "Расш_настройка_авто_аннотация_изменена",
+    "Расш_пользователь_активирован",
+    "Расш_рейтинг_оставлен",
+    "Расш_баннер_показан",
+    "Расш_обновить_страницу",
+]
 
 if not GA4_API_SECRET:
     print("⚠️  GA4_API_SECRET не задан — пропускаем тест.")
-    print("   Сгенерируй секрет: GA4 Admin → Data Streams → your stream")
+    print("   Сгенерируй: analytics.google.com → Admin → Data Streams")
+    print("   → Chrome Web Store developer property web stream")
     print("   → Measurement Protocol API secrets → Create")
-    print("   Затем вставь в GA4_API_SECRET выше и в extension/lib/ga4.js")
+    print("   Вставь секрет в GA4_API_SECRET выше И в extension/lib/ga4.js")
 else:
     GA4_CID = "test_" + uuid.uuid4().hex[:10]
     GA4_DEBUG = "https://www.google-analytics.com/debug/mp/collect"
@@ -134,11 +136,11 @@ else:
     qs = f"?measurement_id={GA4_MEASUREMENT_ID}&api_secret={GA4_API_SECRET}"
 
     ga4_ok = 0
-    print(f"Client ID: {GA4_CID}\n--- GA4 Events (debug endpoint) ---")
-    for ru_name, en_name in GA4_EVENTS.items():
+    print(f"Client ID: {GA4_CID}\n--- GA4 Events (debug endpoint, Russian names) ---")
+    for event_name in GA4_EVENTS:
         payload = {
             "client_id": GA4_CID,
-            "events": [{"name": en_name, "params": {"event_ru": ru_name, "engagement_time_msec": 1}}]
+            "events": [{"name": event_name, "params": {"engagement_time_msec": 1}}]
         }
         r = requests.post(GA4_DEBUG + qs, json=payload, timeout=10)
         try:
@@ -149,25 +151,23 @@ else:
             ok = False
             errs = [{"description": r.text[:80]}]
         status = "✅" if ok else f"❌ {[e.get('description','') for e in errs]}"
-        print(f"{status}  {ru_name} → {en_name}")
+        print(f"{status}  {event_name}")
         if ok: ga4_ok += 1
         time.sleep(0.1)
 
-    # Send one real event to production to confirm pipeline works end-to-end
+    # One real event to production
     print("\n--- GA4 Production (1 event) ---")
     payload = {
         "client_id": GA4_CID,
-        "events": [{"name": "ext_installed", "params": {
-            "event_ru": "Расш_расширение_установлено",
-            "version": "1.0.0", "lang": "ru", "engagement_time_msec": 1
-        }}]
+        "events": [{"name": "Расш_расширение_установлено",
+                    "params": {"версия": "1.0.0", "язык": "ru", "engagement_time_msec": 1}}]
     }
     r = requests.post(GA4_PROD + qs, json=payload, timeout=10)
     prod_ok = r.status_code == 204
-    print(f"{'✅' if prod_ok else f'❌ ({r.status_code}): {r.text[:80]}'}  ext_installed (production)")
+    print(f"{'✅' if prod_ok else f'❌ ({r.status_code}): {r.text[:80]}'}  Расш_расширение_установлено (production)")
 
     print(f"\n{ga4_ok}/{len(GA4_EVENTS)} GA4 событий прошло валидацию")
-    print(f"{'✅' if prod_ok else '❌'} Production endpoint ответил {'204 No Content (успех)' if prod_ok else 'ошибкой'}")
+    print(f"{'✅' if prod_ok else '❌'} Production: {'204 No Content ✓' if prod_ok else 'ошибка'}")
 
 print(f"\n{'='*40}")
 print(f"Итого Amplitude: {ok_count}/{len(events)+1}")
