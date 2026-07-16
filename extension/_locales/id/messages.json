@@ -1,4 +1,13 @@
 {
+  "name": {
+    "message": "Cina ke Pinyin"
+  },
+  "description": {
+    "message": "Lihat karakter Cina dalam pinyin dan Inggris seketika saat hover — konverter pintar untuk setiap halaman berbahasa Cina."
+  },
+  "actionTitle": {
+    "message": "Buka Cina ke Pinyin"
+  },
   "appName": {
     "message": "Cina ke Pinyin"
   },

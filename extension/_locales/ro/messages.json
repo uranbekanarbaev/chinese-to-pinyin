@@ -1,4 +1,13 @@
 {
+  "name": {
+    "message": "Chineză în Pinyin"
+  },
+  "description": {
+    "message": "Vizualizați caractere chinezești în pinyin și engleză instantaneu la hover — convertor inteligent pentru orice pagină chineză."
+  },
+  "actionTitle": {
+    "message": "Deschide Chineză în Pinyin"
+  },
   "appName": {
     "message": "Chineză în Pinyin"
   },

@@ -1,4 +1,13 @@
 {
+  "name": {
+    "message": "中文轉拼音"
+  },
+  "description": {
+    "message": "滑鼠懸停即可即時查看中文字符的拼音和英文 — 適用每個中文頁面的智慧中文轉拼音工具。"
+  },
+  "actionTitle": {
+    "message": "開啟中文轉拼音"
+  },
   "appName": {
     "message": "中文轉拼音"
   },

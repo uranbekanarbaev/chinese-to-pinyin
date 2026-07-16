@@ -1,4 +1,13 @@
 {
+  "name": {
+    "message": "Xinès a Pinyin"
+  },
+  "description": {
+    "message": "Veieu caràcters xinesos en pinyin i anglès instantàniament en passar el cursor — convertidor intel·ligent per a qualsevol pàgina xinesa."
+  },
+  "actionTitle": {
+    "message": "Obre Xinès a Pinyin"
+  },
   "appName": {
     "message": "Xinès a Pinyin"
   },

@@ -1,4 +1,13 @@
 {
+  "name": {
+    "message": "Kinų kalba į Pinyin"
+  },
+  "description": {
+    "message": "Žiūrėkite kinų simbolius pinyin ir anglų kalba akimirksniu užvedę pelę — išmanusis kinų–pinyin keitiklis kiekvienam kinų puslapiui."
+  },
+  "actionTitle": {
+    "message": "Atidaryti Kinų kalba į Pinyin"
+  },
   "appName": {
     "message": "Kinų kalba į Pinyin"
   },

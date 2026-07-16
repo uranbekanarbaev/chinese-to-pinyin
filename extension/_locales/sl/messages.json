@@ -1,4 +1,13 @@
 {
+  "name": {
+    "message": "Kitajščina v Pinyin"
+  },
+  "description": {
+    "message": "Oglejte si kitajske znake v pinyinu in angleščini takoj ob prehodu miške — pametni pretvornik za vsako kitajsko stran."
+  },
+  "actionTitle": {
+    "message": "Odpri Kitajščino v Pinyin"
+  },
   "appName": {
     "message": "Kitajščina v Pinyin"
   },

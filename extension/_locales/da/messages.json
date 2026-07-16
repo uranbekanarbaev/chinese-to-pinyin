@@ -1,4 +1,13 @@
 {
+  "name": {
+    "message": "Kinesisk til Pinyin"
+  },
+  "description": {
+    "message": "Se kinesiske tegn i pinyin og engelsk øjeblikkeligt ved hover — smart kinesisk til pinyin-konverter til enhver kinesisk side."
+  },
+  "actionTitle": {
+    "message": "Åbn Kinesisk til Pinyin"
+  },
   "appName": {
     "message": "Kinesisk til Pinyin"
   },

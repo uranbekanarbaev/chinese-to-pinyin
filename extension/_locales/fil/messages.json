@@ -1,4 +1,13 @@
 {
+  "name": {
+    "message": "Tsino sa Pinyin"
+  },
+  "description": {
+    "message": "Tingnan ang mga Chinese character sa pinyin at Ingles nang instant sa pag-hover — matalinong converter para sa bawat Chinese na pahina."
+  },
+  "actionTitle": {
+    "message": "Buksan ang Tsino sa Pinyin"
+  },
   "appName": {
     "message": "Tsino sa Pinyin"
   },

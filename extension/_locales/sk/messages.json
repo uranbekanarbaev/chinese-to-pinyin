@@ -1,4 +1,13 @@
 {
+  "name": {
+    "message": "Čínština do pinyinu"
+  },
+  "description": {
+    "message": "Zobrazte čínske znaky v pinyine a angličtine okamžite pri nabehnutí — inteligentný prevodník pre každú čínsku stránku."
+  },
+  "actionTitle": {
+    "message": "Otvoriť Čínštinu do pinyinu"
+  },
   "appName": {
     "message": "Čínština do pinyinu"
   },

@@ -1,4 +1,13 @@
 {
+  "name": {
+    "message": "Kineski u Pinyin"
+  },
+  "description": {
+    "message": "Pogledajte kineske znakove u pinyinu i engleskom trenutačno pri lebdenju — pametni konverter za svaku kinesku stranicu."
+  },
+  "actionTitle": {
+    "message": "Otvori Kineski u Pinyin"
+  },
   "appName": {
     "message": "Kineski u Pinyin"
   },

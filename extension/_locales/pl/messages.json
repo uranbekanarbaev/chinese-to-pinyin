@@ -1,4 +1,13 @@
 {
+  "name": {
+    "message": "Chiński na Pinyin"
+  },
+  "description": {
+    "message": "Wyświetlaj znaki chińskie w pinyin i angielskim natychmiast po najechaniu — inteligentny konwerter dla każdej chińskiej strony."
+  },
+  "actionTitle": {
+    "message": "Otwórz Chiński na Pinyin"
+  },
   "appName": {
     "message": "Chiński na Pinyin"
   },

@@ -1,4 +1,13 @@
 {
+  "name": {
+    "message": "Kiina Pinyiniksi"
+  },
+  "description": {
+    "message": "Näe kiinalaiset merkit pinyinissä ja englanniksi välittömästi hoveraamalla — älykäs muunnin jokaiselle kiinalaiselle sivulle."
+  },
+  "actionTitle": {
+    "message": "Avaa Kiina Pinyiniksi"
+  },
   "appName": {
     "message": "Kiina Pinyiniksi"
   },

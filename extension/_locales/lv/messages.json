@@ -1,4 +1,13 @@
 {
+  "name": {
+    "message": "Ķīniešu uz Piņinu"
+  },
+  "description": {
+    "message": "Skatiet ķīniešu rakstzīmes piņinā un angļu valodā uzreiz, uzvedot kursoru — viedais ķīniešu–piņina pārveidotājs katrai ķīniešu lapai."
+  },
+  "actionTitle": {
+    "message": "Atvērt Ķīniešu uz Piņinu"
+  },
   "appName": {
     "message": "Ķīniešu uz Piņinu"
   },

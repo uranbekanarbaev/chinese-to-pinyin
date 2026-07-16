@@ -1,4 +1,13 @@
 {
+  "name": {
+    "message": "Hiina keelest pinyinisse"
+  },
+  "description": {
+    "message": "Vaata hiina märke pinyinis ja inglise keeles koheselt hiirega üle liikudes — nutikas konverter iga hiinakeelse lehe jaoks."
+  },
+  "actionTitle": {
+    "message": "Ava Hiina keelest pinyinisse"
+  },
   "appName": {
     "message": "Hiina keelest pinyinisse"
   },

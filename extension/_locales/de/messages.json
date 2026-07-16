@@ -1,4 +1,13 @@
 {
+  "name": {
+    "message": "Chinesisch zu Pinyin"
+  },
+  "description": {
+    "message": "Zeige chinesische Zeichen in Pinyin und Englisch beim Hovern — smarter Konverter für jede chinesische Seite."
+  },
+  "actionTitle": {
+    "message": "Chinesisch zu Pinyin öffnen"
+  },
   "appName": {
     "message": "Chinesisch zu Pinyin"
   },

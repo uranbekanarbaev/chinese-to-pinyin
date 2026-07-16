@@ -1,4 +1,13 @@
 {
+  "name": {
+    "message": "Chinois en Pinyin"
+  },
+  "description": {
+    "message": "Affichez les caractères chinois en pinyin et en anglais instantanément au survol — convertisseur intelligent pour chaque page chinoise."
+  },
+  "actionTitle": {
+    "message": "Ouvrir Chinois en Pinyin"
+  },
   "appName": {
     "message": "Chinois en Pinyin"
   },

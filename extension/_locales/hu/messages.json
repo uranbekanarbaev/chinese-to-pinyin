@@ -1,4 +1,13 @@
 {
+  "name": {
+    "message": "Kínai Pinyinre"
+  },
+  "description": {
+    "message": "Lásd a kínai karaktereket pinyin és angol felirattal azonnal rámutatáskor — okos kínai-pinyin konverter minden kínai oldalhoz."
+  },
+  "actionTitle": {
+    "message": "Kínai Pinyinre megnyitása"
+  },
   "appName": {
     "message": "Kínai Pinyinre"
   },

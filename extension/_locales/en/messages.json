@@ -1,4 +1,13 @@
 {
+  "name": {
+    "message": "Chinese to Pinyin"
+  },
+  "description": {
+    "message": "See chinese characters to pinyin and english instantly on hover — smart chinese to pinyin converter for every chinese page and text."
+  },
+  "actionTitle": {
+    "message": "Open Chinese to Pinyin"
+  },
   "appName": {
     "message": "Chinese to Pinyin"
   },

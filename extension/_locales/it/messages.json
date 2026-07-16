@@ -1,4 +1,13 @@
 {
+  "name": {
+    "message": "Cinese in Pinyin"
+  },
+  "description": {
+    "message": "Visualizza i caratteri cinesi in pinyin e inglese istantaneamente al passaggio del mouse — convertitore intelligente per ogni pagina cinese."
+  },
+  "actionTitle": {
+    "message": "Apri Cinese in Pinyin"
+  },
   "appName": {
     "message": "Cinese in Pinyin"
   },

@@ -1,4 +1,13 @@
 {
+  "name": {
+    "message": "Çinceden Pinyine"
+  },
+  "description": {
+    "message": "Üzerine gelince Çin karakterlerini pinyin ve İngilizce olarak anında görün — her Çince sayfa için akıllı dönüştürücü."
+  },
+  "actionTitle": {
+    "message": "Çinceden Pinyine Aç"
+  },
   "appName": {
     "message": "Çinceden Pinyine"
   },

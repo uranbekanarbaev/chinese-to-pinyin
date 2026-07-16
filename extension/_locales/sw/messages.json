@@ -1,4 +1,13 @@
 {
+  "name": {
+    "message": "Kichina hadi Pinyin"
+  },
+  "description": {
+    "message": "Ona herufi za Kichina katika pinyin na Kiingereza mara moja unapoelea — kibadilishaji mahiri cha Kichina hadi pinyin kwa kila ukurasa wa Kichina."
+  },
+  "actionTitle": {
+    "message": "Fungua Kichina hadi Pinyin"
+  },
   "appName": {
     "message": "Kichina hadi Pinyin"
   },

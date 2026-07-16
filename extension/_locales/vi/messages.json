@@ -1,4 +1,13 @@
 {
+  "name": {
+    "message": "Tiếng Trung sang Pinyin"
+  },
+  "description": {
+    "message": "Xem ký tự Trung Quốc bằng pinyin và tiếng Anh ngay lập tức khi di chuột — bộ chuyển đổi thông minh cho mọi trang tiếng Trung."
+  },
+  "actionTitle": {
+    "message": "Mở Tiếng Trung sang Pinyin"
+  },
   "appName": {
     "message": "Tiếng Trung sang Pinyin"
   },

@@ -1,4 +1,13 @@
 {
+  "name": {
+    "message": "Cina ke Pinyin"
+  },
+  "description": {
+    "message": "Lihat aksara Cina dalam pinyin dan Inggeris serta-merta semasa hover — penukar pintar untuk setiap halaman Cina."
+  },
+  "actionTitle": {
+    "message": "Buka Cina ke Pinyin"
+  },
   "appName": {
     "message": "Cina ke Pinyin"
   },
