@@ -1,7 +1,7 @@
 const { pinyin } = PinyinPro;
 const { CHINESE_RE, PINYIN_CHAR_RE, detectMode, normalizeSyllable, getRT, toAnnotatedHTML, buildReverseIndex } = PINYIN_CONVERT;
 
-// ── DOM refs ───────────────────────────────────────────────────────────────
+// DOM refs
 const inputText        = document.getElementById('inputText');
 const outputArea       = document.getElementById('outputArea');
 const annotateBtn      = document.getElementById('annotateBtn');
@@ -32,14 +32,14 @@ const bannerRefresh    = document.getElementById('bannerRefresh');
 let currentFormat = 'symbol';
 let conversionDebounceTimer = null;
 
-// ── Reverse index ──────────────────────────────────────────────────────────
+// Reverse index
 // Build is ~20k pinyin() calls, run once, 60ms after popup open so the
 // initial paint isn't blocked by it.
 
 let reverseIdx = null;
 setTimeout(() => { reverseIdx = buildReverseIndex(pinyin); }, 60);
 
-// ── Pinyin → Chinese HTML ──────────────────────────────────────────────────
+// Pinyin → Chinese HTML
 
 function pinyinToChineseHTML(text) {
   const syllables = text.trim().split(/\s+/).filter(Boolean);
@@ -74,7 +74,7 @@ function pinyinToChineseHTML(text) {
     <div class="py2cn-alts">${altGroups.join('')}</div>`;
 }
 
-// ── Preview update ─────────────────────────────────────────────────────────
+// Preview update
 
 function updatePreview() {
   const text = inputText.value;
@@ -108,7 +108,7 @@ function updatePreview() {
 
 inputText.addEventListener('input', updatePreview);
 
-// ── Paste fix ──────────────────────────────────────────────────────────────
+// Paste fix
 
 inputText.addEventListener('paste', e => {
   const text = (e.clipboardData || window.clipboardData).getData('text/plain');
@@ -123,7 +123,7 @@ inputText.addEventListener('paste', e => {
   updatePreview();
 });
 
-// ── Clear ──────────────────────────────────────────────────────────────────
+// Clear
 
 clearBtn.addEventListener('click', () => {
   track('Расш_текст_очищен');
@@ -135,7 +135,7 @@ clearBtn.addEventListener('click', () => {
   inputText.focus();
 });
 
-// ── Copy buttons ───────────────────────────────────────────────────────────
+// Copy buttons
 
 function flashBtn(btn, original) {
   btn.textContent = 'Copied ✓';
@@ -169,7 +169,7 @@ copyBothBtn.addEventListener('click', () => {
   flashBtn(copyBothBtn, 'Copy Both');
 });
 
-// ── Format selector ────────────────────────────────────────────────────────
+// Format selector
 
 formatSelector.addEventListener('click', e => {
   const btn = e.target.closest('.format-btn');
@@ -185,7 +185,7 @@ formatSelector.addEventListener('click', e => {
   sendToTab({ type: 'SET_FORMAT', format: currentFormat });
 });
 
-// ── Tab messaging ──────────────────────────────────────────────────────────
+// Tab messaging
 
 function sendToTab(message) {
   return new Promise(resolve => {
@@ -199,7 +199,7 @@ function sendToTab(message) {
   });
 }
 
-// ── Page status banner ─────────────────────────────────────────────────────
+// Page status banner
 
 const RESTRICTED_PREFIXES = [
   'chrome://', 'chrome-extension://', 'about:', 'edge://',
@@ -235,7 +235,7 @@ bannerRefresh.addEventListener('click', () => {
   });
 });
 
-// ── AHA moment: update annotation count + user properties ─────────────────
+// AHA moment: update annotation count + user properties
 
 function _onAnnotationSuccess(count, domain) {
   chrome.storage.local.get(['annotation_count', 'first_annotation_date'], data => {
@@ -264,7 +264,7 @@ function _onAnnotationSuccess(count, domain) {
   });
 }
 
-// ── Page / video annotation ────────────────────────────────────────────────
+// Page / video annotation
 
 async function syncAnnotationState() {
   const tabs = await new Promise(r =>
@@ -349,7 +349,7 @@ removeBtn.addEventListener('click', async () => {
   setAnnotated(false);
 });
 
-// ── Video subtitle annotation ──────────────────────────────────────────────
+// Video subtitle annotation
 
 const VIDEO_ICON = `<svg width="15" height="15" viewBox="0 0 15 15" fill="none">
   <rect x="1" y="3" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
@@ -400,14 +400,14 @@ removeVideoBtn.addEventListener('click', async () => {
   setVideoAnnotated(false);
 });
 
-// ── Settings panel ─────────────────────────────────────────────────────────
+// Settings panel
 
 settingsBtn.addEventListener('click', () => {
   const open = settingsPanel.classList.toggle('hidden');
   settingsBtn.classList.toggle('active', !open);
 });
 
-// ── Color picker ───────────────────────────────────────────────────────────
+// Color picker
 
 function applyColorSelection(color, label) {
   if (color === 'auto') {
@@ -444,7 +444,7 @@ colorDropdown.addEventListener('click', e => {
 
 document.addEventListener('click', () => colorDropdown.classList.add('hidden'));
 
-// ── Auto-annotate ──────────────────────────────────────────────────────────
+// Auto-annotate
 
 autoToggle.addEventListener('change', async () => {
   const value = autoToggle.checked;
@@ -457,7 +457,7 @@ autoToggle.addEventListener('change', async () => {
   }
 });
 
-// ── Star rating ────────────────────────────────────────────────────────────
+// Star rating
 
 const FORM_URL    = 'https://forms.gle/9WpsTgVc8vbn2Yrs7';
 const starsWidget = document.getElementById('starsWidget');
@@ -483,7 +483,7 @@ starsWidget.addEventListener('click', e => {
   }
 });
 
-// ── Init ───────────────────────────────────────────────────────────────────
+// Init
 
 chrome.storage.sync.get(['pinyinFormat', 'autoAnnotate', 'pinyinColor'], data => {
   if (data.pinyinFormat) {
@@ -513,7 +513,7 @@ chrome.storage.local.get('ctp_popup_opened', data => {
   });
 });
 
-// ── Context menu: pre-fill selected text ───────────────────────────────────
+// Context menu: pre-fill selected text
 
 chrome.storage.local.get(['pendingText'], data => {
   if (data.pendingText) {

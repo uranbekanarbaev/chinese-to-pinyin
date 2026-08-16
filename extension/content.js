@@ -12,7 +12,7 @@ let observerPaused   = false;
 let isVideoAnnotated = false;
 let videoObserver    = null;
 
-// ── Pinyin per character ───────────────────────────────────────────────────
+// Pinyin per character
 
 function getRT(char) {
   switch (currentFormat) {
@@ -28,14 +28,14 @@ function getRT(char) {
   }
 }
 
-// ── Annotation color (auto = inherit from element) ────────────────────────
+// Annotation color (auto = inherit from element)
 
 function getAnnotationColor(el) {
   if (pinyinColor !== 'auto') return pinyinColor;
   return (el && window.getComputedStyle(el).color) || '#ffffff';
 }
 
-// ── DOM annotation ─────────────────────────────────────────────────────────
+// DOM annotation
 
 function buildFragment(textNode) {
   const text = textNode.textContent;
@@ -117,7 +117,7 @@ function removeAnnotations() {
   isAnnotated = false;
 }
 
-// ── MutationObserver for dynamic / SPA content ────────────────────────────
+// MutationObserver for dynamic / SPA content
 
 let debounceTimer = null;
 
@@ -151,7 +151,7 @@ function stopObserver() {
   clearTimeout(debounceTimer);
 }
 
-// ── Video subtitle annotation ──────────────────────────────────────────────
+// Video subtitle annotation
 
 const SUBTITLE_ROOTS = [
   '.ytp-caption-window-container',     // YouTube
@@ -223,7 +223,7 @@ function removeVideoAnnotations() {
   isVideoAnnotated = false;
 }
 
-// ── Message handler ────────────────────────────────────────────────────────
+// Message handler
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   switch (msg.type) {
@@ -277,7 +277,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   return true;
 });
 
-// ── Auto-annotate on page load ─────────────────────────────────────────────
+// Auto-annotate on page load
 
 chrome.storage.sync.get(['autoAnnotate', 'pinyinFormat', 'pinyinColor'], data => {
   if (data.pinyinFormat) currentFormat = data.pinyinFormat;
