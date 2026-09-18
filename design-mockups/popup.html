@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pinyin popup mockup</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="canvas">
+    <section class="browser" aria-label="Primary pinyin popup mockup">
+      <div class="browser-top"><div class="dots"><i></i><i></i><i></i></div><div class="address">Chrome extension popup</div></div>
+      <div class="popup-stage">
+        <section class="core-popup">
+          <header class="core-head">
+            <div class="core-brand"><span class="core-mark">拼</span><span>Chinese to Pinyin</span></div>
+            <button class="icon" id="clear-text" aria-label="Clear entered text">←</button>
+            <button class="icon" id="settings-button" aria-label="Settings">⚙</button>
+            <button class="icon" id="close-popup" aria-label="Close popup">×</button>
+          </header>
+          <section class="core-settings" id="settings-panel" aria-label="Settings">
+            <header class="settings-head"><strong>Settings</strong><button class="icon" id="close-settings" aria-label="Close settings">×</button></header>
+            <div class="settings-body">
+              <div class="setting-option format-setting"><span>Pinyin style</span><div class="mock-format-selector"><button class="mock-format-btn active">pīnyīn</button><button class="mock-format-btn">pīn yīn</button><button class="mock-format-btn">拼 音</button><button class="mock-format-btn">pin1yin1</button></div></div>
+              <div class="setting-option"><span>Translation by default</span><button class="switch is-on" aria-label="Toggle translation by default"></button></div>
+              <div class="setting-option"><span>Icon on text selection</span><button class="switch is-on" id="selection-icon-setting" aria-label="Show icon when Chinese text is selected" aria-pressed="true"></button></div>
+              <div class="setting-option"><span>Auto-annotate this page</span><button class="switch" aria-label="Toggle auto annotation"></button></div>
+              <div class="setting-option"><span>Video subtitles<small>Auto-annotate Chinese subtitles</small></span><button class="switch" id="video-auto" aria-label="Toggle auto annotation for video subtitles"></button></div>
+            </div>
+          </section>
+          <div class="core-body">
+            <textarea class="core-source" id="source" aria-label="Chinese text">每天阅读一点真实的中文</textarea>
+            <div class="core-result-label"><span>Pinyin</span><button class="eye is-on" id="pinyin-eye" aria-label="Toggle pinyin" aria-pressed="true">◉</button></div>
+            <div class="core-pinyin" id="pinyin-result">měi tiān yuè dú yì diǎn zhēn shí de zhōng wén</div>
+            <div class="translation-line">
+              <div class="translation-copy"><div class="translation-title">English translation</div><div class="result-translation" id="translation-result">Read a little authentic Chinese every day.</div></div>
+              <button class="eye is-on" id="translation-eye" aria-label="Toggle English translation" aria-pressed="true">◉</button>
+            </div>
+            <div class="core-tools">
+              <button class="tool-button" aria-label="Copy pinyin">⧉<span>Copy pinyin</span></button>
+              <button class="tool-button" aria-label="Copy Chinese and pinyin">⧉<span>Copy both</span></button>
+              <button class="tool-button" aria-label="Listen">🔊<span>Listen</span></button>
+              <button class="tool-button" id="save" aria-label="Save to My dictionary">☆<span>Save</span></button>
+            </div>
+            <div class="saved-toast" id="saved-toast">✓ Saved to My dictionary</div>
+            <div class="page-actions"><button class="primary">Annotate page</button><button class="secondary state-action" id="subtitle-action" aria-pressed="false">Auto-annotate subtitles</button></div>
+            <div class="core-footer"><span>Auto-annotate this page</span><button class="switch" id="auto-annotate" aria-label="Toggle auto annotation" aria-pressed="false"></button><button class="link-button" id="dictionary-link">My dictionary ↗</button></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="../extension/lib/pinyin-pro.js"></script>
+  <script>
+    const source = document.getElementById('source');
+    const pinyin = document.getElementById('pinyin-result');
+    const translationEye = document.getElementById('translation-eye');
+    const translation = document.getElementById('translation-result');
+    let popupFormat = 'symbol';
+    function renderPopupPinyin() {
+      const toneType = popupFormat === 'num' ? 'num' : popupFormat === 'none' ? 'none' : 'symbol';
+      pinyin.textContent = PinyinPro.pinyin(source.value, { toneType, separator: popupFormat === 'symbol-space' ? '  ' : ' ' });
+    }
+    source.addEventListener('input', renderPopupPinyin);
+    document.getElementById('pinyin-eye').addEventListener('click', event => {
+      const on = event.currentTarget.getAttribute('aria-pressed') === 'true';
+      event.currentTarget.setAttribute('aria-pressed', String(!on));
+      event.currentTarget.classList.toggle('is-on', !on);
+      event.currentTarget.textContent = on ? '◌' : '◉';
+      pinyin.classList.toggle('hide', on);
+    });
+    translationEye.addEventListener('click', () => {
+      const on = translationEye.getAttribute('aria-pressed') === 'true';
+      translationEye.setAttribute('aria-pressed', String(!on));
+      translationEye.classList.toggle('is-on', !on);
+      translationEye.textContent = on ? '◌' : '◉';
+      translation.classList.toggle('hide', on);
+    });
+    document.getElementById('save').addEventListener('click', () => {
+      const toast = document.getElementById('saved-toast');
+      toast.classList.add('is-visible');
+      setTimeout(() => toast.classList.remove('is-visible'), 2600);
+    });
+    document.getElementById('auto-annotate').addEventListener('click', event => {
+      const on = event.currentTarget.classList.toggle('is-on');
+      event.currentTarget.setAttribute('aria-pressed', String(on));
+    });
+    document.getElementById('subtitle-action').addEventListener('click', event => {
+      const on = event.currentTarget.classList.toggle('is-on');
+      event.currentTarget.setAttribute('aria-pressed', String(on));
+    });
+    document.getElementById('dictionary-link').addEventListener('click', () => {
+      location.href = `web-library.html?tab=dictionary&text=${encodeURIComponent(source.value)}`;
+    });
+    document.getElementById('clear-text').addEventListener('click', () => {
+      source.value = '';
+      pinyin.textContent = '';
+      translationEye.setAttribute('aria-pressed', 'true');
+      translationEye.classList.add('is-on');
+      translationEye.textContent = '◉';
+      translation.className = 'result-translation';
+      translation.textContent = '';
+      source.focus();
+    });
+    const settingsPanel = document.getElementById('settings-panel');
+    const selectionIconSetting = document.getElementById('selection-icon-setting');
+    const selectionIconEnabled = localStorage.getItem('ctpSelectionIconEnabled') !== 'false';
+    selectionIconSetting.classList.toggle('is-on', selectionIconEnabled);
+    selectionIconSetting.setAttribute('aria-pressed', String(selectionIconEnabled));
+    document.getElementById('settings-button').addEventListener('click', () => settingsPanel.classList.add('is-open'));
+    document.getElementById('close-settings').addEventListener('click', () => settingsPanel.classList.remove('is-open'));
+    document.querySelectorAll('.core-settings .switch').forEach(button => button.addEventListener('click', () => {
+      const enabled = button.classList.toggle('is-on');
+      if (button === selectionIconSetting) {
+        button.setAttribute('aria-pressed', String(enabled));
+        localStorage.setItem('ctpSelectionIconEnabled', String(enabled));
+      }
+    }));
+    document.querySelectorAll('.mock-format-btn').forEach(button => button.addEventListener('click', () => {
+      button.parentElement.querySelectorAll('.mock-format-btn').forEach(item => item.classList.toggle('active', item === button));
+      popupFormat = ['symbol', 'symbol-space', 'none', 'num'][Array.from(button.parentElement.children).indexOf(button)];
+      renderPopupPinyin();
+    }));
+    document.getElementById('close-popup').addEventListener('click', () => document.querySelector('.core-popup').classList.add('hide'));
+  </script>
+</body>
+</html>

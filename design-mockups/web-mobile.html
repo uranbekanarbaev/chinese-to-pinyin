@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mobile website mockup</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="canvas">
+    <section class="mobile-shell" aria-label="Mobile website mockup">
+      <header class="mobile-top"><span class="mobile-title">Chinese to Pinyin</span></header>
+      <nav class="mobile-tabs"><button class="mobile-tab is-active" data-mobile-tab="converter">Chinese to Pinyin</button><button class="mobile-tab" data-mobile-tab="dictionary">Dictionary</button><button class="mobile-tab" data-mobile-tab="exercises">Exercises</button><button class="mobile-tab" data-mobile-tab="settings">Settings</button></nav>
+      <section class="mobile-content" data-mobile-content="converter">
+        <textarea class="mobile-input" id="mobile-source">每天阅读一点真实的中文</textarea>
+        <div class="mobile-result"><div class="result-head"><span>Pinyin</span><button class="eye is-on" id="mobile-pinyin-button" aria-label="Toggle pinyin" aria-pressed="true">◉</button></div><div class="result-pinyin" id="mobile-pinyin">měi tiān yuè dú yì diǎn zhēn shí de zhōng wén</div></div>
+        <div class="mobile-result"><div class="result-head"><span>English translation</span><button class="eye is-on" id="mobile-translation-button" aria-label="Toggle English translation" aria-pressed="true">◉</button></div><div class="result-translation" id="mobile-translation">Read a little authentic Chinese every day.</div></div>
+        <div class="mobile-actions"><button class="primary">Save</button><button class="secondary">🔊 Listen</button><button class="secondary">Copy pinyin</button><button class="secondary">Copy both</button></div>
+      </section>
+      <section class="mobile-content hide" data-mobile-content="dictionary">
+        <h2 style="margin-top:0">Saved vocabulary</h2><span class="library-note">0 / 500 characters saved</span>
+        <div class="mobile-result"><div class="result-chinese">真实</div><div class="result-pinyin">zhēn shí</div><div>real; true; authentic</div></div>
+        <div class="mobile-result"><div class="result-chinese">进步</div><div class="result-pinyin">jìn bù</div><div>to improve; progress</div></div>
+        <div class="mobile-actions"><button class="secondary">Export to Anki</button><button class="secondary">Export PDF</button></div>
+      </section>
+      <section class="mobile-content hide" data-mobile-content="exercises">
+        <h2 style="margin-top:0">Exercises</h2>
+        <div class="exercise-tabs mobile-exercise-tabs"><button class="exercise-tab is-active" data-mobile-exercise="pinyin">Pinyin</button><button class="exercise-tab" data-mobile-exercise="characters">Characters</button><button class="exercise-tab" data-mobile-exercise="meaning">Meaning</button><button class="exercise-tab" data-mobile-exercise="listen">Listen</button><button class="exercise-tab" data-mobile-exercise="speak">Speak</button></div>
+        <article class="exercise-card mobile-exercise exercise-mode is-active" data-mobile-exercise-mode="pinyin" data-answers="zhenshi|zhen shi|zhēn shí"><div class="exercise-count">1 / 8</div><div class="exercise-chinese">真实</div><input class="exercise-input" placeholder="Pinyin"><button class="primary check-answer">Check</button><div class="exercise-feedback"></div><div class="exercise-answer"><div class="answer-chinese-row"><span class="result-chinese">真实</span><button class="answer-listen" data-speech="真实" aria-label="Listen to 真实">🔊</button></div><div class="result-pinyin">zhēn shí</div><div class="result-translation">real; true; authentic</div></div></article>
+        <article class="exercise-card mobile-exercise exercise-mode" data-mobile-exercise-mode="characters" data-answers="真实"><div class="exercise-count">1 / 8</div><div class="exercise-pinyin-prompt">zhēn shí</div><input class="exercise-input chinese-input" placeholder="Chinese characters"><button class="primary check-answer">Check</button><div class="exercise-feedback"></div><div class="exercise-answer"><div class="answer-chinese-row"><span class="result-chinese">真实</span><button class="answer-listen" data-speech="真实" aria-label="Listen to 真实">🔊</button></div><div class="result-pinyin">zhēn shí</div><div class="result-translation">real; true; authentic</div></div></article>
+        <article class="exercise-card mobile-exercise exercise-mode" data-mobile-exercise-mode="meaning" data-answers="progress|to improve|improve"><div class="exercise-count">1 / 8</div><div class="exercise-chinese">进步</div><input class="exercise-input" placeholder="English meaning"><button class="primary check-answer">Check</button><div class="exercise-feedback"></div><div class="exercise-answer"><div class="answer-chinese-row"><span class="result-chinese">进步</span><button class="answer-listen" data-speech="进步" aria-label="Listen to 进步">🔊</button></div><div class="result-pinyin">jìn bù</div><div class="result-translation">to improve; progress</div></div></article>
+        <article class="exercise-card mobile-exercise exercise-mode" data-mobile-exercise-mode="listen" data-answers="理解|lijie|li jie|lǐ jiě"><div class="exercise-count">1 / 8</div><button class="audio-prompt" data-speech="理解">▶&nbsp; Play</button><input class="exercise-input" placeholder="Pinyin or Chinese"><button class="primary check-answer">Check</button><div class="exercise-feedback"></div><div class="exercise-answer"><div class="answer-chinese-row"><span class="result-chinese">理解</span><button class="answer-listen" data-speech="理解" aria-label="Listen to 理解">🔊</button></div><div class="result-pinyin">lǐ jiě</div><div class="result-translation">to understand</div></div></article>
+        <article class="exercise-card mobile-exercise exercise-mode" data-mobile-exercise-mode="speak"><div class="exercise-count">1 / 8</div><div class="exercise-chinese">理解</div><button class="speak-prompt">◉&nbsp; Speak</button><div class="exercise-feedback"></div><div class="exercise-answer"><div class="answer-chinese-row"><span class="result-chinese">理解</span><button class="answer-listen" data-speech="理解" aria-label="Listen to 理解">🔊</button></div><div class="result-pinyin">lǐ jiě</div><div class="result-translation">to understand</div></div></article>
+      </section>
+      <section class="mobile-content hide" data-mobile-content="settings">
+        <h2 style="margin-top:0">Settings</h2>
+        <div class="settings-list"><div class="settings-line format-setting"><span>Pinyin style</span><div class="mock-format-selector"><button class="mock-format-btn active">pīnyīn</button><button class="mock-format-btn">pīn yīn</button><button class="mock-format-btn">拼 音</button><button class="mock-format-btn">pin1yin1</button></div></div><div class="settings-line"><span>Translation by default</span><button class="switch is-on"></button></div></div>
+      </section>
+      <footer class="mobile-account"><button class="login-button login-bottom" id="mobile-login">Log in</button></footer>
+    </section>
+  </main>
+  <script src="../extension/lib/pinyin-pro.js"></script>
+  <script>
+    let siteFormat = 'symbol';
+    const source = document.getElementById('mobile-source');
+    const renderSitePinyin = () => {
+      const toneType = siteFormat === 'num' ? 'num' : siteFormat === 'none' ? 'none' : 'symbol';
+      document.getElementById('mobile-pinyin').textContent = PinyinPro.pinyin(source.value, { toneType, separator: siteFormat === 'symbol-space' ? '  ' : ' ' });
+    };
+    source.addEventListener('input', renderSitePinyin);
+    document.querySelectorAll('[data-mobile-tab]').forEach(tab => tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-mobile-tab]').forEach(item => item.classList.toggle('is-active', item === tab));
+      document.querySelectorAll('[data-mobile-content]').forEach(item => item.classList.toggle('hide', item.dataset.mobileContent !== tab.dataset.mobileTab));
+    }));
+    const openTab = new URLSearchParams(location.search).get('tab');
+    if (['dictionary', 'exercises', 'settings'].includes(openTab)) document.querySelector(`[data-mobile-tab="${openTab}"]`).click();
+    document.querySelectorAll('.switch').forEach(button => button.addEventListener('click', () => button.classList.toggle('is-on')));
+    document.querySelectorAll('#mobile-pinyin-button, #mobile-translation-button').forEach(button => button.addEventListener('click', () => {
+      const on = button.getAttribute('aria-pressed') === 'true';
+      button.setAttribute('aria-pressed', String(!on));
+      button.classList.toggle('is-on', !on);
+      button.textContent = on ? '◌' : '◉';
+      document.getElementById(button.id === 'mobile-pinyin-button' ? 'mobile-pinyin' : 'mobile-translation').classList.toggle('hide', on);
+    }));
+    document.getElementById('mobile-login').addEventListener('click', event => {
+      const signedIn = event.currentTarget.classList.toggle('is-signed-in');
+      event.currentTarget.innerHTML = signedIn
+        ? '<span class="google-avatar">U</span><span>Log out</span>'
+        : 'Log in';
+    });
+    document.querySelectorAll('[data-mobile-exercise]').forEach(button => button.addEventListener('click', () => {
+      document.querySelectorAll('[data-mobile-exercise]').forEach(item => item.classList.toggle('is-active', item === button));
+      document.querySelectorAll('[data-mobile-exercise-mode]').forEach(card => card.classList.toggle('is-active', card.dataset.mobileExerciseMode === button.dataset.mobileExercise));
+    }));
+    const normalizeAnswer = value => value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '');
+    document.querySelectorAll('.check-answer').forEach(button => button.addEventListener('click', () => {
+      const card = button.closest('.exercise-card'); const input = card.querySelector('.exercise-input');
+      const correct = card.dataset.answers.split('|').map(normalizeAnswer).includes(normalizeAnswer(input.value));
+      const feedback = card.querySelector('.exercise-feedback'); feedback.textContent = correct ? '✓ Correct' : 'Try again'; feedback.className = `exercise-feedback ${correct ? 'is-correct' : 'is-wrong'}`;
+      card.querySelector('.exercise-answer').classList.add('is-visible');
+    }));
+    document.querySelectorAll('.speak-prompt').forEach(button => button.addEventListener('click', () => button.parentElement.querySelector('.exercise-answer').classList.add('is-visible')));
+    document.querySelectorAll('.mock-format-btn').forEach(button => button.addEventListener('click', () => {
+      button.parentElement.querySelectorAll('.mock-format-btn').forEach(item => item.classList.toggle('active', item === button));
+      siteFormat = ['symbol', 'symbol-space', 'none', 'num'][Array.from(button.parentElement.children).indexOf(button)];
+      renderSitePinyin();
+    }));
+    document.querySelectorAll('[data-speech]').forEach(button => button.addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) return;
+      const utterance = new SpeechSynthesisUtterance(button.dataset.speech);
+      utterance.lang = 'zh-CN';
+      speechSynthesis.speak(utterance);
+    }));
+  </script>
+</body>
+</html>

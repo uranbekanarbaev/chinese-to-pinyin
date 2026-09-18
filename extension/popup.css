@@ -777,3 +777,19 @@ rt {
 
 .star.lit { color: #FBBF24; }
 .star:hover { transform: scale(1.15); }
+
+/* ── Translation output ───────────────────────────────────────────────────── */
+
+.translate-output {
+  margin-top: 6px;
+  padding: 6px 8px;
+  font-size: 11.5px;
+  color: var(--text-secondary, #6b7280);
+  border-top: 1px solid var(--border, #e5e7eb);
+  line-height: 1.5;
+}
+.translate-output.hidden { display: none; }
+
+/* ── Translate toggle row ─────────────────────────────────────────────────── */
+
+.translate-toggle-row.hidden { display: none; }

@@ -1,0 +1,7 @@
+.google-mark { width: 18px; height: 18px; flex: none; }
+.login-btn::before { display: none; }
+.login-btn:hover { border-color: #bfd0ff; }
+.user-pill { min-width: 0; padding: 7px 6px; }
+.user-avatar { object-fit: cover; }
+.user-pill .logout-btn { width: auto; }
+.copy-both { border-color: #bfd0ff; color: #1e50c6; }

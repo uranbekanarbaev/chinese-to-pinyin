@@ -78,6 +78,7 @@
       <textarea id="inputText" class="input-area"
         placeholder="输入中文 or type pīnyīn…" rows="3" autofocus></textarea>
       <div id="outputArea" class="output-area hidden"></div>
+      <div id="translateOutput" class="translate-output hidden"></div>
       <div id="copyBtns" class="copy-row hidden">
         <button id="copyPinyinBtn" class="copy-btn">Copy Pīnyīn</button>
         <button id="copyCnBtn"     class="copy-btn">Copy 汉字</button>
@@ -140,6 +141,17 @@
         <span id="videoStatusText">Video subtitles annotated</span>
         <button id="removeVideoBtn" class="link-btn">Remove</button>
       </div>
+
+      <div id="translateToggleRow" class="auto-row translate-toggle-row hidden">
+        <div class="auto-text">
+          <span class="auto-label">Translation on hover</span>
+          <span class="auto-desc" id="translateDesc">Downloads on-device model (~50MB, Chrome 138+)</span>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="translateToggle">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
     </div>
 
     <!-- Star rating -->
@@ -157,6 +169,8 @@
   </div>
 
   <script src="lib/pinyin-pro.js"></script>
+  <script src="lib/dict.js"></script>
+  <script src="lib/segment.js"></script>
   <script src="lib/amplitude.js"></script>
   <script src="lib/ga4.js"></script>
   <script src="popup.js"></script>

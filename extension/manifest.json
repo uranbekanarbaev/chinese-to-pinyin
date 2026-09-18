@@ -3,7 +3,7 @@
   "name": "__MSG_name__",
   "description": "__MSG_description__",
   "default_locale": "en",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "icons": {
     "16": "icons/icon_16.png",
     "32": "icons/icon_32.png",
@@ -11,7 +11,7 @@
     "128": "icons/icon_128.png"
   },
   "action": {
-    "default_popup": "popup.html",
+    "default_popup": "popup-v2.html",
     "default_title": "__MSG_actionTitle__",
     "default_icon": {
       "16": "icons/icon_16.png",
@@ -23,13 +23,15 @@
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["lib/pinyin-pro.js", "content.js"],
-      "run_at": "document_idle"
+      "js": ["lib/pinyin-pro.js", "lib/dict.js", "lib/segment.js", "lib/translator-v2.js", "content.js", "panel-v2.js"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
     }
   ],
   "background": {
     "service_worker": "background.js"
   },
-  "permissions": ["activeTab", "storage", "contextMenus"],
-  "host_permissions": ["<all_urls>"]
+  "permissions": ["activeTab", "storage", "contextMenus", "scripting", "cookies"],
+  "host_permissions": ["<all_urls>", "http://127.0.0.1/*", "http://localhost/*"]
 }

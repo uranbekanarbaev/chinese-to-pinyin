@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chinese to Pinyin — on-page artifact</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="canvas">
+    <section class="browser" aria-label="On-page artifact mockup">
+      <div class="browser-top"><div class="dots"><i></i><i></i><i></i></div><div class="address">🔒&nbsp; chinese.example.com/article</div></div>
+      <div class="artifact-page" id="artifact-page">
+        <article class="artifact-article" id="artifact-article">
+          <h1>阅读中文，从真实的内容开始</h1>
+          <p>每天阅读一点真实的中文，有助于慢慢理解新的词语。你可以选择句子，听发音，然后保存想记住的词。</p>
+          <p>学习语言不一定要停下来查每一个字。选择想看的内容，在旁边看拼音和英文翻译。</p>
+          <div class="artifact-image">文章图片</div>
+          <p>今天的练习很简单：选中这段文字，看看右边的工具会怎样帮助你。</p>
+        </article>
+        <section class="core-popup artifact-panel" id="artifact-panel" aria-label="Chinese to Pinyin on-page panel">
+          <header class="core-head artifact-drag" id="artifact-drag">
+            <div class="core-brand"><span class="core-mark">拼</span><span>Chinese to Pinyin</span></div>
+            <button class="icon" id="artifact-close" aria-label="Close panel">×</button>
+          </header>
+          <div class="core-body">
+            <textarea class="core-source" id="artifact-source" aria-label="Selected Chinese text">每天阅读一点真实的中文</textarea>
+            <div class="core-result-label"><span>Pinyin</span><button class="eye is-on" id="artifact-pinyin-eye" aria-label="Toggle pinyin" aria-pressed="true">◉</button></div>
+            <div class="core-pinyin" id="artifact-pinyin">měi tiān yuè dú yì diǎn zhēn shí de zhōng wén</div>
+            <div class="translation-line"><div class="translation-copy"><div class="translation-title">English translation</div><div class="result-translation" id="artifact-english">Read a little authentic Chinese every day.</div></div><button class="eye is-on" id="artifact-english-eye" aria-label="Toggle English translation" aria-pressed="true">◉</button></div>
+            <div class="core-tools">
+              <button class="tool-button" id="artifact-copy-pinyin">⧉<span>Copy pinyin</span></button>
+              <button class="tool-button" id="artifact-copy-both">⧉<span>Copy both</span></button>
+              <button class="tool-button" id="artifact-listen">🔊<span>Listen</span></button>
+              <button class="tool-button" id="artifact-save">☆<span>Save</span></button>
+            </div>
+            <div class="saved-toast" id="artifact-save-status" role="status"></div>
+            <div class="page-actions"><button class="secondary state-action is-on" id="artifact-page-auto" aria-pressed="true">Auto page</button><button class="secondary state-action" id="artifact-subtitle-auto" aria-pressed="false">Auto subtitles</button></div>
+            <div class="core-footer"><span id="artifact-budget">0 / 500 saved</span><button class="link-button" id="artifact-dictionary">My dictionary ↗</button></div>
+          </div>
+        </section>
+        <button class="selection-action hide" id="selection-action" aria-label="Open Chinese to Pinyin for selected text" title="Chinese to Pinyin">拼</button>
+        <div class="artifact-menu hide" id="artifact-menu"><button id="context-convert">Chinese to Pinyin →</button></div>
+      </div>
+    </section>
+  </main>
+  <script src="../extension/lib/pinyin-pro.js"></script>
+  <script>
+    const page = document.getElementById('artifact-page');
+    const panel = document.getElementById('artifact-panel');
+    const source = document.getElementById('artifact-source');
+    const pinyinOutput = document.getElementById('artifact-pinyin');
+    const englishOutput = document.getElementById('artifact-english');
+    const selectionAction = document.getElementById('selection-action');
+    const contextMenu = document.getElementById('artifact-menu');
+    const selectionIconEnabled = () => localStorage.getItem('ctpSelectionIconEnabled') !== 'false';
+    const hasChinese = text => /[\u3400-\u9fff]/.test(text);
+    const countChinese = text => Array.from(text).filter(char => hasChinese(char)).length;
+    let selectedText = '';
+    let savedText = '';
+    let drag = null;
+    try {
+      const savedPosition = JSON.parse(localStorage.getItem('ctpArtifactPosition') || 'null');
+      if (savedPosition && Number.isFinite(savedPosition.left) && Number.isFinite(savedPosition.top)) {
+        panel.style.left = `${Math.max(0, Math.min(page.clientWidth - panel.offsetWidth, savedPosition.left))}px`;
+        panel.style.top = `${Math.max(0, Math.min(page.clientHeight - panel.offsetHeight, savedPosition.top))}px`;
+        panel.style.right = 'auto';
+      }
+    } catch {}
+
+    function setText(text) {
+      source.value = text;
+      pinyinOutput.textContent = hasChinese(text)
+        ? PinyinPro.pinyin(text, { toneType: 'symbol', separator: ' ' })
+        : '';
+      englishOutput.textContent = text === '每天阅读一点真实的中文'
+        ? 'Read a little authentic Chinese every day.'
+        : 'English translation preview';
+      panel.classList.remove('hide');
+    }
+    source.addEventListener('input', () => setText(source.value));
+
+    document.querySelectorAll('#artifact-pinyin-eye, #artifact-english-eye').forEach(button => button.addEventListener('click', () => {
+      const visible = button.getAttribute('aria-pressed') === 'true';
+      button.setAttribute('aria-pressed', String(!visible));
+      button.classList.toggle('is-on', !visible);
+      button.textContent = visible ? '◌' : '◉';
+      document.getElementById(button.id === 'artifact-pinyin-eye' ? 'artifact-pinyin' : 'artifact-english').classList.toggle('hide', visible);
+    }));
+    document.querySelectorAll('.state-action').forEach(button => button.addEventListener('click', () => {
+      const active = button.classList.toggle('is-on');
+      button.setAttribute('aria-pressed', String(active));
+    }));
+    document.getElementById('artifact-close').addEventListener('click', () => {
+      panel.classList.add('hide');
+      selectionAction.classList.add('hide');
+    });
+    document.getElementById('artifact-article').addEventListener('mouseup', () => {
+      const selection = window.getSelection();
+      selectedText = selection.toString().trim();
+      if (!selectionIconEnabled() || !hasChinese(selectedText)) return selectionAction.classList.add('hide');
+      const rect = selection.getRangeAt(0).getBoundingClientRect();
+      const pageRect = page.getBoundingClientRect();
+      selectionAction.style.left = `${Math.max(8, Math.min(page.clientWidth - 34, rect.left - pageRect.left))}px`;
+      selectionAction.style.top = `${Math.min(page.clientHeight - 34, rect.bottom - pageRect.top + 6)}px`;
+      selectionAction.classList.remove('hide');
+    });
+    window.addEventListener('storage', event => {
+      if (event.key === 'ctpSelectionIconEnabled' && event.newValue === 'false') selectionAction.classList.add('hide');
+    });
+    selectionAction.addEventListener('click', () => {
+      setText(selectedText);
+      selectionAction.classList.add('hide');
+    });
+    document.getElementById('artifact-article').addEventListener('contextmenu', event => {
+      if (!hasChinese(selectedText)) return;
+      event.preventDefault();
+      const rect = page.getBoundingClientRect();
+      contextMenu.style.left = `${Math.min(page.clientWidth - 210, event.clientX - rect.left)}px`;
+      contextMenu.style.top = `${Math.min(page.clientHeight - 45, event.clientY - rect.top)}px`;
+      contextMenu.classList.remove('hide');
+    });
+    document.getElementById('context-convert').addEventListener('click', () => {
+      setText(selectedText);
+      contextMenu.classList.add('hide');
+      selectionAction.classList.add('hide');
+    });
+    page.addEventListener('click', event => { if (!contextMenu.contains(event.target)) contextMenu.classList.add('hide'); });
+    document.getElementById('artifact-drag').addEventListener('pointerdown', event => {
+      if (event.target.closest('button')) return;
+      const panelRect = panel.getBoundingClientRect();
+      const pageRect = page.getBoundingClientRect();
+      panel.style.left = `${panelRect.left - pageRect.left}px`;
+      panel.style.top = `${panelRect.top - pageRect.top}px`;
+      panel.style.right = 'auto';
+      drag = { x: event.clientX, y: event.clientY, left: panelRect.left - pageRect.left, top: panelRect.top - pageRect.top };
+      event.currentTarget.setPointerCapture(event.pointerId);
+    });
+    document.getElementById('artifact-drag').addEventListener('pointermove', event => {
+      if (!drag) return;
+      panel.style.left = `${Math.max(0, Math.min(page.clientWidth - panel.offsetWidth, drag.left + event.clientX - drag.x))}px`;
+      panel.style.top = `${Math.max(0, Math.min(page.clientHeight - panel.offsetHeight, drag.top + event.clientY - drag.y))}px`;
+    });
+    document.getElementById('artifact-drag').addEventListener('pointerup', () => {
+      if (drag) {
+        try { localStorage.setItem('ctpArtifactPosition', JSON.stringify({ left: parseFloat(panel.style.left), top: parseFloat(panel.style.top) })); } catch {}
+      }
+      drag = null;
+    });
+    document.getElementById('artifact-dictionary').addEventListener('click', () => {
+      location.href = `web-library.html?tab=dictionary&text=${encodeURIComponent(source.value)}`;
+    });
+    document.getElementById('artifact-save').addEventListener('click', () => {
+      const status = document.getElementById('artifact-save-status');
+      const next = countChinese(savedText) + countChinese(source.value);
+      status.textContent = next > 500 ? '500-character limit reached' : '✓ Saved (preview)';
+      if (next <= 500) savedText += source.value;
+      document.getElementById('artifact-budget').textContent = `${countChinese(savedText)} / 500 saved`;
+      status.classList.add('is-visible');
+    });
+    document.getElementById('artifact-listen').addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) return;
+      const utterance = new SpeechSynthesisUtterance(source.value);
+      utterance.lang = 'zh-CN';
+      speechSynthesis.speak(utterance);
+    });
+    document.getElementById('artifact-copy-pinyin').addEventListener('click', () => navigator.clipboard?.writeText(pinyinOutput.textContent));
+    document.getElementById('artifact-copy-both').addEventListener('click', () => navigator.clipboard?.writeText(`${source.value}\n${pinyinOutput.textContent}`));
+  </script>
+</body>
+</html>
