@@ -1,8 +1,23 @@
 /* Sentence translation uses the browser model when available. A dictionary meaning
    is shown only for exact words, never disguised as a sentence translation. */
 (() => {
-  let session = null, pending = null, failures = 0;
+  let session = null, pending = null, dictionaryPending = null, failures = 0;
   const timeout = (promise, ms) => Promise.race([promise, new Promise((_,reject) => setTimeout(() => reject(new Error('Translator timed out')), ms))]);
+  async function ensureDictionary() {
+    if (window.CDICT) return true;
+    if (dictionaryPending) return dictionaryPending;
+    if (!document?.head) return false;
+    dictionaryPending = timeout(new Promise(resolve => {
+      const script = document.createElement('script');
+      script.src = typeof chrome !== 'undefined' && chrome.runtime?.getURL
+        ? chrome.runtime.getURL('lib/dict.js')
+        : 'lib/dict.js';
+      script.onload = () => resolve(!!window.CDICT);
+      script.onerror = () => resolve(false);
+      document.head.appendChild(script);
+    }), 5000).catch(() => false);
+    return dictionaryPending;
+  }
   async function getSession(onProgress) {
     if (session) return session;
     if (pending) return pending;
@@ -19,9 +34,10 @@
     const translator = await getSession(onProgress);
     if (translator) {try{return {text:await timeout(translator.translate(text),20000),method:'browser_model'};}catch{failures++;}}
     const word = String(text || '').trim();
+    if (word && word.length <= 16 && !window.CDICT) await ensureDictionary();
     const hit = window.CDICT?.[word];
     if (hit) return {text:Array.isArray(hit)?String(hit[1]||hit[0]):String(hit),method:'dictionary'};
     return {text:null,method:'unavailable'};
   }
-  self.CTPTranslator = { translate, getSession };
+  self.CTPTranslator = { translate, getSession, ensureDictionary };
 })();

@@ -1,0 +1,174 @@
+/**
+ * extension/background.js: selecting text opens the toolbar popup. Browsers that cannot open it
+ * programmatically use the same popup document in a compact extension window.
+ */
+const fs = require('fs');
+const path = require('path');
+
+const source = fs.readFileSync(path.join(__dirname, '..', 'extension', 'background.js'), 'utf8');
+const flush = () => new Promise(resolve => setTimeout(resolve, 0));
+
+let listeners, chromeMock;
+
+function load() {
+  listeners = {};
+  chromeMock = {
+    runtime: {
+      setUninstallURL: jest.fn(),
+      getManifest: () => ({ version: '2.0.0' }),
+      getURL: path => `chrome-extension://test/${path}`,
+      onInstalled: { addListener: fn => { listeners.installed = fn; } },
+      onMessage: { addListener: fn => { listeners.message = fn; } },
+    },
+    i18n: { getUILanguage: () => 'en' },
+    storage: {
+      sync: { get: jest.fn((keys, callback) => callback({})), set: jest.fn() },
+      local: { set: jest.fn(async () => {}), remove: jest.fn() },
+    },
+    tabs: { create: jest.fn(), query: jest.fn((query, callback) => callback([{ id: 11, windowId: 21 }, { id: 12, windowId: 22 }])), sendMessage: jest.fn() },
+    windows: { create: jest.fn(async () => ({ id: 31 })) },
+    scripting: { executeScript: jest.fn(async () => []) },
+    contextMenus: { removeAll: jest.fn(callback => callback()), create: jest.fn(), onClicked: { addListener: fn => { listeners.menu = fn; } } },
+    action: {
+      openPopup: jest.fn(async () => {}),
+      setBadgeText: jest.fn(async () => {}),
+      setBadgeBackgroundColor: jest.fn(async () => {}),
+    },
+  };
+  global.chrome = chromeMock;
+  global.importScripts = jest.fn();
+  global._ampGetDeviceId = jest.fn(async () => 'device-1');
+  global.track = jest.fn();
+  global.ampIdentify = jest.fn();
+  // eslint-disable-next-line no-new-func
+  new Function(source)();
+}
+
+// The message listener answers asynchronously: it returns true and calls sendResponse later.
+const message = (msg, sender = { tab: { id: 11, windowId: 21 } }) => new Promise(resolve => {
+  const keepOpen = listeners.message(msg, sender, resolve);
+  if (keepOpen !== true) resolve(undefined);
+});
+
+beforeEach(load);
+
+describe('the icon on the selection (OPEN_POPUP)', () => {
+  test('keeps the text for the popup and opens the popup', async () => {
+    const response = await message({ type: 'OPEN_POPUP', text: '你好世界' });
+    expect(chromeMock.storage.local.set).toHaveBeenCalledWith({ pendingText: '你好世界', pendingTabId: 11 });
+    expect(chromeMock.action.openPopup).toHaveBeenCalledWith({ windowId: 21 });
+    expect(response).toEqual({ opened: true });
+    expect(chromeMock.action.setBadgeText).not.toHaveBeenCalled();
+  });
+
+  test('when Chrome refuses its toolbar popup, the same UI opens in a compact extension window', async () => {
+    chromeMock.action.openPopup.mockRejectedValue(new Error('Failed to open popup: no focused window'));
+    const response = await message({ type: 'OPEN_POPUP', text: '你好世界' });
+    expect(response).toEqual({ opened: true });
+    expect(chromeMock.storage.local.set).toHaveBeenCalledWith({ pendingText: '你好世界', pendingTabId: 11 });
+    expect(chromeMock.windows.create).toHaveBeenCalledWith(expect.objectContaining({
+      url: 'chrome-extension://test/popup-v2.html', type: 'popup', focused: true,
+    }));
+    expect(chromeMock.action.setBadgeText).not.toHaveBeenCalled();
+  });
+
+  test('if both popup APIs fail, the text waits and the toolbar badge is used', async () => {
+    chromeMock.action.openPopup.mockRejectedValue(new Error('refused'));
+    chromeMock.windows.create.mockRejectedValue(new Error('refused'));
+    expect(await message({ type: 'OPEN_POPUP', text: '你' })).toEqual({ opened: false });
+    expect(chromeMock.action.setBadgeText).toHaveBeenCalledWith({ text: '1' });
+  });
+
+  test('a browser without action.openPopup uses the compact extension window', async () => {
+    delete chromeMock.action.openPopup;
+    expect(await message({ type: 'OPEN_POPUP', text: '你' })).toEqual({ opened: true });
+    expect(chromeMock.windows.create).toHaveBeenCalledTimes(1);
+  });
+
+  test('storage failing does not leave the icon waiting for an answer', async () => {
+    chromeMock.storage.local.set.mockRejectedValue(new Error('quota'));
+    expect(await message({ type: 'OPEN_POPUP', text: '你' })).toEqual({ opened: false });
+  });
+
+  test('an empty selection is passed on as an empty text, not undefined', async () => {
+    await message({ type: 'OPEN_POPUP' });
+    expect(chromeMock.storage.local.set).toHaveBeenCalledWith({ pendingText: '', pendingTabId: 11 });
+  });
+});
+
+describe('the context menu', () => {
+  test('"Show Chinese to Pinyin" opens the popup with the selected text and nothing in the page', async () => {
+    listeners.menu({ menuItemId: 'pinyin-selection', selectionText: '你好' }, { id: 11, windowId: 21 });
+    await flush(); await flush();
+    expect(chromeMock.storage.local.set).toHaveBeenCalledWith({ pendingText: '你好', pendingTabId: 11 });
+    expect(chromeMock.action.openPopup).toHaveBeenCalledWith({ windowId: 21 });
+    expect(chromeMock.tabs.sendMessage).not.toHaveBeenCalled();
+  });
+
+  test('refused native popup: same as the icon — opens the compact fallback', async () => {
+    chromeMock.action.openPopup.mockRejectedValue(new Error('refused'));
+    listeners.menu({ menuItemId: 'pinyin-selection', selectionText: '你好' }, { id: 11, windowId: 21 });
+    await flush(); await flush(); await flush();
+    expect(chromeMock.windows.create).toHaveBeenCalledTimes(1);
+    expect(chromeMock.action.setBadgeText).not.toHaveBeenCalled();
+    expect(chromeMock.tabs.sendMessage).not.toHaveBeenCalled();
+  });
+
+  test('other menu items and empty selections do nothing', async () => {
+    listeners.menu({ menuItemId: 'something-else', selectionText: '你好' }, { id: 11 });
+    listeners.menu({ menuItemId: 'pinyin-selection', selectionText: '' }, { id: 11 });
+    await flush();
+    expect(chromeMock.action.openPopup).not.toHaveBeenCalled();
+  });
+});
+
+describe('after the extension is installed, reloaded or updated', () => {
+  test('new installs receive readable page and video subtitle pinyin defaults', () => {
+    listeners.installed({ reason: 'install' });
+    expect(chromeMock.storage.sync.set).toHaveBeenCalledWith(expect.objectContaining({
+      pagePinyinSize: 14,
+      videoPinyinSize: 18,
+    }));
+  });
+
+  test('the complete content stack replaces stale copies in every open page', async () => {
+    listeners.installed({ reason: 'update', previousVersion: '2.0.0' });
+    expect(chromeMock.tabs.query).toHaveBeenCalledWith({ url: ['http://*/*', 'https://*/*'] }, expect.any(Function));
+    await flush(); await flush();
+    expect(chromeMock.scripting.executeScript).toHaveBeenCalledTimes(4);
+    expect(chromeMock.scripting.executeScript).toHaveBeenCalledWith(expect.objectContaining({ target: { tabId: 11, allFrames: true }, func: expect.any(Function) }));
+    expect(chromeMock.scripting.executeScript).toHaveBeenCalledWith({ target: { tabId: 11, allFrames: true }, files: expect.arrayContaining(['content.js', 'selection-icon.js']) });
+  });
+
+  test('...also on a fresh install, so already-open tabs need no refresh', async () => {
+    listeners.installed({ reason: 'install' });
+    await flush(); await flush();
+    expect(chromeMock.scripting.executeScript).toHaveBeenCalledTimes(4);
+    expect(chromeMock.storage.local.remove).toHaveBeenCalledWith(['pendingPanelText', 'ctpPanelPos', 'ctpPanelVisible']);
+  });
+
+  test('a page that cannot be scripted is skipped without an error', async () => {
+    chromeMock.scripting.executeScript.mockRejectedValue(new Error('Cannot access a chrome:// URL'));
+    expect(() => listeners.installed({ reason: 'update' })).not.toThrow();
+    await flush();
+  });
+
+  test('a browser update (neither install nor extension update) injects nothing', () => {
+    listeners.installed({ reason: 'chrome_update' });
+    expect(chromeMock.scripting.executeScript).not.toHaveBeenCalled();
+  });
+
+  test('no message of any kind is ever sent to open an in-page panel', () => {
+    expect(source).not.toMatch(/OPEN_PANEL/);
+    expect(source).not.toMatch(/panel-v2/);
+  });
+});
+
+describe('analytics relay keeps working', () => {
+  test('AMP_TRACK and AMP_IDENTIFY are forwarded', () => {
+    listeners.message({ type: 'AMP_TRACK', event: 'selection_icon_shown', props: { length: 2 } }, {}, () => {});
+    expect(global.track).toHaveBeenCalledWith('selection_icon_shown', { length: 2 });
+    listeners.message({ type: 'AMP_IDENTIFY', props: { a: 1 } }, {}, () => {});
+    expect(global.ampIdentify).toHaveBeenCalledWith({ a: 1 });
+  });
+});

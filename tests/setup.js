@@ -53,6 +53,10 @@ global.PinyinPro = {
   }
 };
 
+// Shared helpers (pinyin lines, speech portions) that the popup, panel and website load as CTPText.
+// They read PinyinPro at call time, so tests may swap in the real library.
+global.CTPText = require('../extension/lib/text-tools.js');
+
 // jsdom sets up document automatically with jest-environment-jsdom
 
 // Mock CDICT for tests

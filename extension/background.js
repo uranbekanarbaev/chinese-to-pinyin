@@ -10,8 +10,9 @@ self.addEventListener('unhandledrejection', e => {
   console.error('CTP background rejection:', e.reason);
 });
 
-const WELCOME_URL   = 'https://hsk-tutor.com/welcome-page/chinese-to-pinyin';
-const UNINSTALL_URL = 'https://hsk-tutor.com/uninstall-page/chinese-to-pinyin';
+const WELCOME_URL   = 'https://pinyin.hsk-tutor.com/welcome-page/chinese-to-pinyin';
+const UNINSTALL_URL = 'https://pinyin.hsk-tutor.com/uninstall-page/chinese-to-pinyin';
+const CONTENT_FILES = ['lib/pinyin-pro.js', 'content.js', 'selection-icon.js'];
 
 // Uninstall URL includes device_id so funnel tracks the same user
 _ampGetDeviceId().then(deviceId => {
@@ -19,12 +20,15 @@ _ampGetDeviceId().then(deviceId => {
 });
 
 chrome.runtime.onInstalled.addListener(details => {
-  chrome.storage.sync.get(['pinyinFormat', 'autoAnnotate', 'selectionIcon', 'translateDefault'], data => {
+  chrome.storage.sync.get(['pinyinFormat', 'autoAnnotate', 'selectionIcon', 'translationDefault', 'pagePinyinSize', 'videoPinyinSize', 'popupTextSizes'], data => {
     const defaults = {};
     if (!data.pinyinFormat) defaults.pinyinFormat = 'symbol';
     if (data.autoAnnotate === undefined) defaults.autoAnnotate = false;
     if (data.selectionIcon === undefined) defaults.selectionIcon = true;
-    if (data.translateDefault === undefined) defaults.translateDefault = true;
+    if (data.translationDefault === undefined) defaults.translationDefault = true;
+    if (data.pagePinyinSize === undefined) defaults.pagePinyinSize = 14;
+    if (data.videoPinyinSize === undefined) defaults.videoPinyinSize = 18;
+    if (!data.popupTextSizes) defaults.popupTextSizes = { hanzi:22, pinyin:10, english:12 };
     if (Object.keys(defaults).length) chrome.storage.sync.set(defaults);
   });
 
@@ -37,15 +41,29 @@ chrome.runtime.onInstalled.addListener(details => {
       язык:   chrome.i18n.getUILanguage(),
     });
 
-    // Inject content script into all already-open tabs so users don't have to refresh
+  }
+
+  // Manifest content scripts do not retroactively start in tabs that were already open at install
+  // or update time. Replace any stale instance and inject the complete current stack so annotation,
+  // video subtitles and selection lookup all work immediately without asking for a page refresh.
+  if (details.reason === 'install' || details.reason === 'update') {
     chrome.tabs.query({ url: ['http://*/*', 'https://*/*'] }, tabs => {
       for (const tab of (tabs || [])) {
         chrome.scripting.executeScript({
-          target: { tabId: tab.id },
-          files: ['lib/pinyin-pro.js', 'lib/dict.js', 'lib/segment.js', 'lib/translator-v2.js', 'content.js', 'panel-v2.js'],
-        }).catch(() => {}); // ignore tabs where injection fails (restricted pages etc)
+          target: { tabId: tab.id, allFrames: true },
+          func: () => {
+            try { window.__ctpContentTeardown?.(); } catch (_) {}
+            delete window.__ctpContentLoaded;
+            delete window.__ctpContentVersion;
+          },
+        }).then(() => chrome.scripting.executeScript({
+          target: { tabId: tab.id, allFrames: true },
+          files: CONTENT_FILES,
+        })).catch(() => {}); // restricted/browser pages cannot be scripted and are skipped
       }
     });
+    // Leftovers of the in-page panel that no longer exists.
+    chrome.storage.local.remove(['pendingPanelText', 'ctpPanelPos', 'ctpPanelVisible']);
   }
 
   if (details.reason === 'update') {
@@ -70,16 +88,51 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
       длина_текста: info.selectionText.length,
       есть_контент: info.selectionText.length > 0,
     });
-    chrome.storage.local.set({ pendingText: info.selectionText, pendingPanelText: info.selectionText }, () => {
-      const tabId = tab?.id;
-      if (tabId) chrome.tabs.sendMessage(tabId, { type: 'OPEN_PANEL', text: info.selectionText }, () => void chrome.runtime.lastError);
-      chrome.action.openPopup().catch(() => {});
-    });
+    openPopupForText(info.selectionText, tab?.windowId, tab?.id);
   }
 });
 
+// Opens the toolbar popup with the selected text (the popup reads `pendingText` when it opens).
+// If a browser cannot open the toolbar popup programmatically, the exact same document is opened
+// in a compact extension window. Only when both APIs fail does the text wait behind a toolbar badge.
+async function openPopupForText(text, windowId, tabId) {
+  try { await chrome.storage.local.set({ pendingText: text, pendingTabId: Number.isInteger(tabId) ? tabId : null }); }
+  catch (_) { return false; }
+  try {
+    if (typeof chrome.action?.openPopup !== 'function') throw new Error('action.openPopup is unavailable');
+    await chrome.action.openPopup(Number.isInteger(windowId) ? { windowId } : undefined);
+    return true;
+  } catch (_) {
+    // openPopup is only generally available from Chrome 127. Edge/Brave builds and stricter
+    // window-focus states may reject it, so use the exact same popup document in a compact extension
+    // window instead of silently doing nothing.
+    try {
+      if (typeof chrome.windows?.create !== 'function') throw new Error('windows.create is unavailable');
+      await chrome.windows.create({
+        url: chrome.runtime.getURL('popup-v2.html'),
+        type: 'popup',
+        width: 520,
+        height: 680,
+        focused: true,
+      });
+      return true;
+    } catch (__) { /* final fallback: preserve the text and flag the toolbar icon */ }
+    try {
+      await chrome.action.setBadgeBackgroundColor({ color: '#2458d6' });
+      await chrome.action.setBadgeText({ text: '1' });
+    } catch (__) { /* a missing badge is not worth an error */ }
+    return false;
+  }
+}
+
 // Relay ampTrack / ampIdentify calls from content.js
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (msg.type === 'OPEN_POPUP') {
+    openPopupForText(msg.text || '', sender.tab?.windowId, sender.tab?.id)
+      .then(opened => sendResponse({ opened }))
+      .catch(() => sendResponse({ opened: false }));
+    return true;
+  }
   if (msg.type === 'AMP_TRACK')    { track(msg.event, msg.props || {}); return; }
   if (msg.type === 'AMP_IDENTIFY') { ampIdentify(msg.props || {}); return; }
 });

@@ -1,13 +1,13 @@
 /* global PinyinPro, CDICT, segmentChinese */
 
 (() => {
-// Guard against double injection into the same frame: the popup falls back to
-// chrome.scripting.executeScript when PING doesn't answer (e.g. a stale content
-// script left over from before an extension reload). That re-run happens in the
-// SAME isolated world, so top-level `let`/`const` here would throw "already
-// declared" on the second run — bail out instead.
-if (window.__ctpContentLoaded) return;
+// Guard against a duplicate injection of this exact live build. A newer build can replace an old
+// one without a page refresh; the popup clears these markers before recovering a stale context.
+const CONTENT_VERSION = '2.0.0-r3';
+if (window.__ctpContentLoaded && window.__ctpContentVersion === CONTENT_VERSION) return;
+try { window.__ctpContentTeardown?.(); } catch (_) { /* an older build may not support teardown */ }
 window.__ctpContentLoaded = true;
+window.__ctpContentVersion = CONTENT_VERSION;
 
 // ── PinyinPro guard ─────────────────────────────────────────────────────────
 let pinyin;
@@ -25,6 +25,8 @@ const ANNOTATION_ATTR = 'data-pinyin-ext';
 let isAnnotated      = false;
 let currentFormat    = 'symbol';
 let pinyinColor      = 'auto';
+let pagePinyinSize   = 14;
+let videoPinyinSize  = 18;
 let observer         = null;
 let observerPaused   = false;
 let isVideoAnnotated = false;
@@ -112,17 +114,69 @@ function getAnnotationColor(el) {
   if (pinyinColor !== 'auto') return pinyinColor;
   return (el && window.getComputedStyle(el).color) || '#ffffff';
 }
+function getPinyinStyle(color, source = 'page') {
+  const size = source === 'video' ? videoPinyinSize : pagePinyinSize;
+  return `font-size:${size}px;color:${color};font-weight:500;line-height:1;`;
+}
+
+// ── Per-sentence translation (only used when translateEnabled) ────────────
+// Mirrors the popup's interlinear layout: one English line above each Chinese
+// sentence. Kept as a strictly opt-in add-on to the existing ruby annotation —
+// the default (translation off) path below is untouched, since ruby is the one
+// thing browsers already know how to size inline without disrupting arbitrary
+// page layouts, while an extra translation line unavoidably adds height.
+
+// Lossless (segments concatenate back to the exact input, so no page text is ever dropped or
+// reordered). A "." only ends a sentence when it isn't glued to a letter/digit (3.5, a.com).
+const SENTENCE_RE = /(?:[^。！？!?.]|\.(?=[A-Za-z0-9]))*(?:[。！？!?]|\.(?![A-Za-z0-9]))+[”’」』）)"']*|(?:[^。！？!?.]|\.(?=[A-Za-z0-9]))+/g;
+function splitSentences(text) {
+  return text.match(SENTENCE_RE) || [];
+}
+const translationCache = new Map();   // sentence -> English text | null (settled)
+const translationPending = new Map(); // sentence -> Promise (in flight): repeated UI text is translated once
+let translateStyleInjected = false;
+function ensureTranslateStyle() {
+  if (translateStyleInjected || !document.head) return;
+  translateStyleInjected = true;
+  const style = document.createElement('style');
+  style.setAttribute(ANNOTATION_ATTR, 'style');
+  // The gloss inherits the page's own text color (dimmed) so it stays readable on dark themes too.
+  style.textContent = `[${ANNOTATION_ATTR}="sentence"]{display:inline-block;vertical-align:top;max-width:100%}` +
+    `[${ANNOTATION_ATTR}="gloss-en"]{display:block;font-size:max(11px,0.55em);font-weight:500;line-height:1.3;color:inherit;opacity:.72;overflow-wrap:break-word}`;
+  document.head.appendChild(style);
+}
+// Inline-block sentence blocks defeat `text-overflow: ellipsis` and line clamping (the text
+// just gets cut off), and that pattern is everywhere (list titles). Keep plain ruby there.
+function isClamped(el) {
+  for (let e = el, depth = 0; e && e !== document.body && depth < 4; e = e.parentElement, depth++) {
+    const cs = window.getComputedStyle(e);
+    if (cs.textOverflow === 'ellipsis') return true;
+    const clamp = cs.getPropertyValue('-webkit-line-clamp');
+    if (clamp && clamp !== 'none') return true;
+  }
+  return false;
+}
+async function translateSentenceInto(sentence, target) {
+  let text = translationCache.get(sentence);
+  if (text === undefined) {
+    let pending = translationPending.get(sentence);
+    if (!pending) {
+      pending = CTPTranslator.translate(sentence)
+        .then(result => result.text || null, () => null)
+        .then(value => { translationCache.set(sentence, value); translationPending.delete(sentence); return value; });
+      translationPending.set(sentence, pending);
+    }
+    text = await pending;
+  }
+  // The page may have been un-annotated (or the node replaced) while we were waiting.
+  if (target.isConnected) target.textContent = text || '';
+}
 
 // ── DOM annotation ─────────────────────────────────────────────────────────
 
-function buildFragment(textNode) {
-  const text = textNode.textContent;
-  if (!CHINESE_RE.test(text)) return null;
-
-  const color = getAnnotationColor(textNode.parentElement);
+function buildPlainFragment(text, color, source = 'page') {
   const frag = document.createDocumentFragment();
   let buf = '';
-
   for (const char of text) {
     if (CHINESE_RE.test(char)) {
       if (buf) { frag.appendChild(document.createTextNode(buf)); buf = ''; }
@@ -131,8 +185,7 @@ function buildFragment(textNode) {
       ruby.appendChild(document.createTextNode(char));
       const rt = document.createElement('rt');
       rt.textContent = getRT(char);
-      rt.setAttribute('style',
-        `font-size:0.55em;color:${color};font-weight:500;line-height:1;`);
+      rt.setAttribute('style', getPinyinStyle(color, source));
       ruby.appendChild(rt);
       frag.appendChild(ruby);
     } else {
@@ -141,6 +194,32 @@ function buildFragment(textNode) {
   }
   if (buf) frag.appendChild(document.createTextNode(buf));
   return frag;
+}
+
+function buildTranslatedFragment(text, color, source = 'page') {
+  ensureTranslateStyle();
+  const frag = document.createDocumentFragment();
+  for (const sentence of splitSentences(text)) {
+    if (!CHINESE_RE.test(sentence)) { frag.appendChild(document.createTextNode(sentence)); continue; }
+    const block = document.createElement('span');
+    block.setAttribute(ANNOTATION_ATTR, 'sentence');
+    const en = document.createElement('span');
+    en.setAttribute(ANNOTATION_ATTR, 'gloss-en');
+    block.appendChild(en);
+    block.appendChild(buildPlainFragment(sentence, color, source));
+    frag.appendChild(block);
+    translateSentenceInto(sentence.trim(), en).catch(() => {});
+  }
+  return frag;
+}
+
+function buildFragment(textNode, source = 'page') {
+  const text = textNode.textContent;
+  if (!CHINESE_RE.test(text)) return null;
+  const color = getAnnotationColor(textNode.parentElement);
+  return translateEnabled && !isClamped(textNode.parentElement)
+    ? buildTranslatedFragment(text, color, source)
+    : buildPlainFragment(text, color, source);
 }
 
 function collectTextNodes(root) {
@@ -171,7 +250,7 @@ function collectTextNodes(root) {
   return nodes;
 }
 
-function applyAnnotations(nodes) {
+function applyAnnotations(nodes, source = 'page') {
   observerPaused = true;
   try {
     for (const node of nodes) {
@@ -179,10 +258,11 @@ function applyAnnotations(nodes) {
       try {
         if (!node.isConnected || !node.parentNode) continue;
         const orig = node.textContent;
-        const frag = buildFragment(node);
+        const frag = buildFragment(node, source);
         if (!frag) continue;
         const wrapper = document.createElement('span');
         wrapper.setAttribute(ANNOTATION_ATTR, 'wrapper');
+        wrapper.dataset.ctpAnnotationSource = source;
         wrapper.dataset.orig = orig;
         wrapper.appendChild(frag);
         node.parentNode.replaceChild(wrapper, node);
@@ -201,9 +281,22 @@ function annotatePage() {
   startObserver();
 }
 
+// Everything matching `selector` on the page, inside open shadow roots too — collectTextNodes
+// annotates those, and document.querySelectorAll does not reach into them.
+function findDeep(selector, root = document, found = []) {
+  root.querySelectorAll(selector).forEach(node => found.push(node));
+  root.querySelectorAll('*').forEach(el => { if (el.shadowRoot) findDeep(selector, el.shadowRoot, found); });
+  return found;
+}
+
+// The annotated text of the page as it is now, whoever put it there: this copy of the script, an
+// older copy or another extension (they all use the same attribute). Video subtitles have their
+// own on/off switch and are not part of it.
+const PAGE_WRAPPER = `[${ANNOTATION_ATTR}="wrapper"]:not([data-ctp-annotation-source="video"])`;
+
 function removeAnnotations() {
   stopObserver();
-  document.querySelectorAll(`[${ANNOTATION_ATTR}="wrapper"]`).forEach(w => {
+  findDeep(PAGE_WRAPPER).forEach(w => {
     const orig = w.dataset.orig || w.textContent || '';
     if (w.parentNode) {
       w.parentNode.replaceChild(document.createTextNode(orig), w);
@@ -211,6 +304,8 @@ function removeAnnotations() {
   });
   if (tooltipEl) { tooltipEl.remove(); tooltipEl = null; }
   document._ctpTooltipAttached = false;
+  translationCache.clear();
+  translationPending.clear();
   isAnnotated = false;
 }
 
@@ -337,10 +432,10 @@ function annotateSubtitleNode(node) {
   if (node.nodeType === Node.TEXT_NODE) {
     const p = node.parentElement;
     if (p && !p.closest(`[${ANNOTATION_ATTR}]`) && CHINESE_RE.test(node.textContent))
-      applyAnnotations([node]);
+      applyAnnotations([node], 'video');
   } else if (node.nodeType === Node.ELEMENT_NODE && !node.hasAttribute(ANNOTATION_ATTR)) {
     const nodes = collectTextNodes(node);
-    if (nodes.length) applyAnnotations(nodes);
+    if (nodes.length) applyAnnotations(nodes, 'video');
   }
 }
 
@@ -356,7 +451,7 @@ function startVideoObserver() {
         const node = m.target;
         if (CHINESE_RE.test(node.textContent)) {
           const p = node.parentElement;
-          if (p && !p.closest(`[${ANNOTATION_ATTR}]`)) applyAnnotations([node]);
+          if (p && !p.closest(`[${ANNOTATION_ATTR}]`)) applyAnnotations([node], 'video');
         }
       }
     });
@@ -377,28 +472,33 @@ function stopVideoObserver() {
 
 function annotateVideoSubtitles() {
   const roots = getSubtitleRoots();
-  if (roots.length) roots.forEach(r => applyAnnotations(collectTextNodes(r)));
+  if (roots.length) roots.forEach(r => applyAnnotations(collectTextNodes(r), 'video'));
   startVideoObserver();
   isVideoAnnotated = true;
 }
 
 function removeVideoAnnotations() {
   stopVideoObserver();
+  document.querySelectorAll(`[${ANNOTATION_ATTR}="wrapper"][data-ctp-annotation-source="video"]`).forEach(w => {
+    const orig = w.dataset.orig || w.textContent || '';
+    if (w.parentNode) w.parentNode.replaceChild(document.createTextNode(orig), w);
+  });
   isVideoAnnotated = false;
 }
 
 // ── Message handler ────────────────────────────────────────────────────────
 
-chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+const onRuntimeMessage = (msg, _sender, sendResponse) => {
   switch (msg.type) {
     case 'PING':
       sendResponse({ alive: true });
       break;
     case 'GET_STATE': {
-      const hasWrappers =
-        document.querySelectorAll(`[${ANNOTATION_ATTR}="wrapper"]`).length > 0;
+      // "Annotated" means pinyin is on the page — not that this copy of the script put it there
+      // (auto-annotation at load, an earlier visit or a leftover copy did): the popup's button
+      // must offer to remove it whenever it is there.
       sendResponse({
-        annotated: isAnnotated && hasWrappers,
+        annotated: findDeep(PAGE_WRAPPER).length > 0,
         format: currentFormat,
         videoAnnotated: isVideoAnnotated,
       });
@@ -407,7 +507,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     case 'ANNOTATE_PAGE': {
       if (msg.format) currentFormat = msg.format;
       annotatePage();
-      const rubyCount = document.querySelectorAll(`ruby[${ANNOTATION_ATTR}]`).length;
+      const rubyCount = findDeep(PAGE_WRAPPER).reduce((count, wrapper) => count + wrapper.querySelectorAll(`ruby[${ANNOTATION_ATTR}]`).length, 0);
       sendResponse({ ok: true, count: rubyCount, domain: location.hostname });
       break;
     }
@@ -431,6 +531,16 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
       }
       sendResponse({ ok: true });
       break;
+    case 'SET_PAGE_PINYIN_SIZE':
+      pagePinyinSize = Math.max(8, Math.min(32, Number(msg.size) || 14));
+      findDeep(PAGE_WRAPPER).forEach(wrapper => wrapper.querySelectorAll('rt').forEach(rt => { rt.style.fontSize = `${pagePinyinSize}px`; }));
+      sendResponse({ ok: true, size: pagePinyinSize });
+      break;
+    case 'SET_VIDEO_PINYIN_SIZE':
+      videoPinyinSize = Math.max(10, Math.min(40, Number(msg.size) || 18));
+      findDeep(`[${ANNOTATION_ATTR}="wrapper"][data-ctp-annotation-source="video"]`).forEach(wrapper => wrapper.querySelectorAll('rt').forEach(rt => { rt.style.fontSize = `${videoPinyinSize}px`; }));
+      sendResponse({ ok: true, size: videoPinyinSize });
+      break;
     case 'ANNOTATE_VIDEO_SUBTITLES':
       if (msg.format) currentFormat = msg.format;
       annotateVideoSubtitles();
@@ -441,7 +551,11 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
       sendResponse({ ok: true });
       break;
     case 'SET_TRANSLATE_ENABLED':
-      translateEnabled = msg.enabled;
+      // Page-wide translation is intentionally disabled: it changes arbitrary
+      // site layouts and can trigger a large on-device model download. English
+      // remains available only for text typed into the extension popup.
+      translateEnabled = false;
+      if (isAnnotated) annotatePage();
       sendResponse({ ok: true });
       break;
     case 'PANEL_ANNOTATE':
@@ -451,31 +565,33 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
       break;
   }
   return true;
-});
+};
+chrome.runtime.onMessage.addListener(onRuntimeMessage);
 
 // ── Auto-annotate on page load ─────────────────────────────────────────────
 
 try {
   if (chrome.runtime?.id) {
-    chrome.storage.sync.get(['autoAnnotate', 'autoSites', 'autoVideo', 'pinyinFormat', 'pinyinColor', 'translateEnabled'], data => {
+    chrome.storage.sync.get(['autoAnnotate', 'autoVideo', 'pinyinFormat', 'pinyinColor', 'pagePinyinSize', 'videoPinyinSize'], data => {
       if (data.pinyinFormat) currentFormat = data.pinyinFormat;
       if (data.pinyinColor) pinyinColor = data.pinyinColor;
-      translateEnabled = !!data.translateEnabled;
+      if (data.pagePinyinSize) pagePinyinSize = Math.max(8, Math.min(32, Number(data.pagePinyinSize) || 14));
+      if (data.videoPinyinSize) videoPinyinSize = Math.max(10, Math.min(40, Number(data.videoPinyinSize) || 18));
       if (data.autoVideo) runWhenReady(() => annotateVideoSubtitles());
-      if (data.autoAnnotate || (data.autoSites && data.autoSites[location.hostname])) {
+      if (data.autoAnnotate) {
         runWhenReady(() => {
           const t0 = Date.now();
           annotatePage();
-          const count = document.querySelectorAll(`ruby[${ANNOTATION_ATTR}]`).length;
+          const count = findDeep(PAGE_WRAPPER).reduce((total, wrapper) => total + wrapper.querySelectorAll(`ruby[${ANNOTATION_ATTR}]`).length, 0);
           safeSendMessage({
             type: 'AMP_TRACK',
-            event: 'Расш_аннотация_получена',
+            event: count > 0 ? 'annotation_received' : 'annotation_empty',
             props: {
-              время_мс:          Date.now() - t0,
-              кол_во_иероглифов: count,
-              домен:             location.hostname,
-              формат:            currentFormat,
-              источник:          'авто',
+              duration_ms: Date.now() - t0,
+              count,
+              domain: location.hostname,
+              format: currentFormat,
+              source: 'auto',
             },
           });
           // Update user properties via background relay
@@ -488,11 +604,36 @@ try {
             }
           }, 2000);
         });
+      } else {
+        // A recovered script can inherit annotations created by the previous extension context.
+        // Keep watching those pages instead of reporting them as annotated but letting SPA updates
+        // lose their pinyin.
+        runWhenReady(() => {
+          if (findDeep(PAGE_WRAPPER).length > 0) {
+            isAnnotated = true;
+            startObserver();
+          }
+          if (!data.autoVideo && findDeep(`[${ANNOTATION_ATTR}="wrapper"][data-ctp-annotation-source="video"]`).length > 0) {
+            isVideoAnnotated = true;
+            startVideoObserver();
+          }
+        });
       }
     });
   }
 } catch (e) {
   console.error('CTP: storage.sync.get failed', e);
 }
+
+// Allows a recovered or updated build to take ownership of an already-open page without leaving
+// duplicate observers or message listeners behind. The visible annotations remain intact.
+window.__ctpContentTeardown = () => {
+  try { stopObserver(); } catch (_) {}
+  try { stopVideoObserver(); } catch (_) {}
+  try { chrome.runtime.onMessage.removeListener(onRuntimeMessage); } catch (_) {}
+  try { tooltipEl?.remove(); } catch (_) {}
+  tooltipEl = null;
+  document._ctpTooltipAttached = false;
+};
 
 })();
