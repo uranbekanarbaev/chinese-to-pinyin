@@ -79,10 +79,20 @@ chrome.runtime.onInstalled.addListener(details => {
       title: 'Show Chinese to Pinyin',
       contexts: ['selection'],
     });
+    chrome.contextMenus.create({
+      id: 'pinyin-image',
+      title: 'Pinyin for the text in this picture',
+      contexts: ['image'],
+    });
   });
 });
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {
+  if (info.menuItemId === 'pinyin-image' && info.srcUrl) {
+    track('Расш_контекстное_меню_картинка_нажато', {});
+    chrome.storage.local.set({ pendingImageUrl: info.srcUrl, pendingTabId: Number.isInteger(tab?.id) ? tab.id : null }).then(() => openPopupForText('', tab?.windowId, tab?.id));
+    return;
+  }
   if (info.menuItemId === 'pinyin-selection' && info.selectionText) {
     track('Расш_контекстное_меню_нажато', {
       длина_текста: info.selectionText.length,

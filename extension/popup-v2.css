@@ -64,3 +64,4 @@ body.failed .startup-spinner{display:none}
 .startup-spinner{width:14px;height:14px;flex:none;border:2px solid #bfd0ff;border-top-color:var(--blue);border-radius:50%;animation:ctp-spin .75s linear infinite}
 @keyframes ctp-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.startup-spinner{animation:none;border-top-color:#bfd0ff;background:var(--blue)}}
+.input-actions{display:flex;align-items:center;gap:8px;margin:8px 0 0}.input-actions .chip{height:28px;font-size:12px}.input-actions .hint{font-size:11px;color:#8a95a8}body.dragging main{outline:2px dashed #8eb0ff;outline-offset:-6px}

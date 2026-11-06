@@ -171,6 +171,38 @@
   // sprinkle in; copying out sends just the typed characters (see selectedSource).
   const INVISIBLE_RE=/[\u00AD\u200B\u200E\u200F\u202A-\u202E\u2060-\u2064\uFEFF]/g;
   const cleanPasted=text=>text.replace(/\r\n?/g,'\n').replace(INVISIBLE_RE,'').replace(/[\t\u00A0\u1680\u2000-\u200A\u202F\u205F]/g,' ').replace(/\n+$/,'');
+  // ---- a picture or a file instead of typing: text recognition, PDF, .txt/.srt/.lrc (docs/documents.js, ocr/) — on this device ----
+  let reading=false;
+  async function readFile(file,from){
+    if(reading){setStatus('Still reading the previous file…',true);return;}
+    if(!self.CTPDocs){setStatus('Reading files is not available here.',true);return;}
+    reading=true;setStatus('Reading…');metric('document_started',{kind:CTPDocs.kindOf(file)||'unknown',from,size_kb:Math.round(file.size/1024)});
+    const started=performance.now();
+    try{
+      const result=await CTPDocs.read(file,{onStatus:setStatus});
+      if(!result.text){setStatus(result.kind==='image'?'No Chinese text was found in this picture.':result.kind==='pdf'?'No Chinese text was found in this PDF.':'The file has no text.',true);metric('document_empty',{kind:result.kind});return;}
+      setSwitch($('hanzi-toggle'),true);applyEditability();
+      if(inPinyinInputMode()){$('pinyin-input-toggle').click();await new Promise(r=>setTimeout(r,20));}
+      source.textContent=result.text;scheduleRender();
+      setStatus(result.truncated?`Showing the first ${CTPDocs.LIMIT.toLocaleString('en-US')} of ${result.total.toLocaleString('en-US')} characters.`:`✓ ${result.total.toLocaleString('en-US')} characters read`);
+      metric('document_read',{kind:result.kind,length:result.total,truncated:result.truncated,ms:Math.round(performance.now()-started),from});
+    }catch(e){setStatus(e.message||'Could not read the file.',true);metric('document_failed',{reason:String(e.message).slice(0,80),from});}
+    finally{reading=false;}
+  }
+  $('open-file').onclick=()=>$('file-input').click();
+  $('file-input').onchange=()=>{const file=$('file-input').files[0];$('file-input').value='';if(file)readFile(file,'picker');};
+  for(const type of ['dragenter','dragover'])document.addEventListener(type,e=>{if([...(e.dataTransfer?.types||[])].includes('Files')){e.preventDefault();document.body.classList.add('dragging');}});
+  document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('dragging');});
+  document.addEventListener('drop',e=>{document.body.classList.remove('dragging');const file=e.dataTransfer?.files?.[0];if(!file)return;e.preventDefault();readFile(file,'drop');});
+  source.addEventListener('paste',e=>{
+    const file=[...((e.clipboardData||window.clipboardData).files||[])].find(f=>/^image\//.test(f.type));
+    if(file){e.preventDefault();e.stopImmediatePropagation();readFile(file,'paste');}
+  },true);
+  // A picture from the right-click menu of a page (background.js leaves its address here).
+  async function readPendingImage(url){
+    try{const response=await fetch(url);const blob=await response.blob();await readFile(new File([blob],'picture',{type:blob.type||'image/png'}),'context_menu');}
+    catch(e){setStatus('The picture could not be opened.',true);}
+  }
   source.addEventListener('paste',e=>{
     e.preventDefault();
     const text=cleanPasted((e.clipboardData||window.clipboardData).getData('text/plain'));
@@ -572,6 +604,8 @@
   stars.addEventListener('click',event=>{const star=event.target.closest('button[data-rating]');if(!star)return;const rating=+star.dataset.rating;lightStars(rating);metric('rating_submitted',{rating,destination:rating>=4?'chrome_web_store':'feedback_form'});chrome.tabs.create({url:rating>=4?STORE_REVIEW_URL:FORM_URL});});
   Promise.resolve().then(async()=>{const pending=await chrome.storage.local.get(['pendingText','pendingTabId']);const pageConnected=await loadTab(pending.pendingTabId);if(pending.pendingText){source.textContent=pending.pendingText;}
     if(pending.pendingText!==undefined||pending.pendingTabId!==undefined)await chrome.storage.local.remove(['pendingText','pendingTabId']);
+    const waitingImage=(await chrome.storage.local.get('pendingImageUrl')).pendingImageUrl;
+    if(waitingImage){await chrome.storage.local.remove('pendingImageUrl');readPendingImage(waitingImage);}
     // The "text is waiting" flag on the toolbar icon (see background.js) has done its job.
     try{await chrome.action.setBadgeText({text:''});}catch{}
     scheduleRender();
