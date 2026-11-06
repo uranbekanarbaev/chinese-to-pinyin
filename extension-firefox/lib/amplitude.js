@@ -61,6 +61,17 @@ async function _ampGetDeviceId() {
   return id;
 }
 
+function _ampEnv() {
+  const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+  const tablet = /iPad|Tablet/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua));
+  const mobile = /Android|iPhone|iPod|Mobile/i.test(ua);
+  return {
+    device_class: tablet ? 'tablet' : mobile ? 'mobile' : 'desktop',
+    os_family: /Windows/i.test(ua) ? 'Windows' : /Android/i.test(ua) ? 'Android' : /iPhone|iPad|iPod/i.test(ua) ? 'iOS' : /Mac OS X/i.test(ua) ? 'macOS' : /CrOS/i.test(ua) ? 'ChromeOS' : /Linux/i.test(ua) ? 'Linux' : 'Other',
+    browser: /Edg\//.test(ua) ? 'Edge' : /OPR\/|Opera/.test(ua) ? 'Opera' : /YaBrowser/.test(ua) ? 'Yandex' : /Firefox\//.test(ua) ? 'Firefox' : /Chrome\//.test(ua) ? 'Chrome' : 'Other',
+  };
+}
+
 async function ampTrack(eventType, properties = {}) {
   try {
     const deviceId = await _ampGetDeviceId();
@@ -79,7 +90,7 @@ async function ampTrack(eventType, properties = {}) {
           language:         (typeof navigator !== 'undefined' ? navigator.language : null) || 'en',
           time:             Date.now(),
           user_properties: { $set: { browser: 'Firefox' } },
-          event_properties: properties,
+          event_properties: { ..._ampEnv(), ...properties },
         }],
       }),
     }).catch(() => {});

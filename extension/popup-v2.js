@@ -550,6 +550,33 @@
   $('copy-zh-py').onclick=()=>{const p=computeParts();return copyResult('zh_pinyin',[p.hanzi,p.pinyin],'Copied Chinese + pinyin');};
   $('copy-zh-py-en').onclick=()=>{const p=computeParts();return copyResult('zh_pinyin_en',[p.hanzi,p.pinyin,p.english],'Copied Chinese + pinyin + English');};
   $('listen').onclick=()=>play(activeChineseText().trim());
+  // ---- export: copy as HTML (ruby), Word, print / PDF ----
+  const exportMenu=$('export-menu');
+  const closeExport=()=>{exportMenu.classList.add('hidden');$('export-open').setAttribute('aria-expanded','false');};
+  $('export-open').onclick=()=>{const open=exportMenu.classList.contains('hidden');exportMenu.classList.toggle('hidden',!open);$('export-open').setAttribute('aria-expanded',String(open));};
+  document.addEventListener('click',e=>{if(!e.target.closest('#export-menu,#export-open'))closeExport();});
+  exportMenu.querySelectorAll('[data-export]').forEach(button=>button.onclick=async()=>{
+    closeExport();
+    const text=activeChineseText().trim();
+    if(!text){setStatus('Enter Chinese text first.',true);return;}
+    const kind=button.dataset.export,options=pinyinOptions();
+    try{
+      if(kind==='html'){
+        const html=CTPExport.rubyHtml(text,options);
+        try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([html],{type:'text/plain'})})]);}
+        catch{await navigator.clipboard.writeText(html);}
+        setStatus('Copied with pinyin as HTML');
+      }else if(kind==='word'){
+        const url=URL.createObjectURL(new Blob(['\ufeff'+CTPExport.wordHtml(text,options)],{type:'application/msword'}));
+        const link=document.createElement('a');link.href=url;link.download='chinese-with-pinyin.doc';document.body.appendChild(link);link.click();link.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),2000);setStatus('Downloaded');
+      }else{
+        await chrome.storage.local.set({printJob:CTPExport.rubyHtml(text,options)});
+        chrome.tabs.create({url:chrome.runtime.getURL('print.html')});
+      }
+      metric('export_requested',{format:kind,length:text.length});
+    }catch(e){setStatus('Could not export: '+(e.message||e),true);}
+  });
   $('dictate').onclick=toggleDictation;
   // One small link at the bottom: what the website adds to what the text in front of you needs (never the text itself in the address).
   const siteLink=$('site-link');

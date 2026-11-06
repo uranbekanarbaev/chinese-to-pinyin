@@ -23,7 +23,7 @@
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["lib/pinyin-pro.js", "content.js", "selection-icon.js"],
+      "js": ["lib/pinyin-pro.js", "lib/zhuyin.js", "lib/readings.js", "lib/readings-hsk.js", "lib/lexicon.js", "content.js", "selection-icon.js"],
       "run_at": "document_idle",
       "all_frames": true,
       "match_about_blank": true
@@ -32,6 +32,9 @@
   "background": {
     "service_worker": "background.js"
   },
-  "permissions": ["storage", "contextMenus", "scripting", "cookies"],
+  "permissions": ["storage", "contextMenus", "scripting"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
   "host_permissions": ["<all_urls>"]
 }

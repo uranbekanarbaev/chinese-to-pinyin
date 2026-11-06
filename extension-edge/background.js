@@ -12,7 +12,7 @@ self.addEventListener('unhandledrejection', e => {
 
 const WELCOME_URL   = 'https://pinyin.hsk-tutor.com/welcome-page/chinese-to-pinyin-edge';
 const UNINSTALL_URL = 'https://pinyin.hsk-tutor.com/uninstall-page/chinese-to-pinyin';
-const CONTENT_FILES = ['lib/pinyin-pro.js', 'content.js', 'selection-icon.js'];
+const CONTENT_FILES = ['lib/pinyin-pro.js', 'lib/zhuyin.js', 'lib/readings.js', 'lib/readings-hsk.js', 'lib/lexicon.js', 'content.js', 'selection-icon.js'];
 
 // Uninstall URL includes device_id so funnel tracks the same user
 _ampGetDeviceId().then(deviceId => {
@@ -79,10 +79,20 @@ chrome.runtime.onInstalled.addListener(details => {
       title: 'Show Chinese to Pinyin',
       contexts: ['selection'],
     });
+    chrome.contextMenus.create({
+      id: 'pinyin-image',
+      title: 'Pinyin for the text in this picture',
+      contexts: ['image'],
+    });
   });
 });
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {
+  if (info.menuItemId === 'pinyin-image' && info.srcUrl) {
+    track('Расш_контекстное_меню_картинка_нажато', {});
+    chrome.storage.local.set({ pendingImageUrl: info.srcUrl, pendingTabId: Number.isInteger(tab?.id) ? tab.id : null }).then(() => openPopupForText('', tab?.windowId, tab?.id));
+    return;
+  }
   if (info.menuItemId === 'pinyin-selection' && info.selectionText) {
     track('Расш_контекстное_меню_нажато', {
       длина_текста: info.selectionText.length,
@@ -131,6 +141,14 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     openPopupForText(msg.text || '', sender.tab?.windowId, sender.tab?.id)
       .then(opened => sendResponse({ opened }))
       .catch(() => sendResponse({ opened: false }));
+    return true;
+  }
+  if (msg.type === 'LOAD_LEXICON') {
+    // The word list (1.6 MB) is only needed by a page that is being annotated: inject it there, once.
+    if (!sender.tab || !Number.isInteger(sender.tab.id)) { sendResponse({ ok: false }); return; }
+    const target = { tabId: sender.tab.id };
+    if (Number.isInteger(sender.frameId)) target.frameIds = [sender.frameId];
+    chrome.scripting.executeScript({ target, files: ['lib/hsk-words.js', 'lib/lexicon-data.js'] }).then(() => sendResponse({ ok: true }), () => sendResponse({ ok: false }));
     return true;
   }
   if (msg.type === 'AMP_TRACK')    { track(msg.event, msg.props || {}); return; }
