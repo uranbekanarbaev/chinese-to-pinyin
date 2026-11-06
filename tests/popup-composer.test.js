@@ -109,9 +109,11 @@ describe('label', () => {
     expect($('subtitles').getAttribute('aria-pressed')).toBe('false');
   });
 
-  test('keeps the five-star rating to the left of Saved words', () => {
+  test('has the five-star rating and one small site link that stays hidden until there is something to say', () => {
     expect([...$('stars').querySelectorAll('button')]).toHaveLength(5);
-    expect(document.querySelector('.rating').compareDocumentPosition($('dictionary')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect($('site-link').hidden).toBe(true);
+    expect($('save')).toBeNull();
+    expect($('dictionary')).toBeNull();
   });
 
   test('has independent text-size controls for the popup, annotated pages and video subtitles', async () => {
@@ -419,26 +421,30 @@ describe('the exclusive Pinyin → Chinese mode', () => {
   });
 
   test('Listen receives the converted Chinese, not the typed romanization', async () => {
-    const requests=[];
-    if(!AbortSignal.timeout)AbortSignal.timeout=()=>new AbortController().signal;
-    global.Audio=class{play(){setTimeout(()=>this.onended?.(),0);return Promise.resolve();}pause(){}};
-    global.URL.createObjectURL=jest.fn(()=> 'blob:audio');global.URL.revokeObjectURL=jest.fn();
-    global.fetch=jest.fn(async(url,options)=>{requests.push(JSON.parse(options.body));return{ok:true,status:200,blob:async()=> 'audio',json:async()=>({})};});
+    const spoken=[];
+    global.CTPSpeech={speak:jest.fn(async text=>{spoken.push(text);return true;}),stop:jest.fn(),ttsEngine:'builtin'};
     typeIntoComposer('ni3 hao3');
     expect(preview()).toBe('你好');
     click($('listen'));
-    await sleep(100);
-    expect(requests[0].text).toBe('你好');
+    await sleep(30);
+    expect(spoken).toEqual(['你好']);
+    delete global.CTPSpeech;
   });
 
-  test('Saved words opens with the reverse-mode Chinese result', async () => {
+  test('the site link in reverse mode offers a full keyboard, with UTM marks and without the text', async () => {
     chrome.tabs.create.mockClear();
     typeIntoComposer('ni3 hao3');
-    click($('dictionary'));
+    await sleep(10);
+    expect($('site-link').hidden).toBe(false);
+    expect($('site-link').textContent).toMatch(/Type Chinese online/);
+    click($('site-link'));
     await sleep(10);
     const opened=new URL(chrome.tabs.create.mock.calls.at(-1)[0].url);
-    expect(opened.searchParams.get('text')).toBe('你好');
-    expect(opened.searchParams.get('tab')).toBe('dictionary');
+    expect(opened.pathname).toBe('/chinese-keyboard/');
+    expect(opened.searchParams.get('utm_source')).toBe('extension');
+    expect(opened.searchParams.get('utm_medium')).toBe('popup');
+    expect(opened.searchParams.get('utm_campaign')).toBe('keyboard');
+    expect([...opened.searchParams.keys()].filter(key=>!key.startsWith('utm_'))).toEqual([]);
   });
 
   test('a mixed line keeps its punctuation and typed-through words as the final result', () => {
@@ -650,175 +656,111 @@ describe('copying pinyin: digits and Latin text stay whole, and what is shown is
   });
 });
 
-describe('Listen: portions of 100 characters, stopped by a second click, kept within the daily allowance', () => {
-  let requests, audios;
-  class FakeAudio {
-    constructor(url) { this.url = url; this.paused = false; audios.push(this); }
-    play() { setTimeout(() => this.onended && !this.paused && this.onended(), 15); return Promise.resolve(); }
-    pause() { this.paused = true; }
-  }
-  const okResponse = () => ({ ok: true, status: 200, blob: async () => 'audio', json: async () => ({}) });
+describe('Listen: the local voice (speech kit), a second click stops it', () => {
   const fillEditor = async value => { source().textContent = value; source().dispatchEvent(new Event('input', { bubbles: true })); await sleep(20); };
   const listenLabel = () => $('listen').querySelector('span').textContent;
-
+  let kit, release;
   beforeEach(() => {
-    requests = []; audios = [];
-    global.Audio = FakeAudio;
-    global.URL.createObjectURL = jest.fn(() => 'blob:audio');
-    global.URL.revokeObjectURL = jest.fn();
-    if (!AbortSignal.timeout) AbortSignal.timeout = () => new AbortController().signal;
-    global.fetch = jest.fn(async (url, options) => { requests.push({ url, body: JSON.parse(options.body) }); return okResponse(); });
+    release = null;
+    kit = { ttsEngine: 'builtin', stop: jest.fn(() => release && release(false)), speak: jest.fn(() => new Promise(resolve => { release = resolve; setTimeout(() => resolve(true), 40); })) };
+    global.CTPSpeech = kit;
     global.SpeechSynthesisUtterance = function (text) { this.text = text; };
-    global.speechSynthesis = { speak: jest.fn() };
+    global.speechSynthesis = { speak: jest.fn(), cancel: jest.fn() };
   });
+  afterEach(() => { delete global.CTPSpeech; });
 
-  test('a short text is one request; the button says Stop while it plays and Listen again after', async () => {
+  test('a short text goes to the kit; the button says Stop while it plays and Listen again after', async () => {
     await fillEditor('你好');
     click($('listen'));
     await sleep(5);
     expect(listenLabel()).toBe('Stop');
     expect($('listen').getAttribute('aria-pressed')).toBe('true');
-    await sleep(60);
+    await sleep(70);
     expect(listenLabel()).toBe('Listen');
-    expect(requests.map(r => r.body.text)).toEqual(['你好']);
-    expect(requests[0].url).toMatch(/\/tts$/);
+    expect(kit.speak).toHaveBeenCalledWith('你好', expect.objectContaining({ lang: 'zh-CN', speed: 1 }));
   });
 
-  test('a long text goes out as portions of at most 100 characters, in order, and shows the progress', async () => {
-    const text = '这是第一句话。'.repeat(30);                       // 210 characters
-    await fillEditor(text);
-    click($('listen'));
-    await sleep(15);
-    expect($('status').textContent).toMatch(/Listening… \d \/ 3/);
-    await sleep(120);
-    expect(requests.map(r => Array.from(r.body.text).length)).toEqual([98, 98, 14]);
-    expect(requests.map(r => r.body.text).join('')).toBe(text);
-    expect(requests.every(r => Array.from(r.body.text).length <= 100)).toBe(true);
-    expect(listenLabel()).toBe('Listen');
-    expect($('status').textContent).toBe('');
-    expect(speechSynthesis.speak).not.toHaveBeenCalled();
-  });
-
-  test('clicking the button again stops the reading and asks for nothing further', async () => {
-    await fillEditor('这是第一句话。'.repeat(40));                    // 6 portions
-    click($('listen'));
-    await sleep(20);
-    click($('listen'));
-    await sleep(80);
-    expect(listenLabel()).toBe('Listen');
-    expect(audios.some(a => a.paused)).toBe(true);
-    expect(requests.length).toBeLessThan(6);
-  });
-
-  test('when the daily allowance is used up the server message is shown and no other voice takes over', async () => {
-    const message = 'Daily voice limit reached (3,000 characters). Try again tomorrow.';
-    global.fetch = jest.fn(async () => ({ ok: false, status: 429, json: async () => ({ error: message, used: 3000, limit: 3000, remaining: 0 }) }));
+  test('clicking the button again stops the reading', async () => {
     await fillEditor('你好');
     click($('listen'));
-    await sleep(40);
-    expect($('status').textContent).toBe(message);
-    expect(listenLabel()).toBe('Listen');
-    expect(speechSynthesis.speak).not.toHaveBeenCalled();
-  });
-
-  test('a limit reached in the middle says how much was read', async () => {
-    let calls = 0;
-    global.fetch = jest.fn(async () => (++calls === 3 ? { ok: false, status: 500, json: async () => ({ error: 'All TTS providers failed' }) } : okResponse()));
-    await fillEditor('这是第一句话。'.repeat(30));
+    await sleep(5);
     click($('listen'));
-    await sleep(150);
-    expect($('status').textContent).toMatch(/All TTS providers failed.*\(2 of 3 portions were read\)/);
+    await sleep(10);
+    expect(kit.stop).toHaveBeenCalled();
     expect(listenLabel()).toBe('Listen');
   });
 
-  test('running out of allowance half-way says how much was read', async () => {
-    const message = 'Daily voice limit reached (3,000 characters). Try again tomorrow.';
-    let calls = 0;
-    global.fetch = jest.fn(async () => (++calls === 3 ? { ok: false, status: 429, json: async () => ({ error: message }) } : okResponse()));
-    await fillEditor('这是第一句话。'.repeat(30));
-    click($('listen'));
-    await sleep(150);
-    expect($('status').textContent).toBe(`${message} (2 of 3 portions were read)`);
-    expect(speechSynthesis.speak).not.toHaveBeenCalled();
-    expect(listenLabel()).toBe('Listen');
-  });
-
-  test('an empty field asks for text without contacting the server', async () => {
+  test('an empty field asks for text and starts nothing', async () => {
     await fillEditor('');
     click($('listen'));
     await sleep(10);
-    expect($('status').textContent).toMatch(/Enter Chinese text first/);
-    expect(global.fetch).not.toHaveBeenCalled();
+    expect(kit.speak).not.toHaveBeenCalled();
+    expect($('status').textContent).toBe('Enter Chinese text first.');
   });
 
-  test('a backend that is not running falls back to browser voice', async () => {
-    global.fetch = jest.fn(async () => { throw new TypeError('Failed to fetch'); });
+  test('the speed of the settings goes to the voice', async () => {
+    document.querySelector('[data-speed="0.5"]').click();
+    await sleep(10);
+    await fillEditor('你好');
+    click($('listen'));
+    await sleep(70);
+    expect(kit.speak).toHaveBeenCalledWith('你好', expect.objectContaining({ speed: 0.5 }));
+    document.querySelector('[data-speed="1"]').click();
+  });
+
+  test('without the kit the browser voice reads, at the chosen speed, and nothing is requested from a server', async () => {
+    delete global.CTPSpeech;
+    global.fetch = jest.fn();
+    global.speechSynthesis = { speak: jest.fn(u => setTimeout(() => u.onend && u.onend(), 5)), cancel: jest.fn() };
     await fillEditor('你好');
     click($('listen'));
     await sleep(40);
-    expect($('status').textContent).toBe('The local voice service is unavailable; using your browser voice instead.');
     expect(speechSynthesis.speak).toHaveBeenCalled();
+    expect(speechSynthesis.speak.mock.calls[0][0].lang).toBe('zh-CN');
+    expect(global.fetch).not.toHaveBeenCalled();
   });
 });
 
-describe('Save: at most 100 characters', () => {
+describe('Dictation', () => {
+  let handle, options, kit;
   beforeEach(() => {
-    if (!AbortSignal.timeout) AbortSignal.timeout = () => new AbortController().signal;
+    handle = { stop: jest.fn(async () => '') };
+    kit = { ttsEngine: 'builtin', stop: jest.fn(), speak: jest.fn(), listen: jest.fn(async o => { options = o; return handle; }) };
+    global.CTPSpeech = kit;
+    navigator.permissions = { query: jest.fn(async () => ({ state: 'granted' })) };
   });
-  const fillEditor = async value => { source().textContent = value; source().dispatchEvent(new Event('input', { bubbles: true })); await sleep(20); };
+  afterEach(() => { delete global.CTPSpeech; });
 
-  test('a longer text is saved as its first 100 characters, and the user is told', async () => {
-    let saved;
-    global.fetch = jest.fn(async (url, options) => { saved = JSON.parse(options.body); return { ok: true, status: 200, json: async () => ({ used: 100 }) }; });
-    await fillEditor('你'.repeat(150));
-    click($('save'));
-    await sleep(40);
-    expect(Array.from(saved.text)).toHaveLength(100);
-    expect(saved.pinyin.split(' ')).toHaveLength(100);
-    expect($('status').textContent).toBe('✓ Saved (100 / 500) — first 100 characters saved.');
-  });
-
-  test('a text within the limit is saved whole, without a warning', async () => {
-    let saved;
-    global.fetch = jest.fn(async (url, options) => { saved = JSON.parse(options.body); return { ok: true, status: 200, json: async () => ({ used: 2 }) }; });
-    await fillEditor('你好');
-    click($('save'));
-    await sleep(40);
-    expect(saved).toMatchObject({ text: '你好', pinyin: 'nǐ hǎo', source: 'extension_popup' });
-    expect($('status').textContent).toBe('✓ Saved (2 / 500)');
+  test('a press listens, the recognised text lands in the editor, a second press stops', async () => {
+    source().textContent = ''; 
+    click($('dictate'));
+    await sleep(20);
+    expect(kit.listen).toHaveBeenCalledWith(expect.objectContaining({ lang: 'zh' }));
+    expect($('dictate').getAttribute('aria-pressed')).toBe('true');
+    options.onFinal('你好');
+    await sleep(20);
+    expect(editorText()).toBe('你好');
+    click($('dictate'));
+    await sleep(10);
+    expect(handle.stop).toHaveBeenCalled();
+    expect($('dictate').getAttribute('aria-pressed')).toBe('false');
   });
 
-  test('an over-long pinyin/hanzi mix counts characters, not only Hanzi', async () => {
-    let saved;
-    global.fetch = jest.fn(async (url, options) => { saved = JSON.parse(options.body); return { ok: true, status: 200, json: async () => ({ used: 1 }) }; });
-    await fillEditor('你' + 'a'.repeat(150));
-    click($('save'));
-    await sleep(40);
-    expect(Array.from(saved.text)).toHaveLength(100);
+  test('without the microphone permission the extension opens its permission tab instead of listening', async () => {
+    navigator.permissions.query = jest.fn(async () => ({ state: 'prompt' }));
+    chrome.runtime.getURL = jest.fn(path => 'chrome-extension://x/' + path);
+    chrome.tabs.create.mockClear();
+    click($('dictate'));
+    await sleep(20);
+    expect(kit.listen).not.toHaveBeenCalled();
+    expect(chrome.tabs.create.mock.calls.at(-1)[0].url).toMatch(/mic-permission\.html$/);
   });
 
-  test('in Pinyin → Chinese mode, Save stores the converted result', async () => {
-    let saved;
-    global.fetch=jest.fn(async(url,options)=>{saved=JSON.parse(options.body);return{ok:true,status:200,json:async()=>({used:2})};});
-    await enterComposer();
-    typeIntoComposer('ni3 hao3');
-    click($('save'));
-    await sleep(40);
-    expect(saved).toMatchObject({text:'你好',pinyin:'nǐ hǎo',meaning:'',source:'extension_popup_pinyin_to_chinese'});
-  });
-
-  test('the active mode decides what Save stores; the hidden normal editor cannot override it', async () => {
-    let saved;
-    global.fetch=jest.fn(async(url,options)=>{saved=JSON.parse(options.body);return{ok:true,status:200,json:async()=>({used:2})};});
-    await fillEditor('中国');
-    await enterComposer();
-    typeIntoComposer('ni3 hao3');
-    click($('save'));
-    await sleep(40);
-    expect(saved).toMatchObject({text:'你好',pinyin:'nǐ hǎo',source:'extension_popup_pinyin_to_chinese'});
-    click($('pinyin-input-toggle'));
-    click($('save'));
-    await sleep(40);
-    expect(saved).toMatchObject({text:'中国',pinyin:'zhōng guó',source:'extension_popup'});
+  test('an error of the recognition is shown in words', async () => {
+    click($('dictate'));
+    await sleep(20);
+    options.onError('denied');
+    expect($('status').textContent).toMatch(/microphone is blocked/);
+    options.onEnd();
   });
 });

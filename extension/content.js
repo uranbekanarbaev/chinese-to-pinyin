@@ -112,6 +112,8 @@ function getRT(char) {
 // A text node is read as a whole (lib/readings.js): 银行 is yín háng, 行长 háng zhǎng, 长得 zhǎng de — not one
 // character at a time. The word list (1.6 MB) is injected by the background only when a page is annotated.
 let sandhiOn = true;
+let toneColorsOn = false;
+const TONE_COLORS = { 1: '#d64545', 2: '#c9741d', 3: '#2b8f55', 4: '#2f6fcf', 5: '#7b828c' };
 let lexiconRequested = false;
 function engineOptions() {
   return { toneType: currentFormat === 'num' ? 'num' : currentFormat === 'none' ? 'none' : currentFormat === 'zhuyin' ? 'zhuyin' : 'symbol', sandhi: sandhiOn };
@@ -221,7 +223,7 @@ function buildPlainFragment(text, color, source = 'page') {
       ruby.appendChild(document.createTextNode(char));
       const rt = document.createElement('rt');
       rt.textContent = read ? read.syllables[index] : getRT(char);
-      rt.setAttribute('style', getPinyinStyle(color, source));
+      rt.setAttribute('style', getPinyinStyle(toneColorsOn && window.CTPReadings ? TONE_COLORS[window.CTPReadings.toneOf(rt.textContent)] || color : color, source));
       ruby.appendChild(rt);
       frag.appendChild(ruby);
     } else {
@@ -559,6 +561,16 @@ const onRuntimeMessage = (msg, _sender, sendResponse) => {
       if (isAnnotated) annotatePage();
       sendResponse({ ok: true });
       break;
+    case 'SET_SANDHI':
+      sandhiOn = msg.on !== false;
+      if (isAnnotated) annotatePage();
+      sendResponse({ ok: true });
+      break;
+    case 'SET_TONE_COLORS':
+      toneColorsOn = !!msg.on;
+      if (isAnnotated) annotatePage();
+      sendResponse({ ok: true });
+      break;
     case 'SET_COLOR':
       pinyinColor = msg.color;
       if (pinyinColor === 'auto') {
@@ -611,8 +623,10 @@ chrome.runtime.onMessage.addListener(onRuntimeMessage);
 
 try {
   if (chrome.runtime?.id) {
-    chrome.storage.sync.get(['autoAnnotate', 'autoVideo', 'pinyinFormat', 'pinyinColor', 'pagePinyinSize', 'videoPinyinSize'], data => {
+    chrome.storage.sync.get(['autoAnnotate', 'autoVideo', 'pinyinFormat', 'pinyinColor', 'pagePinyinSize', 'videoPinyinSize', 'sandhi', 'toneColors'], data => {
       if (data.pinyinFormat) currentFormat = data.pinyinFormat;
+      sandhiOn = data.sandhi !== false;
+      toneColorsOn = !!data.toneColors;
       if (data.pinyinColor) pinyinColor = data.pinyinColor;
       if (data.pagePinyinSize) pagePinyinSize = Math.max(8, Math.min(32, Number(data.pagePinyinSize) || 14));
       if (data.videoPinyinSize) videoPinyinSize = Math.max(10, Math.min(40, Number(data.videoPinyinSize) || 18));
