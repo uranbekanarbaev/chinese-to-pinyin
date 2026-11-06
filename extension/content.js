@@ -108,6 +108,40 @@ function getRT(char) {
   }
 }
 
+// ── Reading in context ─────────────────────────────────────────────────────
+// A text node is read as a whole (lib/readings.js): 银行 is yín háng, 行长 háng zhǎng, 长得 zhǎng de — not one
+// character at a time. The word list (1.6 MB) is injected by the background only when a page is annotated.
+let sandhiOn = true;
+let lexiconRequested = false;
+function engineOptions() {
+  return { toneType: currentFormat === 'num' ? 'num' : currentFormat === 'none' ? 'none' : currentFormat === 'zhuyin' ? 'zhuyin' : 'symbol', sandhi: sandhiOn };
+}
+function requestLexicon() {
+  const engine = window.CTPReadings;
+  if (!engine || lexiconRequested || engine.isLoaded()) return;
+  lexiconRequested = true;
+  try {
+    if (!chrome.runtime?.id) return;
+    chrome.runtime.sendMessage({ type: 'LOAD_LEXICON' }, response => {
+      void chrome.runtime.lastError;
+      if (!response || !response.ok || !window.CTP_LEXICON || !window.CTPLexicon) return;
+      try { engine.load(window.CTPLexicon.entries()); } catch (_) { return; }
+      if (isAnnotated) annotatePage();            // read again, now with the word list
+    });
+  } catch (_) {}
+}
+// Pinyin of every character of `text` (an array aligned with Array.from(text)) and the word each character belongs to.
+function readText(text) {
+  const engine = window.CTPReadings;
+  if (!engine) return null;
+  try {
+    const syllables = engine.syllables(text, engineOptions());
+    const words = new Array(syllables.length).fill('');
+    for (const piece of engine.segment(text)) if (piece.hanzi) { const word = Array.from(text).slice(piece.start, piece.end).join(''); for (let k = piece.start; k < piece.end; k++) words[k] = word; }
+    return { syllables, words };
+  } catch (_) { return null; }
+}
+
 // ── Annotation color (auto = inherit from element) ────────────────────────
 
 function getAnnotationColor(el) {
@@ -176,21 +210,24 @@ async function translateSentenceInto(sentence, target) {
 
 function buildPlainFragment(text, color, source = 'page') {
   const frag = document.createDocumentFragment();
-  let buf = '';
+  const read = readText(text);
+  let buf = '', index = 0;
   for (const char of text) {
     if (CHINESE_RE.test(char)) {
       if (buf) { frag.appendChild(document.createTextNode(buf)); buf = ''; }
       const ruby = document.createElement('ruby');
       ruby.setAttribute(ANNOTATION_ATTR, '1');
+      if (read && read.words[index]) ruby.setAttribute('data-ctp-word', read.words[index]);
       ruby.appendChild(document.createTextNode(char));
       const rt = document.createElement('rt');
-      rt.textContent = getRT(char);
+      rt.textContent = read ? read.syllables[index] : getRT(char);
       rt.setAttribute('style', getPinyinStyle(color, source));
       ruby.appendChild(rt);
       frag.appendChild(ruby);
     } else {
       buf += char;
     }
+    index++;
   }
   if (buf) frag.appendChild(document.createTextNode(buf));
   return frag;
@@ -275,6 +312,7 @@ function applyAnnotations(nodes, source = 'page') {
 
 function annotatePage() {
   if (!document.body) return;
+  requestLexicon();
   if (isAnnotated) removeAnnotations();
   applyAnnotations(collectTextNodes(document.body));
   isAnnotated = true;
@@ -343,7 +381,7 @@ function attachTooltipListener() {
     const ruby = e.target.closest('[data-pinyin-ext="wrapper"] ruby');
     if (!ruby) { getOrCreateTooltip().style.display = 'none'; return; }
 
-    const chineseText = ruby.childNodes[0]?.textContent?.trim();
+    const chineseText = ruby.getAttribute('data-ctp-word') || ruby.childNodes[0]?.textContent?.trim();
     if (!chineseText || !window.CDICT) return;
 
     const meaning = window.CDICT[chineseText] ||
@@ -471,6 +509,7 @@ function stopVideoObserver() {
 }
 
 function annotateVideoSubtitles() {
+  requestLexicon();
   const roots = getSubtitleRoots();
   if (roots.length) roots.forEach(r => applyAnnotations(collectTextNodes(r), 'video'));
   startVideoObserver();

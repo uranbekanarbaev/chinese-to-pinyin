@@ -27,10 +27,13 @@
   const isWord = kind => kind === 'syllable' || kind === 'word';
   const length = text => Array.from(text).length;
 
-  // One syllable (or the character itself, for anything that is not hanzi) per character.
+  // One syllable (or the character itself, for anything that is not hanzi) per character. CTPReadings
+  // (readings.js) reads the whole text and fixes the polyphones pinyin-pro gets wrong in context; without
+  // it pinyin-pro alone is used.
   function syllables(text, options = {}) {
     const toneType = options.toneType || 'symbol';
     const chars = Array.from(String(text || ''));
+    if (root.CTPReadings) return root.CTPReadings.syllables(chars.join(''), options);
     const P = root.PinyinPro;
     let result = null;
     try { result = P.pinyin(chars.join(''), { toneType, type: 'array' }); } catch (e) { result = null; }

@@ -1,0 +1,634 @@
+# text | expected pinyin (one syllable per hanzi, tone marks, neutral tone unmarked). Lines starting with # are comments.
+# Written by hand from standard dictionaries (现代汉语词典); each line is a regression test for the reading engine.
+
+# ---- 行 / 长 / 还 / 得 (the study's three and their neighbours) ----
+银行|yín háng
+行长|háng zhǎng
+步行|bù xíng
+行李|xíng li
+行业|háng yè
+不行|bù xíng
+行动|xíng dòng
+自行车|zì xíng chē
+流行|liú xíng
+内行|nèi háng
+外行|wài háng
+旅行|lǚ xíng
+发行|fā xíng
+懂行|dǒng háng
+排行榜|pái háng bǎng
+长城|cháng chéng
+校长|xiào zhǎng
+长大|zhǎng dà
+增长|zēng zhǎng
+生长|shēng zhǎng
+长辈|zhǎng bèi
+家长|jiā zhǎng
+班长|bān zhǎng
+长度|cháng dù
+长期|cháng qī
+成长|chéng zhǎng
+长江|cháng jiāng
+年长|nián zhǎng
+队长|duì zhǎng
+擅长|shàn cháng
+长处|cháng chù
+部长|bù zhǎng
+长久|cháng jiǔ
+长得|zhǎng de
+长得很高|zhǎng de hěn gāo
+她长得像妈妈|tā zhǎng de xiàng mā ma
+这条路很长|zhè tiáo lù hěn cháng
+还有|hái yǒu
+还钱|huán qián
+归还|guī huán
+还是|hái shi
+还给|huán gěi
+还书|huán shū
+还没|hái méi
+偿还|cháng huán
+还原|huán yuán
+还好|hái hǎo
+他还在睡觉|tā hái zài shuì jiào
+我得走了|wǒ děi zǒu le
+我得去银行还钱|wǒ děi qù yín háng huán qián
+跑得快|pǎo de kuài
+他说得对|tā shuō de duì
+写得好|xiě de hǎo
+看得见|kàn de jiàn
+吃得惯|chī de guàn
+得到|dé dào
+觉得|jué de
+值得|zhí dé
+取得|qǔ dé
+获得|huò dé
+记得|jì de
+懂得|dǒng de
+得意|dé yì
+得罪|dé zuì
+得知|dé zhī
+得出结论|dé chū jié lùn
+得分|dé fēn
+得病|dé bìng
+显得|xiǎn de
+认得|rèn de
+懒得|lǎn de
+我觉得你说得对|wǒ jué de nǐ shuō de duì
+不得不|bù dé bù
+
+# ---- 重 乐 数 为 中 发 都 好 看 传 觉 假 少 调 降 种 处 差 着 地 和 ----
+重要|zhòng yào
+重庆|chóng qìng
+重新|chóng xīn
+重复|chóng fù
+体重|tǐ zhòng
+严重|yán zhòng
+重量|zhòng liàng
+重视|zhòng shì
+尊重|zūn zhòng
+重逢|chóng féng
+音乐|yīn yuè
+快乐|kuài lè
+乐队|yuè duì
+乐观|lè guān
+乐器|yuè qì
+欢乐|huān lè
+乐趣|lè qù
+娱乐|yú lè
+数学|shù xué
+数一数|shǔ yi shǔ
+数据|shù jù
+数量|shù liàng
+次数|cì shù
+数字|shù zì
+因为|yīn wèi
+为了|wèi le
+认为|rèn wéi
+成为|chéng wéi
+作为|zuò wéi
+为什么|wèi shén me
+行为|xíng wéi
+以为|yǐ wéi
+中国|zhōng guó
+中奖|zhòng jiǎng
+中毒|zhòng dú
+命中|mìng zhòng
+中心|zhōng xīn
+看中|kàn zhòng
+发现|fā xiàn
+头发|tóu fa
+理发|lǐ fà
+发财|fā cái
+出发|chū fā
+白发|bái fà
+发型|fà xíng
+都是|dōu shì
+首都|shǒu dū
+成都|chéng dū
+都市|dū shì
+好看|hǎo kàn
+爱好|ài hào
+好奇|hào qí
+好学|hào xué
+好玩|hǎo wán
+好吃|hǎo chī
+看见|kàn jiàn
+看守|kān shǒu
+看护|kān hù
+传统|chuán tǒng
+自传|zì zhuàn
+传记|zhuàn jì
+传说|chuán shuō
+宣传|xuān chuán
+睡觉|shuì jiào
+感觉|gǎn jué
+午觉|wǔ jiào
+视觉|shì jué
+发觉|fā jué
+放假|fàng jià
+假的|jiǎ de
+假期|jià qī
+真假|zhēn jiǎ
+请假|qǐng jià
+暑假|shǔ jià
+假如|jiǎ rú
+多少|duō shao
+少年|shào nián
+很少|hěn shǎo
+少数|shǎo shù
+老少|lǎo shào
+减少|jiǎn shǎo
+调查|diào chá
+调整|tiáo zhěng
+空调|kōng tiáo
+声调|shēng diào
+调味|tiáo wèi
+协调|xié tiáo
+强调|qiáng diào
+单调|dān diào
+调皮|tiáo pí
+下降|xià jiàng
+投降|tóu xiáng
+降低|jiàng dī
+种类|zhǒng lèi
+种花|zhòng huā
+种子|zhǒng zi
+品种|pǐn zhǒng
+种植|zhòng zhí
+播种|bō zhòng
+各种|gè zhǒng
+处理|chǔ lǐ
+好处|hǎo chù
+到处|dào chù
+相处|xiāng chǔ
+处长|chù zhǎng
+办事处|bàn shì chù
+出差|chū chāi
+差不多|chà bu duō
+差别|chā bié
+差距|chā jù
+差点|chà diǎn
+时差|shí chā
+参差|cēn cī
+看着|kàn zhe
+着急|zháo jí
+睡着|shuì zháo
+着火|zháo huǒ
+说着|shuō zhe
+着手|zhuó shǒu
+着凉|zháo liáng
+着重|zhuó zhòng
+慢慢地|màn màn de
+土地|tǔ dì
+地方|dì fang
+地图|dì tú
+认真地|rèn zhēn de
+和平|hé píng
+暖和|nuǎn huo
+我和你|wǒ hé nǐ
+和气|hé qi
+附和|fù hè
+
+# ---- 便 宁 血 薄 曾 单 会 兴 供 将 量 露 难 盛 了 朝 倒 背 省 宿 咽 的 么 ----
+方便|fāng biàn
+便宜|pián yi
+随便|suí biàn
+便利|biàn lì
+宁可|nìng kě
+安宁|ān níng
+宁愿|nìng yuàn
+宁静|níng jìng
+辽宁|liáo níng
+血液|xuè yè
+流血|liú xuè
+鲜血|xiān xuè
+血型|xuè xíng
+薄饼|báo bǐng
+薄弱|bó ruò
+单薄|dān bó
+曾经|céng jīng
+未曾|wèi céng
+单位|dān wèi
+简单|jiǎn dān
+菜单|cài dān
+名单|míng dān
+开会|kāi huì
+会计|kuài jì
+会议|huì yì
+学会|xué huì
+大会|dà huì
+高兴|gāo xìng
+兴趣|xìng qù
+复兴|fù xīng
+兴奋|xīng fèn
+即兴|jí xìng
+供应|gōng yìng
+提供|tí gōng
+供给|gōng jǐ
+口供|kǒu gòng
+将来|jiāng lái
+将军|jiāng jūn
+大将|dà jiàng
+将要|jiāng yào
+上将|shàng jiàng
+商量|shāng liang
+力量|lì liàng
+测量|cè liáng
+质量|zhì liàng
+大量|dà liàng
+露面|lòu miàn
+露出|lù chū
+暴露|bào lù
+露水|lù shuǐ
+困难|kùn nan
+难过|nán guò
+苦难|kǔ nàn
+灾难|zāi nàn
+难民|nàn mín
+难道|nán dào
+遇难|yù nàn
+盛大|shèng dà
+盛饭|chéng fàn
+茂盛|mào shèng
+了解|liǎo jiě
+吃了|chī le
+受不了|shòu bu liǎo
+好了|hǎo le
+了不起|liǎo bu qǐ
+来了|lái le
+太好了|tài hǎo le
+他走了|tā zǒu le
+朝代|cháo dài
+今朝|jīn zhāo
+朝鲜|cháo xiǎn
+唐朝|táng cháo
+朝气|zhāo qì
+倒车|dào chē
+摔倒|shuāi dǎo
+倒闭|dǎo bì
+倒水|dào shuǐ
+倒霉|dǎo méi
+倒是|dào shì
+背包|bēi bāo
+背后|bèi hòu
+背书|bèi shū
+背景|bèi jǐng
+省钱|shěng qián
+反省|fǎn xǐng
+省长|shěng zhǎng
+住宿|zhù sù
+星宿|xīng xiù
+宿舍|sù shè
+咽喉|yān hóu
+吞咽|tūn yàn
+我的书|wǒ de shū
+目的|mù dì
+的确|dí què
+好的|hǎo de
+的士|dí shì
+什么|shén me
+怎么|zěn me
+那么|nà me
+多么|duō me
+
+# ---- more polyphones ----
+解决|jiě jué
+押解|yā jiè
+参加|cān jiā
+人参|rén shēn
+模型|mó xíng
+模样|mú yàng
+模糊|mó hu
+弹琴|tán qín
+子弹|zǐ dàn
+弹性|tán xìng
+横线|héng xiàn
+蛮横|mán hèng
+效率|xiào lǜ
+率领|shuài lǐng
+坦率|tǎn shuài
+给你|gěi nǐ
+给予|jǐ yǔ
+空气|kōng qì
+有空|yǒu kòng
+空白|kòng bái
+提高|tí gāo
+提防|dī fang
+落下|luò xià
+落枕|lào zhěn
+磨刀|mó dāo
+石磨|shí mò
+切菜|qiē cài
+亲切|qīn qiè
+属于|shǔ yú
+家属|jiā shǔ
+相信|xiāng xìn
+相貌|xiàng mào
+照相|zhào xiàng
+互相|hù xiāng
+相声|xiàng sheng
+真相|zhēn xiàng
+关系|guān xì
+联系|lián xì
+系统|xì tǒng
+系鞋带|jì xié dài
+应该|yīng gāi
+回应|huí yìng
+答应|dā ying
+应用|yìng yòng
+应付|yìng fu
+正月|zhēng yuè
+正在|zhèng zài
+正常|zhèng cháng
+只有|zhǐ yǒu
+一只|yì zhī
+只要|zhǐ yào
+转弯|zhuǎn wān
+转圈|zhuàn quān
+旋转|xuán zhuǎn
+钻石|zuàn shí
+钻研|zuān yán
+担心|dān xīn
+担子|dàn zi
+负担|fù dān
+禁止|jìn zhǐ
+不禁|bù jīn
+禁不住|jīn bu zhù
+角色|jué sè
+三角|sān jiǎo
+角落|jiǎo luò
+主角|zhǔ jué
+使劲|shǐ jìn
+强劲|qiáng jìng
+相似|xiāng sì
+似的|shì de
+卡片|kǎ piàn
+关卡|guān qiǎ
+挑选|tiāo xuǎn
+挑战|tiǎo zhàn
+咳嗽|ké sou
+曲子|qǔ zi
+弯曲|wān qū
+干净|gān jìng
+干活|gàn huó
+树干|shù gàn
+干部|gàn bù
+扎针|zhā zhēn
+挣扎|zhēng zhá
+蒙古|měng gǔ
+启蒙|qǐ méng
+冲突|chōng tū
+冲着|chòng zhe
+称呼|chēng hu
+相称|xiāng chèn
+对称|duì chèn
+称赞|chēng zàn
+剥削|bō xuē
+勒索|lè suǒ
+缝隙|fèng xì
+缝衣服|féng yī fu
+划船|huá chuán
+计划|jì huà
+划算|huá suàn
+哪里|nǎ lǐ
+奇怪|qí guài
+奇数|jī shù
+累了|lèi le
+累计|lěi jì
+积累|jī lěi
+朴素|pǔ sù
+奔跑|bēn pǎo
+中间|zhōng jiān
+间隔|jiàn gé
+离间|lí jiàn
+几个|jǐ gè
+茶几|chá jī
+几乎|jī hū
+舍得|shě de
+舍弃|shě qì
+扇子|shàn zi
+扇动|shān dòng
+折扣|zhé kòu
+折腾|zhē teng
+埋葬|mái zàng
+埋怨|mán yuàn
+卷子|juàn zi
+卷起|juǎn qǐ
+圆圈|yuán quān
+猪圈|zhū juàn
+钥匙|yào shi
+汤匙|tāng chí
+号码|hào mǎ
+号叫|háo jiào
+荷花|hé huā
+负荷|fù hè
+撒谎|sā huǎng
+撒种|sǎ zhǒng
+头晕|tóu yūn
+晕车|yùn chē
+炸鸡|zhá jī
+爆炸|bào zhà
+挣钱|zhèng qián
+分钟|fēn zhōng
+部分|bù fen
+身份|shēn fèn
+成分|chéng fèn
+缘分|yuán fèn
+冠军|guàn jūn
+皇冠|huáng guān
+伯伯|bó bo
+石头|shí tou
+桌子|zhuō zi
+孩子|hái zi
+椅子|yǐ zi
+我们|wǒ men
+学生|xué shēng
+漂亮|piào liang
+喜欢|xǐ huan
+知识|zhī shi
+明白|míng bai
+先生|xiān sheng
+时候|shí hou
+东西|dōng xi
+朋友|péng you
+告诉|gào su
+意思|yì si
+事情|shì qing
+眼睛|yǎn jing
+晚上|wǎn shang
+早上|zǎo shang
+谢谢|xiè xie
+理发店|lǐ fà diàn
+逮捕|dài bǔ
+心脏|xīn zàng
+油炸|yóu zhá
+一流|yī liú
+湖泊|hú pō
+粘贴|zhān tiē
+呕吐|ǒu tù
+踏实|tā shi
+请帖|qǐng tiě
+
+# ---- 一 and 不 ----
+一个|yí gè
+一起|yì qǐ
+一天|yì tiān
+一些|yì xiē
+一年|yì nián
+一样|yí yàng
+一直|yì zhí
+一下|yí xià
+统一|tǒng yī
+第一|dì yī
+一月|yī yuè
+星期一|xīng qī yī
+不是|bú shì
+不对|bú duì
+不好|bù hǎo
+不会|bú huì
+不错|bú cuò
+不吃|bù chī
+不要|bú yào
+看一看|kàn yi kàn
+想一想|xiǎng yi xiǎng
+说不说|shuō bu shuō
+好不好|hǎo bu hǎo
+是不是|shì bu shì
+对不起|duì bu qǐ
+唯一|wéi yī
+一切|yí qiè
+一定|yí dìng
+一共|yí gòng
+一般|yì bān
+一半|yí bàn
+一点|yì diǎn
+
+# ---- surnames and names ----
+单田芳|shàn tián fāng
+欧阳娜娜|ōu yáng nà nà
+司马迁|sī mǎ qiān
+诸葛亮|zhū gě liàng
+长孙无忌|zhǎng sūn wú jì
+乐毅|yuè yì
+任正非|rén zhèng fēi
+华佗|huà tuó
+查良镛|zhā liáng yōng
+种师道|chóng shī dào
+解晓东|xiè xiǎo dōng
+仇英|qiú yīng
+曾国藩|zēng guó fān
+薄熙来|bó xī lái
+纪晓岚|jǐ xiǎo lán
+王小明|wáng xiǎo míng
+
+# ---- places ----
+重庆市|chóng qìng shì
+厦门|xià mén
+长沙|cháng shā
+长春|cháng chūn
+都江堰|dū jiāng yàn
+蚌埠|bèng bù
+乐山|lè shān
+西藏|xī zàng
+山西|shān xī
+陕西|shǎn xī
+石家庄|shí jiā zhuāng
+郑州|zhèng zhōu
+秦皇岛|qín huáng dǎo
+鄂尔多斯|è ěr duō sī
+临沂|lín yí
+洛阳|luò yáng
+哈尔滨|hā ěr bīn
+济南|jǐ nán
+十堰|shí yàn
+邯郸|hán dān
+曲阜|qū fù
+番禺|pān yú
+亳州|bó zhōu
+儋州|dān zhōu
+呼和浩特|hū hé hào tè
+内蒙古|nèi měng gǔ
+六安|lù ān
+大同|dà tóng
+单县|shàn xiàn
+
+# ---- idioms ----
+一丝不苟|yì sī bù gǒu
+不可思议|bù kě sī yì
+差强人意|chā qiáng rén yì
+为所欲为|wéi suǒ yù wéi
+曲高和寡|qǔ gāo hè guǎ
+兴高采烈|xìng gāo cǎi liè
+量力而行|liàng lì ér xíng
+度日如年|dù rì rú nián
+强词夺理|qiǎng cí duó lǐ
+弱不禁风|ruò bù jīn fēng
+惟妙惟肖|wéi miào wéi xiào
+莫名其妙|mò míng qí miào
+参差不齐|cēn cī bù qí
+称心如意|chèn xīn rú yì
+否极泰来|pǐ jí tài lái
+一模一样|yì mú yí yàng
+好为人师|hào wéi rén shī
+化险为夷|huà xiǎn wéi yí
+称兄道弟|chēng xiōng dào dì
+盛气凌人|shèng qì líng rén
+呕心沥血|ǒu xīn lì xuè
+单枪匹马|dān qiāng pǐ mǎ
+拔苗助长|bá miáo zhù zhǎng
+一目了然|yí mù liǎo rán
+自相矛盾|zì xiāng máo dùn
+长年累月|cháng nián lěi yuè
+不假思索|bù jiǎ sī suǒ
+假公济私|jiǎ gōng jì sī
+一脉相承|yí mài xiāng chéng
+数一数二|shǔ yī shǔ èr
+有的放矢|yǒu dì fàng shǐ
+一发千钧|yí fà qiān jūn
+
+# ---- whole sentences ----
+银行行长长得很高|yín háng háng zhǎng zhǎng de hěn gāo
+他还没还钱|tā hái méi huán qián
+行长认为方案是可行的|háng zhǎng rèn wéi fāng àn shì kě xíng de
+我喜欢音乐，也喜欢快乐的生活|wǒ xǐ huan yīn yuè yě xǐ huan kuài lè de shēng huó
+孩子长大了|hái zi zhǎng dà le
+我们都得学会长大|wǒ men dōu děi xué huì zhǎng dà
+这个人很重要但是体重很重|zhè ge rén hěn zhòng yào dàn shì tǐ zhòng hěn zhòng
+她唱得好听|tā chàng de hǎo tīng
+我要去睡觉|wǒ yào qù shuì jiào
+请重新开始|qǐng chóng xīn kāi shǐ
+我们都在家|wǒ men dōu zài jiā
+重庆是一座很重要的城市|chóng qìng shì yí zuò hěn zhòng yào de chéng shì
+行李很重|xíng li hěn zhòng
+他爱好读书|tā ài hào dú shū
+头发很长|tóu fa hěn cháng
+长城很长|cháng chéng hěn cháng
+觉得很好|jué de hěn hǎo
+我还要买一本书|wǒ hái yào mǎi yì běn shū
+我要还你的书|wǒ yào huán nǐ de shū
+他的音乐很好听|tā de yīn yuè hěn hǎo tīng
+这里的空气很好|zhè lǐ de kōng qì hěn hǎo
+明天我有空|míng tiān wǒ yǒu kòng
+今天我们开会|jīn tiān wǒ men kāi huì
+我的朋友们都很高兴|wǒ de péng you men dōu hěn gāo xìng
+我不知道你说什么|wǒ bù zhī dào nǐ shuō shén me

@@ -297,7 +297,7 @@
       // A same-version extension reload can leave the old isolated-world marker in the tab.
       // Clear it before reinjecting, otherwise content.js may mistake the stale copy for a live one.
       await chrome.scripting.executeScript({target:{tabId:tab.id},func:()=>{try{window.__ctpContentTeardown?.();}catch{}delete window.__ctpContentLoaded;delete window.__ctpContentVersion;}});
-      await chrome.scripting.executeScript({target:{tabId:tab.id},files:['lib/pinyin-pro.js','content.js','selection-icon.js']});
+      await chrome.scripting.executeScript({target:{tabId:tab.id},files:['lib/pinyin-pro.js','lib/zhuyin.js','lib/readings.js','lib/readings-hsk.js','lib/lexicon.js','content.js','selection-icon.js']});
       metric('content_script_recovered',{domain});return !!(await send({type:'PING'},1800))?.alive;
     }catch(e){metric('content_script_recovery_failed',{reason:e.message?.slice(0,80)});return false;}
   }
@@ -419,6 +419,18 @@
       document.head.appendChild(script);
     });
     return imeLoading;
+  }
+  // The word list (1.6 MB) that lets the reading engine cut text into words: loaded right after the popup is ready, so the
+  // first screen never waits for it; the text is read again once it has arrived.
+  let wordListLoading=null;
+  function loadWordList() {
+    if(!self.CTPReadings||CTPReadings.isLoaded()||wordListLoading)return;
+    wordListLoading=new Promise(resolve=>{
+      const script=document.createElement('script');script.src='lib/lexicon-data.js';
+      script.onload=()=>{try{CTPReadings.load(CTPLexicon.entries());}catch{}resolve(true);if(inPinyinInputMode())renderComposerDetails();else scheduleRender();};
+      script.onerror=()=>resolve(false);
+      document.head.appendChild(script);
+    });
   }
   const isWord=part=>part.kind==='word';
   const pickedText=part=>isWord(part)&&picks[part.start]?picks[part.start].text:part.text;
@@ -585,6 +597,7 @@
     try{await chrome.action.setBadgeText({text:''});}catch{}
     scheduleRender();
     self.__ctpPopupReady?.();
+    setTimeout(loadWordList,150);
     metric('popup_ready',{domain,startup_ms:Math.round(performance.now()-popupBootAt),page_connected:pageConnected,signed_in:user?.startsWith('google_')||false});
   }).catch(e=>{
     setStatus('The popup could not finish loading. Refresh the page and reopen the extension.',true);
