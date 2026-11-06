@@ -97,6 +97,10 @@
   define('huà luó gēng', '华罗庚'); define('rén zhì qiáng', '任志强'); define('rén xián qí', '任贤齐'); define('shàn xióng xìn', '单雄信'); define('bó yī bō', '薄一波');
   define('shǔ yī shǔ èr', '数一数二'); define('yí fà qiān jūn', '一发千钧');
   define('bēi zhe shū bāo', '背着书包'); define('bēi zhe hái zi', '背着孩子'); define('bēi bāo', '背包');
+  define('zài tǐ', '载体'); define('chéng zài', '承载'); define('zhuāng zài', '装载'); define('mǎn zài', '满载'); define('zài zhòng', '载重'); define('zài kè', '载客');
+  define('yùn zài', '运载'); define('dā zài', '搭载'); define('zài gē zài wǔ', '载歌载舞'); define('fù diào', '复调');
+  define('wéi shǒu', '为首'); define('wéi lì', '为例'); define('wéi zhǐ', '为止'); define('wéi qī', '为期'); define('wéi nán', '为难'); define('wéi rén', '为人');
+  define('wéi zhǔ', '为主'); define('wéi zhǔn', '为准'); define('wéi běn', '为本'); define('wéi shí', '为时'); define('wéi xiàn', '为限'); define('wéi wǔ', '为伍');
   // Words with a neutral tone that pinyin-pro reads in full tones (the HSK table in readings-hsk.js covers the rest).
   define('hé qi', '和气'); define('dī fang', '提防');
   define('xiū xi', '休息'); define('yī fu', '衣服'); define('zhàng fu', '丈夫'); define('gǔ tou', '骨头'); define('mù tou', '木头'); define('mán tou', '馒头');
@@ -130,6 +134,12 @@
   // "verb + 不 + complement" (看不见, 受不了, 禁不住): 不 is neutral "bu".
   const POTENTIAL_VERBS = new Set(Array.from('看听吃拿买卖找做写说想受忍禁舍来去走跑进出回过起站坐躺睡醒爬跳打开关放拉推抬搬背扛住够对比赶撑挡忘记懂明吞咽等挤忙耐信靠值爬飞游'));
   const POTENTIAL_COMPLEMENTS = new Set(Array.from('了起住见懂清下上完开到过动出得及去来'));
+  // 重 is chóng ("again") before these: 重新 重组 重塑 重建 重写 重播 …; zhòng ("heavy", "important") before everything else.
+  const CHONG_BEFORE = new Set(Array.from('新复来建组塑写做现演播启返整申温生修印选考造议算映游聚逢振构编排置叠阳孙影奏围'));
+  // 为 is wéi ("be, become, as") after these verbs and before these words: 称为 视为 成为 以…为主; wèi ("for, because of") elsewhere.
+  const WEI_AFTER = new Set(Array.from('称视定列改变分译选评任升降设成作认以当归立尊奉划贬封推看'));
+  const WEI_ADVERB = new Set(Array.from('大极更较颇甚尤实均皆仅最略稍即并'));
+  const WEI_BEFORE = /^[主中心基准目标特荣耻乐重先例止限期首伍难人本数时]/;
   // Surnames read differently from the same character in a word. Applied to a short run of hanzi (a name typed on its own).
   const SURNAME_READINGS = { 单: 'shàn', 仇: 'qiú', 查: 'zhā', 曾: 'zēng', 任: 'rén', 解: 'xiè', 纪: 'jǐ', 种: 'chóng', 乐: 'yuè', 华: 'huà', 区: 'ōu', 朴: 'piáo', 薄: 'bó', 盖: 'gě', 缪: 'miào', 覃: 'qín', 员: 'yùn', 牟: 'móu', 翟: 'zhái' };
 
@@ -253,24 +263,63 @@
       // 看得见, 来得及, 禁不住 …: verb + 得/不 + complement. The word list may hold them as one word with a wrong tone.
       if ((ch === '得' || ch === '不') && hanziAt(k - 1) && POTENTIAL_VERBS.has(before) && (ch === '得' ? '见出到清懂惯起住了下上完开过及去来'.includes(after || '-') : POTENTIAL_COMPLEMENTS.has(after))) {
         const prev = pieceAt[k - 1];
-        if (prev === pieceAt[k] || prev.end - prev.start === 1) { readings[k] = ch === '得' ? 'de' : 'bu'; continue; }
+        if (prev === pieceAt[k] || prev.end - prev.start === 1) { put(k, ch === '得' ? 'de' : 'bu'); continue; }
       }
+      if (ch === '重' && CHONG_BEFORE.has(after || '') && readings[k] !== 'chóng') { put(k, 'chóng'); continue; }
+      if (ch === '为' && lexicon && readings[k] === 'wèi') {
+        const head = chars.slice(Math.max(0, k - 12), k).join('');
+        const yi = /以[^，。！？；：,.!?;:\s]{1,10}$/.test(head) && !/以(前|后|来|外|内|上|下|往)$/.test(head);
+        if (WEI_AFTER.has(before) || WEI_ADVERB.has(before) || (yi && WEI_BEFORE.test(chars.slice(k + 1, k + 3).join('')))) { put(k, 'wéi'); continue; }
+      }
+      if (ch === '为' && lexicon && !inWord[k] && readings[k] === 'wéi' && /^[^，。！？；：,.!?;:\s]{0,14}?(服务|着想|效劳|效力|奋斗|辩护|而)/.test(chars.slice(k + 1, k + 18).join(''))) { put(k, 'wèi'); continue; }
+      if (ch === '的' && lexicon && !inWord[k] && pieceAt[k] && pieceAt[k].end - pieceAt[k].start === 1 && /^d[iíīǐì]/.test(readings[k] || '')) { put(k, 'de'); continue; }
       if (inWord[k]) continue;
       if (!lexicon) {                                              // word list not loaded yet: only the safe part of the rules
-        if (ch === '得' && readings[k] === 'dé' && hanziAt(k - 1) && !DE_STAYS.test(after || '') && !'觉值取获记懂显认懒舍难免使博心巴恨怪不'.includes(before)) readings[k] = 'de';
+        if (ch === '得' && readings[k] === 'dé' && hanziAt(k - 1) && !DE_STAYS.test(after || '') && !'觉值取获记懂显认懒舍难免使博心巴恨怪不'.includes(before)) put(k, 'de');
         continue;
       }
       if (ch === '得' && hanziAt(k + 1) && (readings[k] === 'dé' || readings[k] === 'děi' || readings[k] === 'de')) {
         // 得: děi when the subject / an adverb (or nothing) comes before, de after a verb or adjective, dé only in 得到 / 得出 / 得知 …
-        if (!hanziAt(k - 1) || DE_SUBJECTS.has(before)) readings[k] = 'děi';
-        else if (!DE_STAYS.test(after)) readings[k] = 'de';
+        if (!hanziAt(k - 1) || DE_SUBJECTS.has(before)) put(k, 'děi');
+        else if (!DE_STAYS.test(after)) put(k, 'de');
       } else if (ch === '地' && readings[k] === 'dì' && hanziAt(k - 1) && !NOT_PARTICLE_BEFORE.has(before)) {
-        readings[k] = 'de';
+        put(k, 'de');
       } else if (ch === '还' && readings[k] === 'hái' && '你我他她它您'.includes(after || '-') && '的一书钱东本个这那点些'.includes(chars[k + 2] || '-')) {
-        readings[k] = 'huán';                                       // 还你的书, 还我钱
+        put(k, 'huán');                                             // 还你的书, 还我钱
       }
     }
+    if (lexicon) alignWithCut(chars, readings, pieces, taken);
     return readings;
+  }
+
+  // Make the readings agree with the way the text was cut into words. pinyin-pro reads with its own idea of the words
+  // (一点中文 as 一 + 点中 + 文 → zhòng); the cut knows that 中文 is the word (zhōng wén). A common multi-character word with
+  // one reading in the list gets that reading — except the characters whose reading depends on the neighbours (了 着 的 …) —
+  // and 好 before a word of its own is hǎo (好学生), not the hào of 好学.
+  const CONTEXTUAL = new Set(Array.from('了着过得地的不一么'));
+  const stripTonesOnly = syllable => convertSyllable(syllable, 'none').replace(/5$/, '');
+  const SANDHI_VARIANTS = new Set(['yī', 'yí', 'yì', 'bù', 'bú']);
+  function alignWithCut(chars, readings, pieces, taken) {
+    for (let p = 0; p < pieces.length; p++) {
+      const piece = pieces[p];
+      if (!piece.hanzi) continue;
+      const size = piece.end - piece.start;
+      if (size === 1) {
+        const next = pieces[p + 1];
+        if (chars[piece.start] === '好' && readings[piece.start] === 'hào' && !taken[piece.start] && next && next.hanzi && next.known && next.end - next.start > 1) readings[piece.start] = 'hǎo';
+      } else if (piece.known) {
+        const entry = lexicon.get(piece.text);
+        if (!entry || entry.readings.length !== 1 || entry.cost > 230) continue;
+        const parts = entry.readings[0].split(' ');
+        if (parts.length !== size) continue;
+        for (let i = 0; i < size; i++) {
+          const k = piece.start + i, have = readings[k], want = parts[i];
+          if (taken[k] || have === want || SANDHI_VARIANTS.has(have) || CONTEXTUAL.has(chars[k])) continue;
+          if (have === stripTonesOnly(have) && stripTonesOnly(want) === have) continue;    // keep a neutral tone
+          readings[k] = want;
+        }
+      }
+    }
   }
 
   let sandhiOn = true;

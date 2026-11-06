@@ -632,3 +632,15 @@
 今天我们开会|jīn tiān wǒ men kāi huì
 我的朋友们都很高兴|wǒ de péng you men dōu hěn gāo xìng
 我不知道你说什么|wǒ bù zhī dào nǐ shuō shén me
+
+# ---- from the 300-sentence check against the HSK sentence set ----
+他们都是好学生|tā men dōu shì hǎo xué shēng
+我会说一点中文|wǒ huì shuō yì diǎn zhōng wén
+他为项目的成功作出了很大贡献|tā wèi xiàng mù de chéng gōng zuò chū le hěn dà gòng xiàn
+她被提升为部门主管|tā bèi tí shēng wéi bù mén zhǔ guǎn
+他的领导风格以同理心和果断性为特征|tā de lǐng dǎo fēng gé yǐ tóng lǐ xīn hé guǒ duàn xìng wéi tè zhēng
+地缘政治重组正在重塑全球治理的架构|dì yuán zhèng zhì chóng zǔ zhèng zài chóng sù quán qiú zhì lǐ de jià gòu
+她批判了文化为民族主义意识形态服务的工具化|tā pī pàn le wén huà wèi mín zú zhǔ yì yì shí xíng tài fú wù de gōng jù huà
+她认为文学小说是文化记忆的载体|tā rèn wéi wén xué xiǎo shuō shì wén huà jì yì de zài tǐ
+文本的复调结构抵制单一的解释性封闭|wén běn de fù diào jié gòu dǐ zhì dān yī de jiě shì xìng fēng bì
+对人口的生命政治管理反映了深刻的权力不对称|duì rén kǒu de shēng mìng zhèng zhì guǎn lǐ fǎn yìng le shēn kè de quán lì bú duì chèn

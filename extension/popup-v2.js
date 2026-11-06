@@ -426,10 +426,8 @@
   function loadWordList() {
     if(!self.CTPReadings||CTPReadings.isLoaded()||wordListLoading)return;
     wordListLoading=new Promise(resolve=>{
-      const script=document.createElement('script');script.src='lib/lexicon-data.js';
-      script.onload=()=>{try{CTPReadings.load(CTPLexicon.entries());}catch{}resolve(true);if(inPinyinInputMode())renderComposerDetails();else scheduleRender();};
-      script.onerror=()=>resolve(false);
-      document.head.appendChild(script);
+      const add=(src,next)=>{const script=document.createElement('script');script.src=src;script.onload=next;script.onerror=()=>resolve(false);document.head.appendChild(script);};
+      add('lib/hsk-words.js',()=>add('lib/lexicon-data.js',()=>{try{CTPReadings.load(CTPLexicon.entries());}catch{}resolve(true);if(inPinyinInputMode())renderComposerDetails();else scheduleRender();}));
     });
   }
   const isWord=part=>part.kind==='word';

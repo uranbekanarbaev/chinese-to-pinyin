@@ -138,7 +138,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (!sender.tab || !Number.isInteger(sender.tab.id)) { sendResponse({ ok: false }); return; }
     const target = { tabId: sender.tab.id };
     if (Number.isInteger(sender.frameId)) target.frameIds = [sender.frameId];
-    chrome.scripting.executeScript({ target, files: ['lib/lexicon-data.js'] }).then(() => sendResponse({ ok: true }), () => sendResponse({ ok: false }));
+    chrome.scripting.executeScript({ target, files: ['lib/hsk-words.js', 'lib/lexicon-data.js'] }).then(() => sendResponse({ ok: true }), () => sendResponse({ ok: false }));
     return true;
   }
   if (msg.type === 'AMP_TRACK')    { track(msg.event, msg.props || {}); return; }

@@ -14,7 +14,7 @@ const lib = file => fs.readFileSync(path.join(__dirname, '..', 'extension', 'lib
 function engine({ wordList }) {
   const ctx = { console }; ctx.self = ctx; ctx.window = ctx; vm.createContext(ctx);
   for (const file of ['pinyin-pro.js', 'zhuyin.js', 'readings.js', 'readings-hsk.js', 'lexicon.js']) vm.runInContext(lib(file), ctx);
-  if (wordList) { vm.runInContext(lib('lexicon-data.js'), ctx); ctx.CTPReadings.load(ctx.CTPLexicon.entries()); }
+  if (wordList) { vm.runInContext(lib('hsk-words.js'), ctx); vm.runInContext(lib('lexicon-data.js'), ctx); ctx.CTPReadings.load(ctx.CTPLexicon.entries()); }
   return ctx.CTPReadings;
 }
 const corpus = fs.readFileSync(path.join(__dirname, 'readings-corpus.txt'), 'utf8').split('\n')
