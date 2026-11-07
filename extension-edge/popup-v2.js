@@ -282,7 +282,7 @@
   // button, "Auto-annotate pages" or an earlier visit: no pinyin on the page → "Annotate page",
   // pinyin on it → "Remove annotation", which puts the page back exactly as it was.
   const REMOVAL_CHECK_MS=450;
-  function setAnnotateLabel(annotated) {$('annotate').textContent=annotated?'Remove annotation':'Annotate page';}
+  function setAnnotateLabel(annotated) {setSwitch($('annotate'),!!annotated||autoAnnotate);}
   async function pageAnnotated() {return !!(await send({type:'GET_STATE'}))?.annotated;}
   async function syncAnnotateLabel() {const state=await send({type:'GET_STATE'});if(state)setAnnotateLabel(!!state.annotated);}
   async function removeAnnotations() {
@@ -306,7 +306,7 @@
       // A same-version extension reload can leave the old isolated-world marker in the tab.
       // Clear it before reinjecting, otherwise content.js may mistake the stale copy for a live one.
       await chrome.scripting.executeScript({target:{tabId:tab.id},func:()=>{try{window.__ctpContentTeardown?.();}catch{}delete window.__ctpContentLoaded;delete window.__ctpContentVersion;}});
-      await chrome.scripting.executeScript({target:{tabId:tab.id},files:['lib/pinyin-pro.js','lib/zhuyin.js','lib/readings.js','lib/readings-hsk.js','lib/lexicon.js','content.js','selection-icon.js']});
+      await chrome.scripting.executeScript({target:{tabId:tab.id},files:['lib/pinyin-pro.js','lib/zhuyin.js','lib/readings.js','lib/readings-hsk.js','lib/lexicon.js','ocr-overlay.js','content.js','selection-icon.js']});
       metric('content_script_recovered',{domain});return !!(await send({type:'PING'},1800))?.alive;
     }catch(e){metric('content_script_recovery_failed',{reason:e.message?.slice(0,80)});return false;}
   }
@@ -319,7 +319,7 @@
     pagePinyinSize=clampSize('pagePinyin',all.pagePinyinSize??pagePinyinSize);
     videoPinyinSize=clampSize('videoPinyin',all.videoPinyinSize??videoPinyinSize);applyPopupTextSizes();
     document.querySelectorAll('[data-format]').forEach(b=>b.classList.toggle('active',b.dataset.format===format));
-    setSwitch($('auto-page'),autoAnnotate);setSwitch($('subtitles'),!!all.autoVideo);setSwitch($('selection-icon'),all.selectionIcon!==false);setSwitch($('translation-toggle'),translationDefault);
+    setSwitch($('annotate'),autoAnnotate);setSwitch($('subtitles'),!!all.autoVideo);setSwitch($('selection-icon'),all.selectionIcon!==false);setSwitch($('translation-toggle'),translationDefault);
 
     tab=null;
     if(Number.isInteger(preferredTabId)&&typeof chrome.tabs.get==='function'){
@@ -719,20 +719,27 @@
     chrome.tabs.create({url:u.toString()});
     metric('website_opened_from_extension',{button:'site_link',cluster:siteLink.dataset.cluster||'tools'});
   };
-  $('annotate').onclick=async()=>{if(!(await recoverScript())){setStatus('Cannot access this page. Refresh it and retry.',true);metric('annotation_failed',{reason:'injection',domain,source:'manual'});return;}if(await pageAnnotated()){await removeAnnotations();metric('annotation_toggled',{state:'off',domain,source:'manual'});return;}const result=await send({type:'ANNOTATE_PAGE',format});if(result?.ok){await syncAnnotateLabel();setStatus(result.count?`Annotated ${result.count} characters`:'No Chinese text found on this page.');metric(result.count?'annotation_received':'annotation_empty',{count:result.count||0,domain,format,source:'manual'});}else{setStatus('Annotation did not respond. Refresh this page.',true);metric('annotation_failed',{reason:'no_response',domain,source:'manual'});}};
-  $('auto-page').onclick=async()=>{
-    autoAnnotate=!autoAnnotate;setSwitch($('auto-page'),autoAnnotate);
+  // "Annotate page" is one switch: on = pinyin on this page now and on every page you open (text of the page and pictures with text in
+  // them), off = the pages are put back as they were.
+  $('annotate').onclick=async()=>{
+    if(!(await recoverScript())){setStatus('Cannot access this page. Refresh it and retry.',true);metric('annotation_failed',{reason:'injection',domain,source:'manual'});return;}
+    autoAnnotate=!autoAnnotate;setSwitch($('annotate'),autoAnnotate);
     await chrome.storage.sync.set({autoAnnotate});
-    const pageConnected=await recoverScript();
-    if(pageConnected){
-      if(!autoAnnotate) await removeAnnotations();
-      else {
-        // A page that already has pinyin on it stays as it is: doing it again would redo the whole page for nothing.
-        if(!(await pageAnnotated())) await send({type:'ANNOTATE_PAGE',format});
-        await syncAnnotateLabel();
-      }
-    }
-    metric('auto_annotation_toggled',{on:autoAnnotate,domain,page_connected:pageConnected});
+    if(!autoAnnotate){await removeAnnotations();metric('annotation_toggled',{state:'off',domain,source:'manual'});return;}
+    const result=await send({type:'ANNOTATE_PAGE',format});
+    if(result?.ok){setStatus(result.count?'':'No Chinese text on this page yet. Pictures are read as you scroll.');metric(result.count?'annotation_received':'annotation_empty',{count:result.count||0,domain,format,source:'manual'});}
+    else{setStatus('Annotation did not respond. Refresh this page.',true);metric('annotation_failed',{reason:'no_response',domain,source:'manual'});}
+  };
+  // The whole visible screen, once: the Chinese that is not page text (pictures, video frames) is read and annotated over the screen, and
+  // the text is added to the field of the popup as well.
+  $('screen').onclick=async()=>{
+    if(!(await recoverScript())){setStatus('Cannot read this page. Open a normal web page.',true);return;}
+    setStatus('Reading the screen…');metric('screen_scan_started',{domain});
+    const result=await send({type:'SCREEN_SCAN'},60000);
+    if(!result||!result.ok){setStatus('The screen could not be read.',true);return;}
+    if(!result.count){setStatus('No more Chinese text on the screen than what is already annotated.');return;}
+    const current=extractPlainText(source);source.textContent=current?current+'\n'+result.text:result.text;scheduleRender();
+    setStatus('');metric('screen_scan_done',{count:result.count,domain});
   };
   $('subtitles').onclick=async()=>{
     const enabled=!$('subtitles').classList.contains('on');setSwitch($('subtitles'),enabled);

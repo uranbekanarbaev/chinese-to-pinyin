@@ -14,7 +14,7 @@ self.addEventListener('unhandledrejection', e => {
 
 const WELCOME_URL   = 'https://pinyin.hsk-tutor.com/welcome-page/chinese-to-pinyin';
 const UNINSTALL_URL = 'https://pinyin.hsk-tutor.com/uninstall-page/chinese-to-pinyin';
-const CONTENT_FILES = ['lib/pinyin-pro.js', 'lib/zhuyin.js', 'lib/readings.js', 'lib/readings-hsk.js', 'lib/lexicon.js', 'content.js', 'selection-icon.js'];
+const CONTENT_FILES = ['lib/pinyin-pro.js', 'lib/zhuyin.js', 'lib/readings.js', 'lib/readings-hsk.js', 'lib/lexicon.js', 'ocr-overlay.js', 'content.js', 'selection-icon.js'];
 
 // Uninstall URL includes device_id so funnel tracks the same user
 _ampGetDeviceId().then(deviceId => {
@@ -137,6 +137,20 @@ async function openPopupForText(text, windowId, tabId) {
   }
 }
 
+async function blobToDataUrl(blob) {
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+  return `data:${blob.type || 'image/png'};base64,` + btoa(binary);
+}
+async function ensureOcrHost() {
+  if (!chrome.offscreen) return;
+  try {
+    if (await chrome.offscreen.hasDocument()) return;
+    await chrome.offscreen.createDocument({ url: 'ocr/host.html', reasons: ['WORKERS'], justification: 'Reads Chinese text in pictures on this device, away from the page.' });
+  } catch (e) { /* created by a request that was just before this one */ }
+}
+
 // Relay ampTrack / ampIdentify calls from content.js
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.type === 'OPEN_POPUP') {
@@ -151,6 +165,33 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     const target = { tabId: sender.tab.id };
     if (Number.isInteger(sender.frameId)) target.frameIds = [sender.frameId];
     chrome.scripting.executeScript({ target, files: ['lib/hsk-words.js', 'lib/lexicon-data.js'] }).then(() => sendResponse({ ok: true }), () => sendResponse({ ok: false }));
+    return true;
+  }
+  if (msg.type === 'OCR_DATA' || msg.type === 'OCR_URL' || msg.type === 'OCR_SCREEN' || msg.type === 'OCR_REGION') {
+    // Pictures of web pages are read in the offscreen page (ocr/host.js), one at a time, and the lines go back to the page.
+    (async () => {
+      try {
+        let dataUrl = msg.dataUrl;
+        if (msg.type === 'OCR_URL') {
+          const response = await fetch(msg.url, { credentials: 'omit' });
+          const blob = await response.blob();
+          if (!response.ok || blob.size > 8 * 1024 * 1024 || !/^image\//.test(blob.type)) { sendResponse({ ok: false }); return; }
+          dataUrl = await blobToDataUrl(blob);
+        } else if (msg.type === 'OCR_SCREEN') {
+          dataUrl = await chrome.tabs.captureVisibleTab(sender.tab.windowId, { format: 'jpeg', quality: 90 });
+        } else if (msg.type === 'OCR_REGION') {
+          const shot = await createImageBitmap(await (await fetch(await chrome.tabs.captureVisibleTab(sender.tab.windowId, { format: 'jpeg', quality: 90 }))).blob());
+          const scale = shot.width / (msg.viewport?.w || shot.width);
+          const sx = Math.max(0, Math.round(msg.rect.x * scale)), sy = Math.max(0, Math.round(msg.rect.y * scale));
+          const w = Math.max(1, Math.min(shot.width - sx, Math.round(msg.rect.w * scale))), h = Math.max(1, Math.min(shot.height - sy, Math.round(msg.rect.h * scale)));
+          const canvas = new OffscreenCanvas(w, h);
+          canvas.getContext('2d').drawImage(shot, sx, sy, w, h, 0, 0, w, h);
+          dataUrl = await blobToDataUrl(await canvas.convertToBlob({ type: 'image/jpeg', quality: 0.85 }));
+        }
+        await ensureOcrHost();
+        sendResponse(await chrome.runtime.sendMessage({ target: 'ocr-host', dataUrl }));
+      } catch (e) { sendResponse({ ok: false }); }
+    })();
     return true;
   }
   if (msg.type === 'CAPTURE_REGION') {

@@ -101,12 +101,15 @@ describe('opening the popup', () => {
 });
 
 describe('label', () => {
-  test('puts the three page actions on one row after the converter tools', () => {
+  test('puts the page actions on one row: Annotate page (one switch for all pages), Annotate video, the whole screen, a part of the screen', () => {
     const actions=[...document.querySelectorAll('.page-actions button')];
-    expect(actions.map(button=>button.id)).toEqual(['annotate','subtitles','auto-page']);
-    expect(actions.map(button=>button.textContent)).toEqual(['Annotate page','Auto-annotate video subtitles','Auto-annotate pages']);
-    expect($('auto-page').getAttribute('aria-label')).toBe('Auto-annotate pages');
+    expect(actions.map(button=>button.id)).toEqual(['annotate','subtitles','screen','capture']);
+    expect(actions.slice(0,2).map(button=>button.textContent)).toEqual(['Annotate page','Annotate video']);
+    expect($('auto-page')).toBeNull();
+    expect($('annotate').getAttribute('aria-pressed')).toBe('false');
     expect($('subtitles').getAttribute('aria-pressed')).toBe('false');
+    expect($('screen').getAttribute('aria-label')).toBe('Read the whole screen');
+    expect($('capture').getAttribute('aria-label')).toBe('Select a part of the screen');
   });
 
   test('has the five-star rating and one small site link that stays hidden until there is something to say', () => {

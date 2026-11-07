@@ -312,6 +312,10 @@ function applyAnnotations(nodes, source = 'page') {
   }
 }
 
+function configureOverlay() {
+  if (window.CTPOverlay) window.CTPOverlay.configure({ options: engineOptions, domSubtitlesVisible: () => getSubtitleRoots().some(root => CHINESE_RE.test(root.textContent || '')) });
+}
+
 function annotatePage() {
   if (!document.body) return;
   requestLexicon();
@@ -319,6 +323,8 @@ function annotatePage() {
   applyAnnotations(collectTextNodes(document.body));
   isAnnotated = true;
   startObserver();
+  configureOverlay();
+  if (window.CTPOverlay) window.CTPOverlay.startImages();        // pictures with Chinese text get their pinyin too
 }
 
 // Everything matching `selector` on the page, inside open shadow roots too — collectTextNodes
@@ -347,6 +353,7 @@ function removeAnnotations() {
   translationCache.clear();
   translationPending.clear();
   isAnnotated = false;
+  if (window.CTPOverlay) { window.CTPOverlay.stopImages(); window.CTPOverlay.clearScreen(); }
 }
 
 // ── Tooltip system for English meanings on hover ──────────────────────────
@@ -512,6 +519,8 @@ function stopVideoObserver() {
 
 function annotateVideoSubtitles() {
   requestLexicon();
+  configureOverlay();
+  if (window.CTPOverlay) window.CTPOverlay.startVideo();         // text that is part of the picture of the video
   const roots = getSubtitleRoots();
   if (roots.length) roots.forEach(r => applyAnnotations(collectTextNodes(r), 'video'));
   startVideoObserver();
@@ -520,6 +529,7 @@ function annotateVideoSubtitles() {
 
 function removeVideoAnnotations() {
   stopVideoObserver();
+  if (window.CTPOverlay) window.CTPOverlay.stopVideo();
   document.querySelectorAll(`[${ANNOTATION_ATTR}="wrapper"][data-ctp-annotation-source="video"]`).forEach(w => {
     const orig = w.dataset.orig || w.textContent || '';
     if (w.parentNode) w.parentNode.replaceChild(document.createTextNode(orig), w);
@@ -598,6 +608,10 @@ const onRuntimeMessage = (msg, _sender, sendResponse) => {
       currentFormat = msg.format;
       if (isAnnotated) annotatePage();
       sendResponse({ ok: true });
+      break;
+    case 'SCREEN_SCAN':
+      configureOverlay();
+      (window.CTPOverlay ? window.CTPOverlay.scanScreen() : Promise.resolve({ ok: false, count: 0, text: '' })).then(sendResponse, () => sendResponse({ ok: false, count: 0, text: '' }));
       break;
     case 'START_CAPTURE':
       sendResponse({ ok: window.top === window && startCapture() });
@@ -724,6 +738,7 @@ try {
 window.__ctpContentTeardown = () => {
   try { stopObserver(); } catch (_) {}
   try { stopVideoObserver(); } catch (_) {}
+  try { window.CTPOverlay && window.CTPOverlay.stopAll(); } catch (_) {}
   try { chrome.runtime.onMessage.removeListener(onRuntimeMessage); } catch (_) {}
   try { tooltipEl?.remove(); } catch (_) {}
   tooltipEl = null;

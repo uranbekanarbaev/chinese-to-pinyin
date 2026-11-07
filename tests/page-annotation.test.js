@@ -1,5 +1,5 @@
 /**
- * The page buttons of the popup — "Annotate page" / "Remove annotation" and "Auto-annotate pages" —
+ * The page switch of the popup — "Annotate page": on = pinyin on this page and on every page you open, off = pages as they were —
  * against the REAL content script. The popup runs in jest's jsdom; each frame of the page is a
  * second jsdom with the real content.js in it; a bridge stands in for chrome.tabs.sendMessage.
  */
@@ -18,9 +18,8 @@ const contentScript = read('content.js');
 
 const ORIGINAL = '<p>你好，世界。</p><div><span>中文 text</span></div>';
 const IFRAME_ORIGINAL = '<p>嵌入的中文</p>';
-const label = () => $('annotate').textContent;
+const on = () => $('annotate').getAttribute('aria-pressed') === 'true';
 const message = () => $('status').textContent;
-const autoIsOn = () => $('auto-page').getAttribute('aria-pressed') === 'true';
 const rubies = frame => frame.document.querySelectorAll('ruby[data-pinyin-ext]').length;
 // The popup looks again this long after taking the pinyin off (see REMOVAL_CHECK_MS in popup-v2.js).
 const removalCheck = () => sleep(600);
@@ -140,188 +139,107 @@ afterEach(() => {
 });
 
 describe('opening the popup on a page', () => {
-  test('nothing annotated: the button offers to annotate', async () => {
+  test('nothing annotated: the switch is off', async () => {
     await openPage(ORIGINAL);
     await openPopup();
-    expect(label()).toBe('Annotate page');
-    expect(autoIsOn()).toBe(false);
+    expect(on()).toBe(false);
+    expect($('annotate').textContent).toBe('Annotate page');
   });
 
-  test('annotated by auto-annotation at load — the button was never pressed: it offers to remove, and the auto switch is on', async () => {
+  test('annotated automatically at load: the switch is on', async () => {
     syncStore.autoAnnotate = true;
     await openPage(ORIGINAL);
     expect(rubies(frames[0])).toBeGreaterThan(0);
     await openPopup();
-    expect(label()).toBe('Remove annotation');
-    expect(autoIsOn()).toBe(true);
+    expect(on()).toBe(true);
   });
 
-  test('annotated on an earlier visit to the popup: still offers to remove', async () => {
+  test('switched on in an earlier visit to the popup: still on when the popup is opened again', async () => {
     await openPage(ORIGINAL);
     await openPopup();
     click($('annotate'));
-    await until(() => label() === 'Remove annotation');
+    await until(() => on());
+    await until(() => rubies(frames[0]) > 0);
     await openPopup();                       // closed and opened again: a new popup, the same page
-    expect(label()).toBe('Remove annotation');
-    expect(message()).toBe('');
+    expect(on()).toBe(true);
   });
 
   test('a page the extension cannot reach is left alone', async () => {
     await openPage();                        // no frame answers
     await openPopup();
-    expect(label()).toBe('Annotate page');
+    expect(on()).toBe(false);
   });
 });
 
-describe('"Remove annotation"', () => {
-  test('on a page annotated automatically (Annotate page was never on): the page is exactly as it was, the auto setting stays', async () => {
-    syncStore.autoAnnotate = true;
+describe('the "Annotate page" switch', () => {
+  test('on: annotates the page, saves that every page is annotated, and says nothing more', async () => {
     await openPage(ORIGINAL);
     await openPopup();
     click($('annotate'));
-    await until(() => label() === 'Annotate page');
-    expect(frames[0].document.body.innerHTML).toBe(ORIGINAL);
-    await removalCheck();
-    expect(message()).toBe('');              // and it stayed off
-    expect(label()).toBe('Annotate page');
+    await until(() => on() && rubies(frames[0]) > 0);
     expect(syncStore.autoAnnotate).toBe(true);
-    expect(autoIsOn()).toBe(true);
-  });
-
-  test('after "Annotate page": takes the pinyin off and the "Annotated N characters" message goes with it', async () => {
-    await openPage(ORIGINAL);
-    await openPopup();
-    click($('annotate'));
-    await until(() => label() === 'Remove annotation');
-    expect(message()).toBe(`Annotated ${rubies(frames[0])} characters`);
-    click($('annotate'));
-    await until(() => label() === 'Annotate page');
     expect(message()).toBe('');
-    expect(frames[0].document.body.innerHTML).toBe(ORIGINAL);
-    await removalCheck();
-    click($('annotate'));                    // and the next click annotates again
-    await until(() => label() === 'Remove annotation');
-    expect(rubies(frames[0])).toBeGreaterThan(0);
   });
 
-  test('an unrelated message is not wiped', async () => {
-    await openPage(ORIGINAL);
-    await openPopup();
-    click($('annotate'));
-    await until(() => label() === 'Remove annotation');
-    $('status').textContent = '✓ Saved (2 / 500 characters)';
-    click($('annotate'));
-    await until(() => label() === 'Annotate page');
-    expect(message()).toBe('✓ Saved (2 / 500 characters)');
-    await removalCheck();
-  });
-
-  test('reaches the iframes too, where auto-annotation put pinyin as well', async () => {
+  test('off: the page is exactly as it was, the iframes too, and every page is no longer annotated', async () => {
     syncStore.autoAnnotate = true;
     await openPage(ORIGINAL, IFRAME_ORIGINAL);
     expect(rubies(frames[1])).toBeGreaterThan(0);
     await openPopup();
     click($('annotate'));
-    await until(() => label() === 'Annotate page');
+    await until(() => !on());
     expect(frames[0].document.body.innerHTML).toBe(ORIGINAL);
     expect(frames[1].document.body.innerHTML).toBe(IFRAME_ORIGINAL);
-    await removalCheck();
-  });
-});
-
-describe('"Auto-annotate pages"', () => {
-  test('off: the pinyin comes off the page at once, the button goes back, the setting is saved', async () => {
-    syncStore.autoAnnotate = true;
-    await openPage(ORIGINAL);
-    await openPopup();
-    click($('auto-page'));
-    await until(() => label() === 'Annotate page');
-    expect(frames[0].document.body.innerHTML).toBe(ORIGINAL);
     expect(syncStore.autoAnnotate).toBe(false);
-    expect(autoIsOn()).toBe(false);
     await removalCheck();
     expect(message()).toBe('');
   });
 
-  test('off after "Annotate page" and on/off again: the "Annotated N characters" message is gone too', async () => {
+  test('off and on again: the next press annotates again', async () => {
     await openPage(ORIGINAL);
     await openPopup();
     click($('annotate'));
-    await until(() => label() === 'Remove annotation');
-    click($('auto-page'));
-    await until(() => autoIsOn() && sent('GET_STATE').length >= 3);
-    await sleep(30);
-    click($('auto-page'));
-    await until(() => label() === 'Annotate page');
-    expect(message()).toBe('');
-    expect(frames[0].document.body.innerHTML).toBe(ORIGINAL);
+    await until(() => on() && rubies(frames[0]) > 0);
+    click($('annotate'));
+    await until(() => !on());
     await removalCheck();
+    click($('annotate'));
+    await until(() => on() && rubies(frames[0]) > 0);
   });
 
-  test('off also cleans the iframes', async () => {
-    syncStore.autoAnnotate = true;
-    await openPage(ORIGINAL, IFRAME_ORIGINAL);
-    await openPopup();
-    click($('auto-page'));
-    await until(() => label() === 'Annotate page');
-    expect(frames[1].document.body.innerHTML).toBe(IFRAME_ORIGINAL);
-    await removalCheck();
-  });
-
-  test('on: annotates the page and the button follows', async () => {
-    await openPage(ORIGINAL);
-    await openPopup();
-    click($('auto-page'));
-    await until(() => label() === 'Remove annotation');
-    expect(rubies(frames[0])).toBeGreaterThan(0);
-    expect(syncStore.autoAnnotate).toBe(true);
-  });
-
-  test('on, for a page that already has pinyin: it is left as it is, not done over', async () => {
+  test('an unrelated message is not wiped by turning it off', async () => {
     await openPage(ORIGINAL);
     await openPopup();
     click($('annotate'));
-    await until(() => label() === 'Remove annotation');
-    const annotatedOnce = sent('ANNOTATE_PAGE').length;
-    click($('auto-page'));
-    await until(() => autoIsOn() && sent('GET_STATE').length >= 3);
-    await sleep(30);
-    expect(sent('ANNOTATE_PAGE').length).toBe(annotatedOnce);
-    expect(label()).toBe('Remove annotation');
+    await until(() => on());
+    $('status').textContent = 'Copied pinyin';
+    click($('annotate'));
+    await until(() => !on());
+    expect(message()).toBe('Copied pinyin');
+    await removalCheck();
   });
 });
 
 describe('the pinyin keeps coming back', () => {
   test('another annotator puts it back: the popup says so instead of showing a page that was clean for an instant', async () => {
+    syncStore.autoAnnotate = true;
     await openPage(ORIGINAL);
     startOtherAnnotator(frames[0]);                    // it annotated the page before the popup was opened
     await openPopup();
-    expect(label()).toBe('Remove annotation');          // the page has pinyin, whoever put it there
+    expect(on()).toBe(true);
     click($('annotate'));
     await until(() => message().includes('another copy'));
     expect(message()).toBe('Pinyin is still on this page: another copy of the extension keeps adding it. Refresh the page or turn the other copy off.');
-    expect(label()).toBe('Remove annotation');          // the button tells the truth
-  });
-
-  test('the same when the auto-annotate switch is turned off', async () => {
-    syncStore.autoAnnotate = true;
-    await openPage(ORIGINAL);
-    startOtherAnnotator(frames[0]);
-    await openPopup();
-    click($('auto-page'));
-    await until(() => message().includes('another copy'));
-    expect(label()).toBe('Remove annotation');
     expect(syncStore.autoAnnotate).toBe(false);          // this copy's own setting is off regardless
   });
 });
 
 describe('a page with no Chinese text', () => {
-  test('says so and the button keeps offering to annotate', async () => {
+  test('says so', async () => {
     await openPage('<p>only English</p>');
     await openPopup();
     click($('annotate'));
     await until(() => message() !== '');
-    expect(message()).toBe('No Chinese text found on this page.');
-    expect(label()).toBe('Annotate page');
+    expect(message()).toMatch(/^No Chinese text on this page yet/);
   });
 });
