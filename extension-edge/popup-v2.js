@@ -243,7 +243,7 @@
     queueRender();
   });
   const inPinyinInputMode=()=>document.querySelector('main').classList.contains('pinyin-input-mode');
-  function activeChineseText(){return inPinyinInputMode()?composedText():extractPlainText(source);}
+  function activeChineseText(){return extractPlainText(source);}
   function computeParts() {
     const text=activeChineseText();
     const english=inPinyinInputMode()?(translationCache.get(text.trim())||''):translatable(text).map(s=>translationCache.get(s)).filter(Boolean).join(' ');
@@ -381,20 +381,45 @@
     } catch(e) { setStatus(e.message||'Could not play audio',true);metric('tts_failed',{reason:e.message}); }
     finally { speaking=false;setListening(false); }
   }
-  function setDictating(on){const b=$('dictate');b.classList.toggle('recording',on);b.setAttribute('aria-pressed',String(on));b.firstChild.textContent=on?'■':'🎙';b.querySelector('span').textContent=on?'Stop':'Dictate';}
+  function setDictating(on){const b=$('dictate');b.classList.toggle('recording',on);b.setAttribute('aria-pressed',String(on));b.firstChild.textContent=on?'■':'🎙';b.querySelector('span').textContent=on?'Stop':'Dictate Chinese';}
   const MIC_MESSAGES={denied:'The microphone is blocked for this extension. Allow it in the page that just opened, then press Dictate again.',unavailable:'No microphone was found.',unsupported:'Dictation is not available in this browser.',network:'Dictation needs a moment: the voice recognition could not start.',nospeech:'Nothing was heard. Try again.'};
   async function micAllowed(){try{const state=await navigator.permissions.query({name:'microphone'});return state.state==='granted'?true:state.state==='denied'?false:null;}catch{return null;}}
+  const addDictated=text=>{if(!text)return;const current=extractPlainText(source);source.textContent=current+text;scheduleRender();metric('dictation_text_added',{length:text.length});};
+  // Chinese dictation uses the speech recognition of the browser (set to Mandarin) — the strongest available, and the one that needs no
+  // download. The offline model of the speech kit is only the fallback for browsers without it.
+  function startBrowserDictation(Recognition) {
+    const recognition=new Recognition();
+    recognition.lang='zh-CN';recognition.continuous=true;recognition.interimResults=true;recognition.maxAlternatives=1;
+    let wanted=true;
+    dictation={engine:'browser',stop:async()=>{wanted=false;try{recognition.stop();}catch{}return '';}};
+    recognition.onresult=event=>{
+      let interim='';
+      for(let i=event.resultIndex;i<event.results.length;i++){const result=event.results[i];if(result.isFinal)addDictated(result[0].transcript);else interim+=result[0].transcript;}
+      setStatus(interim?'Listening… '+interim:'Listening…');
+    };
+    recognition.onerror=event=>{
+      if(event.error==='no-speech'||event.error==='aborted')return;
+      wanted=false;
+      if(event.error==='not-allowed'||event.error==='service-not-allowed'){chrome.tabs.create({url:chrome.runtime.getURL('mic-permission.html')});setStatus('Allow the microphone in the new tab, then press Dictate again.');}
+      else setStatus(MIC_MESSAGES[event.error==='audio-capture'?'unavailable':'network'],true);
+      metric('dictation_failed',{reason:String(event.error)});
+    };
+    recognition.onend=()=>{if(wanted){try{recognition.start();}catch{wanted=false;}}if(!wanted){dictation=null;setDictating(false);}};
+    setDictating(true);setStatus('Listening…');metric('dictation_started',{engine:'browser'});
+    try{recognition.start();}catch(e){dictation=null;setDictating(false);setStatus(MIC_MESSAGES.network,true);}
+  }
   async function toggleDictation(){
     if(dictation){const handle=dictation;dictation=null;try{await handle.stop();}catch{}setDictating(false);setStatus('');return;}
-    const kit=speech();
-    if(!kit){setStatus('Dictation is not available here.',true);return;}
-    if(inPinyinInputMode()){setStatus('Switch off Pinyin → 汉字 to dictate Chinese.',true);return;}
     // A popup closes when Chrome's permission bubble takes the focus, so the very first permission is asked in a tab of the extension.
     if((await micAllowed())!==true){chrome.tabs.create({url:chrome.runtime.getURL('mic-permission.html')});setStatus('Allow the microphone in the new tab, then press Dictate again.');metric('dictation_permission_page_opened');return;}
-    setDictating(true);setStatus('Listening…');metric('dictation_started');
+    const Recognition=self.SpeechRecognition||self.webkitSpeechRecognition;
+    if(Recognition){startBrowserDictation(Recognition);return;}
+    const kit=speech();
+    if(!kit){setStatus('Dictation is not available in this browser.',true);return;}
+    setDictating(true);setStatus('Listening…');metric('dictation_started',{engine:'local'});
     const handle=await kit.listen({lang:'zh',
       onPartial:text=>{if(text)setStatus('Listening… '+text);},
-      onFinal:text=>{if(!text)return;source.textContent=(source.textContent||'')+text;setStatus('Listening…');scheduleRender();metric('dictation_text_added',{length:text.length});},
+      onFinal:text=>{addDictated(text);setStatus('Listening…');},
       onError:kind=>{setStatus(MIC_MESSAGES[kind]||'Dictation stopped.',true);metric('dictation_failed',{reason:String(kind)});},
       onEnd:()=>{dictation=null;setDictating(false);},
     });
@@ -402,7 +427,7 @@
     dictation=handle;
   }
   $('clear').onclick=()=>{
-    source.replaceChildren();translationCache.clear();
+    modeBase='';source.replaceChildren();translationCache.clear();
     resetComposer();
     // Clearing means "start over", so bring the characters back — otherwise the field stays read-only.
     setSwitch($('hanzi-toggle'),true);applyEditability();
@@ -468,10 +493,19 @@
     lastPinyin=value;
     drawComposer();
   }
+  // What is composed goes into the editor as it is composed, after the text that was there when the mode was switched on, so the
+  // result is ordinary Chinese text: copy, Listen, export and the pinyin layers all work on it, and it stays when the mode is switched off.
+  let modeBase='';
+  function mirrorToEditor(text) {
+    if(!inPinyinInputMode())return;
+    const next=modeBase+text;
+    if(extractPlainText(source)!==next){source.textContent=next;scheduleRender();}
+  }
   function drawComposer() {
     const preview=$('pinyin-preview'), candidates=$('pinyin-candidates');
     preview.replaceChildren();candidates.replaceChildren();
     const text=composedText();
+    mirrorToEditor(text);
     updateSiteLink(text);
     renderComposerDetails(text);
     if(!composed)return;
@@ -545,6 +579,7 @@
   $('pinyin-input-toggle').onclick=async()=>{
     const button=$('pinyin-input-toggle'), on=button.getAttribute('aria-pressed')!=='true';
     if(on&&inEnglishMode())setEnglishMode(false);
+    if(on){modeBase=extractPlainText(source);$('pinyin-input').value='';picks={};breaks=[];activeStart=null;}
     setSwitch(button,on);$('pinyin-input-panel').classList.toggle('hidden',!on);document.querySelector('main').classList.toggle('pinyin-input-mode',on);
     source.setAttribute('aria-hidden',String(on));$('hanzi-toggle').disabled=on;if(on)setSwitch($('hanzi-toggle'),true);applyEditability();
     metric('input_mode_changed',{mode:on?'pinyin_to_chinese':'chinese_to_pinyin'});
@@ -562,6 +597,12 @@
   const closeExport=()=>{exportMenu.classList.add('hidden');$('export-open').setAttribute('aria-expanded','false');};
   $('export-open').onclick=()=>{const open=exportMenu.classList.contains('hidden');exportMenu.classList.toggle('hidden',!open);$('export-open').setAttribute('aria-expanded',String(open));};
   document.addEventListener('click',e=>{if(!e.target.closest('#export-menu,#export-open'))closeExport();});
+  const englishFor=line=>translatable(line).map(sentence=>translationCache.get(sentence)).filter(Boolean).join(' ');
+  const download=(name,type,content)=>{
+    const url=URL.createObjectURL(new Blob([content],{type}));
+    const link=document.createElement('a');link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+  };
   exportMenu.querySelectorAll('[data-export]').forEach(button=>button.onclick=async()=>{
     closeExport();
     const text=activeChineseText().trim();
@@ -573,13 +614,17 @@
         try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([html],{type:'text/plain'})})]);}
         catch{await navigator.clipboard.writeText(html);}
         setStatus('Copied with pinyin as HTML');
-      }else if(kind==='word'){
-        const url=URL.createObjectURL(new Blob(['\ufeff'+CTPExport.wordHtml(text,options)],{type:'application/msword'}));
-        const link=document.createElement('a');link.href=url;link.download='chinese-with-pinyin.doc';document.body.appendChild(link);link.click();link.remove();
-        setTimeout(()=>URL.revokeObjectURL(url),2000);setStatus('Downloaded');
       }else{
-        await chrome.storage.local.set({printJob:CTPExport.rubyHtml(text,options)});
-        chrome.tabs.create({url:chrome.runtime.getURL('print.html')});
+        await loadEnglishData();                       // the dictionary that gives the meanings of the words
+        const data=CTPExport.study(text,{...options,toneType:options.toneType==='zhuyin'?'symbol':options.toneType},{english:englishFor,meaning:word=>CTPEnglish.isBuilt()?CTPEnglish.meaning(word):''});
+        if(kind==='word'){download('chinese-study-sheet.doc','application/msword','﻿'+CTPExport.studyWord(data));setStatus('Downloaded');}
+        else if(kind==='csv'){
+          if(!data.words.some(w=>w.meaning)){setStatus('No dictionary words were found in this text.',true);return;}
+          download('chinese-words.csv','text/csv;charset=utf-8',CTPExport.wordsCsv(data));setStatus('Downloaded');
+        }else{
+          await chrome.storage.local.set({printJob:CTPExport.studyHtml(data)});
+          chrome.tabs.create({url:chrome.runtime.getURL('print.html')});
+        }
       }
       metric('export_requested',{format:kind,length:text.length});
     }catch(e){setStatus('Could not export: '+(e.message||e),true);}
@@ -600,25 +645,48 @@
     if(on){loadEnglishData().then(drawEnglish);$('english-input').focus();}
     updateSiteLink(activeChineseText());
   }
-  function drawEnglish() {
-    const box=$('english-results'),value=$('english-input').value.trim();
+  // Whole sentences go through the translator of the browser (Chrome 138+, on this device); words and common phrases come from the glossary.
+  let englishToChinese=null,englishToChineseFailed=false;
+  async function translateToChinese(text) {
+    if(!('Translator' in self)||englishToChineseFailed)return null;
+    try{
+      if(!englishToChinese){
+        const available=await Translator.availability({sourceLanguage:'en',targetLanguage:'zh'});
+        if(available==='no'||available==='unavailable'){englishToChineseFailed=true;return null;}
+        englishToChinese=await Translator.create({sourceLanguage:'en',targetLanguage:'zh'});
+      }
+      return await englishToChinese.translate(text);
+    }catch{englishToChineseFailed=true;return null;}
+  }
+  let englishToken=0;
+  function addEnglishRow(box,chinese,meaning,sentence) {
+    const row=document.createElement('button');row.className='en-result'+(sentence?' sentence':'');row.type='button';
+    const zh=document.createElement('span');zh.className='zh';zh.textContent=chinese;
+    const py=document.createElement('span');py.className='py';py.textContent=CTPText.pinyinLine(chinese,pinyinOptions());
+    const mean=document.createElement('span');mean.className='mean';mean.textContent=meaning;
+    row.append(zh,py,mean);
+    row.onclick=()=>{
+      const current=extractPlainText(source);
+      source.textContent=current?current+(sentence?'\n':'')+chinese:chinese;
+      $('english-input').value='';box.replaceChildren();scheduleRender();$('english-input').focus();
+      metric('english_word_picked',{length:chinese.length,sentence:!!sentence});
+    };
+    box.appendChild(row);return row;
+  }
+  async function drawEnglish() {
+    const box=$('english-results'),value=$('english-input').value.trim(),token=++englishToken;
     box.replaceChildren();
     if(!value||!CTPEnglish.isBuilt())return;
     const words=CTPEnglish.lookup(value,{phrases:self.CTP_PHRASES,level:w=>(self.CTP_HSK&&self.CTP_HSK[w])||0,cost:w=>{const m=self.CTPReadings&&CTPReadings.isLoaded()&&CTPReadings.lexiconEntries().get(w);return m?m.cost:420;},limit:10});
-    if(!words.length){const none=document.createElement('div');none.className='english-empty';none.textContent='Nothing found. Try another word.';box.appendChild(none);return;}
-    for(const word of words){
-      const row=document.createElement('button');row.className='en-result';row.type='button';
-      const zh=document.createElement('span');zh.className='zh';zh.textContent=word;
-      const py=document.createElement('span');py.className='py';py.textContent=CTPText.pinyinLine(word,pinyinOptions());
-      const mean=document.createElement('span');mean.className='mean';mean.textContent=CTPEnglish.meaning(word)||value;
-      row.append(zh,py,mean);
-      row.onclick=()=>{
-        setEnglishMode(false);
-        const current=extractPlainText(source);source.textContent=current?current+word:word;scheduleRender();
-        metric('english_word_picked',{length:word.length});
-      };
-      box.appendChild(row);
+    const sentence=/\s\S+\s|[.!?,]\s*$/.test(value+' ')||value.split(/\s+/).length>=3;
+    if(sentence){
+      const translated=await translateToChinese(value);
+      if(token!==englishToken)return;
+      if(translated&&/[㐀-鿿]/.test(translated))addEnglishRow(box,translated.trim(),'Translation of the whole text',true);
+      else if(!words.length){const note=document.createElement('div');note.className='english-empty';note.textContent='Whole sentences need the translator built into Chrome (version 138 or newer). Single words work everywhere.';box.appendChild(note);return;}
     }
+    if(!words.length){if(!box.children.length){const none=document.createElement('div');none.className='english-empty';none.textContent='Nothing found. Try another word.';box.appendChild(none);}return;}
+    for(const word of words)addEnglishRow(box,word,CTPEnglish.meaning(word)||value,false);
   }
   $('english-input-toggle').onclick=()=>{
     const on=$('english-input-toggle').getAttribute('aria-pressed')!=='true';

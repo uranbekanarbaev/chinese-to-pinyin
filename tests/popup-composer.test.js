@@ -352,20 +352,20 @@ describe('converting', () => {
     const event = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true, isComposing: true });
     $('pinyin-input').dispatchEvent(event);
     expect(event.defaultPrevented).toBe(false);
-    expect(editorText()).toBe('');
+    expect(editorText()).toBe('你好');                           // the live result is already in the editor; Enter during IME composition changes nothing
   });
 });
 
 describe('the exclusive Pinyin → Chinese mode', () => {
   beforeEach(enterComposer);
 
-  test('Enter keeps the live result in place rather than inserting it into the hidden normal editor', () => {
+  test('Enter keeps the live result in place; the result is already in the editor as ordinary Chinese text', () => {
     typeIntoComposer('ni3 hao3');
     const event = press('Enter');
     expect(event.defaultPrevented).toBe(true);
     expect(preview()).toBe('你好');
     expect($('pinyin-input').value).toBe('ni3 hao3');
-    expect(editorText()).toBe('');
+    expect(editorText()).toBe('你好');
   });
 
   test('clicking a word or candidate does not pull focus out of the box', () => {
@@ -453,17 +453,19 @@ describe('the exclusive Pinyin → Chinese mode', () => {
     expect($('composer-pinyin').textContent).toContain('nǐ hǎo ma');
   });
 
-  test('switching back restores the untouched normal editor, and switching again restores the reverse result', async () => {
+  test('the result stays in the editor as Chinese text after the mode is switched off, after the text that was there, and a new start is empty', async () => {
     click($('pinyin-input-toggle'));
     source().textContent='中国';source().dispatchEvent(new Event('input',{bubbles:true}));await sleep(220);
     click($('pinyin-input-toggle'));
     typeIntoComposer('ni3 hao3');
     expect(preview()).toBe('你好');
+    expect(editorText()).toBe('中国你好');
     click($('pinyin-input-toggle'));
-    expect(editorText()).toBe('中国');
+    expect(editorText()).toBe('中国你好');
     click($('pinyin-input-toggle'));
     await sleep(20);
-    expect(preview()).toBe('你好');
+    expect(preview()).toBe('');
+    expect(editorText()).toBe('中国你好');
   });
 
   test('the ← button clears both modes and keeps focus in the active pinyin box', async () => {

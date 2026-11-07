@@ -19,6 +19,5 @@ const kit = self.LocalSpeechKit.createSpeechKit({
   },
   track: (name, props) => { try { if (typeof self.track === 'function') self.track(name, { ...props, surface: 'popup' }); } catch (e) { /* analytics never breaks speech */ } },
 });
-self.LocalSpeechKit.mountSpeechNotice(kit);          // the small plate at the bottom right: "Downloading … left", progress bar, Pause
 self.CTPSpeech = kit;
 self.dispatchEvent(new Event('ctp-speech-ready'));

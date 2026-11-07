@@ -1,0 +1,16 @@
+@page { size: A4; margin: 18mm 16mm; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; color: #172033; font: 11pt/1.5 -apple-system, "Segoe UI", Arial, sans-serif; }
+main { max-width: 180mm; margin: 0 auto; padding: 14mm 0; }
+.line { break-inside: avoid; margin: 0 0 5mm; }
+.zh { margin: 0; font: 20pt/2.7 "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; line-break: strict; }
+.zh ruby { ruby-align: center; margin: 0 1.2pt; }
+.zh rt { font: 600 8pt Arial, sans-serif; color: #2458d6; letter-spacing: 0; }
+.en { margin: 1mm 0 0; color: #566178; font-size: 10.5pt; }
+h2 { margin: 12mm 0 3mm; font-size: 13pt; }
+table.words { width: 100%; border-collapse: collapse; }
+table.words th { text-align: left; padding: 2mm 3mm; border-bottom: 1.5px solid #172033; font-size: 9.5pt; color: #566178; }
+table.words td { padding: 2mm 3mm; border-bottom: 1px solid #d9e0ec; vertical-align: top; break-inside: avoid; }
+table.words td.w { width: 30%; font: 15pt "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+table.words td.p { width: 25%; color: #2458d6; font-weight: 600; }
+@media screen { body { background: #f4f6fb; } main { background: #fff; box-shadow: 0 2px 14px rgba(23,32,51,.1); padding: 18mm; margin: 12mm auto; } }

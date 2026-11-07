@@ -61,6 +61,6 @@ describe('fast and visible popup startup', () => {
     expect(html).toMatch(/class="composer-output"[\s\S]*id="pinyin-preview"[\s\S]*id="composer-pinyin"[\s\S]*id="composer-english"[\s\S]*id="pinyin-candidates"/);
     expect(css).toMatch(/\.composer-output\{[^}]*overflow-y:auto/);
     expect(css).toMatch(/main\.pinyin-input-mode \.composer-output\{[^}]*flex:1 1 auto/);
-    expect(css).toMatch(/main\.pinyin-input-mode>\.composer\{[^}]*min-height:240px[^}]*max-height:360px/);
+    expect(css).toMatch(/main\.pinyin-input-mode>\.composer\{[^}]*min-height:150px[^}]*max-height:230px/);
   });
 });
