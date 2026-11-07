@@ -34,7 +34,7 @@
     const pages = Math.min(doc.numPages, 30);
     let text = '';
     for (let number = 1; number <= pages && text.length < LIMIT; number++) {
-      onStatus && onStatus(`Reading the PDF… page ${number} of ${pages}`);
+      onStatus && onStatus('Reading the PDF…');
       const page = await doc.getPage(number);
       const content = await page.getTextContent();
       let pageText = content.items.map(item => item.str + (item.hasEOL ? '\n' : '')).join('');
@@ -42,7 +42,7 @@
         const viewport = page.getViewport({ scale: 2 });
         const canvas = document.createElement('canvas'); canvas.width = Math.ceil(viewport.width); canvas.height = Math.ceil(viewport.height);
         await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-        onStatus && onStatus(`Recognising the text on page ${number} of ${pages}…`);
+        onStatus && onStatus('Reading the PDF…');
         pageText = chineseLines((await self.CTPOcr.recognize(await createImageBitmap(canvas))).lines);
       }
       pageText = unRadical(pageText);

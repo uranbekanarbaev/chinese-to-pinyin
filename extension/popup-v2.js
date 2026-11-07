@@ -184,7 +184,7 @@
       setSwitch($('hanzi-toggle'),true);applyEditability();
       if(inPinyinInputMode()){$('pinyin-input-toggle').click();await new Promise(r=>setTimeout(r,20));}
       source.textContent=result.text;scheduleRender();
-      setStatus(result.truncated?`Showing the first ${CTPDocs.LIMIT.toLocaleString('en-US')} of ${result.total.toLocaleString('en-US')} characters.`:`✓ ${result.total.toLocaleString('en-US')} characters read`);
+      setStatus(result.truncated?`Showing the first ${CTPDocs.LIMIT.toLocaleString('en-US')} of ${result.total.toLocaleString('en-US')} characters.`:'');
       metric('document_read',{kind:result.kind,length:result.total,truncated:result.truncated,ms:Math.round(performance.now()-started),from});
     }catch(e){setStatus(e.message||'Could not read the file.',true);metric('document_failed',{reason:String(e.message).slice(0,80),from});}
     finally{reading=false;}
