@@ -198,6 +198,12 @@
     const file=[...((e.clipboardData||window.clipboardData).files||[])].find(f=>/^image\//.test(f.type));
     if(file){e.preventDefault();e.stopImmediatePropagation();readFile(file,'paste');}
   },true);
+  $('capture').onclick=async()=>{
+    if(!(await recoverScript())){setStatus('Cannot select on this page. Open a normal web page.',true);return;}
+    const result=await send({type:'START_CAPTURE'});
+    if(result&&result.ok){metric('region_capture_started',{domain});window.close();}
+    else setStatus('Cannot select on this page.',true);
+  };
   // A picture from the right-click menu of a page (background.js leaves its address here).
   async function readPendingImage(url){
     try{const response=await fetch(url);const blob=await response.blob();await readFile(new File([blob],'picture',{type:blob.type||'image/png'}),'context_menu');}
@@ -538,6 +544,7 @@
   });
   $('pinyin-input-toggle').onclick=async()=>{
     const button=$('pinyin-input-toggle'), on=button.getAttribute('aria-pressed')!=='true';
+    if(on&&inEnglishMode())setEnglishMode(false);
     setSwitch(button,on);$('pinyin-input-panel').classList.toggle('hidden',!on);document.querySelector('main').classList.toggle('pinyin-input-mode',on);
     source.setAttribute('aria-hidden',String(on));$('hanzi-toggle').disabled=on;if(on)setSwitch($('hanzi-toggle'),true);applyEditability();
     metric('input_mode_changed',{mode:on?'pinyin_to_chinese':'chinese_to_pinyin'});
@@ -577,11 +584,55 @@
       metric('export_requested',{format:kind,length:text.length});
     }catch(e){setStatus('Could not export: '+(e.message||e),true);}
   });
+  // ---- English → 汉字: type an English word or phrase, pick the Chinese (glossary + common phrases of the site, on this device) ----
+  const inEnglishMode=()=>document.querySelector('main').classList.contains('english-input-mode');
+  let englishData=null;
+  function loadEnglishData() {
+    if(englishData)return englishData;
+    const add=src=>new Promise(resolve=>{if(src==='lib/hsk-words.js'&&self.CTP_HSK)return resolve();const script=document.createElement('script');script.src=src;script.onload=resolve;script.onerror=resolve;document.head.appendChild(script);});
+    englishData=Promise.all([add('lib/gloss.js'),add('lib/phrases.js'),add('lib/hsk-words.js')]).then(()=>{if(self.CTP_GLOSS&&!CTPEnglish.isBuilt())CTPEnglish.build(self.CTP_GLOSS);});
+    return englishData;
+  }
+  function setEnglishMode(on) {
+    setSwitch($('english-input-toggle'),on);
+    $('english-input-panel').classList.toggle('hidden',!on);
+    document.querySelector('main').classList.toggle('english-input-mode',on);
+    if(on){loadEnglishData().then(drawEnglish);$('english-input').focus();}
+    updateSiteLink(activeChineseText());
+  }
+  function drawEnglish() {
+    const box=$('english-results'),value=$('english-input').value.trim();
+    box.replaceChildren();
+    if(!value||!CTPEnglish.isBuilt())return;
+    const words=CTPEnglish.lookup(value,{phrases:self.CTP_PHRASES,level:w=>(self.CTP_HSK&&self.CTP_HSK[w])||0,cost:w=>{const m=self.CTPReadings&&CTPReadings.isLoaded()&&CTPReadings.lexiconEntries().get(w);return m?m.cost:420;},limit:10});
+    if(!words.length){const none=document.createElement('div');none.className='english-empty';none.textContent='Nothing found. Try another word.';box.appendChild(none);return;}
+    for(const word of words){
+      const row=document.createElement('button');row.className='en-result';row.type='button';
+      const zh=document.createElement('span');zh.className='zh';zh.textContent=word;
+      const py=document.createElement('span');py.className='py';py.textContent=CTPText.pinyinLine(word,pinyinOptions());
+      const mean=document.createElement('span');mean.className='mean';mean.textContent=CTPEnglish.meaning(word)||value;
+      row.append(zh,py,mean);
+      row.onclick=()=>{
+        setEnglishMode(false);
+        const current=extractPlainText(source);source.textContent=current?current+word:word;scheduleRender();
+        metric('english_word_picked',{length:word.length});
+      };
+      box.appendChild(row);
+    }
+  }
+  $('english-input-toggle').onclick=()=>{
+    const on=$('english-input-toggle').getAttribute('aria-pressed')!=='true';
+    if(on&&inPinyinInputMode())$('pinyin-input-toggle').click();
+    setEnglishMode(on);metric('input_mode_changed',{mode:on?'english_to_chinese':'chinese_to_pinyin'});
+  };
+  let englishTimer=null;
+  $('english-input').addEventListener('input',()=>{clearTimeout(englishTimer);englishTimer=setTimeout(()=>loadEnglishData().then(drawEnglish),120);});
   $('dictate').onclick=toggleDictation;
   // One small link at the bottom: what the website adds to what the text in front of you needs (never the text itself in the address).
   const siteLink=$('site-link');
   function siteTarget(text){
     const has=pattern=>pattern.test(text);
+    if(inEnglishMode())return {path:'english-to-pinyin/',cluster:'english',label:'English → pinyin, how to say it in Chinese ↗'};
     if(inPinyinInputMode())return {path:'chinese-keyboard/',cluster:'keyboard',label:'Type Chinese online with a full keyboard ↗'};
     if(!text)return null;
     if(text.length>300)return {path:'',cluster:'long_text',label:'Open this text in the full converter: bigger view, Word, print ↗'};
@@ -590,7 +641,7 @@
     return null;
   }
   function updateSiteLink(text){
-    const target=text&&text.trim()?siteTarget(text.trim()):(inPinyinInputMode()?siteTarget(''):null);
+    const target=inEnglishMode()?siteTarget(''):text&&text.trim()?siteTarget(text.trim()):(inPinyinInputMode()?siteTarget(''):null);
     siteLink.hidden=!target;siteLink.dataset.cluster=target?target.cluster:'';siteLink.dataset.path=target?target.path:'';
     if(target)siteLink.textContent=target.label;
   }
@@ -631,8 +682,9 @@
   stars.addEventListener('click',event=>{const star=event.target.closest('button[data-rating]');if(!star)return;const rating=+star.dataset.rating;lightStars(rating);metric('rating_submitted',{rating,destination:rating>=4?'chrome_web_store':'feedback_form'});chrome.tabs.create({url:rating>=4?STORE_REVIEW_URL:FORM_URL});});
   Promise.resolve().then(async()=>{const pending=await chrome.storage.local.get(['pendingText','pendingTabId']);const pageConnected=await loadTab(pending.pendingTabId);if(pending.pendingText){source.textContent=pending.pendingText;}
     if(pending.pendingText!==undefined||pending.pendingTabId!==undefined)await chrome.storage.local.remove(['pendingText','pendingTabId']);
-    const waitingImage=(await chrome.storage.local.get('pendingImageUrl')).pendingImageUrl;
-    if(waitingImage){await chrome.storage.local.remove('pendingImageUrl');readPendingImage(waitingImage);}
+    const waiting=await chrome.storage.local.get(['pendingImageUrl','pendingImageData']);
+    const waitingImage=waiting.pendingImageData||waiting.pendingImageUrl;
+    if(waitingImage){await chrome.storage.local.remove(['pendingImageUrl','pendingImageData']);readPendingImage(waitingImage);}
     // The "text is waiting" flag on the toolbar icon (see background.js) has done its job.
     try{await chrome.action.setBadgeText({text:''});}catch{}
     scheduleRender();

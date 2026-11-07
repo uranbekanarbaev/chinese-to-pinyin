@@ -153,6 +153,27 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     chrome.scripting.executeScript({ target, files: ['lib/hsk-words.js', 'lib/lexicon-data.js'] }).then(() => sendResponse({ ok: true }), () => sendResponse({ ok: false }));
     return true;
   }
+  if (msg.type === 'CAPTURE_REGION') {
+    // Screenshot of the tab → the chosen part → left in storage for the popup (which reads it on the device).
+    (async () => {
+      try {
+        const dataUrl = await chrome.tabs.captureVisibleTab(sender.tab.windowId, { format: 'png' });
+        const shot = await createImageBitmap(await (await fetch(dataUrl)).blob());
+        const scale = shot.width / (msg.viewport?.w || shot.width);
+        const sx = Math.max(0, Math.round(msg.rect.x * scale)), sy = Math.max(0, Math.round(msg.rect.y * scale));
+        const w = Math.max(1, Math.min(shot.width - sx, Math.round(msg.rect.w * scale))), h = Math.max(1, Math.min(shot.height - sy, Math.round(msg.rect.h * scale)));
+        const canvas = new OffscreenCanvas(w, h);
+        canvas.getContext('2d').drawImage(shot, sx, sy, w, h, 0, 0, w, h);
+        const bytes = new Uint8Array(await (await canvas.convertToBlob({ type: 'image/png' })).arrayBuffer());
+        let binary = '';
+        for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+        await chrome.storage.local.set({ pendingImageData: 'data:image/png;base64,' + btoa(binary), pendingTabId: sender.tab.id });
+        track('Расш_область_страницы_выбрана', {});
+        openPopupForText('', sender.tab.windowId, sender.tab.id);
+      } catch (e) { console.warn('CTP: the page part could not be captured', e && e.message); }
+    })();
+    return;
+  }
   if (msg.type === 'AMP_TRACK')    { track(msg.event, msg.props || {}); return; }
   if (msg.type === 'AMP_IDENTIFY') { ampIdentify(msg.props || {}); return; }
 });

@@ -171,7 +171,7 @@ describe('popup analytics contract', () => {
 describe('the fourth chip', () => {
   test('sits right after 汉字 / Pinyin / English, starts off, and its panel is hidden', () => {
     const chips = [...document.querySelectorAll('.toggle-row .chip')];
-    expect(chips.map(c => c.id)).toEqual(['hanzi-toggle', 'pinyin-toggle', 'translation-toggle', 'pinyin-input-toggle']);
+    expect(chips.map(c => c.id)).toEqual(['hanzi-toggle', 'pinyin-toggle', 'translation-toggle', 'pinyin-input-toggle', 'english-input-toggle']);
     expect(chips[3].textContent).toBe('Pinyin → 汉字');
     expect(chips[3].getAttribute('aria-pressed')).toBe('false');
     expect($('pinyin-input-panel').classList.contains('hidden')).toBe(true);
@@ -764,3 +764,24 @@ describe('Dictation', () => {
     options.onEnd();
   });
 });
+
+describe('English → 汉字', () => {
+  test('the chip starts off with a hidden panel, and the two input modes switch each other off', async () => {
+    expect($('english-input-toggle').textContent).toBe('English → 汉字');
+    expect($('english-input-toggle').getAttribute('aria-pressed')).toBe('false');
+    expect($('english-input-panel').classList.contains('hidden')).toBe(true);
+    global.CTP_GLOSS = { '谢谢': 'to thank', '图书馆': 'library' };
+    global.CTP_PHRASES = { 'thank you': ['谢谢'] };
+    require('../extension/lib/english-lookup.js');
+    click($('english-input-toggle'));
+    await sleep(30);
+    expect(document.querySelector('main').classList.contains('english-input-mode')).toBe(true);
+    click($('pinyin-input-toggle'));
+    await sleep(30);
+    expect(document.querySelector('main').classList.contains('english-input-mode')).toBe(false);
+    expect(document.querySelector('main').classList.contains('pinyin-input-mode')).toBe(true);
+    click($('pinyin-input-toggle'));
+    await sleep(30);
+  });
+});
+

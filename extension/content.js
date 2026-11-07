@@ -527,6 +527,44 @@ function removeVideoAnnotations() {
   isVideoAnnotated = false;
 }
 
+// ── Pick a part of the page to read (pictures, video frames, scans: places where the text cannot be selected) ──
+// The popup closes and asks for this; after the drag the background takes the screenshot of the tab, cuts the part out and
+// leaves it for the popup, which reads it on this device (see background.js CAPTURE_REGION and popup-v2.js readPendingImage).
+function startCapture() {
+  if (document.getElementById('ctp-capture-root') || !document.documentElement) return !!document.getElementById('ctp-capture-root');
+  const root = document.createElement('div');
+  root.id = 'ctp-capture-root';
+  root.style.cssText = 'all:initial;position:fixed;inset:0;z-index:2147483646;cursor:crosshair;background:rgba(15,23,42,.28);';
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;display:none;border:2px solid #2458d6;background:rgba(36,88,214,.14);pointer-events:none;box-sizing:border-box;';
+  const hint = document.createElement('div');
+  hint.textContent = 'Drag over the Chinese text. Esc cancels.';
+  hint.style.cssText = 'position:fixed;left:50%;top:16px;transform:translateX(-50%);padding:8px 14px;border-radius:9px;background:#172033;color:#fff;font:13px/1.3 system-ui,sans-serif;pointer-events:none;';
+  root.append(box, hint);
+  let startX = 0, startY = 0, dragging = false;
+  const stop = () => { document.removeEventListener('keydown', onKey, true); root.remove(); };
+  const onKey = event => { if (event.key === 'Escape') { event.preventDefault(); stop(); } };
+  const rectOf = event => ({ x: Math.min(startX, event.clientX), y: Math.min(startY, event.clientY), w: Math.abs(event.clientX - startX), h: Math.abs(event.clientY - startY) });
+  root.addEventListener('mousedown', event => { event.preventDefault(); dragging = true; startX = event.clientX; startY = event.clientY; box.style.display = 'block'; });
+  root.addEventListener('mousemove', event => {
+    if (!dragging) return;
+    const r = rectOf(event);
+    Object.assign(box.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' });
+  });
+  root.addEventListener('mouseup', event => {
+    if (!dragging) return;
+    dragging = false;
+    const rect = rectOf(event);
+    stop();
+    if (rect.w < 8 || rect.h < 8) return;
+    // let the page repaint without the overlay before the screenshot is taken
+    setTimeout(() => safeSendMessage({ type: 'CAPTURE_REGION', rect, viewport: { w: window.innerWidth, h: window.innerHeight } }), 150);
+  });
+  document.addEventListener('keydown', onKey, true);
+  document.documentElement.appendChild(root);
+  return true;
+}
+
 // ── Message handler ────────────────────────────────────────────────────────
 
 const onRuntimeMessage = (msg, _sender, sendResponse) => {
@@ -560,6 +598,9 @@ const onRuntimeMessage = (msg, _sender, sendResponse) => {
       currentFormat = msg.format;
       if (isAnnotated) annotatePage();
       sendResponse({ ok: true });
+      break;
+    case 'START_CAPTURE':
+      sendResponse({ ok: window.top === window && startCapture() });
       break;
     case 'SET_SANDHI':
       sandhiOn = msg.on !== false;
