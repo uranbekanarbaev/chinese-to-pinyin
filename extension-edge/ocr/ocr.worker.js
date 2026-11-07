@@ -121,16 +121,42 @@ function readingOrder(lines) {
   return rows.sort((a, b) => a.y - b.y).flatMap(r => r.items.sort((a, b) => a.x - b.x));
 }
 
+const HANZI = /[㐀-鿿豈-﫿]/g;
+async function readOnce(bitmap) {
+  const boxes = await detect(bitmap), lines = [];
+  for (const box of boxes) {
+    const { text, conf } = await recognize(bitmap, box);
+    if (text.trim()) lines.push({ text: text.trim(), x: box.x0, y: box.y0, w: box.x1 - box.x0, h: box.y1 - box.y0, conf });
+  }
+  return lines;
+}
+// How much sure reading a result holds: confidence of every line weighted by its Chinese characters.
+const quality = lines => { let sure = 0, total = 0; for (const line of lines) { const n = (line.text.match(HANZI) || []).length || 0.5; sure += line.conf * n; total += n; } return { sure, mean: total ? sure / total : 0 }; };
+function rotated(bitmap, degrees) {
+  const r = degrees * Math.PI / 180, w = bitmap.width, h = bitmap.height;
+  const nw = Math.ceil(Math.abs(w * Math.cos(r)) + Math.abs(h * Math.sin(r))), nh = Math.ceil(Math.abs(w * Math.sin(r)) + Math.abs(h * Math.cos(r)));
+  const canvas = new OffscreenCanvas(nw, nh), context = canvas.getContext('2d');
+  context.fillStyle = '#fff'; context.fillRect(0, 0, nw, nh);
+  context.translate(nw / 2, nh / 2); context.rotate(r); context.drawImage(bitmap, -w / 2, -h / 2);
+  return createImageBitmap(canvas);
+}
+
 self.onmessage = async event => {
   const m = event.data;
   if (m.type !== 'run') return;
   try {
     const started = performance.now();
     await load();
-    const boxes = await detect(m.bitmap), lines = [];
-    for (const box of boxes) {
-      const { text, conf } = await recognize(m.bitmap, box);
-      if (text.trim()) lines.push({ text: text.trim(), x: box.x0, y: box.y0, w: box.x1 - box.x0, h: box.y1 - box.y0, conf });
+    let lines = await readOnce(m.bitmap), best = quality(lines);
+    // A photographed or tilted page reads badly straight: try a few small turns and keep the best reading.
+    if (best.mean < 0.93) {
+      for (const degrees of [-6, 6, -12, 12]) {
+        const turned = await rotated(m.bitmap, degrees), candidate = await readOnce(turned);
+        turned.close && turned.close();
+        const q = quality(candidate);
+        if (q.sure > best.sure * 1.05) { lines = candidate; best = q; }
+        if (best.mean >= 0.93) break;
+      }
     }
     m.bitmap.close && m.bitmap.close();
     self.postMessage({ type: 'result', id: m.id, lines: readingOrder(lines), ms: Math.round(performance.now() - started) });
