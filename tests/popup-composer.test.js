@@ -101,15 +101,14 @@ describe('opening the popup', () => {
 });
 
 describe('label', () => {
-  test('puts the page actions on one row: Annotate page (one switch for all pages), Annotate video, the whole screen, a part of the screen', () => {
+  test('puts the page actions on one row: Annotate page (one switch for all pages), Annotate video, OCR', () => {
     const actions=[...document.querySelectorAll('.page-actions button')];
-    expect(actions.map(button=>button.id)).toEqual(['annotate','subtitles','screen','capture']);
+    expect(actions.map(button=>button.id)).toEqual(['annotate','subtitles','ocr']);
     expect(actions.slice(0,2).map(button=>button.textContent)).toEqual(['Annotate page','Annotate video']);
+    expect($('ocr').textContent).toContain('OCR');
     expect($('auto-page')).toBeNull();
     expect($('annotate').getAttribute('aria-pressed')).toBe('false');
     expect($('subtitles').getAttribute('aria-pressed')).toBe('false');
-    expect($('screen').getAttribute('aria-label')).toBe('Read the whole screen');
-    expect($('capture').getAttribute('aria-label')).toBe('Select a part of the screen');
   });
 
   test('has the five-star rating and one small site link that stays hidden until there is something to say', () => {
@@ -199,15 +198,15 @@ describe('the fourth chip', () => {
     expect(window.__imeScriptRequests).toBe(1);
   });
 
-  test('is an exclusive full-size input mode: the normal editor is hidden and cannot be edited', async () => {
+  test('is an input helper above the editor: the editor stays visible and editable, and the layers cannot be switched off meanwhile', async () => {
     source().textContent='中国';
     click($('pinyin-input-toggle'));
     await sleep(20);
     expect(document.querySelector('main').classList.contains('pinyin-input-mode')).toBe(true);
-    expect(source().getAttribute('aria-hidden')).toBe('true');
-    expect(source().contentEditable).toBe('false');
+    expect(source().getAttribute('aria-hidden')).toBe('false');
+    expect(source().contentEditable).toBe('true');
     expect($('hanzi-toggle').disabled).toBe(true);
-    expect(editorText()).toBe('中国'); // preserved for when the user returns to the normal mode
+    expect(editorText()).toBe('中国');
     click($('pinyin-input-toggle'));
     expect(document.querySelector('main').classList.contains('pinyin-input-mode')).toBe(false);
     expect(source().getAttribute('aria-hidden')).toBe('false');
@@ -471,7 +470,7 @@ describe('the exclusive Pinyin → Chinese mode', () => {
     expect(editorText()).toBe('中国你好');
   });
 
-  test('the ← button clears both modes and keeps focus in the active pinyin box', async () => {
+  test('the ← button clears the text and the helper box, and the cursor goes to the text (the Chinese characters)', async () => {
     source().textContent='中国';
     typeIntoComposer('ni hao');
     click($('clear'));
@@ -479,7 +478,7 @@ describe('the exclusive Pinyin → Chinese mode', () => {
     expect(editorText()).toBe('');
     expect($('pinyin-input').value).toBe('');
     expect(preview()).toBe('');
-    expect(document.activeElement).toBe($('pinyin-input'));
+    expect(document.activeElement).toBe(source());
   });
 });
 

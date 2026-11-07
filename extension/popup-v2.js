@@ -165,29 +165,25 @@
   // IME composition (typing pinyin romanization to pick a Chinese character) fires its own
   // input events mid-composition — rebuilding the DOM then would break the IME's own overlay,
   // so only queue a render once composition finishes (compositionend, handled above).
-  source.addEventListener('input',()=>{if(!composing){queueRender();queueInputMetric();}});
+  source.addEventListener('input',()=>{
+    if(!composing){queueRender();queueInputMetric();}
+    // typing or deleting in the field itself takes what was composed as it is: the helper starts again after it
+    if(inPinyinInputMode()){modeBase=extractPlainText(source);$('pinyin-input').value='';picks={};breaks=[];activeStart=null;convertComposer();}
+  });
   // Both directions are plain text only. Pasting in takes text/plain (never the source's HTML:
   // its fonts, colours and background) minus invisible/odd-width characters that web pages
   // sprinkle in; copying out sends just the typed characters (see selectedSource).
   const INVISIBLE_RE=/[\u00AD\u200B\u200E\u200F\u202A-\u202E\u2060-\u2064\uFEFF]/g;
   const cleanPasted=text=>text.replace(/\r\n?/g,'\n').replace(INVISIBLE_RE,'').replace(/[\t\u00A0\u1680\u2000-\u200A\u202F\u205F]/g,' ').replace(/\n+$/,'');
   // ---- a picture or a file instead of typing: text recognition, PDF, .txt/.srt/.lrc (docs/documents.js, ocr/) — on this device ----
-  let reading=false;
+  // A file is opened in the reader (reader.html): the document with the pinyin written over it, the text with pinyin and English, buttons to work with it.
   async function readFile(file,from){
-    if(reading){setStatus('Still reading the previous file…',true);return;}
-    if(!self.CTPDocs){setStatus('Reading files is not available here.',true);return;}
-    reading=true;setStatus('Reading…');metric('document_started',{kind:CTPDocs.kindOf(file)||'unknown',from,size_kb:Math.round(file.size/1024)});
-    const started=performance.now();
+    if(!self.CTPDocs||!CTPDocs.kindOf(file)){setStatus('This file type is not supported. Use a picture, a PDF, a Word file or a text file.',true);return;}
     try{
-      const result=await CTPDocs.read(file,{onStatus:setStatus});
-      if(!result.text){setStatus(result.kind==='image'?'No Chinese text was found in this picture.':result.kind==='pdf'?'No Chinese text was found in this PDF.':'The file has no text.',true);metric('document_empty',{kind:result.kind});return;}
-      setSwitch($('hanzi-toggle'),true);applyEditability();
-      if(inPinyinInputMode()){$('pinyin-input-toggle').click();await new Promise(r=>setTimeout(r,20));}
-      source.textContent=result.text;scheduleRender();
-      setStatus(result.truncated?`Showing the first ${CTPDocs.LIMIT.toLocaleString('en-US')} of ${result.total.toLocaleString('en-US')} characters.`:'');
-      metric('document_read',{kind:result.kind,length:result.total,truncated:result.truncated,ms:Math.round(performance.now()-started),from});
-    }catch(e){setStatus(e.message||'Could not read the file.',true);metric('document_failed',{reason:String(e.message).slice(0,80),from});}
-    finally{reading=false;}
+      await CTPReaderStore.put(file);
+      chrome.tabs.create({url:chrome.runtime.getURL('reader.html')});
+      setStatus('');metric('document_started',{kind:CTPDocs.kindOf(file),from,size_kb:Math.round(file.size/1024)});
+    }catch(e){setStatus('The file could not be opened.',true);metric('document_failed',{reason:String(e.message).slice(0,80),from});}
   }
   $('open-file').onclick=()=>$('file-input').click();
   $('file-input').onchange=()=>{const file=$('file-input').files[0];$('file-input').value='';if(file)readFile(file,'picker');};
@@ -198,12 +194,6 @@
     const file=[...((e.clipboardData||window.clipboardData).files||[])].find(f=>/^image\//.test(f.type));
     if(file){e.preventDefault();e.stopImmediatePropagation();readFile(file,'paste');}
   },true);
-  $('capture').onclick=async()=>{
-    if(!(await recoverScript())){setStatus('Cannot select on this page. Open a normal web page.',true);return;}
-    const result=await send({type:'START_CAPTURE'});
-    if(result&&result.ok){metric('region_capture_started',{domain});window.close();}
-    else setStatus('Cannot select on this page.',true);
-  };
   // A picture from the right-click menu of a page (background.js leaves its address here).
   async function readPendingImage(url){
     try{const response=await fetch(url);const blob=await response.blob();await readFile(new File([blob],'picture',{type:blob.type||'image/png'}),'context_menu');}
@@ -261,7 +251,7 @@
   // The characters are what you type, so with them hidden the field is read-only.
   function applyEditability() {
     const hanziOn=$('hanzi-toggle').getAttribute('aria-pressed')==='true';
-    source.contentEditable=String(hanziOn&&!inPinyinInputMode());
+    source.contentEditable=String(hanziOn);
     source.dataset.placeholder=hanziOn?'输入中文':'Turn on 汉字 to type';
   }
   async function send(message,timeout=2500,allFrames=false) {
@@ -301,13 +291,13 @@
   }
   async function recoverScript() {
     if(!tab?.id || !/^https?:/.test(tab.url||''))return false;
-    const ping=await send({type:'PING'},1000); if(ping?.alive)return true;
+    const ping=await send({type:'PING'},3500); if(ping?.alive)return true;
     try {
       // A same-version extension reload can leave the old isolated-world marker in the tab.
       // Clear it before reinjecting, otherwise content.js may mistake the stale copy for a live one.
       await chrome.scripting.executeScript({target:{tabId:tab.id},func:()=>{try{window.__ctpContentTeardown?.();}catch{}delete window.__ctpContentLoaded;delete window.__ctpContentVersion;}});
-      await chrome.scripting.executeScript({target:{tabId:tab.id},files:['lib/pinyin-pro.js','lib/zhuyin.js','lib/readings.js','lib/readings-hsk.js','lib/lexicon.js','ocr-overlay.js','content.js','selection-icon.js']});
-      metric('content_script_recovered',{domain});return !!(await send({type:'PING'},1800))?.alive;
+      await chrome.scripting.executeScript({target:{tabId:tab.id},files:['lib/pinyin-pro.js','lib/zhuyin.js','lib/readings.js','lib/readings-hsk.js','lib/lexicon.js','lib/line-overlay.js','ocr-overlay.js','content.js','selection-icon.js']});
+      metric('content_script_recovered',{domain});return !!(await send({type:'PING'},4000))?.alive;
     }catch(e){metric('content_script_recovery_failed',{reason:e.message?.slice(0,80)});return false;}
   }
   async function loadTab(preferredTabId=null) {
@@ -431,7 +421,7 @@
     resetComposer();
     // Clearing means "start over", so bring the characters back — otherwise the field stays read-only.
     setSwitch($('hanzi-toggle'),true);applyEditability();
-    scheduleRender();(inPinyinInputMode() ? $('pinyin-input') : source).focus();metric('converter_cleared',{input_mode:inPinyinInputMode()?'pinyin_to_chinese':'chinese_to_pinyin'});
+    scheduleRender();source.focus();metric('converter_cleared',{input_mode:inPinyinInputMode()?'pinyin_to_chinese':'chinese_to_pinyin'});
   };
   $('close').onclick=()=>window.close();
   $('settings-open').onclick=()=>{$('settings').classList.remove('hidden');metric('popup_settings_opened');};$('settings-close').onclick=()=>{$('settings').classList.add('hidden');metric('popup_settings_closed');};
@@ -581,7 +571,7 @@
     if(on&&inEnglishMode())setEnglishMode(false);
     if(on){modeBase=extractPlainText(source);$('pinyin-input').value='';picks={};breaks=[];activeStart=null;}
     setSwitch(button,on);$('pinyin-input-panel').classList.toggle('hidden',!on);document.querySelector('main').classList.toggle('pinyin-input-mode',on);
-    source.setAttribute('aria-hidden',String(on));$('hanzi-toggle').disabled=on;if(on)setSwitch($('hanzi-toggle'),true);applyEditability();
+    source.setAttribute('aria-hidden','false');$('hanzi-toggle').disabled=on;if(on)setSwitch($('hanzi-toggle'),true);applyEditability();
     metric('input_mode_changed',{mode:on?'pinyin_to_chinese':'chinese_to_pinyin'});
     if(!on){scheduleRender();source.focus();return;}
     $('pinyin-input').focus();
@@ -693,6 +683,9 @@
     if(on&&inPinyinInputMode())$('pinyin-input-toggle').click();
     setEnglishMode(on);metric('input_mode_changed',{mode:on?'english_to_chinese':'chinese_to_pinyin'});
   };
+  // Backspace in an empty helper box takes the last character off the text, like an input method does
+  const deleteLastCharacter=()=>{const characters=Array.from(extractPlainText(source));characters.pop();source.textContent=characters.join('');if(inPinyinInputMode())modeBase=source.textContent;scheduleRender();};
+  for(const id of ['pinyin-input','english-input'])$(id).addEventListener('keydown',event=>{if(event.key==='Backspace'&&!event.target.value&&!event.isComposing){event.preventDefault();deleteLastCharacter();}});
   let englishTimer=null;
   $('english-input').addEventListener('input',()=>{clearTimeout(englishTimer);englishTimer=setTimeout(()=>loadEnglishData().then(drawEnglish),120);});
   $('dictate').onclick=toggleDictation;
@@ -727,19 +720,16 @@
     await chrome.storage.sync.set({autoAnnotate});
     if(!autoAnnotate){await removeAnnotations();metric('annotation_toggled',{state:'off',domain,source:'manual'});return;}
     const result=await send({type:'ANNOTATE_PAGE',format});
-    if(result?.ok){setStatus(result.count?'':'No Chinese text on this page yet. Pictures are read as you scroll.');metric(result.count?'annotation_received':'annotation_empty',{count:result.count||0,domain,format,source:'manual'});}
+    if(result?.ok){if(!result.count)setStatus('No Chinese text on this page yet. Use OCR for pictures.');else if(/^No Chinese text on this page/.test(status.textContent))setStatus('');metric(result.count?'annotation_received':'annotation_empty',{count:result.count||0,domain,format,source:'manual'});}
     else{setStatus('Annotation did not respond. Refresh this page.',true);metric('annotation_failed',{reason:'no_response',domain,source:'manual'});}
   };
-  // The whole visible screen, once: the Chinese that is not page text (pictures, video frames) is read and annotated over the screen, and
-  // the text is added to the field of the popup as well.
-  $('screen').onclick=async()=>{
-    if(!(await recoverScript())){setStatus('Cannot read this page. Open a normal web page.',true);return;}
-    setStatus('Reading the screen…');metric('screen_scan_started',{domain});
-    const result=await send({type:'SCREEN_SCAN'},60000);
-    if(!result||!result.ok){setStatus('The screen could not be read.',true);return;}
-    if(!result.count){setStatus('No more Chinese text on the screen than what is already annotated.');return;}
-    const current=extractPlainText(source);source.textContent=current?current+'\n'+result.text:result.text;scheduleRender();
-    setStatus('');metric('screen_scan_done',{count:result.count,domain});
+  // OCR: pinyin on a picture, a paused video, a scan. The popup closes and a frame appears on the page (ocr-overlay.js): move it, pull
+  // its corners over the text, press "Read the text"; the pinyin is written over the picture without covering the characters.
+  $('ocr').onclick=async()=>{
+    if(!(await recoverScript())){setStatus('Open a normal web page to use OCR.',true);return;}
+    const result=await send({type:'START_OCR'});
+    if(result&&result.ok){metric('ocr_tool_started',{domain});window.close();}
+    else setStatus('OCR cannot start on this page.',true);
   };
   $('subtitles').onclick=async()=>{
     const enabled=!$('subtitles').classList.contains('on');setSwitch($('subtitles'),enabled);

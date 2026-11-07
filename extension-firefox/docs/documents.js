@@ -10,6 +10,7 @@
     const name = (file.name || '').toLowerCase();
     if (/^image\//.test(file.type) || /\.(png|jpe?g|webp|bmp|gif)$/.test(name)) return 'image';
     if (file.type === 'application/pdf' || /\.pdf$/.test(name)) return 'pdf';
+    if (/\.docx$/.test(name)) return 'docx';
     if (/\.(srt|vtt)$/.test(name)) return 'subtitles';
     if (/\.lrc$/.test(name)) return 'lyrics';
     if (/^text\//.test(file.type) || /\.(txt|md|text)$/.test(name)) return 'text';
@@ -25,6 +26,28 @@
     onStatus && onStatus('Reading the picture…');
     const result = await self.CTPOcr.recognize(file);
     return chineseLines(result.lines);
+  }
+  // .docx is a zip: the text is in word/document.xml, which is stored deflated (the browser can inflate it)
+  const entities = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&apos;': "'" };
+  const xmlToText = xml => xml.replace(/<w:tab\/>/g, '\t').replace(/<w:br[^>]*\/>/g, '\n').replace(/<\/w:p>/g, '\n').replace(/<[^>]+>/g, '')
+    .replace(/&(amp|lt|gt|quot|apos);/g, m => entities[m]).replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n));
+  async function readDocx(file) {
+    const bytes = new Uint8Array(await file.arrayBuffer()), view = new DataView(bytes.buffer);
+    let end = -1;
+    for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65558); i--) if (view.getUint32(i, true) === 0x06054b50) { end = i; break; }
+    if (end < 0) throw new Error('This is not a Word (.docx) document.');
+    const count = view.getUint16(end + 10, true);
+    let at = view.getUint32(end + 16, true);
+    for (let n = 0; n < count && view.getUint32(at, true) === 0x02014b50; n++) {
+      const method = view.getUint16(at + 10, true), size = view.getUint32(at + 20, true), nameLength = view.getUint16(at + 28, true), extra = view.getUint16(at + 30, true), comment = view.getUint16(at + 32, true), offset = view.getUint32(at + 42, true);
+      const name = new TextDecoder().decode(bytes.subarray(at + 46, at + 46 + nameLength));
+      at += 46 + nameLength + extra + comment;
+      if (name !== 'word/document.xml') continue;
+      const start = offset + 30 + view.getUint16(offset + 26, true) + view.getUint16(offset + 28, true), data = bytes.subarray(start, start + size);
+      const xml = method === 0 ? new TextDecoder().decode(data) : await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+      return xmlToText(xml);
+    }
+    throw new Error('No text was found in this document.');
   }
   let pdfjs = null;
   async function readPdf(file, onStatus) {
@@ -56,13 +79,14 @@
     let text = '';
     if (kind === 'image') text = await readImage(file, options.onStatus);
     else if (kind === 'pdf') text = await readPdf(file, options.onStatus);
+    else if (kind === 'docx') text = await readDocx(file);
     else {
       const raw = await file.text();
       text = kind === 'subtitles' ? cleanSubtitles(raw) : kind === 'lyrics' ? cleanLyrics(raw) : raw;
     }
     text = text.replace(/\n{3,}/g, '\n\n').trim();
-    const chars = Array.from(text), truncated = chars.length > LIMIT;
-    return { text: truncated ? chars.slice(0, LIMIT).join('') : text, kind, truncated, total: chars.length };
+    const limit = options.limit || LIMIT, chars = Array.from(text), truncated = chars.length > limit;
+    return { text: truncated ? chars.slice(0, limit).join('') : text, kind, truncated, total: chars.length };
   }
-  self.CTPDocs = { read, kindOf, LIMIT, cleanSubtitles, cleanLyrics, unRadical };
+  self.CTPDocs = { read, kindOf, LIMIT, cleanSubtitles, cleanLyrics, unRadical, readDocx, xmlToText };
 })();

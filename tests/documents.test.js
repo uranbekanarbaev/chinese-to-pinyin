@@ -5,7 +5,7 @@ describe('kindOf', () => {
   test.each([
     [{ name: 'a.png', type: 'image/png' }, 'image'], [{ name: 'shot', type: 'image/jpeg' }, 'image'], [{ name: 'b.PDF', type: '' }, 'pdf'],
     [{ name: 'c.srt', type: '' }, 'subtitles'], [{ name: 'c.vtt', type: 'text/vtt' }, 'subtitles'], [{ name: 'd.lrc', type: '' }, 'lyrics'],
-    [{ name: 'e.txt', type: 'text/plain' }, 'text'], [{ name: 'f.docx', type: 'application/vnd.openxmlformats' }, ''],
+    [{ name: 'e.txt', type: 'text/plain' }, 'text'], [{ name: 'f.docx', type: '' }, 'docx'], [{ name: 'g.xlsx', type: '' }, ''],
   ])('%j → %s', (file, kind) => expect(CTPDocs.kindOf(file)).toBe(kind));
 });
 describe('cleaning', () => {
@@ -28,6 +28,15 @@ describe('read', () => {
     expect(result.total).toBe(CTPDocs.LIMIT + 10);
   });
   test('an unknown file type is refused in words', async () => {
-    await expect(CTPDocs.read({ name: 'a.docx', type: '' })).rejects.toThrow(/not supported/);
+    await expect(CTPDocs.read({ name: 'a.xlsx', type: '' })).rejects.toThrow(/not supported/);
   });
 });
+describe('Word documents', () => {
+  test('the text of word/document.xml: paragraphs become lines, entities are decoded', () => {
+    expect(CTPDocs.xmlToText('<w:p><w:r><w:t>你好</w:t></w:r></w:p><w:p><w:r><w:t>A &amp; B</w:t></w:r><w:tab/><w:r><w:t>世界</w:t></w:r></w:p>')).toBe('你好\nA & B\t世界\n');
+  });
+  test('a file that is not a zip is refused in words', async () => {
+    await expect(CTPDocs.readDocx({ arrayBuffer: async () => new Uint8Array(100).buffer })).rejects.toThrow(/not a Word/);
+  });
+});
+

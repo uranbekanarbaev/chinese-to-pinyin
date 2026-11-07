@@ -118,28 +118,32 @@ let lexiconRequested = false;
 function engineOptions() {
   return { toneType: currentFormat === 'num' ? 'num' : currentFormat === 'none' ? 'none' : currentFormat === 'zhuyin' ? 'zhuyin' : 'symbol', sandhi: sandhiOn };
 }
+let lexiconPromise = null;
 function requestLexicon() {
   const engine = window.CTPReadings;
-  if (!engine || lexiconRequested || engine.isLoaded()) return;
-  lexiconRequested = true;
-  try {
-    if (!chrome.runtime?.id) return;
-    chrome.runtime.sendMessage({ type: 'LOAD_LEXICON' }, response => {
-      void chrome.runtime.lastError;
-      if (!response || !response.ok || !window.CTP_LEXICON || !window.CTPLexicon) return;
-      try { engine.load(window.CTPLexicon.entries()); } catch (_) { return; }
-      if (isAnnotated) annotatePage();            // read again, now with the word list
-    });
-  } catch (_) {}
+  if (!engine || engine.isLoaded()) return Promise.resolve(!!engine);
+  if (lexiconPromise) return lexiconPromise;
+  lexiconPromise = new Promise(resolve => {
+    try {
+      if (!chrome.runtime?.id) return resolve(false);
+      chrome.runtime.sendMessage({ type: 'LOAD_LEXICON' }, response => {
+        void chrome.runtime.lastError;
+        if (!response || !response.ok || !window.CTP_LEXICON || !window.CTPLexicon) return resolve(false);
+        try { engine.load(window.CTPLexicon.entries()); } catch (_) { return resolve(false); }
+        resolve(true);
+      });
+    } catch (_) { resolve(false); }
+  });
+  return lexiconPromise;
 }
 // Pinyin of every character of `text` (an array aligned with Array.from(text)) and the word each character belongs to.
 function readText(text) {
   const engine = window.CTPReadings;
   if (!engine) return null;
   try {
-    const syllables = engine.syllables(text, engineOptions());
-    const words = new Array(syllables.length).fill('');
-    for (const piece of engine.segment(text)) if (piece.hanzi) { const word = Array.from(text).slice(piece.start, piece.end).join(''); for (let k = piece.start; k < piece.end; k++) words[k] = word; }
+    const { syllables, pieces } = engine.read(text, engineOptions());
+    const chars = Array.from(text), words = new Array(syllables.length).fill('');
+    for (const piece of pieces) if (piece.hanzi) { const word = chars.slice(piece.start, piece.end).join(''); for (let k = piece.start; k < piece.end; k++) words[k] = word; }
     return { syllables, words };
   } catch (_) { return null; }
 }
@@ -313,19 +317,39 @@ function applyAnnotations(nodes, source = 'page') {
 }
 
 function configureOverlay() {
-  if (window.CTPOverlay) window.CTPOverlay.configure({ options: engineOptions, domSubtitlesVisible: () => getSubtitleRoots().some(root => CHINESE_RE.test(root.textContent || '')) });
+  if (window.CTPOverlay) window.CTPOverlay.configure({ options: engineOptions });
 }
 
+// A big page is annotated in portions with a rest between them, so the page (and this script, which must answer the popup) stays
+// responsive; "remove" stops a portion that is still to come. A big page first waits (a moment) for the word list, so it is read once;
+// a small one is done at once and read again when the word list arrives.
+let annotateRun = 0, annotating = Promise.resolve();
 function annotatePage() {
-  if (!document.body) return;
-  requestLexicon();
+  if (!document.body) return Promise.resolve();
+  const ready = requestLexicon();
   if (isAnnotated) removeAnnotations();
-  applyAnnotations(collectTextNodes(document.body));
+  const run = ++annotateRun;
+  const nodes = collectTextNodes(document.body);
   isAnnotated = true;
   startObserver();
-  configureOverlay();
-  if (window.CTPOverlay) window.CTPOverlay.startImages();        // pictures with Chinese text get their pinyin too
+  const loaded = !window.CTPReadings || window.CTPReadings.isLoaded();
+  if (nodes.length <= 60) {
+    applyAnnotations(nodes);
+    if (!loaded) ready.then(ok => { if (ok && run === annotateRun && isAnnotated) annotatePage(); });
+    annotating = Promise.resolve();
+    return annotating;
+  }
+  annotating = (async () => {
+    if (!loaded) await Promise.race([ready, new Promise(resolve => setTimeout(resolve, 2500))]);
+    for (let at = 0; at < nodes.length && run === annotateRun; at += 40) {
+      applyAnnotations(nodes.slice(at, at + 40));
+      await new Promise(resolve => setTimeout(resolve, 0));
+    }
+  })();
+  return annotating;
 }
+// resolves when the annotation that is running now (and any that replaced it) is finished
+async function annotationDone() { let p; do { p = annotating; await p; } while (p !== annotating); }
 
 // Everything matching `selector` on the page, inside open shadow roots too — collectTextNodes
 // annotates those, and document.querySelectorAll does not reach into them.
@@ -341,6 +365,7 @@ function findDeep(selector, root = document, found = []) {
 const PAGE_WRAPPER = `[${ANNOTATION_ATTR}="wrapper"]:not([data-ctp-annotation-source="video"])`;
 
 function removeAnnotations() {
+  annotateRun++;
   stopObserver();
   findDeep(PAGE_WRAPPER).forEach(w => {
     const orig = w.dataset.orig || w.textContent || '';
@@ -353,7 +378,7 @@ function removeAnnotations() {
   translationCache.clear();
   translationPending.clear();
   isAnnotated = false;
-  if (window.CTPOverlay) { window.CTPOverlay.stopImages(); window.CTPOverlay.clearScreen(); }
+
 }
 
 // ── Tooltip system for English meanings on hover ──────────────────────────
@@ -519,8 +544,7 @@ function stopVideoObserver() {
 
 function annotateVideoSubtitles() {
   requestLexicon();
-  configureOverlay();
-  if (window.CTPOverlay) window.CTPOverlay.startVideo();         // text that is part of the picture of the video
+
   const roots = getSubtitleRoots();
   if (roots.length) roots.forEach(r => applyAnnotations(collectTextNodes(r), 'video'));
   startVideoObserver();
@@ -529,50 +553,11 @@ function annotateVideoSubtitles() {
 
 function removeVideoAnnotations() {
   stopVideoObserver();
-  if (window.CTPOverlay) window.CTPOverlay.stopVideo();
   document.querySelectorAll(`[${ANNOTATION_ATTR}="wrapper"][data-ctp-annotation-source="video"]`).forEach(w => {
     const orig = w.dataset.orig || w.textContent || '';
     if (w.parentNode) w.parentNode.replaceChild(document.createTextNode(orig), w);
   });
   isVideoAnnotated = false;
-}
-
-// ── Pick a part of the page to read (pictures, video frames, scans: places where the text cannot be selected) ──
-// The popup closes and asks for this; after the drag the background takes the screenshot of the tab, cuts the part out and
-// leaves it for the popup, which reads it on this device (see background.js CAPTURE_REGION and popup-v2.js readPendingImage).
-function startCapture() {
-  if (document.getElementById('ctp-capture-root') || !document.documentElement) return !!document.getElementById('ctp-capture-root');
-  const root = document.createElement('div');
-  root.id = 'ctp-capture-root';
-  root.style.cssText = 'all:initial;position:fixed;inset:0;z-index:2147483646;cursor:crosshair;background:rgba(15,23,42,.28);';
-  const box = document.createElement('div');
-  box.style.cssText = 'position:fixed;display:none;border:2px solid #2458d6;background:rgba(36,88,214,.14);pointer-events:none;box-sizing:border-box;';
-  const hint = document.createElement('div');
-  hint.textContent = 'Drag over the Chinese text. Esc cancels.';
-  hint.style.cssText = 'position:fixed;left:50%;top:16px;transform:translateX(-50%);padding:8px 14px;border-radius:9px;background:#172033;color:#fff;font:13px/1.3 system-ui,sans-serif;pointer-events:none;';
-  root.append(box, hint);
-  let startX = 0, startY = 0, dragging = false;
-  const stop = () => { document.removeEventListener('keydown', onKey, true); root.remove(); };
-  const onKey = event => { if (event.key === 'Escape') { event.preventDefault(); stop(); } };
-  const rectOf = event => ({ x: Math.min(startX, event.clientX), y: Math.min(startY, event.clientY), w: Math.abs(event.clientX - startX), h: Math.abs(event.clientY - startY) });
-  root.addEventListener('mousedown', event => { event.preventDefault(); dragging = true; startX = event.clientX; startY = event.clientY; box.style.display = 'block'; });
-  root.addEventListener('mousemove', event => {
-    if (!dragging) return;
-    const r = rectOf(event);
-    Object.assign(box.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' });
-  });
-  root.addEventListener('mouseup', event => {
-    if (!dragging) return;
-    dragging = false;
-    const rect = rectOf(event);
-    stop();
-    if (rect.w < 8 || rect.h < 8) return;
-    // let the page repaint without the overlay before the screenshot is taken
-    setTimeout(() => safeSendMessage({ type: 'CAPTURE_REGION', rect, viewport: { w: window.innerWidth, h: window.innerHeight } }), 150);
-  });
-  document.addEventListener('keydown', onKey, true);
-  document.documentElement.appendChild(root);
-  return true;
 }
 
 // ── Message handler ────────────────────────────────────────────────────────
@@ -595,9 +580,10 @@ const onRuntimeMessage = (msg, _sender, sendResponse) => {
     }
     case 'ANNOTATE_PAGE': {
       if (msg.format) currentFormat = msg.format;
-      annotatePage();
-      const rubyCount = findDeep(PAGE_WRAPPER).reduce((count, wrapper) => count + wrapper.querySelectorAll(`ruby[${ANNOTATION_ATTR}]`).length, 0);
-      sendResponse({ ok: true, count: rubyCount, domain: location.hostname });
+      Promise.resolve(annotatePage()).then(annotationDone).then(() => {
+        const rubyCount = findDeep(PAGE_WRAPPER).reduce((count, wrapper) => count + wrapper.querySelectorAll(`ruby[${ANNOTATION_ATTR}]`).length, 0);
+        sendResponse({ ok: true, count: rubyCount, domain: location.hostname });
+      });
       break;
     }
     case 'REMOVE_ANNOTATIONS':
@@ -609,12 +595,9 @@ const onRuntimeMessage = (msg, _sender, sendResponse) => {
       if (isAnnotated) annotatePage();
       sendResponse({ ok: true });
       break;
-    case 'SCREEN_SCAN':
+    case 'START_OCR':
       configureOverlay();
-      (window.CTPOverlay ? window.CTPOverlay.scanScreen() : Promise.resolve({ ok: false, count: 0, text: '' })).then(sendResponse, () => sendResponse({ ok: false, count: 0, text: '' }));
-      break;
-    case 'START_CAPTURE':
-      sendResponse({ ok: window.top === window && startCapture() });
+      sendResponse({ ok: window.top === window && !!window.CTPOverlay && window.CTPOverlay.startTool() });
       break;
     case 'SET_SANDHI':
       sandhiOn = msg.on !== false;
@@ -689,18 +672,13 @@ try {
       if (data.autoAnnotate) {
         runWhenReady(() => {
           const t0 = Date.now();
-          annotatePage();
-          const count = findDeep(PAGE_WRAPPER).reduce((total, wrapper) => total + wrapper.querySelectorAll(`ruby[${ANNOTATION_ATTR}]`).length, 0);
-          safeSendMessage({
-            type: 'AMP_TRACK',
-            event: count > 0 ? 'annotation_received' : 'annotation_empty',
-            props: {
-              duration_ms: Date.now() - t0,
-              count,
-              domain: location.hostname,
-              format: currentFormat,
-              source: 'auto',
-            },
+          Promise.resolve(annotatePage()).then(annotationDone).then(() => {
+            const count = findDeep(PAGE_WRAPPER).reduce((total, wrapper) => total + wrapper.querySelectorAll(`ruby[${ANNOTATION_ATTR}]`).length, 0);
+            safeSendMessage({
+              type: 'AMP_TRACK',
+              event: count > 0 ? 'annotation_received' : 'annotation_empty',
+              props: { duration_ms: Date.now() - t0, count, domain: location.hostname, format: currentFormat, source: 'auto' },
+            });
           });
           // Update user properties via background relay
           safeSendMessage({ type: 'AMP_IDENTIFY', props: { авто_аннотация_включена: true } });

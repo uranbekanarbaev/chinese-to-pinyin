@@ -112,7 +112,11 @@
   // Standard readings of whole words (readings-hsk.js: neutral tones such as bāo zi, dōng xi, and corrections such as
   // 理发 lǐ fà). Used only where the word list cuts the text at exactly that word, so 东西 inside 东西方 is untouched.
   const UNIT_READINGS = Object.create(null);
+  // the words to look for in the text, longest first (sorted once, not for every text)
+  const unitCache = {};
+  const unitWords = longOnly => unitCache[longOnly] || (unitCache[longOnly] = Object.keys(UNIT_READINGS).filter(w => !longOnly || Array.from(w).length >= 3).sort((a, b) => b.length - a.length));
   function addUnitReadings(table) {
+    unitCache.true = unitCache.false = null;
     for (const word of Object.keys(table)) {
       if (table[word].split(' ').length !== Array.from(word).length) continue;
       UNIT_READINGS[word] = table[word];
@@ -223,8 +227,7 @@
       }
     }
     {                                                          // longer words always (the cut may split them); every word while the list is not loaded
-      for (const word of Object.keys(UNIT_READINGS).sort((a, b) => b.length - a.length)) {
-        if (lexicon && Array.from(word).length < 3) continue;
+      for (const word of unitWords(!!lexicon)) {
         const parts = UNIT_READINGS[word].split(' ');
         for (let at = text.indexOf(word); at >= 0; at = text.indexOf(word, at + word.length)) {
           const index = charIndex(at);
@@ -326,22 +329,24 @@
   const setSandhi = on => { sandhiOn = !!on; };
 
   // One reading per character in the requested tone style. Non-hanzi characters stay as they are.
-  function syllables(text, options = {}) {
+  // read() gives the readings together with the cut into words (one pass over the text); syllables() is its readings only.
+  function read(text, options = {}) {
     const toneType = options.toneType || 'symbol';
     const chars = Array.from(String(text || ''));
-    if (!chars.length) return [];
+    if (!chars.length) return { syllables: [], pieces: [] };
     const pieces = segment(text);
     const readings = baseReadings(chars);
     correct(chars, readings, pieces);
     if (options.choices) for (let k = 0; k < chars.length; k++) { const choice = options.choices(k, chars); if (choice) readings[k] = choice; }
     // "As in the dictionary": 一 and 不 keep their own tone instead of changing before the next syllable (yí gè → yī gè)
     if (!(options.sandhi === undefined ? sandhiOn : options.sandhi)) for (let k = 0; k < chars.length; k++) { if (chars[k] === '一' && /^y[íì]$/.test(readings[k])) readings[k] = 'yī'; else if (chars[k] === '不' && readings[k] === 'bú') readings[k] = 'bù'; }
-    return chars.map((ch, k) => {
+    return { pieces, syllables: chars.map((ch, k) => {
       if (!HANZI.test(ch)) return ch;
       const base = readings[k] || ch;
       return convertSyllable(base, toneType);
-    });
+    }) };
   }
+  const syllables = (text, options = {}) => read(text, options).syllables;
 
   // Characters whose reading depends on the word and that learners trip over. Only these are marked as
   // "pick another reading" (a mark on every 的 / 了 would be noise).
@@ -370,7 +375,7 @@
     });
   }
 
-  const api = { HANZI, setSandhi, load, addWords, addUnitReadings, isLoaded, lexiconEntries, segment, syllables, analyze, alternatives, isAmbiguous, convertSyllable, toneOf, stripTones, WORD_READINGS };
+  const api = { HANZI, setSandhi, load, addWords, addUnitReadings, isLoaded, lexiconEntries, segment, read, syllables, analyze, alternatives, isAmbiguous, convertSyllable, toneOf, stripTones, WORD_READINGS };
   root.CTPReadings = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof self !== 'undefined' ? self : globalThis);
