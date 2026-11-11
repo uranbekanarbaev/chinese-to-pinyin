@@ -334,50 +334,30 @@
   // Dictation: the press asks for the microphone, the browser's recognition listens now and the x-asr model (~169 MB) downloads
   // in the background. Nothing leaves the device.
   const speech=()=>self.CTPSpeech||null;
-  // A small note while a voice or dictation model is fetched: where it comes from, how far it is, and that the next source is being
-  // tried when one does not answer. A failed download says so in words (the browser voice and recognition keep working) and a click retries.
+  // The voices and the dictation models are packaged with the extension: nothing is downloaded. A small note shows only while the engine
+  // starts (a moment) and, if it cannot start on this device, says so in words — the voice and the recognition of the browser keep working.
   const modelNote=$('model-note');
-  const MODEL_NAMES={tts:'Chinese voice',stt:'Dictation'};
-  let modelSource=null,modelProblem=null,modelWatching=false,modelReadyUntil=0;
+  const MODEL_NAMES={tts:'Offline voice',stt:'Offline dictation'};
+  let modelWatching=false;
   function drawModelNote(state) {
     const rows=[];let bad=false;
     for(const key of ['tts','stt']){
       const item=state&&state[key];if(!item)continue;
-      if(item.phase==='downloading'){
-        const pct=Math.round(((item.progress&&item.progress.fraction)||0)*100);
-        const where=modelProblem?`${modelProblem.label} does not answer, trying ${modelSource?modelSource.label:'another source'}…`:(modelSource?`from ${modelSource.label}`:'');
-        rows.push({text:`${MODEL_NAMES[key]}: downloading ${pct}% ${where}`.trim(),pct});
-      }else if(item.phase==='paused')rows.push({text:`${MODEL_NAMES[key]}: download paused, it continues by itself`});
-      else if(item.phase==='failed'){bad=true;rows.push({text:`${MODEL_NAMES[key]} could not be downloaded from any source — the browser one is used. Click to try again.`,key});}
-      else if(item.phase==='ready'&&item.justReady&&Date.now()<modelReadyUntil)rows.push({text:`${MODEL_NAMES[key]}: ready, works offline`});
+      if(item.phase==='loading'||item.phase==='downloading')rows.push({text:`${MODEL_NAMES[key]}: starting…`});
+      else if(item.phase==='failed'){bad=true;rows.push({text:`${MODEL_NAMES[key]} could not start on this device — the browser one is used. Click to try again.`,key});}
     }
     modelNote.replaceChildren();
     modelNote.classList.toggle('hidden',!rows.length);modelNote.classList.toggle('bad',bad);
-    for(const row of rows){
-      const line=document.createElement('div');line.textContent=row.text;if(row.key)line.dataset.retry=row.key;
-      if(row.pct!==undefined){const bar=document.createElement('div');bar.className='bar';const fill=document.createElement('i');fill.style.width=row.pct+'%';bar.appendChild(fill);line.appendChild(bar);}
-      modelNote.appendChild(line);
-    }
+    for(const row of rows){const line=document.createElement('div');line.textContent=row.text;if(row.key)line.dataset.retry=row.key;modelNote.appendChild(line);}
   }
   function watchModels() {
     const kit=speech();if(modelWatching||!kit||typeof kit.subscribe!=='function')return;
     modelWatching=true;
-    self.addEventListener('ctp-model-event',event=>{
-      const detail=event.detail||{};
-      if(detail.type==='failed'){modelProblem=detail.source;}
-      else if(detail.type==='try'){modelSource=detail.source;if(modelProblem&&modelProblem.id===detail.source.id)modelProblem=null;}
-      else if(detail.type==='ok'){modelSource=detail.source;modelProblem=null;}
-      drawModelNote(kit.getState());
-    });
-    kit.subscribe(state=>{
-      if(['tts','stt'].some(key=>state[key]&&state[key].phase==='ready'&&state[key].justReady))modelReadyUntil=Date.now()+4000;
-      drawModelNote(state);
-    });
-    modelNote.addEventListener('click',event=>{const row=event.target.closest('[data-retry]');if(row&&kit.retry){modelProblem=null;kit.retry(row.dataset.retry);}});
+    kit.subscribe(drawModelNote);
+    modelNote.addEventListener('click',event=>{const row=event.target.closest('[data-retry]');if(row&&kit.retry)kit.retry(row.dataset.retry);});
     drawModelNote(kit.getState());
-    // The better voice is fetched in the background once the popup has settled (the kit itself holds it back on mobile data, data saver
-    // and weak devices); dictation downloads its model only where the browser has no recognition of its own.
-    setTimeout(()=>{try{if(typeof kit.startDownload==='function'&&kit.getState().tts.phase==='idle')kit.startDownload('tts');if(!(self.SpeechRecognition||self.webkitSpeechRecognition)&&kit.getState().stt.phase==='idle')kit.startDownload('stt');}catch{}},1500);
+    // The offline voice is made ready in the background once the popup has settled, so the first press of Listen already has it.
+    setTimeout(()=>{try{if(typeof kit.startDownload==='function'&&kit.getState().tts.phase==='idle')kit.startDownload('tts');}catch{}},1500);
   }
   self.addEventListener('ctp-speech-ready',watchModels);
   if(speech())watchModels();
@@ -726,9 +706,10 @@
     if(on){loadEnglishData().then(drawEnglish);$('english-input').focus();}
     updateSiteLink(activeChineseText());
   }
-  // Whole sentences go through the translator of the browser (Chrome 138+, on this device); words and common phrases come from the glossary.
+  // Whole sentences go through the translation engine packaged with the extension (translate/), then the translator of the browser (Chrome 138+); words and common phrases come from the glossary.
   let englishToChinese=null,englishToChineseFailed=false;
   async function translateToChinese(text) {
+    if(self.CTPLocalMT&&self.CTPLocalMT.available()){try{const local=await self.CTPLocalMT.translate(text,'en','zh');if(local)return local;}catch{}}
     if(!('Translator' in self)||englishToChineseFailed)return null;
     try{
       if(!englishToChinese){

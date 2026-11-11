@@ -2,3 +2,8 @@ node_modules/
 *.zip
 pinyin-pro.bundle*.js
 chinese-to-pinyin-v1.0.0/
+deploy/dist/
+
+# Models packaged with the extension (fetched by scripts/fetch-local-models.mjs, listed with checksums in scripts/local-models.json)
+extension*/speech/models/*/
+extension*/translate/models/

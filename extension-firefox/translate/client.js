@@ -1,0 +1,38 @@
+/* Local translation (Chinese ↔ English) for extension pages: a worker that runs the Bergamot engine and the two small models that are
+   packaged in translate/. CTPLocalMT.translate(text, 'zh', 'en') → Promise<string>; rejects when it cannot translate. */
+(() => {
+  let worker = null, seq = 0;
+  const waiting = new Map();
+  const url = path => (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.getURL ? chrome.runtime.getURL(path) : path);
+  const available = () => typeof Worker === 'function' && typeof WebAssembly === 'object';
+  function fail(message) {
+    for (const [, entry] of waiting) { clearTimeout(entry.timer); entry.reject(new Error(message)); }
+    waiting.clear();
+    if (worker) { try { worker.terminate(); } catch (e) { /* gone already */ } worker = null; }
+  }
+  function start() {
+    if (worker) return worker;
+    worker = new Worker(url('translate/worker.js'));
+    worker.onmessage = event => {
+      const entry = waiting.get(event.data.id);
+      if (!entry) return;
+      waiting.delete(event.data.id); clearTimeout(entry.timer);
+      if (event.data.type === 'result') entry.resolve(event.data.text); else entry.reject(new Error(event.data.message || 'Translation failed'));
+    };
+    worker.onerror = () => fail('The translation engine stopped.');
+    return worker;
+  }
+  function translate(text, from, to) {
+    if (!available()) return Promise.reject(new Error('Local translation is not available here.'));
+    const value = String(text || '').trim();
+    if (!value) return Promise.resolve('');
+    return new Promise((resolve, reject) => {
+      const id = ++seq;
+      // the first call starts the engine and reads the model, so it may take a few seconds
+      const timer = setTimeout(() => { waiting.delete(id); reject(new Error('Translation timed out')); }, 60000);
+      waiting.set(id, { resolve, reject, timer });
+      try { start().postMessage({ type: 'translate', id, from, to, text: value }); } catch (error) { waiting.delete(id); clearTimeout(timer); reject(error); }
+    });
+  }
+  self.CTPLocalMT = { translate, available };
+})();

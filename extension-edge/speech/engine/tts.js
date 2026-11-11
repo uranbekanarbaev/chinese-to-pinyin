@@ -1,7 +1,7 @@
 import { SpeechEngineError, abortError } from "./errors.js";
 import { WorkerClient, defaultWorkerFactory } from "./worker-client.js";
 import { detectCapabilities } from "./capabilities.js";
-const PKG = { melo: 'melo-zh_en', matcha: 'matcha-baker' };
+const PKG = { melo: 'melo-zh_en', matcha: 'matcha-baker', 'piper-zh': 'tts-zh', 'piper-en': 'tts-en' };
 export class SherpaTtsEngine {
     id;
     ready = false;
@@ -28,7 +28,7 @@ export class SherpaTtsEngine {
         const caps = detectCapabilities();
         if (!caps.wasm || !caps.worker)
             throw new SpeechEngineError('unsupported', 'Нет WebAssembly или Web Worker');
-        const need = this.o.minDeviceMemoryGB ?? (this.o.model === 'melo' ? 8 : 2);
+        const need = this.o.minDeviceMemoryGB ?? (this.o.model === 'melo' ? 8 : this.o.model.startsWith('piper') ? 1 : 2);
         if (caps.deviceMemoryGB !== null && caps.deviceMemoryGB < need)
             throw new SpeechEngineError('insufficient-memory', `deviceMemory ${caps.deviceMemoryGB} ГБ < ${need} ГБ`);
         const part = await this.o.provider.fetchPackage(PKG[this.o.model], { onProgress, signal });

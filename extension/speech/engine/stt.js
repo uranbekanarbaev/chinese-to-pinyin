@@ -13,7 +13,7 @@ export function resampleTo16k(x, rate) {
     return out;
 }
 export class SherpaSttEngine {
-    id = 'xasr';
+    id;
     ready = false;
     loading = null;
     client = null;
@@ -21,7 +21,7 @@ export class SherpaSttEngine {
     active = null;
     info = null;
     o;
-    constructor(o) { this.o = o; }
+    constructor(o) { this.o = o; this.id = o.package ?? 'xasr-stream-480'; }
     isReady() { return this.ready; }
     load(opts = {}) {
         if (this.ready)
@@ -35,7 +35,7 @@ export class SherpaSttEngine {
             throw new SpeechEngineError('unsupported', 'WebAssembly SIMD, Worker или память не подходят');
         if (caps.deviceMemoryGB !== null && caps.deviceMemoryGB < (this.o.minDeviceMemoryGB ?? 2))
             throw new SpeechEngineError('insufficient-memory', 'Мало памяти');
-        const part = await this.o.provider.fetchPackage('xasr-stream-480', { signal, onProgress });
+        const part = await this.o.provider.fetchPackage(this.o.package ?? 'xasr-stream-480', { signal, onProgress });
         if (signal?.aborted)
             throw abortError();
         const workerUrl = this.o.workerBaseUrl + 'stt-online.worker.js';

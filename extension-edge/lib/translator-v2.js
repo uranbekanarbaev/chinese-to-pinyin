@@ -31,6 +31,10 @@
     return pending;
   }
   async function translate(text, onProgress) {
+    // The engine and models packaged with the extension come first: they work offline, in every browser, with nothing to download.
+    if (self.CTPLocalMT && self.CTPLocalMT.available()) {
+      try { const local = await self.CTPLocalMT.translate(text, 'zh', 'en'); if (local) return {text: local, method: 'local_model'}; } catch {}
+    }
     const translator = await getSession(onProgress);
     if (translator) {try{return {text:await timeout(translator.translate(text),20000),method:'browser_model'};}catch{failures++;}}
     const word = String(text || '').trim();

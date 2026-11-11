@@ -1,0 +1,158 @@
+{
+ "note": "Models packaged with the extension. scripts/fetch-local-models.mjs downloads them from these sources and checks every file against its sha256.",
+ "files": [
+  {
+   "dest": "speech/models/tts-zh/model.onnx",
+   "size": 18652796,
+   "sha256": "d5ad252f165b26bcecb01759d07cc6cf4cf14045bac8752947a5fb35080c5e6b",
+   "archive": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-zh_CN-chaowen-medium-int8.tar.bz2",
+   "entry": "vits-piper-zh_CN-chaowen-medium-int8/zh_CN-chaowen-medium.onnx"
+  },
+  {
+   "dest": "speech/models/tts-zh/lexicon.txt",
+   "size": 2064505,
+   "sha256": "003e76f89fec389ec109b557f47cc315a1ac31a99091f0cc9d15949f9024416b",
+   "archive": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-zh_CN-chaowen-medium-int8.tar.bz2",
+   "entry": "vits-piper-zh_CN-chaowen-medium-int8/lexicon.txt"
+  },
+  {
+   "dest": "speech/models/tts-zh/tokens.txt",
+   "size": 485,
+   "sha256": "e9e6d2838a2676749adbf0376c4cf3c3cd28eb27ed953dcc2adcab8db3c33ba7",
+   "archive": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-zh_CN-chaowen-medium-int8.tar.bz2",
+   "entry": "vits-piper-zh_CN-chaowen-medium-int8/tokens.txt"
+  },
+  {
+   "dest": "speech/models/tts-zh/date.fst",
+   "size": 59154,
+   "sha256": "eb8aa079ae3cb81d8f4404992f39d61a0cb990947512b5b8d1e54d1f6980e718",
+   "archive": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-zh_CN-chaowen-medium-int8.tar.bz2",
+   "entry": "vits-piper-zh_CN-chaowen-medium-int8/date.fst"
+  },
+  {
+   "dest": "speech/models/tts-zh/number.fst",
+   "size": 64482,
+   "sha256": "743f402181fcfebf76cc2f0546b71fa26476e626fbe4e460fb7b4c3a7a8bd5bd",
+   "archive": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-zh_CN-chaowen-medium-int8.tar.bz2",
+   "entry": "vits-piper-zh_CN-chaowen-medium-int8/number.fst"
+  },
+  {
+   "dest": "speech/models/tts-zh/phone.fst",
+   "size": 88630,
+   "sha256": "1ac2b6fa56b1442320c4de7db08353bab8963a2b57f365eebcdd3a2d3562f8d7",
+   "archive": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-zh_CN-chaowen-medium-int8.tar.bz2",
+   "entry": "vits-piper-zh_CN-chaowen-medium-int8/phone.fst"
+  },
+  {
+   "dest": "speech/models/tts-en/model.onnx",
+   "size": 18583492,
+   "sha256": "0a3b71e7913c62151336f5d6a290c2e0b7ad3a1ea1df6b7c90fab686f00550f2",
+   "archive": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-john-medium-int8.tar.bz2",
+   "entry": "vits-piper-en_US-john-medium-int8/en_US-john-medium.onnx"
+  },
+  {
+   "dest": "speech/models/tts-en/tokens.txt",
+   "size": 940,
+   "sha256": "ef3a7e4a8d1af0c9d4dc45aaae1a6242ebe24a7ed6f3d025a49eb29682784c6d",
+   "archive": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-john-medium-int8.tar.bz2",
+   "entry": "vits-piper-en_US-john-medium-int8/tokens.txt"
+  },
+  {
+   "dest": "speech/models/tts-en/cmudict.txt",
+   "size": 3330361,
+   "sha256": "6151df34a3af8ba684af19e5adc5692de71a42ff64f5a48206cbada0e9c70654",
+   "url": "https://raw.githubusercontent.com/cmusphinx/cmudict/master/cmudict.dict",
+   "transform": "cmudict-first-pronunciation"
+  },
+  {
+   "dest": "speech/models/stt-zh/encoder.int8.onnx",
+   "size": 21621684,
+   "sha256": "1c556ea57cec304e55ec4b72e52c1cc098bb01476ed7d90f3de939fe126487b1",
+   "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/resolve/main/encoder-epoch-99-avg-1.int8.onnx"
+  },
+  {
+   "dest": "speech/models/stt-zh/decoder.onnx",
+   "size": 1888682,
+   "sha256": "22f123bb8cba9b38974b3df18a3f45e7081f4985ebb2e075d9f21f618c468bbf",
+   "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/resolve/main/decoder-epoch-99-avg-1.int8.onnx"
+  },
+  {
+   "dest": "speech/models/stt-zh/joiner.int8.onnx",
+   "size": 1795562,
+   "sha256": "a7cf9d82757bdcf786059454495a9ca95e4bd7347f72473fc08d794475c36169",
+   "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/resolve/main/joiner-epoch-99-avg-1.int8.onnx"
+  },
+  {
+   "dest": "speech/models/stt-zh/tokens.txt",
+   "size": 48697,
+   "sha256": "8b294db9045d6e5f94647f4c1eec1af4da143a75053c399611444b378ff966ac",
+   "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/resolve/main/tokens.txt"
+  },
+  {
+   "dest": "speech/models/stt-en/encoder.int8.onnx",
+   "size": 42845182,
+   "sha256": "3810755ce7c3ab26b42a8bcf39d191308fa27fb0f53358823ba46141d03b7eb3",
+   "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-20M-2023-02-17/resolve/main/encoder-epoch-99-avg-1.int8.onnx"
+  },
+  {
+   "dest": "speech/models/stt-en/decoder.onnx",
+   "size": 539499,
+   "sha256": "21e2a2acd961b3ac72f55be2f10f1a285e1b0b0ba010d7c0b6eab141411b163c",
+   "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-20M-2023-02-17/resolve/main/decoder-epoch-99-avg-1.int8.onnx"
+  },
+  {
+   "dest": "speech/models/stt-en/joiner.int8.onnx",
+   "size": 259572,
+   "sha256": "e085d73b593cf9b0707f370dbd656d58327d3fe36d80d849202ef81df02cb01e",
+   "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-20M-2023-02-17/resolve/main/joiner-epoch-99-avg-1.int8.onnx"
+  },
+  {
+   "dest": "speech/models/stt-en/tokens.txt",
+   "size": 5048,
+   "sha256": "49e3c2646595fd907228b3c6787069658f67b17377c60aeb8619c4551b2316fb",
+   "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-20M-2023-02-17/resolve/main/tokens.txt"
+  },
+  {
+   "dest": "translate/models/zhen/model.bin",
+   "size": 43977787,
+   "sha256": "5cd149601802fc8a18124a1c1306144dbbedc058630c4ddb2d53aa76fa9c7c06",
+   "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/715efbde-c974-4696-981a-83c0c5f82ad5.bin"
+  },
+  {
+   "dest": "translate/models/zhen/vocab.spm",
+   "size": 1359697,
+   "sha256": "dff594318ab7d8b7b60b844ab98ebe6b932ae8045fab15235404c787715965b3",
+   "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/17ff5d42-6d4c-42f8-ad3c-b8042b5bafa7.spm"
+  },
+  {
+   "dest": "translate/models/zhen/lex.bin",
+   "size": 9219192,
+   "sha256": "8524dd4c93ffd7f0ae7be32f77a7c14fea7cdbbebe34ea6ad0ec368d5ddd8b13",
+   "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/ae5f53d2-59ec-4aad-944d-999e50d6a65c.bin"
+  },
+  {
+   "dest": "translate/models/enzh/model.bin",
+   "size": 43849787,
+   "sha256": "4e5accc141373565ddc8fa1565bceaa8d0c3482a82cab8131c719ebcc6c2157c",
+   "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/a7ff7d5e-e67e-406c-a34b-a7edea35b10e.bin"
+  },
+  {
+   "dest": "translate/models/enzh/srcvocab.spm",
+   "size": 806952,
+   "sha256": "bd9b65504acc6d9726dd281f7defc2adb7c2c22d0688fe2f84697de25197c8c5",
+   "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/ea98c52c-58dc-45d5-af23-38f2b029d020.spm"
+  },
+  {
+   "dest": "translate/models/enzh/trgvocab.spm",
+   "size": 772004,
+   "sha256": "aded6993c36e440284d11cec3f6b8aef9c0e43188a772d80be342a713adf223d",
+   "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/bddbda68-d4d2-4317-a0a1-119caa47525e.spm"
+  },
+  {
+   "dest": "translate/models/enzh/lex.bin",
+   "size": 6506248,
+   "sha256": "4a5e5827788060f1d718a8132b69440929387514a045796e9b77f935db68c055",
+   "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/da8fccc0-31df-4665-9703-96d36606e019.bin"
+  }
+ ]
+}
