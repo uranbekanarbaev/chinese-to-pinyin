@@ -10,8 +10,8 @@ self.addEventListener('unhandledrejection', e => {
   console.error('CTP background rejection:', e.reason);
 });
 
-const WELCOME_URL   = 'https://pinyin.hsk-tutor.com/welcome-page/chinese-to-pinyin';
-const UNINSTALL_URL = 'https://pinyin.hsk-tutor.com/uninstall-page/chinese-to-pinyin';
+const WELCOME_URL   = 'https://pinyinconvert.com/welcome-page/chinese-to-pinyin';
+const UNINSTALL_URL = 'https://pinyinconvert.com/uninstall-page/chinese-to-pinyin';
 const CONTENT_FILES = ['lib/pinyin-pro.js', 'lib/zhuyin.js', 'lib/readings.js', 'lib/readings-hsk.js', 'lib/lexicon.js', 'lib/line-overlay.js', 'ocr-overlay.js', 'content.js', 'selection-icon.js'];
 
 // Uninstall URL includes device_id so funnel tracks the same user

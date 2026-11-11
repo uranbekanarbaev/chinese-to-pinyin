@@ -2,7 +2,7 @@
   const $ = id => document.getElementById(id);
   const CHINESE_RE = /[㐀-鿿豈-﫿]/u;
   // The site the one small link at the bottom leads to (see siteLink below).
-  const SITE_ORIGIN = 'https://pinyin.hsk-tutor.com';
+  const SITE_ORIGIN = 'https://pinyinconvert.com';
   let format='symbol', sandhi=true, toneColors=false, listenSpeed=1, tab=null, domain='', autoAnnotate=false, translationDefault=true, renderTimer=null, renderToken=0, composing=false;
   const SIZE_LIMITS={hanzi:[14,40],pinyin:[8,24],english:[10,28],pagePinyin:[8,32],videoPinyin:[10,40]};
   let popupTextSizes={hanzi:22,pinyin:10,english:12},pagePinyinSize=14,videoPinyinSize=18;

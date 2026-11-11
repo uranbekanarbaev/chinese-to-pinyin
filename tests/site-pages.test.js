@@ -1,6 +1,6 @@
 /**
  * The welcome and uninstall pages of the extension, as they are published on
- * https://pinyin.hsk-tutor.com (deploy/static): the REAL html + scripts in jsdom. They are a static copy
+ * https://pinyinconvert.com (deploy/static): the REAL html + scripts in jsdom. They are a static copy
  * of the two Next.js pages that lived on hsk-tutor.com, so what matters is that the copy sends the very
  * same analytics and behaves the same.
  */
@@ -14,8 +14,8 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', 'deploy', 'stati
 const TRACK = read('assets/track.js');
 const WELCOME_JS = read('assets/welcome.js');
 const UNINSTALL_JS = read('assets/uninstall.js');
-const WELCOME_URL = 'https://pinyin.hsk-tutor.com/welcome-page/chinese-to-pinyin';
-const UNINSTALL_URL = 'https://pinyin.hsk-tutor.com/uninstall-page/chinese-to-pinyin';
+const WELCOME_URL = 'https://pinyinconvert.com/welcome-page/chinese-to-pinyin';
+const UNINSTALL_URL = 'https://pinyinconvert.com/uninstall-page/chinese-to-pinyin';
 const AMPLITUDE = 'https://api2.amplitude.com/2/httpapi';
 const KEY = '916679c660861c2c9888b2f93f0675f2';
 
@@ -98,7 +98,7 @@ describe('analytics (assets/track.js)', () => {
     expect(queue[1]).toEqual(['config', 'G-FDPQDVEKR0', { send_page_view: false, cookie_flags: 'SameSite=None;Secure' }]);
     expect(queue[2]).toEqual(['event', 'page_view', {
       page_path: '/welcome-page/chinese-to-pinyin',
-      page_location: 'https://pinyin.hsk-tutor.com/welcome-page/chinese-to-pinyin',
+      page_location: 'https://pinyinconvert.com/welcome-page/chinese-to-pinyin',
       page_title: '/welcome-page/chinese-to-pinyin | Chinese to Pinyin',
       send_to: 'G-FDPQDVEKR0',
     }]);

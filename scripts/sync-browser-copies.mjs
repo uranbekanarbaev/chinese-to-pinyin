@@ -19,7 +19,7 @@ function patch(file, edits) {
 const targets = {
   'extension-edge': target => {
     patch(join(target, 'background.js'), [
-      ["'https://pinyin.hsk-tutor.com/welcome-page/chinese-to-pinyin'", "'https://pinyin.hsk-tutor.com/welcome-page/chinese-to-pinyin-edge'"],
+      ["'https://pinyinconvert.com/welcome-page/chinese-to-pinyin'", "'https://pinyinconvert.com/welcome-page/chinese-to-pinyin-edge'"],
       ["UNINSTALL_URL + '?amp_device_id=' + deviceId)", "UNINSTALL_URL + '?amp_device_id=' + deviceId + '&browser=edge')"],
     ]);
     patch(join(target, 'lib/amplitude.js'), [

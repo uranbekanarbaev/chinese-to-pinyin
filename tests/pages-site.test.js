@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  *
- * What is published as https://pinyin.hsk-tutor.com: the build (deploy/build.js) and the Pages worker
+ * What is published as https://pinyinconvert.com: the build (deploy/build.js) and the Pages worker
  * (deploy/static/_worker.js) that hands /api/* and /oauth/* over to the backend.
  */
 const fs = require('fs');
@@ -81,7 +81,7 @@ describe('the Pages worker (_worker.js)', () => {
   });
 
   test('/api goes to the backend with the same path, query, method, headers and body', async () => {
-    const response = await call('https://pinyin.hsk-tutor.com/api/vocabulary?x=1', {
+    const response = await call('https://pinyinconvert.com/api/vocabulary?x=1', {
       method: 'POST', headers: { 'x-ctp-user': 'guest_1', 'content-type': 'application/json' }, body: '{"text":"你"}',
     });
     expect(response.status).toBe(200);
@@ -94,32 +94,32 @@ describe('the Pages worker (_worker.js)', () => {
   });
 
   test('/oauth/callback goes to the backend too (Google returns there)', async () => {
-    await call('https://pinyin.hsk-tutor.com/oauth/callback?code=abc&state=s');
+    await call('https://pinyinconvert.com/oauth/callback?code=abc&state=s');
     expect(upstream.mock.calls[0][0].url).toBe('https://api-pinyin.hsk-tutor.com/oauth/callback?code=abc&state=s');
   });
 
   test('the answer comes back untouched: status, cookie and redirect included', async () => {
-    upstream.mockResolvedValue(new Response(null, { status: 302, headers: { location: 'https://pinyin.hsk-tutor.com/?oauth_user=google_1', 'set-cookie': 'ctp_user=google_1; Path=/; HttpOnly' } }));
-    const response = await call('https://pinyin.hsk-tutor.com/oauth/callback?code=abc');
+    upstream.mockResolvedValue(new Response(null, { status: 302, headers: { location: 'https://pinyinconvert.com/?oauth_user=google_1', 'set-cookie': 'ctp_user=google_1; Path=/; HttpOnly' } }));
+    const response = await call('https://pinyinconvert.com/oauth/callback?code=abc');
     expect(response.status).toBe(302);
-    expect(response.headers.get('location')).toBe('https://pinyin.hsk-tutor.com/?oauth_user=google_1');
+    expect(response.headers.get('location')).toBe('https://pinyinconvert.com/?oauth_user=google_1');
     expect(response.headers.get('set-cookie')).toContain('ctp_user=google_1');
   });
 
   test('the backend address is the API_ORIGIN setting of the Pages project when there is one', async () => {
-    await call('https://pinyin.hsk-tutor.com/api/health', {}, { API_ORIGIN: 'https://backend.example.net' });
+    await call('https://pinyinconvert.com/api/health', {}, { API_ORIGIN: 'https://backend.example.net' });
     expect(upstream.mock.calls[0][0].url).toBe('https://backend.example.net/api/health');
   });
 
   test('everything else is a static file', async () => {
-    for (const url of ['https://pinyin.hsk-tutor.com/', 'https://pinyin.hsk-tutor.com/welcome-page/chinese-to-pinyin', 'https://pinyin.hsk-tutor.com/apiary', 'https://pinyin.hsk-tutor.com/oauthx/y']) {
+    for (const url of ['https://pinyinconvert.com/', 'https://pinyinconvert.com/welcome-page/chinese-to-pinyin', 'https://pinyinconvert.com/apiary', 'https://pinyinconvert.com/oauthx/y']) {
       expect(await (await call(url)).text()).toBe('static file');
     }
     expect(upstream).not.toHaveBeenCalled();
   });
 
   test('a path cannot be bent to reach another host', async () => {
-    for (const url of ['https://pinyin.hsk-tutor.com//evil.example/api/x', 'https://pinyin.hsk-tutor.com/api/../../x', 'https://pinyin.hsk-tutor.com/%2e%2e/api/x']) {
+    for (const url of ['https://pinyinconvert.com//evil.example/api/x', 'https://pinyinconvert.com/api/../../x', 'https://pinyinconvert.com/%2e%2e/api/x']) {
       await call(url);
     }
     for (const [request] of upstream.mock.calls) expect(new URL(request.url).host).toBe('api-pinyin.hsk-tutor.com');
@@ -128,19 +128,19 @@ describe('the Pages worker (_worker.js)', () => {
   test('a backend that is down gives a short JSON message, not a Cloudflare error page', async () => {
     for (const status of [520, 521, 522, 523, 524, 525, 526, 530]) {
       upstream.mockResolvedValue(new Response('<html>Cloudflare error</html>', { status }));
-      const response = await call('https://pinyin.hsk-tutor.com/api/health');
+      const response = await call('https://pinyinconvert.com/api/health');
       expect(response.status).toBe(503);
       expect(response.headers.get('content-type')).toContain('application/json');
       expect((await response.json()).error).toMatch(/not reachable right now/);
     }
     upstream.mockRejectedValue(new TypeError('network'));
-    expect((await call('https://pinyin.hsk-tutor.com/api/tts', { method: 'POST', body: '{}' })).status).toBe(503);
+    expect((await call('https://pinyinconvert.com/api/tts', { method: 'POST', body: '{}' })).status).toBe(503);
   });
 
   test("the backend's own errors (400, 401, 404, 429, 500) reach the caller as they are", async () => {
     for (const status of [400, 401, 404, 429, 500]) {
       upstream.mockResolvedValue(new Response(`{"error":"e${status}"}`, { status }));
-      const response = await call('https://pinyin.hsk-tutor.com/api/vocabulary');
+      const response = await call('https://pinyinconvert.com/api/vocabulary');
       expect(response.status).toBe(status);
       expect(await response.json()).toEqual({ error: `e${status}` });
     }
