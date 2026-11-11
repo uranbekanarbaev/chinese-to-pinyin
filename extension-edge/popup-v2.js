@@ -469,7 +469,7 @@
   // it picks can be swapped for another candidate, or split into its syllables (a name like
   // "li ming" is not the word 黎明), before the text goes in — where the editor's caret last was,
   // or at the end.
-  const CANDIDATES_SHOWN=9;   // keys 1–9 pick a candidate
+  const CANDIDATES_SHOWN=10;  // keys 1–9 and 0 pick a candidate of the current page; ‹ › (or - and =) turn the pages
   let imeLoading=null, composed=null, picks={}, activeStart=null, pageFrom=null, breaks=[], lastPinyin='', composerRenderToken=0,composerTranslationTimer=null,composerInputMetricTimer=null;
   function loadIme() {
     if(PinyinIME.isLoaded())return Promise.resolve();
@@ -536,28 +536,45 @@
     const part=activePart();
     if(!part)return;
     const current=pickedText(part);
-    const from=shownFrom(part);
+    const cands=activeCandidates(part), from=shownFrom(),chosenEnd=part.start+part.raw.length;
     const chip=(label,className)=>{const button=document.createElement('button');button.type='button';button.className='cand '+className;button.textContent=label;candidates.appendChild(button);return button;};
-    if(part.alts.length>1||(part.alts.length===1&&part.alts[0]!==part.raw))part.alts.slice(from,from+CANDIDATES_SHOWN).forEach((alt,i)=>{const button=chip(alt,alt===current?'active':'');button.dataset.alt=alt;button.dataset.n=String(i+1);});
-    if(part.alts.length>CANDIDATES_SHOWN){const more=chip('›','more');more.dataset.more='1';more.title='More candidates (= or PageDown)';}
+    if(cands.length>1||(cands.length===1&&cands[0].text!==part.raw)){
+      if(from>0){const back=chip('‹','more');back.dataset.page='-1';back.title='Earlier candidates (- or PageUp)';}
+      cands.slice(from,from+CANDIDATES_SHOWN).forEach((cand,i)=>{
+        const button=chip(cand.text,cand.text===current&&cand.end===chosenEnd?'active':'');
+        button.dataset.index=String(from+i);button.dataset.n=String((i+1)%10);
+        if(cand.end<chosenEnd)button.title=part.raw.slice(0,cand.end-part.start);
+      });
+      if(from+CANDIDATES_SHOWN<cands.length){const more=chip('›','more');more.dataset.page='1';more.title='More candidates (= or PageDown)';}
+    }
     if(part.splits){const split=chip('Split','split');split.dataset.split='1';split.title='Convert each syllable on its own';}
   }
-  // Candidates are shown nine at a time (keys 1–9); "=" / PageDown show the next nine, "-" / PageUp the ones before.
-  function shownFrom(part) {
-    if(pageFrom!==null&&pageFrom<part.alts.length)return pageFrom;
-    return Math.floor(Math.max(part.alts.indexOf(pickedText(part)),0)/CANDIDATES_SHOWN)*CANDIDATES_SHOWN;
+  // What can be typed for the letters of the highlighted word: the words for those letters first, then every shorter or longer word
+  // that starts there, down to single characters (PinyinIME.candidates). Ten are shown at a time, with the keys 1–9 and 0.
+  let candidateCache=null;
+  function activeCandidates(part) {
+    const value=$('pinyin-input').value,key=value+'|'+breaks.join(',')+'|'+part.start;
+    if(candidateCache&&candidateCache.key===key)return candidateCache.list;
+    let list=[];
+    try{list=PinyinIME.candidates(value,{breaks},part.start,part.start+part.raw.length);}catch{}
+    if(!list.length)list=part.alts.map(text=>({text,end:part.start+part.raw.length}));
+    candidateCache={key,list};
+    return list;
   }
+  const hasManyCandidates=()=>{const part=activePart();return !!part&&activeCandidates(part).length>CANDIDATES_SHOWN;};
+  function shownFrom() { return pageFrom||0; }
   function turnCandidatePage(step) {
-    const part=activePart();if(!part||part.alts.length<=CANDIDATES_SHOWN)return;
-    const pages=Math.ceil(part.alts.length/CANDIDATES_SHOWN), now=Math.floor(shownFrom(part)/CANDIDATES_SHOWN);
+    const part=activePart();if(!part)return;
+    const total=activeCandidates(part).length;if(total<=CANDIDATES_SHOWN)return;
+    const pages=Math.ceil(total/CANDIDATES_SHOWN), now=Math.floor(shownFrom()/CANDIDATES_SHOWN);
     pageFrom=((now+step+pages)%pages)*CANDIDATES_SHOWN;drawComposer();
   }
   // A candidate chosen with a key (or a click on a number) is typed into the editor, the letters it stood for leave the box and
   // the rest of what was typed stays, so a whole text can be written word after word: type pinyin, press 1…9, keep typing.
-  function commitThrough(part,text) {
+  function commitThrough(part,text,end) {
     const value=$('pinyin-input').value;
     const typed=composed.parts.filter(p=>p.start<part.start).map(pickedText).join('')+text;
-    const consumed=part.start+part.raw.length;
+    const consumed=end===undefined?part.start+part.raw.length:end;   // a shorter candidate leaves the rest of the letters to be converted
     modeBase+=typed;
     $('pinyin-input').value=value.slice(consumed).replace(/^[\s']+/,'');
     picks={};breaks=[];activeStart=null;pageFrom=null;
@@ -572,9 +589,9 @@
   }
   function pickByNumber(n) {
     const part=activePart();if(!part)return false;
-    const alt=part.alts[shownFrom(part)+n-1];
-    if(alt===undefined)return false;
-    commitThrough(part,alt);return true;
+    const cand=activeCandidates(part)[shownFrom()+n-1];
+    if(!cand)return false;
+    commitThrough(part,cand.text,cand.end);return true;
   }
   function renderComposerDetails(text=composedText()) {
     const pinyin=$('composer-pinyin'),english=$('composer-english');
@@ -609,7 +626,7 @@
   // Clicking a word or candidate must not pull focus out of the pinyin input.
   for(const id of ['pinyin-preview','pinyin-candidates'])$(id).addEventListener('mousedown',e=>e.preventDefault());
   $('pinyin-preview').addEventListener('click',e=>{const seg=e.target.closest('.seg');if(!seg)return;activeStart=+seg.dataset.start;drawComposer();});
-  $('pinyin-candidates').addEventListener('click',e=>{const button=e.target.closest('.cand');if(!button)return;if(button.dataset.split)splitActive();else if(button.dataset.more)turnCandidatePage(1);else commitThrough(activePart(),button.dataset.alt);});
+  $('pinyin-candidates').addEventListener('click',e=>{const button=e.target.closest('.cand');if(!button)return;if(button.dataset.split)splitActive();else if(button.dataset.page)turnCandidatePage(+button.dataset.page);else{const part=activePart(),cand=part&&activeCandidates(part)[+button.dataset.index];if(cand)commitThrough(part,cand.text,cand.end);}});
   $('pinyin-input').addEventListener('input',()=>{
     const value=$('pinyin-input').value;
     // Splits only refer to letters that are still there: keep those up to the first edit.
@@ -622,14 +639,14 @@
   $('pinyin-input').addEventListener('keydown',e=>{
     if(e.isComposing)return;   // a system IME is mid-composition in the box — leave its keys alone
     if(e.metaKey||e.ctrlKey||e.altKey){/* shortcuts are not typing */}
-    else if(/^[1-9]$/.test(e.key)){
+    else if(/^[0-9]$/.test(e.key)){
       e.preventDefault();
-      if($('pinyin-input').value.trim()){if(!pickByNumber(+e.key))/* no such candidate: nothing happens */;}
+      if($('pinyin-input').value.trim()){if(!pickByNumber(e.key==='0'?10:+e.key))/* no such candidate: nothing happens */;}
       else{modeBase+=e.key;mirrorToEditor('');}   // nothing typed yet: the digit itself goes into the text
     }
     else if(e.key==='Enter'){e.preventDefault();commitAll();}
-    else if(e.key==='='||e.key==='PageDown'){if(activePart()&&activePart().alts.length>CANDIDATES_SHOWN){e.preventDefault();turnCandidatePage(1);}}
-    else if((e.key==='-'||e.key==='PageUp')&&activePart()&&activePart().alts.length>CANDIDATES_SHOWN){e.preventDefault();turnCandidatePage(-1);}
+    else if((e.key==='='||e.key==='PageDown')&&hasManyCandidates()){e.preventDefault();turnCandidatePage(1);}
+    else if((e.key==='-'||e.key==='PageUp')&&hasManyCandidates()){e.preventDefault();turnCandidatePage(-1);}
     else if(e.key==='Escape'&&$('pinyin-input').value){e.preventDefault();resetComposer();}
     else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&activePart()&&activePart().alts.length>1){
       e.preventDefault();   // ↓/↑ step through the candidates of the highlighted word
@@ -817,7 +834,36 @@
   stars.addEventListener('mouseover',event=>{const star=event.target.closest('button[data-rating]');if(star)lightStars(+star.dataset.rating);});
   stars.addEventListener('mouseleave',()=>lightStars());
   stars.addEventListener('click',event=>{const star=event.target.closest('button[data-rating]');if(!star)return;const rating=+star.dataset.rating;lightStars(rating);metric('rating_submitted',{rating,destination:rating>=4?'chrome_web_store':'feedback_form'});chrome.tabs.create({url:rating>=4?STORE_REVIEW_URL:FORM_URL});});
+  // The popup closes whenever the browser takes the focus (another tab, another window), so what is in it is kept on this device and
+  // comes back the next time it opens: the text, the pinyin that is half typed, the English that is half typed, the mode.
+  const STATE_KEY='popupState', STATE_DAYS=7;
+  let savedState='';
+  function currentState() {
+    const mode=inPinyinInputMode()?'pinyin':inEnglishMode()?'english':'text';
+    return {mode,text:mode==='pinyin'?modeBase:extractPlainText(source),pinyin:$('pinyin-input').value,english:$('english-input').value};
+  }
+  function saveState() {
+    try{
+      const state=currentState(),blank=!state.text&&!state.pinyin&&!state.english;
+      const key=JSON.stringify(state);if(key===savedState)return;savedState=key;
+      if(blank)chrome.storage.local.remove(STATE_KEY);else chrome.storage.local.set({[STATE_KEY]:{...state,at:Date.now()}});
+    }catch{}
+  }
+  async function restoreState(saved) {
+    if(!saved||!(Date.now()-saved.at<STATE_DAYS*864e5))return;
+    try{
+      source.textContent=saved.text||'';
+      if(saved.mode==='pinyin'){await $('pinyin-input-toggle').onclick();$('pinyin-input').value=saved.pinyin||'';if(PinyinIME.isLoaded())convertComposer();}
+      else if(saved.mode==='english'){setEnglishMode(true);$('english-input').value=saved.english||'';}   // the mode draws the results once its word list is loaded
+    }catch{}
+    savedState=JSON.stringify(currentState());
+  }
+  ['input','keyup','click'].forEach(type=>document.addEventListener(type,()=>setTimeout(saveState,0),true));
+  setInterval(saveState,800);
+  addEventListener('pagehide',saveState);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveState();});
   Promise.resolve().then(async()=>{const pending=await chrome.storage.local.get(['pendingText','pendingTabId']);const pageConnected=await loadTab(pending.pendingTabId);if(pending.pendingText){source.textContent=pending.pendingText;}
+    else await restoreState((await chrome.storage.local.get(STATE_KEY))[STATE_KEY]);
     if(pending.pendingText!==undefined||pending.pendingTabId!==undefined)await chrome.storage.local.remove(['pendingText','pendingTabId']);
     const waiting=await chrome.storage.local.get(['pendingImageUrl','pendingImageData']);
     const waitingImage=waiting.pendingImageData||waiting.pendingImageUrl;

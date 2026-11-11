@@ -259,6 +259,7 @@
     return { cells, edges, toned: marked > 0 && marked * 3.2 >= letters * 0.5 };
   }
 
+  const MAX_CANDIDATES = 300;
   const adjust = (chars, s) => (chars.length === 1 ? s - SINGLE_PENALTY : s);
 
   // Best segmentation of cells [lo, hi) into dictionary words (and whatever can't be converted).
@@ -360,7 +361,38 @@
     return { text: parts.map(p => p.text).join(''), parts };
   }
 
-  const api = { SYLLABLES, load, isLoaded, convert };
+  /**
+   * candidates("zhongguo", options, 0, 8) → [{ text: '中国', end: 8 }, { text: '中过', end: 8 }, { text: '中', end: 5 }, { text: '种', end: 5 }, …]
+   * What can be written for the letters that start at `start`: first the words for exactly the span `preferEnd` (the one the conversion
+   * chose), then every other word that begins there, the longer ones first and the most usual first within a length — down to single
+   * characters, so a character that no longer word offers can still be found. `end` is the input offset where the letters it stands for
+   * stop; typing the candidate takes those letters out of the input and leaves the rest to be converted.
+   */
+  function candidates(input, options, start, preferEnd) {
+    if (!INDEX) throw new Error('PinyinIME: dictionary not loaded');
+    const src = String(input).slice(0, MAX_INPUT);
+    const ctx = context(src, options && options.breaks), cells = ctx.cells;
+    const first = cells.findIndex(c => c.t === 'L' && c.start >= start);
+    if (first < 0) return [];
+    const bySpan = new Map();
+    eachWordAt(ctx, first, (chars, endCell, s) => {
+      const end = cells[endCell - 1].end;
+      if (!bySpan.has(end)) bySpan.set(end, []);
+      bySpan.get(end).push({ chars, s: adjust(chars, s) });
+    });
+    const spans = [...bySpan.keys()].sort((a, b) => (a === preferEnd ? -1 : b === preferEnd ? 1 : b - a));
+    const out = [], seen = new Set();
+    for (const end of spans) {
+      for (const w of bySpan.get(end).sort((a, b) => b.s - a.s)) {
+        const key = end + ':' + w.chars;
+        if (seen.has(key) || out.length >= MAX_CANDIDATES) continue;
+        seen.add(key); out.push({ text: w.chars, end });
+      }
+    }
+    return out;
+  }
+
+  const api = { SYLLABLES, load, isLoaded, convert, candidates };
   root.PinyinIME = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof self !== 'undefined' ? self : globalThis);

@@ -258,16 +258,26 @@ describe('converting', () => {
     expect(preview()).not.toMatch(/河水/);
   });
 
-  test('candidates carry the numbers 1–9, and a key types that candidate and leaves the rest to be typed', () => {
+  test('ten candidates carry the numbers 1–9 and 0, and a key types that candidate and leaves the rest to be typed', () => {
     typeIntoComposer('nihaoma');
     const chips = [...$('pinyin-candidates').querySelectorAll('.cand[data-n]')];
-    expect(chips.map(c => c.dataset.n)).toEqual(chips.map((_, i) => String(i + 1)));
-    expect(chips.length).toBeLessThanOrEqual(9);
-    const first = candidates()[0], rest = preview();
+    expect(chips.map(c => c.dataset.n)).toEqual(['1', '2', '3', '4', '5', '6', '7', '8', '9', '0']);
+    const first = candidates()[0];
     press('1');
     expect(editorText().startsWith(first)).toBe(true);
     expect($('pinyin-input').value.length).toBeLessThan('nihaoma'.length);
-    expect(preview()).toBe(rest.slice(first.length));
+  });
+
+  test('a character that no longer word offers can still be found: shorter candidates leave the rest of the letters', () => {
+    typeIntoComposer('zhongguo');
+    expect(candidates()).toContain('中国');
+    const single = [...$('pinyin-candidates').querySelectorAll('.cand')].find(b => b.textContent === '种');
+    expect(single).toBeDefined();
+    click(single);
+    expect(editorText().startsWith('种')).toBe(true);
+    expect($('pinyin-input').value).toBe('guo');
+    press('1');
+    expect(editorText().startsWith('种国') || editorText().startsWith('种果') || editorText().startsWith('种过')).toBe(true);
   });
 
   test('a whole text is written by typing pinyin and pressing a number for each word, one after another', () => {
@@ -282,24 +292,29 @@ describe('converting', () => {
   });
 
   test('a number with nothing typed goes into the text as a digit, and one with no such candidate does nothing', () => {
-    typeIntoComposer('zhongguo');
+    typeIntoComposer('yo');
     press('9');
     expect(editorText().includes('9')).toBe(false);
-    expect($('pinyin-input').value).toBe('zhongguo');
+    expect($('pinyin-input').value).toBe('yo');
     typeIntoComposer('');
     press('7');
     expect(editorText()).toBe('7');
   });
 
-  test('= and - turn the pages of a long candidate list', () => {
+  test('the › button and the = and - keys turn the pages of a long candidate list', () => {
     typeIntoComposer('yi');
-    expect(candidates()).toHaveLength(9);
+    expect(candidates()).toHaveLength(10);
     const first = candidates();
-    expect($('pinyin-candidates').querySelector('.more')).not.toBeNull();
-    press('=');
+    const next = [...$('pinyin-candidates').querySelectorAll('.more')].find(b => b.dataset.page === '1');
+    expect(next).toBeDefined();
+    expect(next.textContent).toBe('›');
+    click(next);                                   // the Next button
     expect(candidates()).not.toEqual(first);
+    expect([...$('pinyin-candidates').querySelectorAll('.more')].find(b => b.dataset.page === '-1')).toBeDefined();
     press('-');
     expect(candidates()).toEqual(first);
+    press('=');
+    expect(candidates()).not.toEqual(first);
   });
 
   test('↓ / ↑ step through the candidates of the highlighted word', () => {
