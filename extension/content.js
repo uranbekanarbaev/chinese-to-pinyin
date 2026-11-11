@@ -28,6 +28,7 @@ let pinyinColor      = 'auto';
 let pagePinyinSize   = 14;
 let videoPinyinSize  = 18;
 let observer         = null;
+let observedBody     = null;
 let observerPaused   = false;
 let isVideoAnnotated = false;
 let videoObserver    = null;
@@ -450,6 +451,7 @@ let debounceTimer = null;
 
 function startObserver() {
   if (observer) return;
+  observedBody = document.body;
   observer = new MutationObserver(mutations => {
     if (!document.body) { stopObserver(); return; }
     if (!isAnnotated || observerPaused) return;
@@ -657,6 +659,35 @@ const onRuntimeMessage = (msg, _sender, sendResponse) => {
 };
 chrome.runtime.onMessage.addListener(onRuntimeMessage);
 
+// ── Keeping the annotation ─────────────────────────────────────────────────
+// With "Annotate page" on, a page stays annotated when the address changes without a reload (single-page sites), when the page comes back
+// from the back/forward cache, when the site replaces its <body>, and when the switch is flipped in another tab.
+let keepOn = false, keepTimers = [], keepHref = location.href;
+function keepAnnotated() {
+  if (!keepOn || !document.body || document.visibilityState === 'hidden') return;
+  if (!isAnnotated) { Promise.resolve(annotatePage()); return; }
+  if (!observer || observedBody !== document.body) { stopObserver(); startObserver(); }
+  const extra = collectTextNodes(document.body).filter(n => n.isConnected);
+  if (extra.length) applyAnnotations(extra);
+}
+function scheduleKeep() {
+  keepTimers.forEach(clearTimeout);
+  keepTimers = [250, 1200, 3500].map(ms => setTimeout(keepAnnotated, ms));
+}
+try {
+  window.addEventListener('popstate', scheduleKeep);
+  window.addEventListener('hashchange', scheduleKeep);
+  window.addEventListener('pageshow', scheduleKeep);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') scheduleKeep(); });
+  if (window.navigation && window.navigation.addEventListener) window.navigation.addEventListener('navigatesuccess', scheduleKeep);
+  setInterval(() => { if (keepOn && location.href !== keepHref) { keepHref = location.href; scheduleKeep(); } }, 1000);
+  if (chrome.storage && chrome.storage.onChanged) chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'sync' || !changes.autoAnnotate) return;
+    keepOn = !!changes.autoAnnotate.newValue;
+    if (keepOn) scheduleKeep(); else if (isAnnotated) removeAnnotations();
+  });
+} catch (_) { /* a page without these APIs just keeps the observer */ }
+
 // ── Auto-annotate on page load ─────────────────────────────────────────────
 
 try {
@@ -669,6 +700,7 @@ try {
       if (data.pagePinyinSize) pagePinyinSize = Math.max(8, Math.min(32, Number(data.pagePinyinSize) || 14));
       if (data.videoPinyinSize) videoPinyinSize = Math.max(10, Math.min(40, Number(data.videoPinyinSize) || 18));
       if (data.autoVideo) runWhenReady(() => annotateVideoSubtitles());
+      keepOn = !!data.autoAnnotate;
       if (data.autoAnnotate) {
         runWhenReady(() => {
           const t0 = Date.now();

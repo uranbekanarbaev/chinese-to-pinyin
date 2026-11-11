@@ -234,6 +234,21 @@ describe('the pinyin keeps coming back', () => {
   });
 });
 
+describe('the annotation stays on a site that changes without reloading', () => {
+  test('a new address and a replaced <body> are annotated again', async () => {
+    syncStore.autoAnnotate = true;
+    await openPage(ORIGINAL);
+    expect(rubies(frames[0])).toBeGreaterThan(0);
+    const { window, document } = frames[0];
+    const body = document.createElement('body');
+    body.innerHTML = '<main><p>新的页面，新的内容。</p></main>';
+    document.documentElement.replaceChild(body, document.body);   // the site swaps the whole body, then the address changes
+    window.history.pushState({}, '', '/second');
+    await until(() => rubies(frames[0]) > 0, 6000);
+    expect(document.body.querySelector('ruby[data-pinyin-ext]')).not.toBeNull();
+  });
+});
+
 describe('a page with no Chinese text', () => {
   test('says so', async () => {
     await openPage('<p>only English</p>');

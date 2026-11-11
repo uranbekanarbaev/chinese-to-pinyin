@@ -86,8 +86,28 @@
     if(last){const range=document.createRange();range.setStart(last,last.textContent.length);range.collapse(true);sel.removeAllRanges();sel.addRange(range);}
     else root.focus();
   }
+  // One sentence = three plain lines, each its own block, so a mouse selection copies cleanly:
+  // the Chinese (the editable text), the pinyin line under it, then the English.
   function buildChunk(sentence,showHanzi,showPinyin,showEnglish) {
-    const chunk=document.createElement('span');chunk.className='chunk';
+    const chunk=document.createElement('div');chunk.className='chunk';
+    const zh=document.createElement('div');zh.className='gloss-zh';
+    if(showHanzi){
+      zh.appendChild(document.createTextNode(sentence));
+    } else {
+      // Characters stay in the DOM, just hidden: they are the source text that the next
+      // render (and copy/save) reads back. Only the pinyin syllables are displayed.
+      const hidden=document.createElement('span');hidden.hidden=true;hidden.textContent=sentence;zh.appendChild(hidden);
+    }
+    chunk.appendChild(zh);
+    if(showPinyin&&CHINESE_RE.test(sentence)){
+      const py=document.createElement('div');py.className='py-only';py.contentEditable='false';
+      const line=fullPinyin(sentence);
+      line.split(/(\s+)/).forEach(piece=>{
+        if(!piece||/^\s+$/.test(piece)){if(piece)py.appendChild(document.createTextNode(piece));return;}
+        const syllable=document.createElement('span');syllable.className=toneClass(piece);syllable.textContent=piece;py.appendChild(syllable);
+      });
+      chunk.appendChild(py);
+    }
     if(showEnglish&&CHINESE_RE.test(sentence)){
       const en=document.createElement('div');en.className='gloss-en';en.contentEditable='false';
       const cached=translationCache.get(sentence.trim());
@@ -95,29 +115,6 @@
       if(!cached)en.classList.add('placeholder');
       chunk.appendChild(en);
     }
-    const zh=document.createElement('span');zh.className='gloss-zh';
-    if(!showHanzi){
-      // Characters stay in the DOM, just hidden: they are the source text that the next
-      // render (and copy/save) reads back. Only the pinyin syllables are displayed.
-      const hidden=document.createElement('span');hidden.hidden=true;hidden.textContent=sentence;zh.appendChild(hidden);
-      if(showPinyin){
-        const py=document.createElement('span');py.className='py-only';py.contentEditable='false';py.textContent=fullPinyin(sentence);zh.appendChild(py);
-      }
-    } else if(showPinyin){
-      const readings=CTPText.syllables(sentence,pinyinOptions());
-      let at=0;
-      for(const ch of sentence){
-        if(CHINESE_RE.test(ch)){
-          const ruby=document.createElement('ruby');ruby.appendChild(document.createTextNode(ch));
-          const rt=document.createElement('rt');rt.contentEditable='false';rt.textContent=readings[at];
-          rt.className=toneClass(readings[at]);ruby.appendChild(rt);zh.appendChild(ruby);
-        } else zh.appendChild(document.createTextNode(ch));
-        at++;
-      }
-    } else {
-      zh.appendChild(document.createTextNode(sentence));
-    }
-    chunk.appendChild(zh);
     return chunk;
   }
   function rebuildEditor(text,showHanzi,showPinyin,showEnglish) {
@@ -214,8 +211,12 @@
     const sel=window.getSelection();
     if(!sel.rangeCount||sel.isCollapsed||!source.contains(sel.getRangeAt(0).commonAncestorContainer))return null;
     const holder=document.createElement('div');holder.appendChild(sel.getRangeAt(0).cloneContents());
-    // With 汉字 hidden the characters are not on screen, so copy what is (pinyin / English).
-    return source.contentEditable==='true'?extractPlainText(holder)||sel.toString():sel.toString();
+    // Exactly what is selected, one line per block (Chinese, pinyin, English), as plain text. A selection of
+    // characters only is copied as typed. Hidden characters are not copied.
+    holder.querySelectorAll('[hidden]').forEach(node=>node.remove());
+    if(!holder.querySelector('.py-only,.gloss-en'))return extractPlainText(holder)||sel.toString();
+    const lines=[...holder.querySelectorAll('.gloss-zh,.py-only,.gloss-en')].map(node=>node.textContent.replace(/\s+$/,'')).filter(line=>line.trim());
+    return lines.length?lines.join('\n'):sel.toString();
   }
   source.addEventListener('copy',e=>{const text=selectedSource();if(text===null)return;e.preventDefault();e.clipboardData.setData('text/plain',text);});
   source.addEventListener('cut',e=>{
@@ -333,6 +334,53 @@
   // Dictation: the press asks for the microphone, the browser's recognition listens now and the x-asr model (~169 MB) downloads
   // in the background. Nothing leaves the device.
   const speech=()=>self.CTPSpeech||null;
+  // A small note while a voice or dictation model is fetched: where it comes from, how far it is, and that the next source is being
+  // tried when one does not answer. A failed download says so in words (the browser voice and recognition keep working) and a click retries.
+  const modelNote=$('model-note');
+  const MODEL_NAMES={tts:'Chinese voice',stt:'Dictation'};
+  let modelSource=null,modelProblem=null,modelWatching=false,modelReadyUntil=0;
+  function drawModelNote(state) {
+    const rows=[];let bad=false;
+    for(const key of ['tts','stt']){
+      const item=state&&state[key];if(!item)continue;
+      if(item.phase==='downloading'){
+        const pct=Math.round(((item.progress&&item.progress.fraction)||0)*100);
+        const where=modelProblem?`${modelProblem.label} does not answer, trying ${modelSource?modelSource.label:'another source'}…`:(modelSource?`from ${modelSource.label}`:'');
+        rows.push({text:`${MODEL_NAMES[key]}: downloading ${pct}% ${where}`.trim(),pct});
+      }else if(item.phase==='paused')rows.push({text:`${MODEL_NAMES[key]}: download paused, it continues by itself`});
+      else if(item.phase==='failed'){bad=true;rows.push({text:`${MODEL_NAMES[key]} could not be downloaded from any source — the browser one is used. Click to try again.`,key});}
+      else if(item.phase==='ready'&&item.justReady&&Date.now()<modelReadyUntil)rows.push({text:`${MODEL_NAMES[key]}: ready, works offline`});
+    }
+    modelNote.replaceChildren();
+    modelNote.classList.toggle('hidden',!rows.length);modelNote.classList.toggle('bad',bad);
+    for(const row of rows){
+      const line=document.createElement('div');line.textContent=row.text;if(row.key)line.dataset.retry=row.key;
+      if(row.pct!==undefined){const bar=document.createElement('div');bar.className='bar';const fill=document.createElement('i');fill.style.width=row.pct+'%';bar.appendChild(fill);line.appendChild(bar);}
+      modelNote.appendChild(line);
+    }
+  }
+  function watchModels() {
+    const kit=speech();if(modelWatching||!kit||typeof kit.subscribe!=='function')return;
+    modelWatching=true;
+    self.addEventListener('ctp-model-event',event=>{
+      const detail=event.detail||{};
+      if(detail.type==='failed'){modelProblem=detail.source;}
+      else if(detail.type==='try'){modelSource=detail.source;if(modelProblem&&modelProblem.id===detail.source.id)modelProblem=null;}
+      else if(detail.type==='ok'){modelSource=detail.source;modelProblem=null;}
+      drawModelNote(kit.getState());
+    });
+    kit.subscribe(state=>{
+      if(['tts','stt'].some(key=>state[key]&&state[key].phase==='ready'&&state[key].justReady))modelReadyUntil=Date.now()+4000;
+      drawModelNote(state);
+    });
+    modelNote.addEventListener('click',event=>{const row=event.target.closest('[data-retry]');if(row&&kit.retry){modelProblem=null;kit.retry(row.dataset.retry);}});
+    drawModelNote(kit.getState());
+    // The better voice is fetched in the background once the popup has settled (the kit itself holds it back on mobile data, data saver
+    // and weak devices); dictation downloads its model only where the browser has no recognition of its own.
+    setTimeout(()=>{try{if(typeof kit.startDownload==='function'&&kit.getState().tts.phase==='idle')kit.startDownload('tts');if(!(self.SpeechRecognition||self.webkitSpeechRecognition)&&kit.getState().stt.phase==='idle')kit.startDownload('stt');}catch{}},1500);
+  }
+  self.addEventListener('ctp-speech-ready',watchModels);
+  if(speech())watchModels();
   let speaking=false, dictation=null, browserVoice=null;
   function stopBrowserVoice(){if(browserVoice){browserVoice.stopped=true;if(typeof speechSynthesis?.cancel==='function')speechSynthesis.cancel();}}
   async function playBrowserVoice(text){
@@ -441,8 +489,8 @@
   // it picks can be swapped for another candidate, or split into its syllables (a name like
   // "li ming" is not the word 黎明), before the text goes in — where the editor's caret last was,
   // or at the end.
-  const CANDIDATES_SHOWN=10;
-  let imeLoading=null, composed=null, picks={}, activeStart=null, breaks=[], lastPinyin='', composerRenderToken=0,composerTranslationTimer=null,composerInputMetricTimer=null;
+  const CANDIDATES_SHOWN=9;   // keys 1–9 pick a candidate
+  let imeLoading=null, composed=null, picks={}, activeStart=null, pageFrom=null, breaks=[], lastPinyin='', composerRenderToken=0,composerTranslationTimer=null,composerInputMetricTimer=null;
   function loadIme() {
     if(PinyinIME.isLoaded())return Promise.resolve();
     if(imeLoading)return imeLoading;
@@ -479,7 +527,7 @@
     const words=composed?composed.parts.filter(isWord):[];
     // A choice only survives while the letters under it are unchanged.
     for(const key of Object.keys(picks)){const part=words.find(w=>w.start===+key);if(!part||part.raw!==picks[key].raw||!part.alts.includes(picks[key].text))delete picks[key];}
-    if(!words.some(w=>w.start===activeStart))activeStart=words.length?words[words.length-1].start:null;
+    if(!words.some(w=>w.start===activeStart)){activeStart=words.length?words[0].start:null;pageFrom=null;}   // candidates are for the first word that is not typed out yet
     lastPinyin=value;
     drawComposer();
   }
@@ -508,10 +556,45 @@
     const part=activePart();
     if(!part)return;
     const current=pickedText(part);
-    const from=Math.floor(Math.max(part.alts.indexOf(current),0)/CANDIDATES_SHOWN)*CANDIDATES_SHOWN;
+    const from=shownFrom(part);
     const chip=(label,className)=>{const button=document.createElement('button');button.type='button';button.className='cand '+className;button.textContent=label;candidates.appendChild(button);return button;};
-    if(part.alts.length>1)for(const alt of part.alts.slice(from,from+CANDIDATES_SHOWN))chip(alt,alt===current?'active':'').dataset.alt=alt;
+    if(part.alts.length>1||(part.alts.length===1&&part.alts[0]!==part.raw))part.alts.slice(from,from+CANDIDATES_SHOWN).forEach((alt,i)=>{const button=chip(alt,alt===current?'active':'');button.dataset.alt=alt;button.dataset.n=String(i+1);});
+    if(part.alts.length>CANDIDATES_SHOWN){const more=chip('›','more');more.dataset.more='1';more.title='More candidates (= or PageDown)';}
     if(part.splits){const split=chip('Split','split');split.dataset.split='1';split.title='Convert each syllable on its own';}
+  }
+  // Candidates are shown nine at a time (keys 1–9); "=" / PageDown show the next nine, "-" / PageUp the ones before.
+  function shownFrom(part) {
+    if(pageFrom!==null&&pageFrom<part.alts.length)return pageFrom;
+    return Math.floor(Math.max(part.alts.indexOf(pickedText(part)),0)/CANDIDATES_SHOWN)*CANDIDATES_SHOWN;
+  }
+  function turnCandidatePage(step) {
+    const part=activePart();if(!part||part.alts.length<=CANDIDATES_SHOWN)return;
+    const pages=Math.ceil(part.alts.length/CANDIDATES_SHOWN), now=Math.floor(shownFrom(part)/CANDIDATES_SHOWN);
+    pageFrom=((now+step+pages)%pages)*CANDIDATES_SHOWN;drawComposer();
+  }
+  // A candidate chosen with a key (or a click on a number) is typed into the editor, the letters it stood for leave the box and
+  // the rest of what was typed stays, so a whole text can be written word after word: type pinyin, press 1…9, keep typing.
+  function commitThrough(part,text) {
+    const value=$('pinyin-input').value;
+    const typed=composed.parts.filter(p=>p.start<part.start).map(pickedText).join('')+text;
+    const consumed=part.start+part.raw.length;
+    modeBase+=typed;
+    $('pinyin-input').value=value.slice(consumed).replace(/^[\s']+/,'');
+    picks={};breaks=[];activeStart=null;pageFrom=null;
+    convertComposer();
+    metric('pinyin_input_candidate_committed');
+  }
+  function commitAll() {
+    if(!composed)return;
+    modeBase+=composedText();
+    $('pinyin-input').value='';picks={};breaks=[];activeStart=null;pageFrom=null;
+    convertComposer();
+  }
+  function pickByNumber(n) {
+    const part=activePart();if(!part)return false;
+    const alt=part.alts[shownFrom(part)+n-1];
+    if(alt===undefined)return false;
+    commitThrough(part,alt);return true;
   }
   function renderComposerDetails(text=composedText()) {
     const pinyin=$('composer-pinyin'),english=$('composer-english');
@@ -546,7 +629,7 @@
   // Clicking a word or candidate must not pull focus out of the pinyin input.
   for(const id of ['pinyin-preview','pinyin-candidates'])$(id).addEventListener('mousedown',e=>e.preventDefault());
   $('pinyin-preview').addEventListener('click',e=>{const seg=e.target.closest('.seg');if(!seg)return;activeStart=+seg.dataset.start;drawComposer();});
-  $('pinyin-candidates').addEventListener('click',e=>{const button=e.target.closest('.cand');if(!button)return;if(button.dataset.split)splitActive();else pickCandidate(button.dataset.alt);});
+  $('pinyin-candidates').addEventListener('click',e=>{const button=e.target.closest('.cand');if(!button)return;if(button.dataset.split)splitActive();else if(button.dataset.more)turnCandidatePage(1);else commitThrough(activePart(),button.dataset.alt);});
   $('pinyin-input').addEventListener('input',()=>{
     const value=$('pinyin-input').value;
     // Splits only refer to letters that are still there: keep those up to the first edit.
@@ -558,7 +641,15 @@
   });
   $('pinyin-input').addEventListener('keydown',e=>{
     if(e.isComposing)return;   // a system IME is mid-composition in the box — leave its keys alone
-    if(e.key==='Enter'){e.preventDefault();}
+    if(e.metaKey||e.ctrlKey||e.altKey){/* shortcuts are not typing */}
+    else if(/^[1-9]$/.test(e.key)){
+      e.preventDefault();
+      if($('pinyin-input').value.trim()){if(!pickByNumber(+e.key))/* no such candidate: nothing happens */;}
+      else{modeBase+=e.key;mirrorToEditor('');}   // nothing typed yet: the digit itself goes into the text
+    }
+    else if(e.key==='Enter'){e.preventDefault();commitAll();}
+    else if(e.key==='='||e.key==='PageDown'){if(activePart()&&activePart().alts.length>CANDIDATES_SHOWN){e.preventDefault();turnCandidatePage(1);}}
+    else if((e.key==='-'||e.key==='PageUp')&&activePart()&&activePart().alts.length>CANDIDATES_SHOWN){e.preventDefault();turnCandidatePage(-1);}
     else if(e.key==='Escape'&&$('pinyin-input').value){e.preventDefault();resetComposer();}
     else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&activePart()&&activePart().alts.length>1){
       e.preventDefault();   // ↓/↑ step through the candidates of the highlighted word

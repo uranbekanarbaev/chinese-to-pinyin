@@ -25,10 +25,12 @@ const press = key => {
   return event;
 };
 const preview = () => $('pinyin-preview').textContent;
-const candidates = () => [...$('pinyin-candidates').querySelectorAll('.cand:not(.split)')].map(b => b.textContent);
+const candidates = () => [...$('pinyin-candidates').querySelectorAll('.cand:not(.split):not(.more)')].map(b => b.textContent);
 const click = element => element.dispatchEvent(new MouseEvent('click', { bubbles: true }));
 const segment = text => [...$('pinyin-preview').querySelectorAll('.seg')].find(b => b.textContent === text);
 const candidate = text => [...$('pinyin-candidates').querySelectorAll('.cand')].find(b => b.textContent === text);
+// Moves the highlighted word to another candidate with ↓ until the whole preview reads `wanted`.
+const swapTo = wanted => { for (let i = 0; i < 40 && preview() !== wanted; i++) press('ArrowDown'); };
 const enterComposer = async () => {
   if ($('pinyin-input-toggle').getAttribute('aria-pressed') !== 'true') { click($('pinyin-input-toggle')); await sleep(20); }
 };
@@ -235,27 +237,69 @@ describe('converting', () => {
     expect(document.querySelector('main').classList.contains('pinyin-input-mode')).toBe(true);
   });
 
-  test('every word can be swapped for another candidate; the last word is highlighted first', () => {
+  test('the first word is highlighted first and any word can be swapped for another candidate', () => {
     typeIntoComposer('wo3 xiang3 he1 shui3');
     expect(preview()).toBe('我想喝水');
+    expect($('pinyin-preview').querySelector('.seg.active').dataset.start).toBe('0');
+    click(segment('喝水'));
     expect($('pinyin-preview').querySelector('.seg.active').textContent).toBe('喝水');
     expect(candidates()).toContain('河水');
-    click(candidate('河水'));
+    swapTo('我想河水');
     expect(preview()).toBe('我想河水');
-    click(segment('想'));
-    expect($('pinyin-preview').querySelector('.seg.active').textContent).toBe('想');
-    expect(candidates().slice(0, 3)).toEqual(expect.arrayContaining(['想']));
-    click(candidate('响'));
-    expect(preview()).toBe('我响河水');
   });
 
   test('a choice survives typing more after it, and is dropped once its letters change', () => {
     typeIntoComposer('wo3 xiang3 he1 shui3');
-    click(candidate('河水'));
+    click(segment('喝水'));
+    swapTo('我想河水');
     typeIntoComposer('wo3 xiang3 he1 shui3 ba');
     expect(preview()).toMatch(/^我想河水/);
     typeIntoComposer('wo3 xiang3 he1 shui4');
     expect(preview()).not.toMatch(/河水/);
+  });
+
+  test('candidates carry the numbers 1–9, and a key types that candidate and leaves the rest to be typed', () => {
+    typeIntoComposer('nihaoma');
+    const chips = [...$('pinyin-candidates').querySelectorAll('.cand[data-n]')];
+    expect(chips.map(c => c.dataset.n)).toEqual(chips.map((_, i) => String(i + 1)));
+    expect(chips.length).toBeLessThanOrEqual(9);
+    const first = candidates()[0], rest = preview();
+    press('1');
+    expect(editorText().startsWith(first)).toBe(true);
+    expect($('pinyin-input').value.length).toBeLessThan('nihaoma'.length);
+    expect(preview()).toBe(rest.slice(first.length));
+  });
+
+  test('a whole text is written by typing pinyin and pressing a number for each word, one after another', () => {
+    for (const [letters, wanted] of [['wo', '我'], ['ai', '爱'], ['ni', '你'], ['zhongguo', '中国']]) {
+      typeIntoComposer(letters);
+      const n = candidates().indexOf(wanted) + 1;
+      expect(n).toBeGreaterThan(0);
+      press(String(n));
+      expect($('pinyin-input').value).toBe('');
+    }
+    expect(editorText()).toBe('我爱你中国');
+  });
+
+  test('a number with nothing typed goes into the text as a digit, and one with no such candidate does nothing', () => {
+    typeIntoComposer('zhongguo');
+    press('9');
+    expect(editorText().includes('9')).toBe(false);
+    expect($('pinyin-input').value).toBe('zhongguo');
+    typeIntoComposer('');
+    press('7');
+    expect(editorText()).toBe('7');
+  });
+
+  test('= and - turn the pages of a long candidate list', () => {
+    typeIntoComposer('yi');
+    expect(candidates()).toHaveLength(9);
+    const first = candidates();
+    expect($('pinyin-candidates').querySelector('.more')).not.toBeNull();
+    press('=');
+    expect(candidates()).not.toEqual(first);
+    press('-');
+    expect(candidates()).toEqual(first);
   });
 
   test('↓ / ↑ step through the candidates of the highlighted word', () => {
@@ -266,7 +310,7 @@ describe('converting', () => {
     press('ArrowUp');
     expect(preview()).toBe('你');
     press('ArrowUp');
-    expect(preview()).toBe(candidates()[candidates().length - 1] || preview()); // wraps around
+    expect(preview()).not.toBe('你'); // wraps around to the last candidate
   });
 
   test('a long word can be split into syllables to pick each character (li ming → 李明)', () => {
@@ -277,9 +321,10 @@ describe('converting', () => {
     click(split);
     expect([...$('pinyin-preview').querySelectorAll('.seg')].map(b => b.textContent)).toHaveLength(2);
     click(candidate('李'));
-    click($('pinyin-preview').querySelectorAll('.seg')[1]);
+    expect(editorText()).toMatch(/^李/);
+    expect($('pinyin-input').value).toBe('Ming');
     click(candidate('明'));
-    expect(preview()).toBe('李明');
+    expect(editorText()).toBe('李明');
   });
 
   test('a split stays while typing on after it, and goes when the letters before it change', () => {
@@ -361,12 +406,13 @@ describe('converting', () => {
 describe('the exclusive Pinyin → Chinese mode', () => {
   beforeEach(enterComposer);
 
-  test('Enter keeps the live result in place; the result is already in the editor as ordinary Chinese text', () => {
+  test('the result is in the editor as ordinary Chinese text while typing; Enter types the whole preview and empties the box', () => {
     typeIntoComposer('ni3 hao3');
+    expect(editorText()).toBe('你好');
     const event = press('Enter');
     expect(event.defaultPrevented).toBe(true);
-    expect(preview()).toBe('你好');
-    expect($('pinyin-input').value).toBe('ni3 hao3');
+    expect($('pinyin-input').value).toBe('');
+    expect(preview()).toBe('');
     expect(editorText()).toBe('你好');
   });
 
@@ -391,9 +437,8 @@ describe('the exclusive Pinyin → Chinese mode', () => {
     typeIntoComposer('Li Ming');
     click($('pinyin-candidates').querySelector('.split'));
     click(candidate('李'));
-    click($('pinyin-preview').querySelectorAll('.seg')[1]);
     click(candidate('明'));
-    expect(preview()).toBe('李明');
+    expect(editorText()).toBe('李明');
     click($('copy-zh-py'));
     await sleep(10);
     expect(writeText).toHaveBeenCalledWith('李明\nlǐ míng');
@@ -529,28 +574,40 @@ describe('the editor only ever handles plain text', () => {
     expect(editorText()).toBe('');
   });
 
-  test('copying puts only the characters on the clipboard — no pinyin letters, no HTML', async () => {
+  test('the Chinese, the pinyin and the English are three separate lines, and a mouse selection copies them as plain lines', async () => {
     await fill('你好，世界。');
-    expect(source().querySelectorAll('rt').length).toBeGreaterThan(0);
+    const chunk = source().querySelector('.chunk');
+    expect([...chunk.children].map(c => c.className.split(' ')[0])).toEqual(['gloss-zh', 'py-only', 'gloss-en']);
+    expect(chunk.querySelector('.gloss-zh').textContent).toBe('你好，世界。');
     getSelection().selectAllChildren(source());
     const data = clipboard();
     const event = fire('copy', data);
     expect(event.defaultPrevented).toBe(true);
-    expect(data.store['text/plain']).toBe('你好，世界。');
+    const lines = data.store['text/plain'].split('\n');
+    expect(lines[0]).toBe('你好，世界。');
+    expect(lines[1]).toMatch(/^nǐ hǎo/);
     expect(Object.keys(data.store)).toEqual(['text/plain']);
+  });
+
+  test('selecting only the characters copies only the characters', async () => {
+    await fill('你好，世界。');
+    getSelection().selectAllChildren(source().querySelector('.gloss-zh'));
+    const data = clipboard();
+    fire('copy', data);
+    expect(data.store['text/plain']).toBe('你好，世界。');
   });
 
   test('a partial selection copies just those characters', async () => {
     await fill('你好世界');
     const walker = document.createTreeWalker(source(), NodeFilter.SHOW_TEXT, {
-      acceptNode: n => (n.parentElement.closest('rt,.gloss-en') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+      acceptNode: n => (n.parentElement.closest('rt,.py-only,.gloss-en') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
     });
     const nodes = [];
     let node;
     while ((node = walker.nextNode())) nodes.push(node);
     const range = document.createRange();
-    range.setStart(nodes[1], 0);   // 好
-    range.setEnd(nodes[2], 1);     // 世
+    range.setStart(nodes[0], 1);   // 好
+    range.setEnd(nodes[0], 3);     // …世
     getSelection().removeAllRanges(); getSelection().addRange(range);
     const data = clipboard();
     fire('copy', data);
@@ -633,9 +690,9 @@ describe('copying pinyin: digits and Latin text stay whole, and what is shown is
     expect(written).toEqual(['Hello shì jiè iPhone15 shǒu jī 3.5% zēng zhǎng']);
   });
 
-  test('the ruby over each character is read in context, like the copied text (银行 is yín háng)', async () => {
+  test('the pinyin line is read in context, like the copied text (银行 is yín háng)', async () => {
     await fillEditor('银行');
-    expect([...source().querySelectorAll('rt')].map(rt => rt.textContent)).toEqual(['yín', 'háng']);
+    expect(source().querySelector('.py-only').textContent).toBe('yín háng');
     click($('copy-pinyin'));
     await sleep(10);
     expect(written).toEqual(['yín háng']);
