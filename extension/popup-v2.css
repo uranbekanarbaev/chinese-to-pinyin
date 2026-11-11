@@ -78,3 +78,8 @@ main.english-input-mode .composer-row input{height:42px;font-size:15px}
 .composer-candidates .cand[data-n]:before{content:attr(data-n);margin-right:5px;color:var(--muted);font-family:Inter,sans-serif;font-size:11px;font-weight:700}.composer-candidates .cand.more{min-width:30px;color:var(--muted);font-family:Inter,sans-serif}
 .model-note{margin:6px 0 0;padding:6px 10px;border:1px solid #d8e4ff;border-radius:8px;background:#f3f7ff;color:#40516b;font-size:11px;font-weight:650;line-height:1.4}.model-note div+div{margin-top:2px}.model-note .bar{height:3px;margin-top:3px;border-radius:2px;background:#dfe8fb;overflow:hidden}.model-note .bar i{display:block;height:100%;background:var(--blue)}.model-note.bad{border-color:#f0caca;background:#fff4f4;color:#a33;cursor:pointer}
 .composer-candidates .cand[data-n]{border-color:#c7d8ff}.composer-candidates .cand:not([data-n]){color:#44526b}
+
+/* Side panel: as wide and as tall as the panel, which the user can resize; the toolbar popup keeps its fixed 500 x 600. */
+html.panel,html.panel body{width:100%;min-width:0;max-width:none;height:100vh;min-height:0;max-height:none}
+html.panel #close{display:none}
+html.panel .toggle-row,html.panel .tools,html.panel .page-actions,html.panel .input-actions{flex-wrap:wrap}

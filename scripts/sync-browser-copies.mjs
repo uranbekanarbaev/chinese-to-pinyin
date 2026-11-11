@@ -32,6 +32,13 @@ const targets = {
   'extension-firefox': target => {
     patch(join(target, 'background.js'), [["importScripts('lib/amplitude.js');\nimportScripts('lib/ga4.js');", "if (typeof importScripts === 'function') {\n  importScripts('lib/amplitude.js');\n  importScripts('lib/ga4.js');\n}"]]);
     patch(join(target, 'manifest.json'), [['"service_worker": "background.js"', '"service_worker": "background.js",\n    "scripts": ["lib/amplitude.js", "lib/ga4.js", "background.js"]']]);
+    // Firefox has no side panel API: it keeps the toolbar popup.
+    patch(join(target, 'manifest.json'), [
+      ['"default_title": "__MSG_actionTitle__",', '"default_title": "__MSG_actionTitle__",\n    "default_popup": "popup-v2.html",'],
+      [', "sidePanel"]', ']'],
+      ['  "side_panel": {\n    "default_path": "popup-v2.html?panel=1"\n  },\n', ''],
+      ['  "minimum_chrome_version": "116",\n', ''],
+    ]);
     patch(join(target, 'lib/amplitude.js'), [
       ["platform:         'Chrome Extension'", "platform:         'Firefox Extension'"],
       ["os_name:          'Chrome'", "os_name:          'Firefox'"],

@@ -52,6 +52,30 @@ const message = (msg, sender = { tab: { id: 11, windowId: 21 } }) => new Promise
 
 beforeEach(load);
 
+describe('the side panel', () => {
+  test('the toolbar icon opens it (it stays open when the user moves between tabs)', () => {
+    chromeMock.sidePanel = { setPanelBehavior: jest.fn(async () => {}), open: jest.fn(async () => {}) };
+    new Function(source)();
+    expect(chromeMock.sidePanel.setPanelBehavior).toHaveBeenCalledWith({ openPanelOnActionClick: true });
+  });
+
+  test('selected text is kept for it and it is opened in that window, instead of the toolbar popup', async () => {
+    chromeMock.sidePanel = { setPanelBehavior: jest.fn(async () => {}), open: jest.fn(async () => {}) };
+    const response = await message({ type: 'OPEN_POPUP', text: '你好世界' });
+    expect(chromeMock.storage.local.set).toHaveBeenCalledWith({ pendingText: '你好世界', pendingTabId: 11 });
+    expect(chromeMock.sidePanel.open).toHaveBeenCalledWith({ windowId: 21 });
+    expect(chromeMock.action.openPopup).not.toHaveBeenCalled();
+    expect(response).toEqual({ opened: true });
+  });
+
+  test('if the side panel cannot be opened (no user gesture), the toolbar popup is tried next', async () => {
+    chromeMock.sidePanel = { setPanelBehavior: jest.fn(async () => {}), open: jest.fn(async () => { throw new Error('needs a user gesture'); }) };
+    const response = await message({ type: 'OPEN_POPUP', text: '你好世界' });
+    expect(chromeMock.action.openPopup).toHaveBeenCalledWith({ windowId: 21 });
+    expect(response).toEqual({ opened: true });
+  });
+});
+
 describe('the icon on the selection (OPEN_POPUP)', () => {
   test('keeps the text for the popup and opens the popup', async () => {
     const response = await message({ type: 'OPEN_POPUP', text: '你好世界' });

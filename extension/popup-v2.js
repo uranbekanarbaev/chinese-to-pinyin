@@ -1,6 +1,9 @@
 (() => {
   const $ = id => document.getElementById(id);
   const CHINESE_RE = /[㐀-鿿豈-﫿]/u;
+  // Opened as the side panel (manifest side_panel): it fills the panel and has no close button of its own.
+  const PANEL=/(?:^|[?&])panel=1(?:&|$)/.test(location.search);
+  if(PANEL)document.documentElement.classList.add('panel');
   // The site the one small link at the bottom leads to (see siteLink below).
   const SITE_ORIGIN = 'https://pinyinconvert.com';
   let format='symbol', sandhi=true, toneColors=false, listenSpeed=1, tab=null, domain='', autoAnnotate=false, translationDefault=true, renderTimer=null, renderToken=0, composing=false;
@@ -862,6 +865,29 @@
   setInterval(saveState,800);
   addEventListener('pagehide',saveState);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveState();});
+  // ---- side panel: it stays open while the user moves between tabs, so it follows the tab that is in front and takes text sent from the page ----
+  async function applyPending() {
+    const p=await chrome.storage.local.get(['pendingText','pendingTabId','pendingImageUrl','pendingImageData']);
+    if(p.pendingText){
+      if(inPinyinInputMode())await $('pinyin-input-toggle').onclick();
+      if(inEnglishMode())setEnglishMode(false);
+      source.textContent=p.pendingText;scheduleRender();
+    }
+    if(p.pendingText!==undefined||p.pendingTabId!==undefined)await chrome.storage.local.remove(['pendingText','pendingTabId']);
+    const image=p.pendingImageData||p.pendingImageUrl;
+    if(image){await chrome.storage.local.remove(['pendingImageUrl','pendingImageData']);readPendingImage(image);}
+    try{await chrome.action.setBadgeText({text:''});}catch{}
+  }
+  if(PANEL){
+    let followTimer=null;
+    const follow=()=>{clearTimeout(followTimer);followTimer=setTimeout(async()=>{try{if(await loadTab()&&/^(This browser page|The page connection)/.test(status.textContent))setStatus('');}catch{}},250);};
+    chrome.tabs.onActivated&&chrome.tabs.onActivated.addListener(follow);
+    chrome.tabs.onUpdated&&chrome.tabs.onUpdated.addListener((id,change,changed)=>{if(changed&&changed.active&&(change.status==='complete'||change.url))follow();});
+    chrome.windows&&chrome.windows.onFocusChanged&&chrome.windows.onFocusChanged.addListener(follow);
+    chrome.storage.onChanged&&chrome.storage.onChanged.addListener((changes,area)=>{
+      if(area==='local'&&((changes.pendingText&&changes.pendingText.newValue!==undefined)||(changes.pendingImageUrl&&changes.pendingImageUrl.newValue)||(changes.pendingImageData&&changes.pendingImageData.newValue)))applyPending().catch(()=>{});
+    });
+  }
   Promise.resolve().then(async()=>{const pending=await chrome.storage.local.get(['pendingText','pendingTabId']);const pageConnected=await loadTab(pending.pendingTabId);if(pending.pendingText){source.textContent=pending.pendingText;}
     else await restoreState((await chrome.storage.local.get(STATE_KEY))[STATE_KEY]);
     if(pending.pendingText!==undefined||pending.pendingTabId!==undefined)await chrome.storage.local.remove(['pendingText','pendingTabId']);

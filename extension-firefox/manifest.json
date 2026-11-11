@@ -11,8 +11,8 @@
     "128": "icons/icon_128.png"
   },
   "action": {
-    "default_popup": "popup-v2.html",
     "default_title": "__MSG_actionTitle__",
+    "default_popup": "popup-v2.html",
     "default_icon": {
       "16": "icons/icon_16.png",
       "32": "icons/icon_32.png",

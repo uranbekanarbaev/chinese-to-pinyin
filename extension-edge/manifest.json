@@ -11,7 +11,6 @@
     "128": "icons/icon_128.png"
   },
   "action": {
-    "default_popup": "popup-v2.html",
     "default_title": "__MSG_actionTitle__",
     "default_icon": {
       "16": "icons/icon_16.png",
@@ -32,7 +31,11 @@
   "background": {
     "service_worker": "background.js"
   },
-  "permissions": ["storage", "contextMenus", "scripting", "offscreen"],
+  "permissions": ["storage", "contextMenus", "scripting", "offscreen", "sidePanel"],
+  "side_panel": {
+    "default_path": "popup-v2.html?panel=1"
+  },
+  "minimum_chrome_version": "116",
   "content_security_policy": {
     "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
   },

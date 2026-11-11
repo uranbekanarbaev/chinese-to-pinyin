@@ -19,7 +19,16 @@ _ampGetDeviceId().then(deviceId => {
   chrome.runtime.setUninstallURL(UNINSTALL_URL + '?amp_device_id=' + deviceId);
 });
 
+// The toolbar icon opens the side panel, which stays open while the user moves between tabs (a popup closes as soon as the
+// browser takes the focus). Browsers without a side panel (Firefox) keep the toolbar popup.
+function enableSidePanel() {
+  try { if (chrome.sidePanel && chrome.sidePanel.setPanelBehavior) chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {}); } catch (_) { /* no side panel here */ }
+}
+enableSidePanel();
+chrome.runtime.onStartup && chrome.runtime.onStartup.addListener(enableSidePanel);
+
 chrome.runtime.onInstalled.addListener(details => {
+  enableSidePanel();
   chrome.storage.sync.get(['pinyinFormat', 'autoAnnotate', 'selectionIcon', 'translationDefault', 'pagePinyinSize', 'videoPinyinSize', 'popupTextSizes'], data => {
     const defaults = {};
     if (!data.pinyinFormat) defaults.pinyinFormat = 'symbol';
@@ -102,12 +111,16 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
   }
 });
 
-// Opens the toolbar popup with the selected text (the popup reads `pendingText` when it opens).
+// Opens the side panel (or the toolbar popup) with the selected text (it reads `pendingText` when it opens or when it changes).
 // If a browser cannot open the toolbar popup programmatically, the exact same document is opened
 // in a compact extension window. Only when both APIs fail does the text wait behind a toolbar badge.
 async function openPopupForText(text, windowId, tabId) {
   try { await chrome.storage.local.set({ pendingText: text, pendingTabId: Number.isInteger(tabId) ? tabId : null }); }
   catch (_) { return false; }
+  // The side panel (already open: it picks the text up from storage; closed: it opens and reads it).
+  try {
+    if (typeof chrome.sidePanel?.open === 'function' && Number.isInteger(windowId)) { await chrome.sidePanel.open({ windowId }); return true; }
+  } catch (_) { /* needs a user gesture or a newer browser: try the popup */ }
   try {
     if (typeof chrome.action?.openPopup !== 'function') throw new Error('action.openPopup is unavailable');
     await chrome.action.openPopup(Number.isInteger(windowId) ? { windowId } : undefined);

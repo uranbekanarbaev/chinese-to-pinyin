@@ -38,7 +38,7 @@ function check(dir) {
     if ([...m.description.message].length > 132) fail(`${code}: description is longer than 132 characters`);
   }
   if (!locales.includes(manifest.default_locale)) fail('default_locale has no folder');
-  const refs = [manifest.action.default_popup, manifest.background.service_worker, ...manifest.content_scripts.flatMap(c => c.js), ...Object.values(manifest.icons)];
+  const refs = [(manifest.action.default_popup || manifest.side_panel.default_path).split('?')[0], manifest.background.service_worker, ...manifest.content_scripts.flatMap(c => c.js), ...Object.values(manifest.icons)];
   for (const r of refs) if (!existsSync(path.join(dir, r))) fail(`${path.basename(dir)}: manifest points at a missing file: ${r}`);
   return { manifest, locales: locales.length };
 }
