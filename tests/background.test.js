@@ -97,7 +97,7 @@ describe('the icon on the selection (OPEN_POPUP)', () => {
 });
 
 describe('the context menu', () => {
-  test('"Show Chinese to Pinyin" opens the popup with the selected text and nothing in the page', async () => {
+  test('"Show Pinyin Converter" opens the popup with the selected text and nothing in the page', async () => {
     listeners.menu({ menuItemId: 'pinyin-selection', selectionText: '你好' }, { id: 11, windowId: 21 });
     await flush(); await flush();
     expect(chromeMock.storage.local.set).toHaveBeenCalledWith({ pendingText: '你好', pendingTabId: 11 });

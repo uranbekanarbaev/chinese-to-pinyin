@@ -25,7 +25,7 @@
   const button = document.createElement('button');
   button.className = 'ctp2-select ctp2-hidden';
   button.textContent = '拼';
-  button.setAttribute('aria-label', 'Open Chinese to Pinyin');
+  button.setAttribute('aria-label', 'Open Pinyin Converter');
   const hint = document.createElement('div');
   hint.className = 'ctp2-hint ctp2-hidden';
   hint.setAttribute('role', 'status');

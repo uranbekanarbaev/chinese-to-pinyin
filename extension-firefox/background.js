@@ -78,7 +78,7 @@ chrome.runtime.onInstalled.addListener(details => {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({
       id: 'pinyin-selection',
-      title: 'Show Chinese to Pinyin',
+      title: 'Show Pinyin Converter',
       contexts: ['selection'],
     });
     chrome.contextMenus.create({

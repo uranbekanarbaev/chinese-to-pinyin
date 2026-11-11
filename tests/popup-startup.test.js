@@ -14,7 +14,7 @@ describe('fast and visible popup startup', () => {
   test('the loading shell exists in the HTML before application scripts execute', () => {
     expect(html).toMatch(/<body class="loading">/);
     expect(html).toContain('id="startup-state"');
-    expect(html).toContain('Opening Chinese to Pinyin…');
+    expect(html).toContain('Opening Pinyin Converter…');
   });
 
   test('the 900 KB dictionary is not parsed during every popup opening', () => {

@@ -110,7 +110,7 @@
     if (!kind) { status('This file type is not supported. Use a picture, a PDF, a Word (.docx) file, or a .txt / .srt / .lrc file.', true); return; }
     document.body.classList.remove('empty', 'no-preview');
     $('preview').replaceChildren(); previews.length = 0; translations.clear();
-    fileName = file.name || 'picture'; $('name').textContent = fileName; $('name').title = fileName; document.title = fileName + ' — Chinese to Pinyin';
+    fileName = file.name || 'picture'; $('name').textContent = fileName; $('name').title = fileName; document.title = fileName + ' — Pinyin Converter';
     status('Reading…'); track('reader_file_opened', { kind, size_kb: Math.round(file.size / 1024) });
     const started = performance.now();
     try {
