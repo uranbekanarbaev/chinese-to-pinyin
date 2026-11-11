@@ -46,48 +46,6 @@
     }
    ],
    "size": 21914793
-  },
-  "stt-zh": {
-   "files": [
-    {
-     "path": "decoder.onnx",
-     "size": 1888682
-    },
-    {
-     "path": "encoder.int8.onnx",
-     "size": 21621684
-    },
-    {
-     "path": "joiner.int8.onnx",
-     "size": 1795562
-    },
-    {
-     "path": "tokens.txt",
-     "size": 48697
-    }
-   ],
-   "size": 25354625
-  },
-  "stt-en": {
-   "files": [
-    {
-     "path": "decoder.onnx",
-     "size": 539499
-    },
-    {
-     "path": "encoder.int8.onnx",
-     "size": 42845182
-    },
-    {
-     "path": "joiner.int8.onnx",
-     "size": 259572
-    },
-    {
-     "path": "tokens.txt",
-     "size": 5048
-    }
-   ],
-   "size": 43649301
   }
  }
 }

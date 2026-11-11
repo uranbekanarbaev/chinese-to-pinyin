@@ -1,6 +1,6 @@
 /**
- * Два голоса и два распознавателя (китайский и английский) за интерфейсом одного движка, как его ждёт speech kit.
- * Модели маленькие и лежат в расширении; английские грузятся только когда нужны.
+ * Два голоса (китайский и английский) за интерфейсом одного движка, как его ждёт speech kit.
+ * Модели маленькие и лежат в расширении; английский грузится только когда нужен.
  */
 /** Делит текст на куски по письму: латиница (слова, апострофы, пробелы и знаки между ними) — английский голос, остальное — китайский. */
 export function splitByScript(text) {
@@ -58,44 +58,6 @@ export class RoutedTtsEngine {
             chunks.push(await engine.synthesize(part.text, opts));
         }
         return chunks.length === 1 ? chunks[0] : join(chunks, 0.12);
-    }
-    dispose() { this.zh.dispose(); this.en.dispose(); }
-}
-export class RoutedSttEngine {
-    id = 'zipformer';
-    zh;
-    en;
-    constructor(zh, en) { this.zh = zh; this.en = en; }
-    get info() { return this.zh.info; }
-    isReady() { return this.zh.isReady(); }
-    load(opts = {}) { return this.zh.load(opts); }
-    /** lang 'en…' → English model (loaded on the first use: what is said meanwhile waits), anything else → Chinese. */
-    start(opts = {}) {
-        const engine = String(opts.lang || 'zh').toLowerCase().startsWith('en') ? this.en : this.zh;
-        if (engine.isReady())
-            return engine.start(opts);
-        let real = null, queue = [], gone = false;
-        const partial = [], final = [];
-        const ready = engine.load().then(() => {
-            if (gone)
-                return;
-            real = engine.start(opts);
-            partial.forEach((f) => real.onPartial(f));
-            final.forEach((f) => real.onFinal(f));
-            for (const [samples, rate] of queue)
-                real.push(samples, rate);
-            queue = [];
-        });
-        return {
-            push: (samples, rate) => { if (real)
-                real.push(samples, rate);
-            else
-                queue.push([samples.slice(), rate]); },
-            onPartial: (f) => { partial.push(f); real?.onPartial(f); },
-            onFinal: (f) => { final.push(f); real?.onFinal(f); },
-            stop: async () => { await ready.catch(() => { }); return real ? real.stop() : ''; },
-            abandon: () => { gone = true; real?.abandon(); },
-        };
     }
     dispose() { this.zh.dispose(); this.en.dispose(); }
 }

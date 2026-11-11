@@ -337,14 +337,14 @@
   // Dictation: the press asks for the microphone, the browser's recognition listens now and the x-asr model (~169 MB) downloads
   // in the background. Nothing leaves the device.
   const speech=()=>self.CTPSpeech||null;
-  // The voices and the dictation models are packaged with the extension: nothing is downloaded. A small note shows only while the engine
-  // starts (a moment) and, if it cannot start on this device, says so in words — the voice and the recognition of the browser keep working.
+  // The voices are packaged with the extension: nothing is downloaded. A small note shows only while the engine
+  // starts (a moment) and, if it cannot start on this device, says so in words — the voice of the browser keeps working.
   const modelNote=$('model-note');
-  const MODEL_NAMES={tts:'Offline voice',stt:'Offline dictation'};
+  const MODEL_NAMES={tts:'Offline voice'};
   let modelWatching=false;
   function drawModelNote(state) {
     const rows=[];let bad=false;
-    for(const key of ['tts','stt']){
+    for(const key of ['tts']){
       const item=state&&state[key];if(!item)continue;
       if(item.phase==='loading'||item.phase==='downloading')rows.push({text:`${MODEL_NAMES[key]}: starting…`});
       else if(item.phase==='failed'){bad=true;rows.push({text:`${MODEL_NAMES[key]} could not start on this device — the browser one is used. Click to try again.`,key});}
