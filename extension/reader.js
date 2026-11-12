@@ -1,4 +1,4 @@
-/* The reader page: a picture, a PDF, a Word file or a text file is opened as a small working tool. On the left the document
+/* The reader page: a photo, a PDF (page by page, the pages are chosen first), a Word file or a text file is opened as a small working tool. On the left the document
    itself with the pinyin written over its text (for pictures and scans the text is recognised first), on the right the text with
    pinyin and, if wanted, English. Pinyin, Chinese and English can be switched on and off, the text can be edited, listened to,
    copied and exported as a study sheet. Everything is done on this device. */
@@ -69,7 +69,7 @@
     const ov = document.createElement('div'); ov.className = 'ov';
     page.append(node, ov); $('preview').appendChild(page);
     const item = { ov, lines, width, height }; previews.push(item);
-    new ResizeObserver(() => self.CTPLines.fill(ov, item.lines, width, height, line => syllablesOf(line))).observe(page);
+    const observer = new ResizeObserver(() => self.CTPLines.fill(ov, item.lines, width, height, line => syllablesOf(line))); observer.observe(page); observers.push(observer);
     return item;
   }
   async function showImage(file) {
@@ -80,42 +80,128 @@
     addPage(image, lines, image.naturalWidth, image.naturalHeight);
     return lines.map(l => l.text).join('\n');
   }
-  let pdfjs = null;
+  // ---- a PDF: the whole document is shown first, only the pages the person chooses are read (one after another) -----------------
+  const MAX_PAGES = 200;
+  let pdfjs = null, pdfDoc = null, pageTotal = 0, session = 0, reading = false, lastTile = 0, thumbs = null, thumbChain = Promise.resolve();
+  const pageCache = new Map();               // page number → { canvas, lines, text }: read pages stay, more can be added later
+  const picked = new Set();
+  const observers = [];
+  const rangesOf = set => { const n = [...set].sort((x, y) => x - y), out = []; for (let i = 0; i < n.length; i++) { let j = i; while (n[j + 1] === n[j] + 1) j++; out.push(j > i ? n[i] + '-' + n[j] : String(n[i])); i = j; } return out.join(', '); };
+  function parseRange(value, total) {
+    const out = new Set();
+    for (const part of String(value).split(/[,;\s]+/).filter(Boolean)) {
+      const m = /^(\d*)\s*[-–—]\s*(\d*)$/.exec(part);
+      let from, to;
+      if (m && (m[1] || m[2])) { from = m[1] ? +m[1] : 1; to = m[2] ? +m[2] : total; } else if (/^\d+$/.test(part)) from = to = +part; else continue;
+      for (let n = Math.max(1, Math.min(from, to)); n <= Math.min(total, Math.max(from, to)); n++) out.add(n);
+    }
+    return out;
+  }
+  self.CTPReaderPages = { parseRange, rangesOf };   // (the page choice is tested through these)
+  async function renderPage(number) {
+    const page = await pdfDoc.getPage(number), viewport = page.getViewport({ scale: 1.5 });
+    const canvas = document.createElement('canvas'); canvas.width = Math.ceil(viewport.width); canvas.height = Math.ceil(viewport.height);
+    await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+    const content = await page.getTextContent();
+    let lines = keepHanzi(content.items.map(item => {
+      const t = pdfjs.Util.transform(viewport.transform, item.transform), h = Math.hypot(t[2], t[3]);
+      return { text: self.CTPDocs.unRadical(item.str), x: t[4], y: t[5] - h, w: item.width * viewport.scale, h };
+    }));
+    let pageText;
+    if (lines.length) pageText = self.CTPDocs.unRadical(content.items.map(item => item.str + (item.hasEOL ? '\n' : '')).join(''));
+    else { lines = keepHanzi((await self.CTPOcr.recognize(await createImageBitmap(canvas))).lines); pageText = lines.map(l => l.text).join('\n'); }
+    return { canvas, lines, text: pageText.trim() };
+  }
+  function showReading() {                   // the pages read so far, in the order of the document; the text beside them grows with each page
+    $('preview').replaceChildren(); previews.length = 0; observers.splice(0).forEach(o => o.disconnect());
+    const parts = [];
+    for (const number of [...pageCache.keys()].sort((x, y) => x - y)) {
+      const page = pageCache.get(number); addPage(page.canvas, page.lines, page.canvas.width, page.canvas.height);
+      if (page.text) parts.push(page.text);
+    }
+    text = parts.join('\n'); $('raw').value = text; refresh();
+  }
+  async function readPicked(how) {
+    const mine = session, todo = [...picked].sort((x, y) => x - y).filter(n => !pageCache.has(n));
+    if (reading || !todo.length) return;
+    reading = true; document.body.classList.remove('picking', 'no-preview'); $('pages').classList.toggle('hidden', pageTotal < 2);
+    track('reader_pages_read', { total: pageTotal, selected: todo.length, all: todo.length + pageCache.size >= pageTotal, how: how || 'picker' });
+    const started = performance.now();
+    try {
+      for (let i = 0; i < todo.length; i++) {
+        if (mine !== session) return;
+        status(todo.length > 1 || pageTotal > 1 ? `Reading page ${todo[i]} (${i + 1} of ${todo.length})…` : 'Reading the PDF…');
+        pageCache.set(todo[i], await renderPage(todo[i])); showReading();
+      }
+    } catch (error) { if (mine === session) { status(error.message || 'This file could not be read.', true); track('reader_file_failed', { kind: 'pdf', reason: String(error.message).slice(0, 80) }); } return; }
+    finally { if (mine === session) reading = false; }
+    if (mine !== session) return;
+    if (!text.trim()) { status('No Chinese text was found on the chosen pages.', true); document.body.classList.toggle('no-preview', !pageCache.size); } else status('');
+    loadWordList();
+    track('reader_file_read', { kind: 'pdf', length: text.length, pages: pageCache.size, ms: Math.round(performance.now() - started) });
+  }
+  function syncPicker() {
+    const fresh = [...picked].filter(n => !pageCache.has(n)).length;
+    for (const tile of $('pick-grid').children) { const n = +tile.dataset.n, on = picked.has(n); tile.classList.toggle('on', on); tile.classList.toggle('done', pageCache.has(n)); tile.firstChild.checked = on; }
+    $('pick-count').textContent = `${picked.size} of ${pageTotal} pages selected`;
+    $('pick-read').disabled = !fresh || reading; $('pick-read').textContent = fresh ? `Read ${fresh} ${fresh === 1 ? 'page' : 'pages'}` : 'Read selected pages';
+    $('pick-back').classList.toggle('hidden', !pageCache.size); $('pick-range').value = rangesOf(picked);
+  }
+  function buildPicker() {
+    const grid = $('pick-grid'); grid.replaceChildren(); thumbs && thumbs.disconnect(); lastTile = 0;
+    thumbs = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        const tile = entry.target; thumbs.unobserve(tile);
+        thumbChain = thumbChain.then(async () => {   // one thumbnail at a time, only when it comes into view
+          if (!tile.isConnected) return;
+          try {
+            const page = await pdfDoc.getPage(+tile.dataset.n), viewport = page.getViewport({ scale: 0.3 });
+            const canvas = document.createElement('canvas'); canvas.width = Math.ceil(viewport.width); canvas.height = Math.ceil(viewport.height);
+            await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+            tile.querySelector('.ph').replaceWith(canvas);
+          } catch (e) { /* the tile stays grey: the page can still be chosen */ }
+        });
+      }
+    }, { rootMargin: '400px' });
+    for (let n = 1; n <= pageTotal; n++) {
+      const tile = document.createElement('label'); tile.className = 'pick'; tile.dataset.n = n;
+      const box = document.createElement('input'); box.type = 'checkbox'; box.setAttribute('aria-label', 'Page ' + n);
+      const ph = document.createElement('span'); ph.className = 'ph'; const num = document.createElement('span'); num.className = 'num'; num.textContent = 'Page ' + n;
+      box.addEventListener('click', e => {
+        if (e.shiftKey && lastTile) for (let k = Math.min(lastTile, n); k <= Math.max(lastTile, n); k++) box.checked ? picked.add(k) : picked.delete(k);
+        else box.checked ? picked.add(n) : picked.delete(n);
+        lastTile = n; syncPicker();
+      });
+      tile.append(box, ph, num); grid.appendChild(tile); thumbs.observe(tile);
+    }
+    syncPicker();
+  }
   async function showPdf(file) {
     pdfjs = pdfjs || await import(chrome.runtime.getURL('docs/pdfjs/pdf.min.mjs'));
     pdfjs.GlobalWorkerOptions.workerSrc = chrome.runtime.getURL('docs/pdfjs/pdf.worker.min.mjs');
-    const doc = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), cMapUrl: chrome.runtime.getURL('docs/pdfjs/cmaps/'), cMapPacked: true, isEvalSupported: false }).promise;
-    const pages = Math.min(doc.numPages, 30), parts = [];
-    for (let number = 1; number <= pages; number++) {
-      status(pages > 1 ? `Reading the PDF… page ${number} of ${pages}` : 'Reading the PDF…');
-      const page = await doc.getPage(number), viewport = page.getViewport({ scale: 1.5 });
-      const canvas = document.createElement('canvas'); canvas.width = Math.ceil(viewport.width); canvas.height = Math.ceil(viewport.height);
-      await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-      const content = await page.getTextContent();
-      let lines = keepHanzi(content.items.map(item => {
-        const t = pdfjs.Util.transform(viewport.transform, item.transform), h = Math.hypot(t[2], t[3]);
-        return { text: self.CTPDocs.unRadical(item.str), x: t[4], y: t[5] - h, w: item.width * viewport.scale, h };
-      }));
-      let pageText;
-      if (lines.length) pageText = self.CTPDocs.unRadical(content.items.map(item => item.str + (item.hasEOL ? '\n' : '')).join(''));
-      else { lines = keepHanzi((await self.CTPOcr.recognize(await createImageBitmap(canvas))).lines); pageText = lines.map(l => l.text).join('\n'); }
-      addPage(canvas, lines, canvas.width, canvas.height);
-      if (pageText.trim()) parts.push(pageText.trim());
-    }
-    return parts.join('\n');
+    try { pdfDoc && pdfDoc.destroy(); } catch (e) { /* the old document is gone anyway */ }
+    pdfDoc = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), cMapUrl: chrome.runtime.getURL('docs/pdfjs/cmaps/'), cMapPacked: true, isEvalSupported: false }).promise;
+    pageTotal = Math.min(pdfDoc.numPages, MAX_PAGES); pageCache.clear(); picked.clear(); reading = false;
+    if (pageTotal === 1) { picked.add(1); await readPicked('single'); return; }
+    // more than one page: show all of it and let the person choose
+    document.body.classList.add('picking'); $('pages').classList.remove('hidden'); $('preview').replaceChildren(); text = ''; $('raw').value = ''; refresh();
+    status(pdfDoc.numPages > MAX_PAGES ? `Showing the first ${MAX_PAGES} of ${pdfDoc.numPages} pages. Choose the pages to read.` : 'Choose the pages to read.');
+    track('reader_pages_shown', { total: pdfDoc.numPages });
+    buildPicker();
   }
 
   async function loadFile(file) {
     const kind = self.CTPDocs.kindOf(file);
-    if (!kind) { status('This file type is not supported. Use a picture, a PDF, a Word (.docx) file, or a .txt / .srt / .lrc file.', true); return; }
-    document.body.classList.remove('empty', 'no-preview');
+    if (!kind) { status('This file type is not supported. Use a photo, a PDF, a Word (.docx) file, a text file or subtitles (.srt .vtt .lrc).', true); return; }
+    document.body.classList.remove('empty', 'no-preview', 'picking'); $('pages').classList.add('hidden');
+    session++; reading = false; pageCache.clear(); picked.clear(); observers.splice(0).forEach(o => o.disconnect()); thumbs && thumbs.disconnect();
     $('preview').replaceChildren(); previews.length = 0; translations.clear();
     fileName = file.name || 'picture'; $('name').textContent = fileName; $('name').title = fileName; document.title = fileName + ' — Pinyin Converter';
     status('Reading…'); track('reader_file_opened', { kind, size_kb: Math.round(file.size / 1024) });
     const started = performance.now();
     try {
       if (kind === 'image') text = await showImage(file);
-      else if (kind === 'pdf') text = await showPdf(file);
+      else if (kind === 'pdf') { await showPdf(file); return; }     // a PDF reads its pages itself, after the person has chosen them
       else { text = (await self.CTPDocs.read(file, { limit: 60000 })).text; document.body.classList.add('no-preview'); }
     } catch (error) { status(error.message || 'This file could not be read.', true); track('reader_file_failed', { kind, reason: String(error.message).slice(0, 80) }); return; }
     if (!text.trim()) { status(kind === 'image' ? 'No Chinese text was found in this picture.' : 'No Chinese text was found in this file.', true); document.body.classList.add('no-preview'); }
@@ -148,6 +234,13 @@
     $('raw').classList.toggle('hidden', !on); $('view').classList.toggle('hidden', on);
     if (on) { $('raw').value = text; $('raw').focus(); } else { text = $('raw').value; refresh(); }
   };
+  $('pick-all').onclick = () => { for (let n = 1; n <= pageTotal; n++) picked.add(n); syncPicker(); };
+  $('pick-none').onclick = () => { picked.clear(); syncPicker(); };
+  $('pick-range').onchange = () => { const typed = parseRange($('pick-range').value, pageTotal); picked.clear(); typed.forEach(n => picked.add(n)); syncPicker(); };
+  $('pick-range').onkeydown = e => { if (e.key === 'Enter') { $('pick-range').onchange(); if (!$('pick-read').disabled) readPicked('range'); } };
+  $('pick-read').onclick = () => readPicked('picker');
+  $('pick-back').onclick = () => document.body.classList.remove('picking');
+  $('pages').onclick = () => { document.body.classList.add('picking'); syncPicker(); window.scrollTo(0, 0); };
   $('open').onclick = () => $('file').click();
   $('file').onchange = () => { const file = $('file').files[0]; $('file').value = ''; if (file) loadFile(file); };
   for (const type of ['dragenter', 'dragover']) document.addEventListener(type, e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); document.body.classList.add('dragging'); } });

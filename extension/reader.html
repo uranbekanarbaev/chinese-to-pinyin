@@ -11,11 +11,22 @@
     <button id="listen" class="chip">🔊 Listen</button>
     <span class="menu"><button id="copy-open" class="chip" aria-haspopup="true">Copy ▾</button><div id="copy-menu" class="drop hidden"><button data-copy="zh">Chinese</button><button data-copy="py">Pinyin</button><button data-copy="all">Chinese + pinyin + English</button></div></span>
     <span class="menu"><button id="export-open" class="chip" aria-haspopup="true">Export ▾</button><div id="export-menu" class="drop hidden"><button data-export="print">Study sheet: print or save as PDF</button><button data-export="word">Study sheet for Word (.doc)</button><button data-export="csv">Word list for flashcards (.csv)</button></div></span>
+    <button id="pages" class="chip hidden">Choose pages</button>
     <button id="open" class="chip primary">Open another file</button>
     <input id="file" type="file" hidden accept="image/*,.pdf,.docx,.txt,.srt,.vtt,.lrc,text/plain,application/pdf">
   </div>
 </header>
 <p id="status" role="status"></p>
+<section id="picker" class="picker" aria-label="Choose the pages to read">
+  <div class="picker-bar">
+    <strong>Choose the pages to read</strong><span id="pick-count" class="count"></span>
+    <button id="pick-all" class="chip">All pages</button><button id="pick-none" class="chip">None</button>
+    <input id="pick-range" class="range" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="Pages: 1-3, 5" aria-label="Pages to read, for example 1-3, 5">
+    <button id="pick-read" class="chip primary" disabled>Read selected pages</button><button id="pick-back" class="chip hidden">Back to text</button>
+  </div>
+  <p class="picker-hint">The whole document is shown. Only the pages you choose are read, one after another; you can come back and add more.</p>
+  <div id="pick-grid" class="pick-grid"></div>
+</section>
 <main>
   <section id="preview" class="preview" aria-label="Document"></section>
   <section class="text" aria-label="Text">
@@ -23,6 +34,6 @@
     <textarea id="raw" class="raw hidden" spellcheck="false" aria-label="Text"></textarea>
   </section>
 </main>
-<div id="drop" class="drop-zone"><div><strong>Open a picture, a PDF, a Word file or a text file</strong><span>Drop it here or press “Open another file”. It is read on this device.</span></div></div>
+<div id="drop" class="drop-zone"><div><strong>Open a photo, a PDF, a Word file, a text file or subtitles</strong><span>Photo or screenshot (.png .jpg .webp), PDF, Word (.docx), text (.txt), subtitles (.srt .vtt) or lyrics (.lrc). Drop it here or press “Open another file”. It is read on this device.</span></div></div>
 <script src="lib/amplitude.js"></script><script src="lib/pinyin-pro.js"></script><script src="lib/zhuyin.js"></script><script src="lib/readings.js"></script><script src="lib/readings-hsk.js"></script><script src="lib/lexicon.js"></script><script src="lib/text-tools.js"></script><script src="translate/client.js"></script><script src="lib/translator-v2.js"></script><script src="lib/line-overlay.js"></script><script src="lib/english-lookup.js"></script><script src="lib/reader-store.js"></script><script src="export.js"></script><script src="ocr/ocr-client.js"></script><script src="docs/documents.js"></script><script src="speech/vendor/local-speech-kit.iife.js"></script><script src="reader.js"></script><script type="module" src="speech/boot.js"></script>
 </body></html>

@@ -178,7 +178,7 @@
   // ---- a picture or a file instead of typing: text recognition, PDF, .txt/.srt/.lrc (docs/documents.js, ocr/) — on this device ----
   // A file is opened in the reader (reader.html): the document with the pinyin written over it, the text with pinyin and English, buttons to work with it.
   async function readFile(file,from){
-    if(!self.CTPDocs||!CTPDocs.kindOf(file)){setStatus('This file type is not supported. Use a picture, a PDF, a Word file or a text file.',true);return;}
+    if(!self.CTPDocs||!CTPDocs.kindOf(file)){setStatus('This file type is not supported. Use a photo, a PDF, a Word file, a text file or subtitles (.srt .vtt .lrc).',true);return;}
     try{
       await CTPReaderStore.put(file);
       chrome.tabs.create({url:chrome.runtime.getURL('reader.html')});
