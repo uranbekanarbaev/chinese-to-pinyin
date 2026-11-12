@@ -222,7 +222,7 @@ describe('popup layout (popup-v2.css)', () => {
   });
 
   test('pinyin over neighbouring characters does not touch', () => {
-    expect(rule('.gloss-zh rt')).toMatch(/padding:0 2px/);
+    expect(rule('.gloss-zh rt')).toMatch(/padding:0 3px/);
   });
 });
 

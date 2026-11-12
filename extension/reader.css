@@ -18,7 +18,7 @@ body.empty main{display:none}
 .text{min-width:0;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .chunk{margin:0 0 14px}.en{font-size:14px;color:#566178;margin:0 0 3px;line-height:1.35}.en.wait{color:#aab4c4;font-style:italic}
 .zh{font:26px/1.5 "PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}.zh ruby{ruby-align:center}
-.zh rt{font:700 11px Arial,sans-serif;color:var(--blue);padding:0 1px}.no-pinyin .zh rt{display:none}.no-hanzi .zh .b{visibility:hidden}.no-hanzi .zh ruby{user-select:text}
+.zh rt{font:700 11px Arial,sans-serif;color:var(--blue);padding:0 3px}.no-pinyin .zh rt{display:none}.no-hanzi .zh .b{visibility:hidden}.no-hanzi .zh ruby{user-select:text}
 .tone-colors rt.t1{color:#d64545}.tone-colors rt.t2{color:#c9741d}.tone-colors rt.t3{color:#2b8f55}.tone-colors rt.t4{color:#2f6fcf}.tone-colors rt.t5{color:#7b828c}
 .raw{width:100%;min-height:60vh;border:1px solid var(--line);border-radius:8px;padding:12px;font:18px/1.6 "PingFang SC","Noto Sans SC",sans-serif;resize:vertical}
 .drop-zone{position:fixed;inset:0;display:none;place-items:center;background:rgba(244,246,251,.94);z-index:20;text-align:center}.drop-zone div{display:grid;gap:8px;padding:30px;border:2px dashed #8eb0ff;border-radius:16px;background:#fff;max-width:480px}.drop-zone span{color:var(--muted);font-size:14px}

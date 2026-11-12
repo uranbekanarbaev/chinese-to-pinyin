@@ -5,6 +5,24 @@
    space between it and the line before it, so no character is covered; syllables that would touch go on a second row. */
 (() => {
   const HANZI = /[\u3400-\u9fff\uf900-\ufaff]/;
+  // Which tone a written syllable has — marks (nǐ), digits (ni3) or zhuyin (ㄋㄧˇ) — and the colour of that tone. A syllable without any
+  // mark is the neutral tone (de, ma); text with no letters at all has none (0). Colours are on unless the setting turns them off.
+  const MARKED = { 1: 'āēīōūǖ', 2: 'áéíóúǘ', 3: 'ǎěǐǒǔǚ', 4: 'àèìòùǜ' }, TONE_OF_MARK = {};
+  for (const tone of Object.keys(MARKED)) for (const ch of MARKED[tone]) TONE_OF_MARK[ch] = +tone;
+  const TONE_COLORS = { 1: '#d64545', 2: '#c9741d', 3: '#2b8f55', 4: '#2f6fcf', 5: '#7b828c' };
+  let colorsOn = true;
+  function toneOf(syllable) {
+    const s = String(syllable || '').toLowerCase(), digit = /([1-5])$/.exec(s);
+    if (digit) return +digit[1];
+    for (const ch of s) if (TONE_OF_MARK[ch]) return TONE_OF_MARK[ch];
+    if (/ˊ$/.test(s)) return 2;
+    if (/ˇ$/.test(s)) return 3;
+    if (/ˋ$/.test(s)) return 4;
+    if (/^˙/.test(s)) return 5;
+    if (/[\u3105-\u312f]/.test(s)) return 1;
+    return /[aeiouüv]/.test(s) ? 5 : 0;
+  }
+  const toneColor = syllable => TONE_COLORS[toneOf(syllable)] || '';
   // x positions of the syllables over a line: every character as wide as the browser draws it in a plain sans font (a Chinese
   // character is a square, Latin letters and digits are narrower), scaled to the width of the line
   let measure = null;
@@ -33,7 +51,8 @@
         const p = parts[i];
         if (!p.hanzi || !syllables[i]) continue;
         const text = String(syllables[i]), half = text.length * font * 0.3, center = p.center * w, left = center - half;
-        const row = left >= right[0] + 1 ? 0 : left >= right[1] + 1 ? 1 : 0;
+        const gap = Math.max(3, font * 0.3);                    // neighbours keep a clear space between them: this pinyin is for this character
+        const row = left >= right[0] + gap ? 0 : left >= right[1] + gap ? 1 : 0;
         right[row] = center + half;
         out.push({ text, center, row });
       }
@@ -51,7 +70,7 @@
     for (const p of placed) {
       const span = document.createElement('span');
       span.textContent = p.text;
-      span.style.cssText = `position:absolute;left:${p.center + 2}px;top:${p.row === 1 ? 1 : 1 + (rows - 1) * rowHeight}px;transform:translateX(-50%);font:700 ${font}px/${rowHeight}px system-ui,-apple-system,Arial,sans-serif;color:#1d4ed8;white-space:nowrap;`;
+      span.style.cssText = `position:absolute;left:${p.center + 2}px;top:${p.row === 1 ? 1 : 1 + (rows - 1) * rowHeight}px;transform:translateX(-50%);font:700 ${font}px/${rowHeight}px system-ui,-apple-system,Arial,sans-serif;color:${(colorsOn && toneColor(p.text)) || '#1d4ed8'};white-space:nowrap;`;
       strip.appendChild(span);
     }
     box.appendChild(strip);
@@ -69,5 +88,5 @@
       container.appendChild(lineElement(line, sx, sy, (line.y - top) * sy, read));
     }
   }
-  window.CTPLines = { fill, lineElement, weights };
+  window.CTPLines = { fill, lineElement, weights, toneOf, toneColor, TONE_COLORS, setColors: on => { colorsOn = !!on; } };
 })();

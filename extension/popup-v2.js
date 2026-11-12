@@ -6,7 +6,7 @@
   if(PANEL)document.documentElement.classList.add('panel');
   // The site the one small link at the bottom leads to (see siteLink below).
   const SITE_ORIGIN = 'https://pinyinconvert.com';
-  let format='symbol', sandhi=true, toneColors=false, listenSpeed=1, tab=null, domain='', autoAnnotate=false, translationDefault=true, renderTimer=null, renderToken=0, composing=false;
+  let format='symbol', sandhi=true, toneColors=true, listenSpeed=1, tab=null, domain='', autoAnnotate=false, translationDefault=true, renderTimer=null, renderToken=0, composing=false;
   const SIZE_LIMITS={hanzi:[14,40],pinyin:[8,24],english:[10,28],pagePinyin:[8,32],videoPinyin:[10,40]};
   let popupTextSizes={hanzi:22,pinyin:10,english:12},pagePinyinSize=14,videoPinyinSize=18;
   const translationCache=new Map();
@@ -306,7 +306,7 @@
   }
   async function loadTab(preferredTabId=null) {
     const all=await chrome.storage.sync.get(['pinyinFormat','autoAnnotate','autoVideo','selectionIcon','translationDefault','popupTextSizes','pagePinyinSize','videoPinyinSize','sandhi','toneColors','listenSpeed']);
-    format=all.pinyinFormat||'symbol';autoAnnotate=!!all.autoAnnotate;sandhi=all.sandhi!==false;toneColors=!!all.toneColors;listenSpeed=[1,0.75,0.5].includes(all.listenSpeed)?all.listenSpeed:1;
+    format=all.pinyinFormat||'symbol';autoAnnotate=!!all.autoAnnotate;sandhi=all.sandhi!==false;toneColors=all.toneColors!==false;listenSpeed=[1,0.75,0.5].includes(all.listenSpeed)?all.listenSpeed:1;
     setSwitch($('sandhi'),sandhi);setSwitch($('tone-colors'),toneColors);document.documentElement.classList.toggle('tone-colors',toneColors);
     document.querySelectorAll('[data-speed]').forEach(b=>b.classList.toggle('active',+b.dataset.speed===listenSpeed));translationDefault=all.translationDefault!==false;
     for(const name of Object.keys(popupTextSizes))popupTextSizes[name]=clampSize(name,all.popupTextSizes?.[name]??popupTextSizes[name]);

@@ -298,7 +298,7 @@
 
   // ---- start ---------------------------------------------------------------------------------------------------------------
   (async () => {
-    try { const s = await chrome.storage.sync.get(['pinyinFormat', 'sandhi', 'toneColors']); format = s.pinyinFormat || 'symbol'; sandhi = s.sandhi !== false; document.documentElement.classList.toggle('tone-colors', !!s.toneColors); } catch (e) { /* defaults */ }
+    try { const s = await chrome.storage.sync.get(['pinyinFormat', 'sandhi', 'toneColors']); format = s.pinyinFormat || 'symbol'; sandhi = s.sandhi !== false; const colors = s.toneColors !== false; document.documentElement.classList.toggle('tone-colors', colors); if (self.CTPLines) self.CTPLines.setColors(colors); } catch (e) { /* defaults */ }
     track('reader_opened');
     try { const file = await self.CTPReaderStore.take(); if (file) await loadFile(file); } catch (e) { status('The file could not be opened. Choose it again.', true); }
   })();

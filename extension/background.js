@@ -29,11 +29,12 @@ chrome.runtime.onStartup && chrome.runtime.onStartup.addListener(enableSidePanel
 
 chrome.runtime.onInstalled.addListener(details => {
   enableSidePanel();
-  chrome.storage.sync.get(['pinyinFormat', 'autoAnnotate', 'selectionIcon', 'translationDefault', 'pagePinyinSize', 'videoPinyinSize', 'popupTextSizes'], data => {
+  chrome.storage.sync.get(['pinyinFormat', 'autoAnnotate', 'selectionIcon', 'toneColors', 'translationDefault', 'pagePinyinSize', 'videoPinyinSize', 'popupTextSizes'], data => {
     const defaults = {};
     if (!data.pinyinFormat) defaults.pinyinFormat = 'symbol';
     if (data.autoAnnotate === undefined) defaults.autoAnnotate = false;
     if (data.selectionIcon === undefined) defaults.selectionIcon = true;
+    if (data.toneColors === undefined) defaults.toneColors = true;
     if (data.translationDefault === undefined) defaults.translationDefault = true;
     if (data.pagePinyinSize === undefined) defaults.pagePinyinSize = 14;
     if (data.videoPinyinSize === undefined) defaults.videoPinyinSize = 18;
