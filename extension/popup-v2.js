@@ -256,7 +256,7 @@
   function applyEditability() {
     const hanziOn=$('hanzi-toggle').getAttribute('aria-pressed')==='true';
     source.contentEditable=String(hanziOn);
-    source.dataset.placeholder=hanziOn?'输入中文':'Turn on 汉字 to type';
+    source.dataset.placeholder=hanziOn?'':'Turn on 汉字 to type';
   }
   async function send(message,timeout=2500,allFrames=false) {
     if(!tab?.id)return null;
@@ -346,8 +346,8 @@
     const rows=[];let bad=false;
     for(const key of ['tts']){
       const item=state&&state[key];if(!item)continue;
-      if(item.phase==='loading'||item.phase==='downloading')rows.push({text:`${MODEL_NAMES[key]}: starting…`});
-      else if(item.phase==='failed'){bad=true;rows.push({text:`${MODEL_NAMES[key]} could not start on this device — the browser one is used. Click to try again.`,key});}
+      // starting is not shown: the voice loads quietly; only a failure is worth a line
+      if(item.phase==='failed'){bad=true;rows.push({text:`${MODEL_NAMES[key]} could not start on this device — the browser one is used. Click to try again.`,key});}
     }
     modelNote.replaceChildren();
     modelNote.classList.toggle('hidden',!rows.length);modelNote.classList.toggle('bad',bad);

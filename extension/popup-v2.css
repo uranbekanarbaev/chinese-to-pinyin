@@ -43,7 +43,7 @@ body{min-width:500px;max-width:500px;resize:none}
 .popup{width:100%;height:100%;display:flex;flex-direction:column}
 main{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain}
 main>*{flex:none}
-main>.interlinear{flex:1 1 auto;min-height:96px;max-height:none}
+main>.source-wrap{flex:1 1 auto;min-height:96px;display:flex;flex-direction:column;position:relative}.source-wrap>.interlinear{flex:1 1 auto;min-height:96px;max-height:none}
 .footer{gap:10px}
 .rating{display:flex;align-items:center;gap:7px;white-space:nowrap}
 .rating{font-size:10px;font-weight:700;color:var(--muted)}
@@ -84,3 +84,14 @@ html.panel,html.panel body{width:100%;min-width:0;max-width:none;height:100vh;mi
 html.panel #close{display:none}
 html.panel .toggle-row,html.panel .tools,html.panel .page-actions,html.panel .input-actions{flex-wrap:wrap}
 .setting select{max-width:230px;height:30px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#172033;font-size:12px}
+/* less to look at: no logo row, small switches on one line, the file button says what it takes */
+.popup header,.settings-head{height:40px}.popup header button:first-child{margin-left:auto}
+.toggle-row{gap:3px;margin-bottom:10px}.toggle-row .chip{height:26px;padding:0 6px;font-size:11px}.toggle-row #english-input-toggle,.toggle-row #pinyin-input-toggle{padding-inline:6px;font-weight:650}html.panel main{padding:12px}
+/* the grey example in the empty field: it shows how a line is read and goes as soon as there is a letter */
+.ghost{display:none;position:absolute;left:2px;right:2px;top:8px;padding-left:7px;pointer-events:none;overflow:hidden;color:#a3acbd;animation:ctp-breathe 3.4s ease-in-out infinite}
+.source-wrap:has(#source:empty[data-placeholder=""]) .ghost{display:block}main.pinyin-input-mode .ghost,main.english-input-mode .ghost{display:none!important}
+.ghost .g-zh{position:relative;font-size:var(--ctp-hanzi-size);line-height:1.3;font-family:"PingFang SC","Noto Sans SC",sans-serif}
+.ghost .g-py{margin-top:2px;font-size:calc(var(--ctp-pinyin-size) * 1.6);font-weight:650;line-height:1.5}.ghost .g-en{margin-top:2px;font-size:var(--ctp-english-size);line-height:1.35}
+.ghost .caret{position:absolute;left:-6px;top:3px;width:2px;height:calc(var(--ctp-hanzi-size) * 1.05);background:var(--blue);animation:ctp-caret 1.1s steps(1) infinite}
+@keyframes ctp-caret{50%{opacity:0}}@keyframes ctp-breathe{0%,100%{opacity:.6}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ghost,.ghost .caret{animation:none}}

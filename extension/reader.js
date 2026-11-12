@@ -81,8 +81,8 @@
     return lines.map(l => l.text).join('\n');
   }
   // ---- a PDF: the whole document is shown first, only the pages the person chooses are read (one after another) -----------------
-  const MAX_PAGES = 200;
-  let pdfjs = null, pdfDoc = null, pageTotal = 0, session = 0, reading = false, lastTile = 0, thumbs = null, thumbChain = Promise.resolve();
+  const FIRST_PAGES = 200, MORE_PAGES = 100;   // the first screen shows 200 pages; a button brings the next 100, and so on
+  let pdfjs = null, pdfDoc = null, pageTotal = 0, pagesShown = 0, session = 0, reading = false, lastTile = 0, thumbs = null, thumbChain = Promise.resolve();
   const pageCache = new Map();               // page number → { canvas, lines, text }: read pages stay, more can be added later
   const picked = new Set();
   const observers = [];
@@ -141,14 +141,33 @@
     track('reader_file_read', { kind: 'pdf', length: text.length, pages: pageCache.size, ms: Math.round(performance.now() - started) });
   }
   function syncPicker() {
+    const last = Math.max(0, ...picked); if (last > pagesShown) addTiles(Math.ceil(last / MORE_PAGES) * MORE_PAGES);
     const fresh = [...picked].filter(n => !pageCache.has(n)).length;
     for (const tile of $('pick-grid').children) { const n = +tile.dataset.n, on = picked.has(n); tile.classList.toggle('on', on); tile.classList.toggle('done', pageCache.has(n)); tile.firstChild.checked = on; }
     $('pick-count').textContent = `${picked.size} of ${pageTotal} pages selected`;
     $('pick-read').disabled = !fresh || reading; $('pick-read').textContent = fresh ? `Read ${fresh} ${fresh === 1 ? 'page' : 'pages'}` : 'Read selected pages';
     $('pick-back').classList.toggle('hidden', !pageCache.size); $('pick-range').value = rangesOf(picked);
   }
+  function addTiles(upTo) {
+    const grid = $('pick-grid');
+    for (let n = pagesShown + 1; n <= Math.min(upTo, pageTotal); n++) {
+      const tile = document.createElement('label'); tile.className = 'pick'; tile.dataset.n = n;
+      const box = document.createElement('input'); box.type = 'checkbox'; box.setAttribute('aria-label', 'Page ' + n);
+      const ph = document.createElement('span'); ph.className = 'ph'; const num = document.createElement('span'); num.className = 'num'; num.textContent = 'Page ' + n;
+      box.addEventListener('click', e => {
+        if (e.shiftKey && lastTile) for (let k = Math.min(lastTile, n); k <= Math.max(lastTile, n); k++) box.checked ? picked.add(k) : picked.delete(k);
+        else box.checked ? picked.add(n) : picked.delete(n);
+        lastTile = n; syncPicker();
+      });
+      tile.append(box, ph, num); grid.appendChild(tile); thumbs.observe(tile);
+    }
+    pagesShown = Math.min(Math.max(pagesShown, upTo), pageTotal);
+    const left = pageTotal - pagesShown, more = $('pick-more');
+    more.classList.toggle('hidden', left <= 0);
+    if (left > 0) more.textContent = `Next ${Math.min(MORE_PAGES, left)} pages (${pagesShown + 1}–${pagesShown + Math.min(MORE_PAGES, left)} of ${pageTotal})`;
+  }
   function buildPicker() {
-    const grid = $('pick-grid'); grid.replaceChildren(); thumbs && thumbs.disconnect(); lastTile = 0;
+    const grid = $('pick-grid'); grid.replaceChildren(); thumbs && thumbs.disconnect(); lastTile = 0; pagesShown = 0;
     thumbs = new IntersectionObserver(entries => {
       for (const entry of entries) if (entry.isIntersecting) {
         const tile = entry.target; thumbs.unobserve(tile);
@@ -163,17 +182,7 @@
         });
       }
     }, { rootMargin: '400px' });
-    for (let n = 1; n <= pageTotal; n++) {
-      const tile = document.createElement('label'); tile.className = 'pick'; tile.dataset.n = n;
-      const box = document.createElement('input'); box.type = 'checkbox'; box.setAttribute('aria-label', 'Page ' + n);
-      const ph = document.createElement('span'); ph.className = 'ph'; const num = document.createElement('span'); num.className = 'num'; num.textContent = 'Page ' + n;
-      box.addEventListener('click', e => {
-        if (e.shiftKey && lastTile) for (let k = Math.min(lastTile, n); k <= Math.max(lastTile, n); k++) box.checked ? picked.add(k) : picked.delete(k);
-        else box.checked ? picked.add(n) : picked.delete(n);
-        lastTile = n; syncPicker();
-      });
-      tile.append(box, ph, num); grid.appendChild(tile); thumbs.observe(tile);
-    }
+    addTiles(FIRST_PAGES);
     syncPicker();
   }
   async function showPdf(file) {
@@ -181,11 +190,11 @@
     pdfjs.GlobalWorkerOptions.workerSrc = chrome.runtime.getURL('docs/pdfjs/pdf.worker.min.mjs');
     try { pdfDoc && pdfDoc.destroy(); } catch (e) { /* the old document is gone anyway */ }
     pdfDoc = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), cMapUrl: chrome.runtime.getURL('docs/pdfjs/cmaps/'), cMapPacked: true, isEvalSupported: false }).promise;
-    pageTotal = Math.min(pdfDoc.numPages, MAX_PAGES); pageCache.clear(); picked.clear(); reading = false;
+    pageTotal = pdfDoc.numPages; pageCache.clear(); picked.clear(); reading = false;
     if (pageTotal === 1) { picked.add(1); await readPicked('single'); return; }
     // more than one page: show all of it and let the person choose
     document.body.classList.add('picking'); $('pages').classList.remove('hidden'); $('preview').replaceChildren(); text = ''; $('raw').value = ''; refresh();
-    status(pdfDoc.numPages > MAX_PAGES ? `Showing the first ${MAX_PAGES} of ${pdfDoc.numPages} pages. Choose the pages to read.` : 'Choose the pages to read.');
+    status('');
     track('reader_pages_shown', { total: pdfDoc.numPages });
     buildPicker();
   }
@@ -235,6 +244,7 @@
     if (on) { $('raw').value = text; $('raw').focus(); } else { text = $('raw').value; refresh(); }
   };
   $('pick-all').onclick = () => { for (let n = 1; n <= pageTotal; n++) picked.add(n); syncPicker(); };
+  $('pick-more').onclick = () => { addTiles(pagesShown + MORE_PAGES); syncPicker(); };
   $('pick-none').onclick = () => { picked.clear(); syncPicker(); };
   $('pick-range').onchange = () => { const typed = parseRange($('pick-range').value, pageTotal); picked.clear(); typed.forEach(n => picked.add(n)); syncPicker(); };
   $('pick-range').onkeydown = e => { if (e.key === 'Enter') { $('pick-range').onchange(); if (!$('pick-read').disabled) readPicked('range'); } };

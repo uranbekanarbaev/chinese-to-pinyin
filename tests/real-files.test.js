@@ -212,8 +212,9 @@ describe('popup layout (popup-v2.css)', () => {
     expect(rule('main')).toMatch(/display:flex/);
     expect(rule('main')).toMatch(/flex-direction:column/);
     expect(rule('main>*')).toMatch(/flex:none/);
-    expect(rule('main>.interlinear')).toMatch(/flex:1 1 auto/);
-    expect(rule('main>.interlinear')).toMatch(/max-height:none/);
+    expect(rule('main>.source-wrap')).toMatch(/flex:1 1 auto/);
+    expect(rule('.source-wrap>.interlinear')).toMatch(/flex:1 1 auto/);
+    expect(rule('.source-wrap>.interlinear')).toMatch(/max-height:none/);
   });
 
   test('the five converter tools sit on one row, which is what leaves the text field room', () => {
