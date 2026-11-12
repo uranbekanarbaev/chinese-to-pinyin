@@ -96,8 +96,8 @@ describe('opening the popup', () => {
   });
 
   test('records the shell immediately and readiness with startup timing', () => {
-    expect(track).toHaveBeenCalledWith('popup_opened', expect.objectContaining({ version: '2.0.0', surface: 'popup' }));
-    expect(track).toHaveBeenCalledWith('popup_ready', expect.objectContaining({ version: '2.0.0', surface: 'popup', startup_ms: expect.any(Number), page_connected: expect.any(Boolean) }));
+    expect(track).toHaveBeenCalledWith('popup_opened', expect.objectContaining({ version: '2.1.0', surface: 'popup' }));
+    expect(track).toHaveBeenCalledWith('popup_ready', expect.objectContaining({ version: '2.1.0', surface: 'popup', startup_ms: expect.any(Number), page_connected: expect.any(Boolean) }));
     expect(global.__ctpPopupReady).toHaveBeenCalledTimes(1);
   });
 });
@@ -158,7 +158,7 @@ describe('popup analytics contract', () => {
     await sleep(980);
     const events=track.mock.calls.filter(([name])=>name==='text_input_changed');
     expect(events).toHaveLength(1);
-    expect(events[0][1]).toMatchObject({length:4,version:'2.0.0',surface:'popup'});
+    expect(events[0][1]).toMatchObject({length:4,version:'2.1.0',surface:'popup'});
   });
 
   test('translation completion identifies the provider and success count without sending text', async () => {

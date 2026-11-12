@@ -12,7 +12,7 @@
   const translationCache=new Map();
   const source=$('source'), status=$('status');
   const popupBootAt=Number(self.__ctpPopupBootAt)||performance.now();
-  function metric(name,properties={}) { try { const meta={version:'2.0.0',surface:'popup',ui:PANEL?'side_panel':'popup'}; track(name,{...properties,...meta}); if(self.CTPFeatures)CTPFeatures.record(name,properties,(n,p)=>track(n,{...p,...meta})); } catch {} }
+  function metric(name,properties={}) { try { const meta={version:'2.1.0',surface:'popup',ui:PANEL?'side_panel':'popup'}; track(name,{...properties,...meta}); if(self.CTPFeatures)CTPFeatures.record(name,properties,(n,p)=>track(n,{...p,...meta})); } catch {} }
   const t=(key,vars)=>self.CTPI18n?CTPI18n.t(key,vars):String(key).replace(/\{(\w+)\}/g,(m,name)=>vars&&name in vars?vars[name]:m);
   // The message is kept in English (data-k) and shown in the language of the person; the code below tests the English text.
   function setStatus(text,error=false) {status.dataset.k=text||'';status.textContent=text?t(text):'';status.style.color=error?'#b74141':'#157a51';}

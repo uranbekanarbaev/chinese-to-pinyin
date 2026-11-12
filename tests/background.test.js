@@ -15,7 +15,7 @@ function load() {
   chromeMock = {
     runtime: {
       setUninstallURL: jest.fn(),
-      getManifest: () => ({ version: '2.0.0' }),
+      getManifest: () => ({ version: '2.1.0' }),
       getURL: path => `chrome-extension://test/${path}`,
       onInstalled: { addListener: fn => { listeners.installed = fn; } },
       onMessage: { addListener: fn => { listeners.message = fn; } },
@@ -107,7 +107,7 @@ describe('the welcome page button', () => {
 
   test('"status" says the extension is there, whether it is pinned, and finishes when the panel reports the sample', async () => {
     await message({ type: 'WELCOME_REQUEST', action: 'start' }, page);
-    expect((await message({ type: 'WELCOME_REQUEST', action: 'status' }, page))).toMatchObject({ ok: true, installed: true, state: 'running', pinned: true, version: '2.0.0' });
+    expect((await message({ type: 'WELCOME_REQUEST', action: 'status' }, page))).toMatchObject({ ok: true, installed: true, state: 'running', pinned: true, version: '2.1.0' });
     await message({ type: 'WELCOME_DONE' }, { url: 'chrome-extension://test/popup-v2.html' });
     await flush();
     expect((await message({ type: 'WELCOME_REQUEST', action: 'status' }, page)).state).toBe('complete');

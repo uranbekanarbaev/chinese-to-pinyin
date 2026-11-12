@@ -3,7 +3,7 @@
 (() => {
 // Guard against a duplicate injection of this exact live build. A newer build can replace an old
 // one without a page refresh; the popup clears these markers before recovering a stale context.
-const CONTENT_VERSION = '2.0.0-r3';
+const CONTENT_VERSION = '2.1.0-r1';
 if (window.__ctpContentLoaded && window.__ctpContentVersion === CONTENT_VERSION) return;
 try { window.__ctpContentTeardown?.(); } catch (_) { /* an older build may not support teardown */ }
 window.__ctpContentLoaded = true;

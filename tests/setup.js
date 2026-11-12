@@ -14,7 +14,7 @@ global.chrome = {
     lastError: null,
     sendMessage: jest.fn((msg, cb) => cb && cb({})),
     onMessage: { addListener: jest.fn() },
-    getManifest: () => ({ version: '2.0.0' }),
+    getManifest: () => ({ version: '2.1.0' }),
   },
   storage: {
     onChanged: { addListener: jest.fn() },
