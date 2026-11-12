@@ -4,7 +4,9 @@
    Which one comes first is decided by the pin state the extension reads from the browser (chrome.action.getUserSettings):
    it is in the address (?pinned=1 or 0, put there by the extension a moment after the install) and the page asks the extension
    again every moment (welcome-bridge.js in the extension answers), so the guide changes by itself when the icon gets pinned.
-   The language is the browser's unless one was chosen with the button at the top right (kept in this browser). */
+   The language is the browser's unless one was chosen with the button at the top right (kept in this browser). It is the same language
+   as the extension's: the extension puts its own in the address when it opens the page, the page tells the extension about a choice made
+   here, and the page asks again with every status (the choice made in the extension's settings reaches the page within a moment). */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -19,7 +21,14 @@
   const STORE = 'ctp-welcome-lang';
   const keep = code => { try { localStorage.setItem(STORE, code); } catch (e) { /* not kept */ } };
   const kept = () => { try { return localStorage.getItem(STORE); } catch (e) { return null; } };
-  I.save = async code => { I.use(code); keep(I.lang()); track('welcome_language_changed', { language: I.lang() }); return I.lang(); };
+  let changedHere = 0;                                         // when the person last chose a language on this page
+  const inAddress = code => { try { const u = new URL(location.href); u.searchParams.set('lang', code); history.replaceState(null, '', u); } catch (e) { /* the address stays */ } };
+  I.save = async code => {
+    I.use(code); keep(I.lang()); inAddress(I.lang()); changedHere = Date.now();
+    track('welcome_language_changed', { language: I.lang() });
+    request('language', { lang: I.lang() });                    // the extension follows (nothing happens without it)
+    return I.lang();
+  };
   function startLanguage() {
     const wanted = [params.get('lang'), kept()].find(code => code && I.langs.some(l => l.code === code));
     if (wanted) return I.use(wanted);
@@ -33,6 +42,18 @@
   // ---- the screenshots of the browser the person has ------------------------------------------------------------------------
   const shots = { edge: ['/welcome/img/pin-edge-1.jpg', '/welcome/img/pin-edge-2.jpg'], firefox: ['/welcome/img/pin-firefox-1.svg', '/welcome/img/pin-firefox-2.svg'] }[browser];
   if (shots) { $('shot-1').src = shots[0]; $('shot-2').src = shots[1]; $('shot-1').removeAttribute('width'); $('shot-1').removeAttribute('height'); $('shot-2').removeAttribute('width'); $('shot-2').removeAttribute('height'); }
+
+  // ---- the six "how to use" pictures: the interface of the extension in the language of the page (English where a language has none) ----
+  function stepPictures() {
+    const lang = I.lang();
+    document.querySelectorAll('img[data-step]').forEach(img => {
+      const english = '/welcome/img/step-' + img.dataset.step + '.jpg';
+      const wanted = lang === 'en' ? english : '/welcome/img/' + lang + '/step-' + img.dataset.step + '.jpg';
+      if (img.getAttribute('src') === wanted) return;
+      img.onerror = () => { img.onerror = null; img.src = english; };
+      img.src = wanted;
+    });
+  }
 
   // ---- the views -----------------------------------------------------------------------------------------------------------
   let pinned = params.get('pinned') === '1' ? true : params.get('pinned') === '0' ? false : null;   // null: not known
@@ -55,12 +76,12 @@
 
   // ---- the extension (welcome-bridge.js answers this protocol) --------------------------------------------------------------
   const pending = new Map();
-  function request(action) {
+  function request(action, extra) {
     return new Promise(resolve => {
       const id = (self.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random();
       const timer = setTimeout(() => { pending.delete(id); resolve({ ok: false, error: 'Reload this page and try again.' }); }, action === 'start' ? 15000 : 1800);
       pending.set(id, { resolve, timer });
-      window.postMessage({ source: 'family-welcome', protocol: 2, product: 'pinyin', id, action }, location.origin);
+      window.postMessage({ source: 'family-welcome', protocol: 2, product: 'pinyin', id, action, ...(extra || {}) }, location.origin);
     });
   }
   window.addEventListener('message', e => {
@@ -95,6 +116,10 @@
     try {
       const answer = await request('status');
       if (!answer || !answer.installed) return;
+      // the extension's language wins, unless the person has just chosen another one here (the extension has not heard of it yet)
+      if (typeof answer.lang === 'string' && answer.lang !== I.lang() && Date.now() - changedHere > 4000 && I.langs.some(l => l.code === answer.lang)) {
+        I.use(answer.lang); keep(answer.lang); inAddress(answer.lang);
+      }
       if (typeof answer.pinned === 'boolean' && answer.pinned !== pinned) {
         pinned = answer.pinned;
         show(wantedView());                                    // pinned just now (or unpinned): the guide follows, unless a view was chosen by hand
@@ -122,7 +147,8 @@
 
   // ---- start ------------------------------------------------------------------------------------------------------------------
   startLanguage();
-  I.onChange(() => { document.title = t('Chinese to Pinyin: installed'); drawTry(); });
+  I.onChange(() => { document.title = t('Chinese to Pinyin: installed'); drawTry(); stepPictures(); });
+  stepPictures();
   document.title = t('Chinese to Pinyin: installed');
   if (self.CTPLanguagePicker) self.CTPLanguagePicker.mount($('lang-slot'));
   drawTry();

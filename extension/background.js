@@ -28,17 +28,23 @@ async function pinnedState() {
     return Boolean(settings && settings.isOnToolbar);
   } catch (_) { return null; }
 }
-function welcomeUrl(deviceId, pinned) {
+// the language of the extension (the saved choice, else the browser's), so the page opens in the same one
+async function uiLanguage() {
+  try { if (self.CTPI18n) return await self.CTPI18n.load(); } catch (_) { /* the browser's language below */ }
+  return null;
+}
+function welcomeUrl(deviceId, pinned, lang) {
   const url = new URL(WELCOME_URL);
   url.searchParams.set('amp_device_id', deviceId);
   if (pinned !== null) url.searchParams.set('pinned', pinned ? '1' : '0');
+  if (lang) url.searchParams.set('lang', lang);
   return url.toString();
 }
 async function openWelcomePage() {
   try {
     const deviceId = await _ampGetDeviceId();
     await delay(PIN_CHECK_DELAY_MS);
-    await chrome.tabs.create({ url: welcomeUrl(deviceId, await pinnedState()) });
+    await chrome.tabs.create({ url: welcomeUrl(deviceId, await pinnedState(), await uiLanguage()) });
   } catch (_) { /* the welcome page is a courtesy: never an error */ }
 }
 
@@ -202,15 +208,21 @@ function trustedWelcome(sender) {
   } catch (_) { return false; }
 }
 async function welcomeJob() { try { return (await chrome.storage.local.get('welcomeJob')).welcomeJob || null; } catch (_) { return null; } }
-async function welcomeRequest(action, sender) {
+async function welcomeRequest(action, sender, lang) {
   if (!trustedWelcome(sender)) return { ok: false, error: 'Open this page from the extension’s link.' };
+  if (action === 'language') {
+    // the person picked a language on the page: the extension follows (only the languages it has)
+    if (typeof lang !== 'string' || !self.CTPI18n || !self.CTPI18n.langs.some(l => l.code === lang)) return { ok: false, error: 'Unsupported language' };
+    try { await chrome.storage.sync.set({ uiLang: lang }); } catch (_) { return { ok: false, error: 'Could not save the language.' }; }
+    return { ok: true, lang };
+  }
   if (action === 'status') {
     let job = await welcomeJob();
     if (job && job.state === 'running' && Date.now() - job.startedAt > 60000) { job = { ...job, state: 'error', error: 'Could not finish. Please try again.' }; await chrome.storage.local.set({ welcomeJob: job }); }
     let pinned = null;
     try { pinned = (await chrome.action.getUserSettings()).isOnToolbar; } catch (_) { /* not available everywhere */ }
     const mine = job && job.tabId === sender.tab.id;
-    return { ok: true, installed: true, state: mine ? job.state : 'idle', error: mine ? job.error : undefined, pinned, version: chrome.runtime.getManifest().version };
+    return { ok: true, installed: true, state: mine ? job.state : 'idle', error: mine ? job.error : undefined, pinned, lang: await uiLanguage(), version: chrome.runtime.getManifest().version };
   }
   if (action !== 'start') return { ok: false, error: 'Unsupported action' };
   // the panel opens first (inside the click), the job record comes after
@@ -249,7 +261,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true;
   }
   if (msg.type === 'WELCOME_REQUEST') {
-    welcomeRequest(msg.action, sender).then(sendResponse, () => sendResponse({ ok: false, error: 'Could not open the extension.' }));
+    welcomeRequest(msg.action, sender, msg.lang).then(sendResponse, () => sendResponse({ ok: false, error: 'Could not open the extension.' }));
     return true;
   }
   if (msg.type === 'WELCOME_DONE') {

@@ -237,6 +237,50 @@ describe('the new welcome page (pinyinconvert.com/welcome/)', () => {
   });
 });
 
+describe('the language of the welcome page and of the extension are one', () => {
+  let stored;
+  beforeEach(() => {
+    stored = 'de';
+    self.CTPI18n = { t: key => key, langs: [{ code: 'en' }, { code: 'de' }, { code: 'ko' }], load: jest.fn(async () => stored) };
+    chromeMock.storage.sync.set = jest.fn(async o => { if (o.uiLang) stored = o.uiLang; });
+    chromeMock.storage.local.get = jest.fn(async k => ({ [k]: undefined }));
+    chromeMock.action.getUserSettings = jest.fn(async () => ({ isOnToolbar: true }));
+  });
+  afterEach(() => { delete self.CTPI18n; });
+  const view = path => ({ url: 'https://pinyinconvert.com' + path, frameId: 0, tab: { id: 41, windowId: 51 } });
+
+  test('the status tells the language of the extension', async () => {
+    expect(await message({ type: 'WELCOME_REQUEST', action: 'status' }, view('/welcome/'))).toMatchObject({ ok: true, lang: 'de' });
+  });
+  test('the language chosen on the page is saved as the language of the extension', async () => {
+    expect(await message({ type: 'WELCOME_REQUEST', action: 'language', lang: 'ko' }, view('/welcome/'))).toEqual({ ok: true, lang: 'ko' });
+    expect(chromeMock.storage.sync.set).toHaveBeenCalledWith({ uiLang: 'ko' });
+    expect((await message({ type: 'WELCOME_REQUEST', action: 'status' }, view('/welcome/'))).lang).toBe('ko');
+  });
+  test.each(['xx', '', 5, null, undefined, { code: 'ko' }, 'ko\'; drop'])('a language it does not have (%p) is refused and nothing is saved', async lang => {
+    expect((await message({ type: 'WELCOME_REQUEST', action: 'language', lang }, view('/welcome/'))).ok).toBe(false);
+    expect(chromeMock.storage.sync.set).not.toHaveBeenCalled();
+  });
+  test('other sites and other pages cannot change it', async () => {
+    for (const bad of [view('/other/'), { ...view('/welcome/'), url: 'https://evil.example/welcome/' }, { ...view('/welcome/'), frameId: 3 }]) {
+      expect((await message({ type: 'WELCOME_REQUEST', action: 'language', lang: 'ko' }, bad)).ok).toBe(false);
+    }
+    expect(chromeMock.storage.sync.set).not.toHaveBeenCalled();
+  });
+  describe('after an install', () => {
+    beforeEach(() => { jest.useFakeTimers(); });
+    afterEach(() => { jest.useRealTimers(); });
+    test('the page opens in the language of the extension (?lang=)', async () => {
+      listeners.installed({ reason: 'install' });
+      for (let i = 0; i < 6; i++) await Promise.resolve();
+      jest.advanceTimersByTime(1000);
+      for (let i = 0; i < 20; i++) await Promise.resolve();
+      const url = new URL(chromeMock.tabs.create.mock.calls.find(c => /pinyinconvert/.test(c[0].url))[0].url);
+      expect(url.searchParams.get('lang')).toBe('de');
+    });
+  });
+});
+
 describe('after an install the welcome page opens with the pin state', () => {
   beforeEach(() => { jest.useFakeTimers(); });
   afterEach(() => { jest.useRealTimers(); });

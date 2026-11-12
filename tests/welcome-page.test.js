@@ -25,17 +25,17 @@ function open({ url = '/welcome/', languages = ['en-US'], stored, userAgent } = 
     },
   });
   windows.push(dom.window);
-  const w = dom.window, sent = [];
+  const w = dom.window, sent = [], messages = [];
   for (const file of ['deploy/static/welcome/welcome-i18n.js', 'deploy/static/welcome/i18n.js', 'deploy/static/welcome/language-picker.js', 'deploy/static/welcome/welcome.js']) w.eval(read(file));
   const $ = id => w.document.getElementById(id);
   return {
-    w, $, sent,
+    w, $, sent, messages,
     shown: () => ({ pin: !$('view-pin').hidden, usage: !$('view-usage').hidden }),
     extension(answerFor) {
       w.addEventListener('message', e => {
         const m = e.data;
         if (!m || m.source !== 'family-welcome') return;
-        sent.push(m.action);
+        sent.push(m.action); messages.push(m);
         const answer = answerFor(m.action);
         if (answer) w.dispatchEvent(new w.MessageEvent('message', { data: { source: 'family-extension', protocol: 2, product: 'pinyin', id: m.id, ...answer }, origin: w.location.origin, source: w }));
       });
@@ -212,9 +212,108 @@ describe('the six steps of "how to use" are shown with a real screenshot each', 
     p.w.document.dispatchEvent(new p.w.KeyboardEvent('keydown', { key: 'Escape' }));
     expect(zoom.hidden).toBe(true);
   });
-  test('the pictures say English (the screens are the English interface for now); the words around them follow the language', () => {
+  test('the words around the pictures follow the language', () => {
     const p = open({ url: '/welcome/#usage', languages: ['de-DE'] });
     expect(p.w.document.querySelector('#view-usage .step h2').textContent).toBe('Das Fenster öffnen');
+  });
+  const pictures = p => [...p.w.document.querySelectorAll('#view-usage .shot img')].map(i => i.getAttribute('src'));
+  test('the pictures show the interface of the extension in the language of the page, and change with it', async () => {
+    const p = open({ url: '/welcome/#usage', languages: ['ko-KR'] });
+    expect(pictures(p)).toEqual([1, 2, 3, 4, 5, 6].map(n => `/welcome/img/ko/step-${n}.jpg`));
+    p.w.document.getElementById('lang-open').click();
+    p.w.document.querySelector('.lang-item[data-code="en"]').click(); await sleep(30);
+    expect(pictures(p)).toEqual([1, 2, 3, 4, 5, 6].map(n => `/welcome/img/step-${n}.jpg`));
+    p.w.document.getElementById('lang-open').click();
+    p.w.document.querySelector('.lang-item[data-code="pt-BR"]').click(); await sleep(30);
+    expect(pictures(p)[0]).toBe('/welcome/img/pt-BR/step-1.jpg');
+  });
+  test('a language without its pictures falls back to the English ones', () => {
+    const p = open({ url: '/welcome/#usage', languages: ['th'] });
+    const image = p.w.document.querySelector('#view-usage .shot img');
+    expect(image.getAttribute('src')).toBe('/welcome/img/th/step-1.jpg');
+    image.onerror();
+    expect(image.getAttribute('src')).toBe('/welcome/img/step-1.jpg');
+  });
+  test('every language folder of pictures that exists has all six, each of them light (the rest fall back to English)', () => {
+    const langs = JSON.parse(read('scripts/i18n/langs.json')).map(l => l.code);
+    expect(langs.length).toBe(28);
+    const folder = code => path.join(root, 'deploy/static/welcome/img', code === 'en' ? '' : code);
+    for (const code of langs.filter(c => c === 'en' || fs.existsSync(folder(c)))) {
+      for (const n of [1, 2, 3, 4, 5, 6]) {
+        const file = path.join(root, 'deploy/static/welcome/img', code === 'en' ? '' : code, `step-${n}.jpg`);
+        expect(fs.existsSync(file)).toBe(true);
+        expect(fs.statSync(file).size).toBeLessThan(250 * 1024);
+      }
+    }
+  });
+});
+
+describe('the language of the page and the language of the extension are one', () => {
+  const status = lang => action => (action === 'status' ? { ok: true, installed: true, pinned: true, state: 'idle', lang } : { ok: true });
+  test('the extension opens the page in its own language (?lang=), and the page keeps it', () => {
+    const p = open({ url: '/welcome/?amp_device_id=x&pinned=1&lang=de', languages: ['en-US'] });
+    expect(p.w.document.documentElement.lang).toBe('de');
+    expect(p.$('usage-title').textContent).toBe('So benutzt du Chinese to Pinyin');
+  });
+  test('a language chosen in the extension reaches the page a moment later', async () => {
+    const p = open({ languages: ['en-US'] });
+    p.extension(status('fr')); p.focus(); await sleep(40);
+    expect(p.w.document.documentElement.lang).toBe('fr');
+    expect(p.$('pin-title').textContent).toBe('Chinese to Pinyin est installé !');
+    expect(p.w.localStorage.getItem('ctp-welcome-lang')).toBe('fr');
+    expect(new URL(p.w.location.href).searchParams.get('lang')).toBe('fr');
+  });
+  test('a language the page does not have is not taken', async () => {
+    const p = open({ languages: ['en-US'] });
+    p.extension(status('xx')); p.focus(); await sleep(40);
+    expect(p.w.document.documentElement.lang).toBe('en');
+  });
+  test('a choice at the top right is told to the extension', async () => {
+    const p = open({ languages: ['en-US'] });
+    p.extension(status('en'));
+    p.w.document.getElementById('lang-open').click();
+    p.w.document.querySelector('.lang-item[data-code="ja"]').click(); await sleep(40);
+    expect(p.messages.filter(m => m.action === 'language').map(m => m.lang)).toEqual(['ja']);
+    expect(new URL(p.w.location.href).searchParams.get('lang')).toBe('ja');
+  });
+  test('the extension that has not heard of the choice yet does not turn the page back', async () => {
+    const p = open({ languages: ['en-US'] });
+    p.extension(status('en'));                                  // still English there
+    p.w.document.getElementById('lang-open').click();
+    p.w.document.querySelector('.lang-item[data-code="ko"]').click(); await sleep(30);
+    p.focus(); await sleep(40);
+    expect(p.w.document.documentElement.lang).toBe('ko');
+  });
+  test('without the extension the page is simply in the language of the browser or the choice made here', async () => {
+    const p = open({ languages: ['it-IT'] });
+    p.w.document.getElementById('lang-open').click();
+    p.w.document.querySelector('.lang-item[data-code="es"]').click(); await sleep(1900);
+    expect(p.w.document.documentElement.lang).toBe('es');
+  });
+});
+
+describe('welcome-bridge.js (the content script between the page and the extension)', () => {
+  function bridge() {
+    const dom = new JSDOM('<!doctype html><body></body>', { url: 'https://pinyinconvert.com/welcome/', runScripts: 'outside-only' });
+    const w = dom.window, calls = [];
+    windows.push(w);
+    w.chrome = { runtime: { lastError: null, sendMessage: (m, cb) => { calls.push(m); cb({ ok: true, echo: m.action, lang: m.lang }); } } };
+    w.eval(read('extension/welcome-bridge.js'));
+    const replies = [];
+    w.addEventListener('message', e => { if (e.data && e.data.source === 'family-extension') replies.push(e.data); });
+    const ask = data => w.dispatchEvent(new w.MessageEvent('message', { data: { source: 'family-welcome', protocol: 2, product: 'pinyin', id: 'a1', ...data }, origin: 'https://pinyinconvert.com', source: w }));
+    return { calls, replies, ask, w };
+  }
+  test('start, status and language are passed on (the language with its code), and the answer goes back with the same id', async () => {
+    const b = bridge();
+    b.ask({ action: 'start' }); b.ask({ action: 'status' }); b.ask({ action: 'language', lang: 'de' }); await sleep(40);
+    expect(b.calls).toEqual([{ type: 'WELCOME_REQUEST', action: 'start', lang: undefined }, { type: 'WELCOME_REQUEST', action: 'status', lang: undefined }, { type: 'WELCOME_REQUEST', action: 'language', lang: 'de' }]);
+    expect(b.replies.map(r => r.id)).toEqual(['a1', 'a1', 'a1']);
+  });
+  test('a language that is not a short text, and any other action, is not passed on', async () => {
+    const b = bridge();
+    b.ask({ action: 'language' }); b.ask({ action: 'language', lang: { x: 1 } }); b.ask({ action: 'language', lang: 'x'.repeat(40) }); b.ask({ action: 'wipe' }); await sleep(40);
+    expect(b.calls).toEqual([]);
   });
 });
 

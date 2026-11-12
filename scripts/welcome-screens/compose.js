@@ -4,9 +4,11 @@ const { execSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
+// node compose.js [code …]: English goes to img/step-N.jpg, every other language to img/<code>/step-N.jpg (what capture.js left in .parts/<code>/)
 const P = __dirname + '/.parts', OUT = ROOT + '/deploy/static/welcome/img';
+const ALL = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/i18n/langs.json'), 'utf8')).map(l => l.code);
+const codes = process.argv.slice(2).length ? process.argv.slice(2) : ALL.filter(c => fs.existsSync(`${P}/${c}/rects.json`));
 fs.mkdirSync(OUT, { recursive: true });
-const rects = JSON.parse(fs.readFileSync(P + '/rects.json', 'utf8'));
 const data = f => 'data:image/' + (f.endsWith('.png') ? 'png' : 'jpeg') + ';base64,' + fs.readFileSync(f).toString('base64');
 const ICON = data(ROOT + '/extension/icons/icon_128.png');
 const svg = (d, s = 20, c = '#5f6368') => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="${c}"><path d="${d}"/></svg>`;
@@ -56,26 +58,33 @@ if(ring){const r=document.createElement('div');r.className='ring'+(ring.box?' bo
  if(${cursor ? 'true' : 'false'}){const c=document.createElement('div');c.className='cursor';c.style.left=(ring.cx+8)+'px';c.style.top=(ring.cy+8)+'px';c.innerHTML='<svg width="30" height="34" viewBox="0 0 24 28"><path d="M3 1l17 14-8 1.5L16 26l-4 1.5L8 18l-5 5z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>';document.body.appendChild(c)}}
 </script></body>`;
 }
-const steps = [
-  { n: 1, tab: '北京的春天 - 新闻网', url: 'example.test<em>/news/beijing-spring</em>', page: P + '/page-plain.png', panel: P + '/panel-empty.png', ring: { ext: true }, cursor: true, sideActive: true },
-  { n: 2, tab: '北京的春天 - 新闻网', url: 'example.test<em>/news/beijing-spring</em>', page: P + '/page-plain.png', panel: P + '/panel-text.png', sideActive: true },
-  { n: 3, tab: '北京的春天 - 新闻网', url: 'example.test<em>/news/beijing-spring</em>', page: P + '/page-annotated.png', panel: P + '/panel-annotate.png', ring: Object.assign({ box: true }, rects.annotate), cursor: true, sideActive: true },
-  { n: 4, tab: 'menu.png - Chinese to Pinyin', favicon: 'ext', url: 'chrome-extension://<em>…/reader.html</em>', page: P + '/reader.png', panel: null, height: 640 },
-  { n: 5, tab: '北京的春天 - 新闻网', url: 'example.test<em>/news/beijing-spring</em>', page: P + '/page-plain.png', panel: P + '/panel-pinyin.png', ring: Object.assign({ box: true }, rects.pinyinToggle), cursor: true, sideActive: true },
-  { n: 6, tab: '北京的春天 - 新闻网', url: 'example.test<em>/news/beijing-spring</em>', page: P + '/page-plain.png', panel: P + '/panel-settings.png', ring: Object.assign({ box: true }, rects.voice), cursor: true, sideActive: true },
+const stepsFor = (D, rects) => [
+  { n: 1, tab: '北京的春天 - 新闻网', url: 'example.test<em>/news/beijing-spring</em>', page: P + '/shared/page-plain.png', panel: D + '/panel-empty.png', ring: { ext: true }, cursor: true, sideActive: true },
+  { n: 2, tab: '北京的春天 - 新闻网', url: 'example.test<em>/news/beijing-spring</em>', page: P + '/shared/page-plain.png', panel: D + '/panel-text.png', sideActive: true },
+  { n: 3, tab: '北京的春天 - 新闻网', url: 'example.test<em>/news/beijing-spring</em>', page: P + '/shared/page-annotated.png', panel: D + '/panel-annotate.png', ring: Object.assign({ box: true }, rects.annotate), cursor: true, sideActive: true },
+  { n: 4, tab: 'menu.png - Chinese to Pinyin', favicon: 'ext', url: 'chrome-extension://<em>…/reader.html</em>', page: D + '/reader.png', panel: null, height: 640 },
+  { n: 5, tab: '北京的春天 - 新闻网', url: 'example.test<em>/news/beijing-spring</em>', page: P + '/shared/page-plain.png', panel: D + '/panel-pinyin.png', ring: Object.assign({ box: true }, rects.pinyinToggle), cursor: true, sideActive: true },
+  { n: 6, tab: '北京的春天 - 新闻网', url: 'example.test<em>/news/beijing-spring</em>', page: P + '/shared/page-plain.png', panel: D + '/panel-settings.png', ring: Object.assign({ box: true }, rects.voice), cursor: true, sideActive: true },
 ];
 (async () => {
   const exe = execSync('find ~/Library/Caches/ms-playwright/chromium-1254 -name "Google Chrome for Testing" -type f | head -1').toString().trim();
   const browser = await chromium.launch({ executablePath: exe, headless: true });
-  for (const s of steps) {
-    const height = s.height || 884;
-    const ctx = await browser.newContext({ viewport: { width: WW + 2 * M, height: height + 2 * M }, deviceScaleFactor: 1 });
-    const page = await ctx.newPage();
-    await page.setContent(html({ ...s, height, page: data(s.page), panel: s.panel && data(s.panel) }));
-    await page.waitForTimeout(400);
-    await page.screenshot({ path: `${OUT}/step-${s.n}.jpg`, type: 'jpeg', quality: 84 });
-    await ctx.close();
+  for (const code of codes) {
+    const D = `${P}/${code}`, dir = code === 'en' ? OUT : `${OUT}/${code}`;
+    fs.mkdirSync(dir, { recursive: true });
+    const rects = JSON.parse(fs.readFileSync(D + '/rects.json', 'utf8'));
+    const sizes = [];
+    for (const s of stepsFor(D, rects)) {
+      const height = s.height || 884;
+      const ctx = await browser.newContext({ viewport: { width: WW + 2 * M, height: height + 2 * M }, deviceScaleFactor: 1 });
+      const page = await ctx.newPage();
+      await page.setContent(html({ ...s, height, page: data(s.page), panel: s.panel && data(s.panel) }));
+      await page.waitForTimeout(300);
+      await page.screenshot({ path: `${dir}/step-${s.n}.jpg`, type: 'jpeg', quality: 84 });
+      await ctx.close();
+      sizes.push(Math.round(fs.statSync(`${dir}/step-${s.n}.jpg`).size / 1024));
+    }
+    console.log(code.padEnd(6), sizes.join(' / ') + ' KB');
   }
   await browser.close();
-  for (const s of steps) console.log('step-' + s.n + '.jpg', Math.round(fs.statSync(OUT + '/step-' + s.n + '.jpg').size / 1024) + ' KB');
 })().catch(e => { console.error(e); process.exit(1); });
