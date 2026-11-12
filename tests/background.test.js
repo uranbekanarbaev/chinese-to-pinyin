@@ -68,11 +68,67 @@ describe('the side panel', () => {
     expect(response).toEqual({ opened: true });
   });
 
-  test('if the side panel cannot be opened (no user gesture), the toolbar popup is tried next', async () => {
+  test('the panel is asked to open before anything is awaited (Chrome only opens it inside the click)', async () => {
+    const order = [];
+    chromeMock.sidePanel = { setPanelBehavior: jest.fn(async () => {}), open: jest.fn(async () => { order.push('open'); }) };
+    chromeMock.storage.local.set = jest.fn(async () => { order.push('store'); });
+    await message({ type: 'OPEN_POPUP', text: '你好世界' });
+    expect(order).toEqual(['open', 'store']);
+  });
+
+  test('if the side panel cannot be opened (no user gesture) there is no second window: the text waits and the icon is flagged', async () => {
     chromeMock.sidePanel = { setPanelBehavior: jest.fn(async () => {}), open: jest.fn(async () => { throw new Error('needs a user gesture'); }) };
     const response = await message({ type: 'OPEN_POPUP', text: '你好世界' });
-    expect(chromeMock.action.openPopup).toHaveBeenCalledWith({ windowId: 21 });
-    expect(response).toEqual({ opened: true });
+    expect(chromeMock.action.openPopup).not.toHaveBeenCalled();
+    expect(chromeMock.windows.create).not.toHaveBeenCalled();
+    expect(chromeMock.action.setBadgeText).toHaveBeenCalledWith({ text: '1' });
+    expect(response).toEqual({ opened: false });
+  });
+});
+
+describe('the welcome page button', () => {
+  const page = { url: 'https://pinyinconvert.com/welcome-page/chinese-to-pinyin?amp_device_id=x', frameId: 0, tab: { id: 41, windowId: 51 } };
+  let store;
+  beforeEach(() => {
+    store = {};
+    chromeMock.sidePanel = { setPanelBehavior: jest.fn(async () => {}), open: jest.fn(async () => {}) };
+    chromeMock.storage.local.set = jest.fn(async o => { Object.assign(store, o); });
+    chromeMock.storage.local.get = jest.fn(async k => ({ [k]: store[k] }));
+    chromeMock.action.getUserSettings = jest.fn(async () => ({ isOnToolbar: true }));
+  });
+
+  test('"start" opens the panel with the sample text, in the window of the welcome tab', async () => {
+    const response = await message({ type: 'WELCOME_REQUEST', action: 'start' }, page);
+    expect(chromeMock.sidePanel.open).toHaveBeenCalledWith({ windowId: 51 });
+    expect(store.pendingText).toBe('你好！我喜欢学习中文。');
+    expect(store.pendingWelcome).toBe(true);
+    expect(response).toEqual({ ok: true, state: 'running' });
+  });
+
+  test('"status" says the extension is there, whether it is pinned, and finishes when the panel reports the sample', async () => {
+    await message({ type: 'WELCOME_REQUEST', action: 'start' }, page);
+    expect((await message({ type: 'WELCOME_REQUEST', action: 'status' }, page))).toMatchObject({ ok: true, installed: true, state: 'running', pinned: true, version: '2.0.0' });
+    await message({ type: 'WELCOME_DONE' }, { url: 'chrome-extension://test/popup-v2.html' });
+    await flush();
+    expect((await message({ type: 'WELCOME_REQUEST', action: 'status' }, page)).state).toBe('complete');
+  });
+
+  test('a panel that cannot open gives the page an error to show, not silence', async () => {
+    chromeMock.sidePanel.open = jest.fn(async () => { throw new Error('needs a user gesture'); });
+    const response = await message({ type: 'WELCOME_REQUEST', action: 'start' }, page);
+    expect(response.ok).toBe(false);
+    expect(response.error).toMatch(/toolbar/);
+  });
+
+  test('only the real welcome pages are answered (other sites, other paths, iframes)', async () => {
+    for (const bad of [
+      { ...page, url: 'https://evil.example/welcome-page/chinese-to-pinyin' },
+      { ...page, url: 'https://pinyinconvert.com/other' },
+      { ...page, frameId: 3 },
+    ]) {
+      expect((await message({ type: 'WELCOME_REQUEST', action: 'start' }, bad)).ok).toBe(false);
+    }
+    expect(chromeMock.sidePanel.open).not.toHaveBeenCalled();
   });
 });
 

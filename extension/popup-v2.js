@@ -896,12 +896,13 @@
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveState();});
   // ---- side panel: it stays open while the user moves between tabs, so it follows the tab that is in front and takes text sent from the page ----
   async function applyPending() {
-    const p=await chrome.storage.local.get(['pendingText','pendingTabId','pendingImageUrl','pendingImageData']);
+    const p=await chrome.storage.local.get(['pendingText','pendingTabId','pendingImageUrl','pendingImageData','pendingWelcome']);
     if(p.pendingText){
       if(inPinyinInputMode())await $('pinyin-input-toggle').onclick();
       if(inEnglishMode())setEnglishMode(false);
       source.textContent=p.pendingText;scheduleRender();
     }
+    if(p.pendingWelcome){await chrome.storage.local.remove('pendingWelcome');setTimeout(()=>{try{chrome.runtime.sendMessage({type:'WELCOME_DONE'},()=>void chrome.runtime.lastError);}catch{}},900);}
     if(p.pendingText!==undefined||p.pendingTabId!==undefined)await chrome.storage.local.remove(['pendingText','pendingTabId']);
     const image=p.pendingImageData||p.pendingImageUrl;
     if(image){await chrome.storage.local.remove(['pendingImageUrl','pendingImageData']);readPendingImage(image);}
@@ -917,8 +918,9 @@
       if(area==='local'&&((changes.pendingText&&changes.pendingText.newValue!==undefined)||(changes.pendingImageUrl&&changes.pendingImageUrl.newValue)||(changes.pendingImageData&&changes.pendingImageData.newValue)))applyPending().catch(()=>{});
     });
   }
-  Promise.resolve().then(async()=>{const pending=await chrome.storage.local.get(['pendingText','pendingTabId']);const pageConnected=await loadTab(pending.pendingTabId);if(pending.pendingText){source.textContent=pending.pendingText;}
-    else await restoreState((await chrome.storage.local.get(STATE_KEY))[STATE_KEY]);
+  Promise.resolve().then(async()=>{const pending=await chrome.storage.local.get(['pendingText','pendingTabId','pendingWelcome']);const pageConnected=await loadTab(pending.pendingTabId);if(pending.pendingText){source.textContent=pending.pendingText;}
+    if(pending.pendingWelcome){await chrome.storage.local.remove('pendingWelcome');setTimeout(()=>{try{chrome.runtime.sendMessage({type:'WELCOME_DONE'},()=>void chrome.runtime.lastError);}catch{}},900);}
+    if(!pending.pendingText) await restoreState((await chrome.storage.local.get(STATE_KEY))[STATE_KEY]);
     if(pending.pendingText!==undefined||pending.pendingTabId!==undefined)await chrome.storage.local.remove(['pendingText','pendingTabId']);
     const waiting=await chrome.storage.local.get(['pendingImageUrl','pendingImageData']);
     const waitingImage=waiting.pendingImageData||waiting.pendingImageUrl;

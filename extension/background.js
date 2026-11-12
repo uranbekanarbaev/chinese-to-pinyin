@@ -114,21 +114,28 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
 // Opens the side panel (or the toolbar popup) with the selected text (it reads `pendingText` when it opens or when it changes).
 // If a browser cannot open the toolbar popup programmatically, the exact same document is opened
 // in a compact extension window. Only when both APIs fail does the text wait behind a toolbar badge.
-async function openPopupForText(text, windowId, tabId) {
-  try { await chrome.storage.local.set({ pendingText: text, pendingTabId: Number.isInteger(tabId) ? tabId : null }); }
+async function openPopupForText(text, windowId, tabId, extra) {
+  // The side panel opens first and at once: Chrome lets it open only inside the person's click, and an `await` before it
+  // (the storage write below) can lose that. The panel reads the text from storage when it opens and when the text changes.
+  const canPanel = typeof chrome.sidePanel?.open === 'function' && Number.isInteger(windowId);
+  let opening = null;
+  if (canPanel) {
+    try { opening = chrome.sidePanel.open({ windowId }); opening.catch(() => {}); } catch (_) { opening = Promise.reject(_); opening.catch(() => {}); }
+  }
+  try { await chrome.storage.local.set({ pendingText: text, pendingTabId: Number.isInteger(tabId) ? tabId : null, ...(extra || {}) }); }
   catch (_) { return false; }
-  // The side panel (already open: it picks the text up from storage; closed: it opens and reads it).
-  try {
-    if (typeof chrome.sidePanel?.open === 'function' && Number.isInteger(windowId)) { await chrome.sidePanel.open({ windowId }); return true; }
-  } catch (_) { /* needs a user gesture or a newer browser: try the popup */ }
+  if (opening) {
+    try { await opening; return true; }
+    catch (_) { /* no click behind it: the text waits in the panel and the icon is flagged, no second window */ }
+    try { await chrome.action.setBadgeBackgroundColor({ color: '#2458d6' }); await chrome.action.setBadgeText({ text: '1' }); } catch (__) { /* a missing badge is not worth an error */ }
+    return false;
+  }
+  // Browsers without a side panel (Firefox): the toolbar popup, or the same document in a compact window.
   try {
     if (typeof chrome.action?.openPopup !== 'function') throw new Error('action.openPopup is unavailable');
     await chrome.action.openPopup(Number.isInteger(windowId) ? { windowId } : undefined);
     return true;
   } catch (_) {
-    // openPopup is only generally available from Chrome 127. Edge/Brave builds and stricter
-    // window-focus states may reject it, so use the exact same popup document in a compact extension
-    // window instead of silently doing nothing.
     try {
       if (typeof chrome.windows?.create !== 'function') throw new Error('windows.create is unavailable');
       await chrome.windows.create({
@@ -146,6 +153,33 @@ async function openPopupForText(text, windowId, tabId) {
     } catch (__) { /* a missing badge is not worth an error */ }
     return false;
   }
+}
+
+// ---- welcome page (pinyinconvert.com/welcome-page/…): its "Show pinyin" button asks the extension to open with a sample ----
+const WELCOME_SAMPLE = '你好！我喜欢学习中文。';
+const WELCOME_PATHS = ['/welcome-page/chinese-to-pinyin', '/welcome-page/chinese-to-pinyin-edge', '/welcome-page/chinese-to-pinyin-firefox'];
+function trustedWelcome(sender) {
+  try {
+    const u = new URL(sender?.url || '');
+    return sender.frameId === 0 && Number.isInteger(sender.tab?.id) && u.origin === 'https://pinyinconvert.com' && WELCOME_PATHS.includes(u.pathname.replace(/\/$/, ''));
+  } catch (_) { return false; }
+}
+async function welcomeJob() { try { return (await chrome.storage.local.get('welcomeJob')).welcomeJob || null; } catch (_) { return null; } }
+async function welcomeRequest(action, sender) {
+  if (!trustedWelcome(sender)) return { ok: false, error: 'Open this page from the extension’s link.' };
+  if (action === 'status') {
+    let job = await welcomeJob();
+    if (job && job.state === 'running' && Date.now() - job.startedAt > 60000) { job = { ...job, state: 'error', error: 'Could not finish. Please try again.' }; await chrome.storage.local.set({ welcomeJob: job }); }
+    let pinned = null;
+    try { pinned = (await chrome.action.getUserSettings()).isOnToolbar; } catch (_) { /* not available everywhere */ }
+    const mine = job && job.tabId === sender.tab.id;
+    return { ok: true, installed: true, state: mine ? job.state : 'idle', error: mine ? job.error : undefined, pinned, version: chrome.runtime.getManifest().version };
+  }
+  if (action !== 'start') return { ok: false, error: 'Unsupported action' };
+  // the panel opens first (inside the click), the job record comes after
+  const opened = await openPopupForText(WELCOME_SAMPLE, sender.tab.windowId, sender.tab.id, { pendingWelcome: true });
+  await chrome.storage.local.set({ welcomeJob: opened ? { tabId: sender.tab.id, state: 'running', startedAt: Date.now() } : { tabId: sender.tab.id, state: 'error', error: 'Click the extension icon in the toolbar to open it.', startedAt: Date.now() } });
+  return opened ? { ok: true, state: 'running' } : { ok: false, error: 'Click the extension icon in the toolbar to open it.' };
 }
 
 async function blobToDataUrl(blob) {
@@ -169,6 +203,15 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       .then(opened => sendResponse({ opened }))
       .catch(() => sendResponse({ opened: false }));
     return true;
+  }
+  if (msg.type === 'WELCOME_REQUEST') {
+    welcomeRequest(msg.action, sender).then(sendResponse, () => sendResponse({ ok: false, error: 'Could not open the extension.' }));
+    return true;
+  }
+  if (msg.type === 'WELCOME_DONE') {
+    // sent by the panel once it has shown the sample
+    if (sender.url && sender.url.startsWith(chrome.runtime.getURL(''))) welcomeJob().then(job => { if (job && job.state === 'running') chrome.storage.local.set({ welcomeJob: { ...job, state: 'complete' } }); });
+    return;
   }
   if (msg.type === 'LOAD_LEXICON') {
     // The word list (1.6 MB) is only needed by a page that is being annotated: inject it there, once.
