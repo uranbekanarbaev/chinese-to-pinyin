@@ -8,6 +8,10 @@
  *   zips/ChineseToPinyin_FINAL_chrome_<version>.zip for the Chrome Web Store upload
  *   zips/ChineseToPinyin_FINAL_edge_<version>.zip   for Microsoft Edge Add-ons
  *
+ *   node scripts/build-release.mjs --brand=pinyin-converter
+ *
+ *   the same four files with another name and its store listings (brands/<name>/: _locales and brand.json), in zips/<name>/
+ *
  * Before anything is built it checks that the models are there, that every locale is complete and within the store limits, and that the
  * manifest points at files that exist.
  */
@@ -49,9 +53,47 @@ function pack(dir, zip) {
   console.log(`✓ ${path.relative(root, zip)}  ${(statSync(zip).size / 1048576).toFixed(0)} MB`);
 }
 
-const chrome = check(path.join(root, 'extension'));
+const brandArg = process.argv.find(arg => arg.startsWith('--brand='));
+const chrome = brandArg ? null : check(path.join(root, 'extension'));
+const version = JSON.parse(readFileSync(path.join(root, 'extension', 'manifest.json'), 'utf8')).version;
+
+// a copy of an extension folder with another name: its store listings instead of _locales, and the name replaced in the files brand.json lists
+function branded(brand, brandDir, source, to) {
+  rmSync(to, { recursive: true, force: true });
+  cpSync(source, to, { recursive: true, filter: p => !/\.DS_Store$/.test(p) });
+  rmSync(path.join(to, '_locales'), { recursive: true, force: true });
+  cpSync(path.join(brandDir, '_locales'), path.join(to, '_locales'), { recursive: true });
+  for (const file of brand.files) {
+    const target = path.join(to, file);
+    let text = readFileSync(target, 'utf8');
+    for (const [from, into] of brand.replace) text = text.split(from).join(into);
+    writeFileSync(target, text);
+  }
+  return to;
+}
+
+if (brandArg) {
+  const name = brandArg.slice('--brand='.length), brandDir = path.join(root, 'brands', name);
+  if (!existsSync(path.join(brandDir, 'brand.json'))) fail(`no brand folder: brands/${name}`);
+  const brand = JSON.parse(readFileSync(path.join(brandDir, 'brand.json'), 'utf8'));
+  const target = path.join(out, name);
+  mkdirSync(target, { recursive: true });
+  const chromeDir = branded(brand, brandDir, path.join(root, 'extension'), path.join(target, `${brand.prefix}_TEST_${version}`));
+  const edgeDir = branded(brand, brandDir, path.join(root, 'extension-edge'), path.join(target, '.edge-work'));
+  const checked = check(chromeDir); check(edgeDir);
+  console.log(`${brand.name}: version ${version}, ${checked.locales} locales`);
+  pack(chromeDir, path.join(target, `${brand.prefix}_FINAL_chrome_${version}.zip`));
+  pack(edgeDir, path.join(target, `${brand.prefix}_FINAL_edge_${version}.zip`));
+  rmSync(edgeDir, { recursive: true, force: true });
+  const manifest = JSON.parse(readFileSync(path.join(chromeDir, 'manifest.json'), 'utf8'));
+  manifest.version_name = `${version} TEST`;
+  writeFileSync(path.join(chromeDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+  console.log(`✓ ${path.relative(root, chromeDir)}/`);
+  pack(chromeDir, path.join(target, `${brand.prefix}_TEST_${version}.zip`));
+  process.exit(0);
+}
+
 const edge = check(path.join(root, 'extension-edge'));
-const version = chrome.manifest.version;
 console.log(`version ${version}, ${chrome.locales} locales`);
 mkdirSync(out, { recursive: true });
 

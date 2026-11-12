@@ -1,0 +1,19 @@
+{
+  "name": "Pinyin Converter",
+  "prefix": "PinyinConverter",
+  "note": "The Pinyin Converter brand (site pinyinconvert.com), kept aside on 2026-11-12 while the store keeps the name Chinese to Pinyin. The 52 store listings are in _locales (the texts of READ_PINYIN/cws_i18n, listing.txt per language, and extension_en_v2 for English). replace lists what changes in the code of the extension: the product name in the pages, in two texts of the interface and in the language catalog (keys and words alike).",
+  "files": [
+    "popup-v2.html",
+    "reader.html",
+    "mic-permission.html",
+    "selection-icon.js",
+    "reader.js",
+    "i18n/catalog.js"
+  ],
+  "replace": [
+    [
+      "Chinese to Pinyin",
+      "Pinyin Converter"
+    ]
+  ]
+}
