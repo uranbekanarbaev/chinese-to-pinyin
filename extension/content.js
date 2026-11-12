@@ -159,7 +159,9 @@ function getAnnotationColor(el) {
 }
 function getPinyinStyle(color, source = 'page') {
   const size = source === 'video' ? videoPinyinSize : pagePinyinSize;
-  return `font-size:${size}px;color:${color};font-weight:500;line-height:1;padding:0 .22em;`;   // the space keeps the pinyin of one character apart from the next
+  // A little space keeps the pinyin of one character apart from the next. (A video caption's box has a fixed width: its line is kept
+  // in one piece instead, see applyAnnotations, so the extra width never breaks it in two.)
+  return `font-size:${size}px;color:${color};font-weight:500;line-height:1;padding:0 .1em;`;
 }
 
 // ── Per-sentence translation (only used when translateEnabled) ────────────
@@ -309,6 +311,7 @@ function applyAnnotations(nodes, source = 'page') {
         const wrapper = document.createElement('span');
         wrapper.setAttribute(ANNOTATION_ATTR, 'wrapper');
         wrapper.dataset.ctpAnnotationSource = source;
+        if (source === 'video') wrapper.style.whiteSpace = 'nowrap';   // a caption is one line of the video's own box: never broken by the pinyin's width
         wrapper.dataset.orig = orig;
         wrapper.appendChild(frag);
         node.parentNode.replaceChild(wrapper, node);

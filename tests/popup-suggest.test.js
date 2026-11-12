@@ -83,6 +83,46 @@ describe('in the plain text view', () => {
   });
 });
 
+describe('the hint can be closed', () => {
+  test('✕ hides it while the same text is being worked on, and it comes back for the next piece of work', async () => {
+    type($('source'), 'thank you'); await waitForHint();
+    expect(hint().shown).toBe(true);
+    click($('suggest-close'));
+    expect(hint().shown).toBe(false);
+    type($('source'), 'thank you very much'); await waitForHint();           // still the same piece of text: stays away
+    expect(hint().shown).toBe(false);
+    type($('source'), ''); await waitForHint();                                // the text is gone: that was the end of it
+    type($('source'), 'hello'); await waitForHint();                           // a new piece of text: the hint is back
+    expect(hint().shown).toBe(true);
+  });
+  test('it comes back when another box is opened', async () => {
+    type($('source'), 'thank you'); await waitForHint();
+    click($('suggest-close'));
+    click($('pinyin-input-toggle')); await sleep(60);
+    type($('pinyin-input'), 'where is the library'); await waitForHint();
+    expect(hint().shown).toBe(true);
+    expect(hint().buttons).toEqual(['English → 汉字']);
+  });
+  test('the dismissal is counted', async () => {
+    type($('source'), 'hello'); await waitForHint();
+    click($('suggest-close'));
+    expect(track).toHaveBeenCalledWith('mode_suggestion_dismissed', expect.objectContaining({ from: 'chinese' }));
+  });
+});
+
+describe('where the hint is', () => {
+  test('in the text view it is inside the text area; in a helper box it is right under that box', async () => {
+    type($('source'), 'thank you'); await waitForHint();
+    expect($('suggest').parentNode.classList.contains('source-wrap')).toBe(true);
+    expect($('suggest').classList.contains('floating')).toBe(true);
+    expect($('suggest').style.top).toMatch(/^\d+px$/);
+    click($('pinyin-input-toggle')); await sleep(60);
+    type($('pinyin-input'), 'where is the library'); await waitForHint();
+    expect($('suggest').previousElementSibling).toBe($('pinyin-input-panel'));
+    expect($('suggest').classList.contains('floating')).toBe(false);
+  });
+});
+
 describe('in Pinyin → 汉字', () => {
   beforeEach(async () => { click($('pinyin-input-toggle')); await sleep(60); });
   test('Chinese typed in the pinyin box offers Chinese → pinyin: back to the text view with those characters', async () => {

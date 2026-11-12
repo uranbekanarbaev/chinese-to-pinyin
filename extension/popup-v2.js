@@ -821,12 +821,35 @@
   }
   const SUGGEST_BUTTON={pinyin:'Pinyin → 汉字',english:'English → 汉字',chinese:'Chinese → pinyin'};
   const SUGGEST_LABEL={pinyin:'Looks like pinyin',english:'Looks like English',chinese:'Looks like Chinese'};
+  // In the text view the hint floats one line under the last line of the text; in the helper boxes it sits right under the box.
+  function placeSuggestion(){
+    const mode=modeNow(),wrap=document.querySelector('.source-wrap');
+    if(mode==='chinese'){
+      if(suggest.parentNode!==wrap)wrap.appendChild(suggest);
+      suggest.classList.add('floating');
+      const line=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ctp-hanzi-size'))||22)*1.35;
+      const range=document.createRange();range.selectNodeContents(source);
+      const text=range.getBoundingClientRect?range.getBoundingClientRect():{height:0},box=wrap.getBoundingClientRect();
+      let top=(text.height?text.bottom-box.top:8+line)+line;
+      top=Math.max(8,Math.min(top,Math.max(8,wrap.clientHeight-suggest.offsetHeight-6)));
+      suggest.style.top=Math.round(top)+'px';
+    }else{
+      const panel=$(mode==='pinyin'?'pinyin-input-panel':'english-input-panel');
+      if(suggest.previousElementSibling!==panel)panel.after(suggest);
+      suggest.classList.remove('floating');suggest.style.top='';
+    }
+  }
+  // ✕ hides the hint until what is being done is finished (the text is gone, or another box is open); then it may show again
+  let suggestDismissed=null;
+  $('suggest-close').onclick=()=>{suggestDismissed={mode:modeNow()};suggest.classList.add('hidden');metric('mode_suggestion_dismissed',{from:modeNow()});};
   function drawSuggestion(){
     const found=suggestionFor();
-    if(!found){suggest.classList.add('hidden');return;}
+    if(!found){suggestDismissed=null;suggest.classList.add('hidden');return;}
+    if(suggestDismissed&&suggestDismissed.mode===modeNow()){suggest.classList.add('hidden');return;}
+    suggestDismissed=null;
     $('suggest-label').textContent=SUGGEST_LABEL[found.kind];
     [$('suggest-1'),$('suggest-2')].forEach((button,i)=>{const to=found.options[i];button.classList.toggle('hidden',!to);if(to){button.textContent=SUGGEST_BUTTON[to];button.dataset.to=to;}});
-    suggest.classList.remove('hidden');
+    suggest.classList.remove('hidden');placeSuggestion();
     const key=modeNow()+'>'+found.options.join('/');
     if(!suggestShown.has(key)){suggestShown.add(key);metric('mode_suggestion_shown',{from:modeNow(),kind:found.kind,options:found.options.join('/')});}
   }

@@ -44,7 +44,11 @@ describe('the defaults', () => {
     const content = read('content.js');
     expect(content).toContain('let toneColorsOn = true;');
     expect(content).toContain('setToneColors(data.toneColors !== false);');
-    expect(content).toMatch(/line-height:1;padding:0 \.22em;/);
+    expect(content).toMatch(/padding:0 \.1em;/);
+  });
+  test('a video caption keeps its line in one piece, so the pinyin never breaks it in two', () => {
+    const content = read('content.js');
+    expect(content).toContain("if (source === 'video') wrapper.style.whiteSpace = 'nowrap';");
   });
   test('the popup starts with coloured tones on, in the switch and in the page', () => {
     expect(read('popup-v2.js')).toContain('toneColors=true,');
