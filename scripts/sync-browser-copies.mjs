@@ -30,8 +30,8 @@ const targets = {
     patch(join(target, 'popup-v2.js'), [["/reviews'", "?authuser=0&hl=en'"]]);
   },
   'extension-firefox': target => {
-    patch(join(target, 'background.js'), [["importScripts('lib/amplitude.js');\nimportScripts('lib/ga4.js');", "if (typeof importScripts === 'function') {\n  importScripts('lib/amplitude.js');\n  importScripts('lib/ga4.js');\n}"]]);
-    patch(join(target, 'manifest.json'), [['"service_worker": "background.js"', '"service_worker": "background.js",\n    "scripts": ["lib/amplitude.js", "lib/ga4.js", "background.js"]']]);
+    patch(join(target, 'background.js'), [["importScripts('lib/amplitude.js');\nimportScripts('lib/ga4.js');\nimportScripts('i18n/catalog.js');\nimportScripts('lib/i18n.js');", "if (typeof importScripts === 'function') {\n  importScripts('lib/amplitude.js');\n  importScripts('lib/ga4.js');\n  importScripts('i18n/catalog.js');\n  importScripts('lib/i18n.js');\n}"]]);
+    patch(join(target, 'manifest.json'), [['"service_worker": "background.js"', '"service_worker": "background.js",\n    "scripts": ["lib/amplitude.js", "lib/ga4.js", "i18n/catalog.js", "lib/i18n.js", "background.js"]']]);
     // Firefox has no side panel API: it keeps the toolbar popup.
     patch(join(target, 'manifest.json'), [
       ['"default_title": "__MSG_actionTitle__",', '"default_title": "__MSG_actionTitle__",\n    "default_popup": "popup-v2.html",'],

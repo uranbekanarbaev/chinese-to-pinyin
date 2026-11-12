@@ -3,10 +3,10 @@
  *
  *   node scripts/build-release.mjs
  *
- *   zips/PinyinConverter_TEST_<version>/            unpacked folder for chrome://extensions → Load unpacked (shows "<version> TEST" there)
- *   zips/PinyinConverter_TEST_<version>.zip         the same, packed (to hand to a tester)
- *   zips/PinyinConverter_FINAL_chrome_<version>.zip for the Chrome Web Store upload
- *   zips/PinyinConverter_FINAL_edge_<version>.zip   for Microsoft Edge Add-ons
+ *   zips/ChineseToPinyin_TEST_<version>/            unpacked folder for chrome://extensions → Load unpacked (shows "<version> TEST" there)
+ *   zips/ChineseToPinyin_TEST_<version>.zip         the same, packed (to hand to a tester)
+ *   zips/ChineseToPinyin_FINAL_chrome_<version>.zip for the Chrome Web Store upload
+ *   zips/ChineseToPinyin_FINAL_edge_<version>.zip   for Microsoft Edge Add-ons
  *
  * Before anything is built it checks that the models are there, that every locale is complete and within the store limits, and that the
  * manifest points at files that exist.
@@ -56,14 +56,14 @@ console.log(`version ${version}, ${chrome.locales} locales`);
 mkdirSync(out, { recursive: true });
 
 // test build: a copy that says "TEST" next to the version, so it cannot be taken for the store copy
-const testDir = path.join(out, `PinyinConverter_TEST_${version}`);
+const testDir = path.join(out, `ChineseToPinyin_TEST_${version}`);
 rmSync(testDir, { recursive: true, force: true });
 cpSync(path.join(root, 'extension'), testDir, { recursive: true, filter: p => !/\.DS_Store$/.test(p) });
 const testManifest = JSON.parse(readFileSync(path.join(testDir, 'manifest.json'), 'utf8'));
 testManifest.version_name = `${version} TEST`;
 writeFileSync(path.join(testDir, 'manifest.json'), JSON.stringify(testManifest, null, 2) + '\n');
 console.log(`✓ ${path.relative(root, testDir)}/`);
-pack(testDir, path.join(out, `PinyinConverter_TEST_${version}.zip`));
+pack(testDir, path.join(out, `ChineseToPinyin_TEST_${version}.zip`));
 
-pack(path.join(root, 'extension'), path.join(out, `PinyinConverter_FINAL_chrome_${version}.zip`));
-pack(path.join(root, 'extension-edge'), path.join(out, `PinyinConverter_FINAL_edge_${version}.zip`));
+pack(path.join(root, 'extension'), path.join(out, `ChineseToPinyin_FINAL_chrome_${version}.zip`));
+pack(path.join(root, 'extension-edge'), path.join(out, `ChineseToPinyin_FINAL_edge_${version}.zip`));

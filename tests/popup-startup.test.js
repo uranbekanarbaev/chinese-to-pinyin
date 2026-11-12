@@ -14,12 +14,12 @@ describe('fast and visible popup startup', () => {
   test('the loading shell exists in the HTML before application scripts execute', () => {
     expect(html).toMatch(/<body class="loading">/);
     expect(html).toContain('id="startup-state"');
-    expect(html).toContain('Opening Pinyin Converter…');
+    expect(html).toContain('Opening…');
   });
 
   test('the 900 KB dictionary is not parsed during every popup opening', () => {
     const sources = [...html.matchAll(/<script src="([^"]+)"/g)].map(match => match[1]);
-    expect(sources[0]).toBe('popup-bootstrap.js');
+    expect(sources.slice(0, 3)).toEqual(['i18n/catalog.js', 'lib/i18n.js', 'popup-bootstrap.js']);   // the words first, so even the first message is in the language of the person
     expect(sources).not.toContain('lib/dict.js');
     expect(sources.indexOf('lib/amplitude.js')).toBeLessThan(sources.indexOf('lib/ga4.js'));
     expect(sources.indexOf('lib/ga4.js')).toBeLessThan(sources.indexOf('popup-v2.js'));

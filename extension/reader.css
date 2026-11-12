@@ -34,6 +34,9 @@ body.empty .drop-zone,body.dragging .drop-zone{display:grid}
 .pick canvas{display:block;width:100%;height:auto;border-radius:4px}.pick .ph{display:block;width:100%;aspect-ratio:3/4;border-radius:4px;background:#eef2f9}
 .pick input{position:absolute;top:12px;right:12px;width:20px;height:20px;margin:0;accent-color:var(--blue);cursor:pointer}
 .pick .num{position:absolute;left:12px;bottom:12px;padding:1px 8px;border-radius:6px;background:rgba(23,32,51,.78);color:#fff;font:700 12px/1.6 Inter,sans-serif}
-.pick.done .num:after{content:' · read'}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.preview{position:static;max-height:none}}
 @media print{header,#status,.preview,.picker{display:none}main{display:block;padding:0}.text{border:0}}
+/* the page around is mirrored for Arabic; the document and its text are not */
+.preview,.text,.raw{direction:ltr}
+/* the language button stays at the top right in every language, Arabic included */
+header{direction:ltr}header button,header .drop,.name{unicode-bidi:plaintext}

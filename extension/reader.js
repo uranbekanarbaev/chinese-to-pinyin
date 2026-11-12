@@ -11,7 +11,9 @@
   const previews = [];                       // { ov, lines, width, height }
   const translations = new Map();
   const options = () => ({ toneType: format === 'num' ? 'num' : format === 'none' ? 'none' : format === 'zhuyin' ? 'zhuyin' : 'symbol', sandhi, separator: ' ' });
-  const status = (message, error = false) => { $('status').textContent = message; $('status').className = error ? 'error' : ''; };
+  const T = (key, vars) => (self.CTPI18n ? self.CTPI18n.t(key, vars) : String(key).replace(/\{(\w+)\}/g, (m, name) => (vars && name in vars ? vars[name] : m)));
+  // the message is kept in English (data-k) and shown in the language of the person
+  const status = (message, error = false) => { $('status').dataset.k = message || ''; $('status').textContent = message ? T(message) : ''; $('status').className = error ? 'error' : ''; };
   const track = (name, props = {}) => { try { const send = (n, p) => self.track(n, { ...p, surface: 'reader' }); send(name, props); if (self.CTPFeatures) self.CTPFeatures.record(name, props, send); } catch (e) { /* analytics never matters */ } };
   const syllablesOf = line => (self.CTPText ? self.CTPText.syllables(line, options()) : null);
   const toneClass = syllable => {
@@ -27,12 +29,12 @@
   let translating = Promise.resolve();
   function translateInto(sentence, element) {
     const key = sentence.trim();
-    if (translations.has(key)) { element.textContent = translations.get(key) || 'Translation not available'; element.classList.remove('wait'); return; }
+    if (translations.has(key)) { element.textContent = translations.get(key) || T('Translation not available'); element.classList.remove('wait'); return; }
     element.textContent = '…'; element.classList.add('wait');
     translating = translating.then(async () => {
       let value = translations.get(key);
       if (value === undefined) { try { value = (await self.CTPTranslator.translate(key)).text || ''; } catch (e) { value = ''; } translations.set(key, value); }
-      element.textContent = value || 'Translation not available'; element.classList.remove('wait');
+      element.textContent = value || T('Translation not available'); element.classList.remove('wait');
     });
   }
   function chunkFor(sentence) {
@@ -130,7 +132,7 @@
     try {
       for (let i = 0; i < todo.length; i++) {
         if (mine !== session) return;
-        status(todo.length > 1 || pageTotal > 1 ? `Reading page ${todo[i]} (${i + 1} of ${todo.length})…` : 'Reading the PDF…');
+        status(todo.length > 1 || pageTotal > 1 ? T('Reading page {n} ({i} of {total})…', { n: todo[i], i: i + 1, total: todo.length }) : 'Reading the PDF…');
         pageCache.set(todo[i], await renderPage(todo[i])); showReading();
       }
     } catch (error) { if (mine === session) { status(error.message || 'This file could not be read.', true); track('reader_file_failed', { kind: 'pdf', reason: String(error.message).slice(0, 80) }); } return; }
@@ -144,16 +146,17 @@
     const last = Math.max(0, ...picked); if (last > pagesShown) addTiles(Math.ceil(last / MORE_PAGES) * MORE_PAGES);
     const fresh = [...picked].filter(n => !pageCache.has(n)).length;
     for (const tile of $('pick-grid').children) { const n = +tile.dataset.n, on = picked.has(n); tile.classList.toggle('on', on); tile.classList.toggle('done', pageCache.has(n)); tile.firstChild.checked = on; }
-    $('pick-count').textContent = `${picked.size} of ${pageTotal} pages selected`;
-    $('pick-read').disabled = !fresh || reading; $('pick-read').textContent = fresh ? `Read ${fresh} ${fresh === 1 ? 'page' : 'pages'}` : 'Read selected pages';
+    for (const tile of $('pick-grid').children) tile.querySelector('.num').textContent = T(pageCache.has(+tile.dataset.n) ? 'Page {n} · read' : 'Page {n}', { n: +tile.dataset.n });
+    $('pick-count').textContent = T('Pages selected: {n} of {total}', { n: picked.size, total: pageTotal });
+    $('pick-read').disabled = !fresh || reading; $('pick-read').textContent = T('Read selected pages');
     $('pick-back').classList.toggle('hidden', !pageCache.size); $('pick-range').value = rangesOf(picked);
   }
   function addTiles(upTo) {
     const grid = $('pick-grid');
     for (let n = pagesShown + 1; n <= Math.min(upTo, pageTotal); n++) {
       const tile = document.createElement('label'); tile.className = 'pick'; tile.dataset.n = n;
-      const box = document.createElement('input'); box.type = 'checkbox'; box.setAttribute('aria-label', 'Page ' + n);
-      const ph = document.createElement('span'); ph.className = 'ph'; const num = document.createElement('span'); num.className = 'num'; num.textContent = 'Page ' + n;
+      const box = document.createElement('input'); box.type = 'checkbox'; box.setAttribute('aria-label', T('Page {n}', { n }));
+      const ph = document.createElement('span'); ph.className = 'ph'; const num = document.createElement('span'); num.className = 'num'; num.textContent = T('Page {n}', { n });
       box.addEventListener('click', e => {
         if (e.shiftKey && lastTile) for (let k = Math.min(lastTile, n); k <= Math.max(lastTile, n); k++) box.checked ? picked.add(k) : picked.delete(k);
         else box.checked ? picked.add(n) : picked.delete(n);
@@ -162,9 +165,12 @@
       tile.append(box, ph, num); grid.appendChild(tile); thumbs.observe(tile);
     }
     pagesShown = Math.min(Math.max(pagesShown, upTo), pageTotal);
+    drawMore();
+  }
+  function drawMore() {
     const left = pageTotal - pagesShown, more = $('pick-more');
     more.classList.toggle('hidden', left <= 0);
-    if (left > 0) more.textContent = `Next ${Math.min(MORE_PAGES, left)} pages (${pagesShown + 1}–${pagesShown + Math.min(MORE_PAGES, left)} of ${pageTotal})`;
+    if (left > 0) more.textContent = T('Next pages: {from}–{to} of {total}', { from: pagesShown + 1, to: pagesShown + Math.min(MORE_PAGES, left), total: pageTotal });
   }
   function buildPicker() {
     const grid = $('pick-grid'); grid.replaceChildren(); thumbs && thumbs.disconnect(); lastTile = 0; pagesShown = 0;
@@ -205,7 +211,7 @@
     document.body.classList.remove('empty', 'no-preview', 'picking'); $('pages').classList.add('hidden');
     session++; reading = false; pageCache.clear(); picked.clear(); observers.splice(0).forEach(o => o.disconnect()); thumbs && thumbs.disconnect();
     $('preview').replaceChildren(); previews.length = 0; translations.clear();
-    fileName = file.name || 'picture'; $('name').textContent = fileName; $('name').title = fileName; document.title = fileName + ' — Pinyin Converter';
+    fileName = file.name || 'picture'; $('name').textContent = fileName; $('name').title = fileName; document.title = fileName + ' — Chinese to Pinyin';
     status('Reading…'); track('reader_file_opened', { kind, size_kb: Math.round(file.size / 1024) });
     const started = performance.now();
     try {
@@ -290,15 +296,27 @@
     const kit = self.CTPSpeech, button = $('listen');
     if (speaking) { kit && kit.stop(); speechSynthesis.cancel(); return; }
     const t = currentText().trim(); if (!t) return;
-    speaking = true; button.textContent = '■ Stop';
+    speaking = true; button.textContent = '■ ' + T('Stop');
     try { if (kit) await kit.speak(t, { speed: 1, lang: 'zh-CN' }); else await new Promise(resolve => { const u = new SpeechSynthesisUtterance(t); u.lang = 'zh-CN'; u.onend = u.onerror = resolve; speechSynthesis.speak(u); }); }
-    finally { speaking = false; button.textContent = '🔊 Listen'; }
+    finally { speaking = false; button.textContent = '🔊 ' + T('Listen'); }
     track('reader_listen', { length: t.length });
   };
 
   // ---- start ---------------------------------------------------------------------------------------------------------------
   (async () => {
     try { const s = await chrome.storage.sync.get(['pinyinFormat', 'sandhi', 'toneColors']); format = s.pinyinFormat || 'symbol'; sandhi = s.sandhi !== false; const colors = s.toneColors !== false; document.documentElement.classList.toggle('tone-colors', colors); if (self.CTPLines) self.CTPLines.setColors(colors); } catch (e) { /* defaults */ }
+    if (self.CTPI18n) {
+      self.CTPI18n.apply();
+      if (self.CTPLanguagePicker) self.CTPLanguagePicker.mount(document.querySelector('.bar'));
+      $('listen').textContent = '🔊 ' + T('Listen');
+      self.CTPI18n.onChange(() => {
+        $('listen').textContent = speaking ? '■ ' + T('Stop') : '🔊 ' + T('Listen');
+        $('status').textContent = $('status').dataset.k ? T($('status').dataset.k) : '';
+        if (pageTotal > 1) { syncPicker(); drawMore(); }
+      });
+      try { chrome.storage.onChanged.addListener((changes, area) => { if (area === 'sync' && changes.uiLang && changes.uiLang.newValue && changes.uiLang.newValue !== self.CTPI18n.lang()) self.CTPI18n.use(changes.uiLang.newValue); }); } catch (e) { /* no storage events */ }
+      await self.CTPI18n.load();
+    }
     track('reader_opened');
     try { const file = await self.CTPReaderStore.take(); if (file) await loadFile(file); } catch (e) { status('The file could not be opened. Choose it again.', true); }
   })();

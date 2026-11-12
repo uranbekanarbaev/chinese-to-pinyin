@@ -85,7 +85,7 @@ html.panel #close{display:none}
 html.panel .toggle-row,html.panel .tools,html.panel .page-actions,html.panel .input-actions{flex-wrap:wrap}
 .setting select{max-width:230px;height:30px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#172033;font-size:12px}
 /* less to look at: no logo row, small switches on one line, the file button says what it takes */
-.popup header,.settings-head{height:40px}.popup header button:first-child{margin-left:auto}
+.popup header,.settings-head{height:40px}.popup header button:first-child{margin-inline-start:auto}
 .toggle-row{gap:3px;margin-bottom:10px}.toggle-row .chip{height:26px;padding:0 6px;font-size:11px}.toggle-row #english-input-toggle,.toggle-row #pinyin-input-toggle{padding-inline:6px;font-weight:650}html.panel main{padding:12px}
 /* the grey example in the empty field: it shows how a line is read and goes as soon as there is a letter */
 .ghost{display:none;position:absolute;left:2px;right:2px;top:8px;padding-left:7px;pointer-events:none;overflow:hidden;color:#a3acbd;animation:ctp-breathe 3.4s ease-in-out infinite}
@@ -100,3 +100,8 @@ html.panel .toggle-row,html.panel .tools,html.panel .page-actions,html.panel .in
 .suggest.floating{position:absolute;left:0;right:0;top:60px;margin:0;z-index:1}
 .suggest .chip{height:28px;padding:0 10px;font-size:12px;border-color:#8eb0ff;background:#fff;color:var(--blue)}.suggest .chip:hover{background:#e8efff}
 .suggest .x{margin-left:auto;width:24px;height:24px;border:0;border-radius:6px;background:transparent;color:#68758a;font-size:16px;line-height:1}.suggest .x:hover{background:#e3ebfb}
+/* the interface is mirrored for Arabic; the Chinese, the pinyin and the English written in it are not */
+#source,.ghost,.composer-output,.composer-row input,.english-results,.interlinear{direction:ltr;text-align:left}
+html[dir="rtl"] .setting,html[dir="rtl"] .suggest,html[dir="rtl"] .tools span{text-align:start}
+/* the language button stays at the top right in every language, Arabic included: the bar itself is not mirrored, the words inside the buttons still follow their own direction */
+.popup header{direction:ltr}.popup header button{unicode-bidi:plaintext}

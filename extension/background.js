@@ -1,5 +1,7 @@
 importScripts('lib/amplitude.js');
 importScripts('lib/ga4.js');
+importScripts('i18n/catalog.js');
+importScripts('lib/i18n.js');
 
 // ── Global error handlers ──────────────────────────────────────────────────
 
@@ -84,19 +86,28 @@ chrome.runtime.onInstalled.addListener(details => {
     });
   }
 
-  chrome.contextMenus.removeAll(() => {
+  createMenus();
+});
+
+// The menu entries are in the language of the person (the browser's, or the one chosen in the extension) and are made again when it changes.
+const T = key => (self.CTPI18n ? self.CTPI18n.t(key) : key);
+function createMenus() {
+  const build = () => chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({
       id: 'pinyin-selection',
-      title: 'Show Pinyin Converter',
+      title: T('Show pinyin'),
       contexts: ['selection'],
     });
     chrome.contextMenus.create({
       id: 'pinyin-image',
-      title: 'Pinyin for the text in this picture',
+      title: T('Pinyin for the text in this picture'),
       contexts: ['image'],
     });
   });
-});
+  if (!self.CTPI18n) return build();
+  return self.CTPI18n.load().then(build, build);
+}
+try { chrome.storage.onChanged.addListener((changes, area) => { if (area === 'sync' && changes.uiLang) createMenus(); }); } catch (_) { /* no storage events */ }
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {
   if (info.menuItemId === 'pinyin-image' && info.srcUrl) {
@@ -205,6 +216,12 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     openPopupForText(msg.text || '', sender.tab?.windowId, sender.tab?.id)
       .then(opened => sendResponse({ opened }))
       .catch(() => sendResponse({ opened: false }));
+    return true;
+  }
+  if (msg.type === 'I18N') {
+    // the pages of the person (the OCR frame, the hint of the selection icon) ask for their words in the language they use
+    const answer = () => { const strings = {}; for (const key of (Array.isArray(msg.keys) ? msg.keys : []).slice(0, 60)) strings[String(key)] = T(String(key)); sendResponse({ strings }); };
+    if (self.CTPI18n) self.CTPI18n.load().then(answer, answer); else answer();
     return true;
   }
   if (msg.type === 'WELCOME_REQUEST') {
