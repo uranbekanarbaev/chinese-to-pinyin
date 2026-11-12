@@ -108,6 +108,18 @@
   document.addEventListener('visibilitychange', check);
   setInterval(check, 1500);
 
+  // ---- a screenshot opens large when it is pressed ------------------------------------------------------------------------------
+  const zoom = $('zoom');
+  document.addEventListener('click', e => {
+    const image = e.target && e.target.closest && e.target.closest('.shot img');
+    if (!image) return;
+    zoom.querySelector('img').src = image.currentSrc || image.src;
+    zoom.hidden = false;
+    track('welcome_screenshot_zoomed', {});
+  });
+  zoom.addEventListener('click', () => { zoom.hidden = true; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') zoom.hidden = true; });
+
   // ---- start ------------------------------------------------------------------------------------------------------------------
   startLanguage();
   I.onChange(() => { document.title = t('Chinese to Pinyin: installed'); drawTry(); });

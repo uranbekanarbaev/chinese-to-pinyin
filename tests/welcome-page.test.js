@@ -178,6 +178,46 @@ describe('the language', () => {
   });
 });
 
+describe('the six steps of "how to use" are shown with a real screenshot each', () => {
+  test('six images, in order, with their size given (no jumping while they load), each light enough', () => {
+    const p = open({ url: '/welcome/#usage' });
+    const images = [...p.w.document.querySelectorAll('#view-usage .shot img')];
+    expect(images.map(i => i.getAttribute('src'))).toEqual([1, 2, 3, 4, 5, 6].map(n => `/welcome/img/step-${n}.jpg`));
+    for (const image of images) {
+      expect(Number(image.getAttribute('width'))).toBeGreaterThan(0);
+      expect(Number(image.getAttribute('height'))).toBeGreaterThan(0);
+      expect(fs.statSync(path.join(root, 'deploy/static', image.getAttribute('src'))).size).toBeLessThan(250 * 1024);
+    }
+  });
+  test('each step is its own card with a number, a title and a line of text above its picture', () => {
+    const p = open({ url: '/welcome/#usage' });
+    const cards = [...p.w.document.querySelectorAll('#view-usage .step')];
+    expect(cards).toHaveLength(6);
+    cards.forEach((card, i) => {
+      expect(card.querySelector('.num').textContent).toBe(String(i + 1));
+      expect(card.querySelector('h2').textContent.length).toBeGreaterThan(3);
+      expect(card.querySelector('.shot img')).not.toBeNull();
+    });
+  });
+  test('a screenshot opens large when pressed, and closes with a click or Escape', () => {
+    const p = open({ url: '/welcome/#usage' });
+    const zoom = p.$('zoom');
+    expect(zoom.hidden).toBe(true);
+    p.w.document.querySelector('#view-usage .shot img').click();
+    expect(zoom.hidden).toBe(false);
+    expect(zoom.querySelector('img').getAttribute('src')).toMatch(/step-1\.jpg$/);
+    zoom.click();
+    expect(zoom.hidden).toBe(true);
+    p.w.document.querySelector('.shot img').click();
+    p.w.document.dispatchEvent(new p.w.KeyboardEvent('keydown', { key: 'Escape' }));
+    expect(zoom.hidden).toBe(true);
+  });
+  test('the pictures say English (the screens are the English interface for now); the words around them follow the language', () => {
+    const p = open({ url: '/welcome/#usage', languages: ['de-DE'] });
+    expect(p.w.document.querySelector('#view-usage .step h2').textContent).toBe('Das Fenster öffnen');
+  });
+});
+
 describe('the page files', () => {
   test('every text the page shows has its words (the welcome list of scripts/i18n/welcome/en.json)', () => {
     const keys = Object.keys(JSON.parse(read('scripts/i18n/welcome/en.json')));
