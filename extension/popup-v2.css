@@ -83,3 +83,4 @@ main.english-input-mode .composer-row input{height:42px;font-size:15px}
 html.panel,html.panel body{width:100%;min-width:0;max-width:none;height:100vh;min-height:0;max-height:none}
 html.panel #close{display:none}
 html.panel .toggle-row,html.panel .tools,html.panel .page-actions,html.panel .input-actions{flex-wrap:wrap}
+.setting select{max-width:230px;height:30px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#172033;font-size:12px}

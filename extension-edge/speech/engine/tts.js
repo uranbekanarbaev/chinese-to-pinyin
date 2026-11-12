@@ -1,7 +1,7 @@
 import { SpeechEngineError, abortError } from "./errors.js";
 import { WorkerClient, defaultWorkerFactory } from "./worker-client.js";
 import { detectCapabilities } from "./capabilities.js";
-const PKG = { melo: 'melo-zh_en', matcha: 'matcha-baker', 'piper-zh': 'tts-zh', 'piper-en': 'tts-en' };
+const PKG = { melo: 'melo-zh_en', matcha: 'matcha-baker', 'piper-zh': 'tts-zh' };
 export class SherpaTtsEngine {
     id;
     ready = false;

@@ -13,7 +13,7 @@
     },
     {
      "path": "model.onnx",
-     "size": 18652796
+     "size": 18652795
     },
     {
      "path": "number.fst",
@@ -28,24 +28,7 @@
      "size": 485
     }
    ],
-   "size": 20930052
-  },
-  "tts-en": {
-   "files": [
-    {
-     "path": "cmudict.txt",
-     "size": 3330361
-    },
-    {
-     "path": "model.onnx",
-     "size": 18583492
-    },
-    {
-     "path": "tokens.txt",
-     "size": 940
-    }
-   ],
-   "size": 21914793
+   "size": 20930051
   }
  }
 }

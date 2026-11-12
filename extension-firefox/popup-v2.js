@@ -366,13 +366,35 @@
   if(speech())watchModels();
   let speaking=false, dictation=null, browserVoice=null;
   function stopBrowserVoice(){if(browserVoice){browserVoice.stopped=true;if(typeof speechSynthesis?.cancel==='function')speechSynthesis.cancel();}}
-  async function playBrowserVoice(text){
+  // ---- the voice: Xiao Ya (packaged, offline) for Chinese, or any voice the device has (lib/voices.js); English is always read by a voice of the device ----
+  let listenVoice='xiaoya', stopRequested=false;
+  async function populateVoices() {
+    const select=$('voice-select');if(!select||!self.CTPVoices)return;
+    try{listenVoice=(await chrome.storage.local.get('listenVoice')).listenVoice||'xiaoya';}catch{}
+    const add=(parent,value,label)=>{const option=document.createElement('option');option.value=value;option.textContent=label;parent.appendChild(option);};
+    select.replaceChildren();
+    add(select,'xiaoya','Xiao Ya (offline, built in)');
+    add(select,'browser','Best voice of this device');
+    const voices=await CTPVoices.chinese();
+    if(voices.length){const group=document.createElement('optgroup');group.label='Voices of this device';voices.forEach(voice=>add(group,voice.uri,`${voice.name} (${voice.lang}${voice.local?'':', online'})`));select.appendChild(group);}
+    select.value=[...select.options].some(option=>option.value===listenVoice)?listenVoice:'xiaoya';
+    listenVoice=select.value;   // a voice this computer does not have is not used: Xiao Ya is
+  }
+  $('voice-select')&&$('voice-select').addEventListener('change',async()=>{
+    listenVoice=$('voice-select').value;
+    try{await chrome.storage.local.set({listenVoice});}catch{}
+    metric('listen_voice_changed',{choice:listenVoice==='xiaoya'||listenVoice==='browser'?listenVoice:'device_voice'});
+  });
+  populateVoices().catch(()=>{});
+  async function playBrowserVoice(text,lang='zh'){
     if(!('speechSynthesis' in window))throw new Error('Browser voice is not available on this device.');
     const portions=CTPText.splitForSpeech(text);const session={stopped:false};browserVoice=session;
+    let voice=null;
+    try{if(self.CTPVoices)voice=await CTPVoices.pick(lang,lang==='zh'&&listenVoice!=='xiaoya'&&listenVoice!=='browser'?listenVoice:null);}catch{}
     try{
       for(let index=0;index<portions.length&&!session.stopped;index++){
         await new Promise((resolve,reject)=>{
-          const utterance=new SpeechSynthesisUtterance(portions[index]);utterance.lang='zh-CN';utterance.rate=listenSpeed;
+          const utterance=new SpeechSynthesisUtterance(portions[index]);utterance.lang=voice?voice.lang:(lang==='zh'?'zh-CN':'en-US');if(voice)utterance.voice=voice;utterance.rate=listenSpeed;
           utterance.onend=resolve;utterance.onerror=event=>reject(new Error(event.error||'Browser voice failed'));
           speechSynthesis.speak(utterance);
         });
@@ -385,20 +407,27 @@
     button.firstChild.textContent=on?'■':'🔊';button.querySelector('span').textContent=on?'Stop':'Listen';
   }
   async function play(text) {
-    if(speaking){speech()?.stop();stopBrowserVoice();return;}
+    if(speaking){stopRequested=true;speech()?.stop();stopBrowserVoice();return;}
     const spoken=String(text||'').trim();
     if(!CTPText.splitForSpeech(spoken).length){setStatus('Enter Chinese text first.',true);return;}
     metric('tts_requested',{length:spoken.length,speed:listenSpeed});
-    speaking=true;setListening(true);setStatus('');
+    speaking=true;stopRequested=false;setListening(true);setStatus('');
     try {
       const kit=speech();
-      if(kit){
-        const done=await kit.speak(spoken,{speed:listenSpeed,lang:'zh-CN'});
-        metric('tts_played',{provider:kit.ttsEngine==='local'?'local_premium':'browser',completed:!!done,length:spoken.length});
-      }else{
-        await playBrowserVoice(spoken);
-        metric('tts_played',{provider:'browser',completed:true,length:spoken.length});
+      // Chinese and English runs of the text are read one after the other, each by its own voice.
+      const parts=self.CTPVoices?CTPVoices.segments(spoken):[{lang:'zh',text:spoken}];
+      let provider='browser',completed=true;
+      for(const part of parts){
+        if(stopRequested){completed=false;break;}
+        if(part.lang==='zh'&&listenVoice==='xiaoya'&&kit){
+          const done=await kit.speak(part.text,{speed:listenSpeed,lang:'zh-CN'});
+          provider=kit.ttsEngine==='local'?'xiao_ya':'browser';
+          if(!done&&stopRequested){completed=false;break;}
+        }else{
+          await playBrowserVoice(part.text,part.lang);provider='browser';
+        }
       }
+      metric('tts_played',{provider,completed,length:spoken.length});
     } catch(e) { setStatus(e.message||'Could not play audio',true);metric('tts_failed',{reason:e.message}); }
     finally { speaking=false;setListening(false); }
   }

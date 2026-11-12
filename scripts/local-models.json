@@ -2,69 +2,6 @@
  "note": "Models packaged with the extension. scripts/fetch-local-models.mjs downloads them from these sources and checks every file against its sha256.",
  "files": [
   {
-   "dest": "speech/models/tts-zh/model.onnx",
-   "size": 18652796,
-   "sha256": "d5ad252f165b26bcecb01759d07cc6cf4cf14045bac8752947a5fb35080c5e6b",
-   "archive": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-zh_CN-chaowen-medium-int8.tar.bz2",
-   "entry": "vits-piper-zh_CN-chaowen-medium-int8/zh_CN-chaowen-medium.onnx"
-  },
-  {
-   "dest": "speech/models/tts-zh/lexicon.txt",
-   "size": 2064505,
-   "sha256": "003e76f89fec389ec109b557f47cc315a1ac31a99091f0cc9d15949f9024416b",
-   "archive": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-zh_CN-chaowen-medium-int8.tar.bz2",
-   "entry": "vits-piper-zh_CN-chaowen-medium-int8/lexicon.txt"
-  },
-  {
-   "dest": "speech/models/tts-zh/tokens.txt",
-   "size": 485,
-   "sha256": "e9e6d2838a2676749adbf0376c4cf3c3cd28eb27ed953dcc2adcab8db3c33ba7",
-   "archive": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-zh_CN-chaowen-medium-int8.tar.bz2",
-   "entry": "vits-piper-zh_CN-chaowen-medium-int8/tokens.txt"
-  },
-  {
-   "dest": "speech/models/tts-zh/date.fst",
-   "size": 59154,
-   "sha256": "eb8aa079ae3cb81d8f4404992f39d61a0cb990947512b5b8d1e54d1f6980e718",
-   "archive": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-zh_CN-chaowen-medium-int8.tar.bz2",
-   "entry": "vits-piper-zh_CN-chaowen-medium-int8/date.fst"
-  },
-  {
-   "dest": "speech/models/tts-zh/number.fst",
-   "size": 64482,
-   "sha256": "743f402181fcfebf76cc2f0546b71fa26476e626fbe4e460fb7b4c3a7a8bd5bd",
-   "archive": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-zh_CN-chaowen-medium-int8.tar.bz2",
-   "entry": "vits-piper-zh_CN-chaowen-medium-int8/number.fst"
-  },
-  {
-   "dest": "speech/models/tts-zh/phone.fst",
-   "size": 88630,
-   "sha256": "1ac2b6fa56b1442320c4de7db08353bab8963a2b57f365eebcdd3a2d3562f8d7",
-   "archive": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-zh_CN-chaowen-medium-int8.tar.bz2",
-   "entry": "vits-piper-zh_CN-chaowen-medium-int8/phone.fst"
-  },
-  {
-   "dest": "speech/models/tts-en/model.onnx",
-   "size": 18583492,
-   "sha256": "0a3b71e7913c62151336f5d6a290c2e0b7ad3a1ea1df6b7c90fab686f00550f2",
-   "archive": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-john-medium-int8.tar.bz2",
-   "entry": "vits-piper-en_US-john-medium-int8/en_US-john-medium.onnx"
-  },
-  {
-   "dest": "speech/models/tts-en/tokens.txt",
-   "size": 940,
-   "sha256": "ef3a7e4a8d1af0c9d4dc45aaae1a6242ebe24a7ed6f3d025a49eb29682784c6d",
-   "archive": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-john-medium-int8.tar.bz2",
-   "entry": "vits-piper-en_US-john-medium-int8/tokens.txt"
-  },
-  {
-   "dest": "speech/models/tts-en/cmudict.txt",
-   "size": 3330361,
-   "sha256": "6151df34a3af8ba684af19e5adc5692de71a42ff64f5a48206cbada0e9c70654",
-   "url": "https://raw.githubusercontent.com/cmusphinx/cmudict/master/cmudict.dict",
-   "transform": "cmudict-first-pronunciation"
-  },
-  {
    "dest": "translate/models/zhen/model.bin",
    "size": 43977787,
    "sha256": "5cd149601802fc8a18124a1c1306144dbbedc058630c4ddb2d53aa76fa9c7c06",
@@ -105,6 +42,48 @@
    "size": 6506248,
    "sha256": "4a5e5827788060f1d718a8132b69440929387514a045796e9b77f935db68c055",
    "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/da8fccc0-31df-4665-9703-96d36606e019.bin"
+  },
+  {
+   "dest": "speech/models/tts-zh/model.onnx",
+   "size": 18652795,
+   "sha256": "d4145488f47914614116e4f77338532d827cfccf5f5d7a58c15c5e54cc5434ba",
+   "archive": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-zh_CN-xiao_ya-medium-int8.tar.bz2",
+   "entry": "vits-piper-zh_CN-xiao_ya-medium-int8/zh_CN-xiao_ya-medium.onnx"
+  },
+  {
+   "dest": "speech/models/tts-zh/lexicon.txt",
+   "size": 2064505,
+   "sha256": "003e76f89fec389ec109b557f47cc315a1ac31a99091f0cc9d15949f9024416b",
+   "archive": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-zh_CN-xiao_ya-medium-int8.tar.bz2",
+   "entry": "vits-piper-zh_CN-xiao_ya-medium-int8/lexicon.txt"
+  },
+  {
+   "dest": "speech/models/tts-zh/tokens.txt",
+   "size": 485,
+   "sha256": "e9e6d2838a2676749adbf0376c4cf3c3cd28eb27ed953dcc2adcab8db3c33ba7",
+   "archive": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-zh_CN-xiao_ya-medium-int8.tar.bz2",
+   "entry": "vits-piper-zh_CN-xiao_ya-medium-int8/tokens.txt"
+  },
+  {
+   "dest": "speech/models/tts-zh/date.fst",
+   "size": 59154,
+   "sha256": "eb8aa079ae3cb81d8f4404992f39d61a0cb990947512b5b8d1e54d1f6980e718",
+   "archive": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-zh_CN-xiao_ya-medium-int8.tar.bz2",
+   "entry": "vits-piper-zh_CN-xiao_ya-medium-int8/date.fst"
+  },
+  {
+   "dest": "speech/models/tts-zh/number.fst",
+   "size": 64482,
+   "sha256": "743f402181fcfebf76cc2f0546b71fa26476e626fbe4e460fb7b4c3a7a8bd5bd",
+   "archive": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-zh_CN-xiao_ya-medium-int8.tar.bz2",
+   "entry": "vits-piper-zh_CN-xiao_ya-medium-int8/number.fst"
+  },
+  {
+   "dest": "speech/models/tts-zh/phone.fst",
+   "size": 88630,
+   "sha256": "1ac2b6fa56b1442320c4de7db08353bab8963a2b57f365eebcdd3a2d3562f8d7",
+   "archive": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-zh_CN-xiao_ya-medium-int8.tar.bz2",
+   "entry": "vits-piper-zh_CN-xiao_ya-medium-int8/phone.fst"
   }
  ]
 }
