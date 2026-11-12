@@ -7,6 +7,7 @@
    `options` are the reading options of the popup. `extras.english(line)` gives a translation if one is known, `extras.meaning(word)` a dictionary meaning. */
 (() => {
   const HANZI = /[㐀-鿿豈-﫿]/u;
+  const T = key => (self.CTPI18n ? self.CTPI18n.t(key) : key);   // the headings of the sheet are in the language of the person
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const lines = text => String(text || '').replace(/\r/g, '').split('\n');
   const cells = (line, options) => {
@@ -37,7 +38,7 @@
   function studyHtml(data) {
     const body = data.lines.map(row => `<section class="line"><p class="zh">${ruby(row.text, data.options)}</p>${row.english ? `<p class="en">${esc(row.english)}</p>` : ''}</section>`).join('\n');
     const words = withMeaning(data);
-    const table = words.length ? `<h2>Words</h2><table class="words"><tr><th>Word</th><th>Pinyin</th><th>Meaning</th></tr>${words.map(w => `<tr><td class="w">${esc(w.word)}</td><td class="p">${esc(w.pinyin)}</td><td>${esc(w.meaning)}</td></tr>`).join('')}</table>` : '';
+    const table = words.length ? `<h2>${T('Words')}</h2><table class="words"><tr><th>${T('Word')}</th><th>Pinyin</th><th>${T('Meaning')}</th></tr>${words.map(w => `<tr><td class="w">${esc(w.word)}</td><td class="p">${esc(w.pinyin)}</td><td>${esc(w.meaning)}</td></tr>`).join('')}</table>` : '';
     return `${body}\n${table}`;
   }
   function studyWord(data) {
@@ -48,8 +49,8 @@
       return `<table style="border-collapse:collapse;margin:0 0 4pt"><tr>${top}</tr><tr>${bottom}</tr></table>${row.english ? `<p style="font:11pt Arial;color:#555;margin:0 0 12pt">${esc(row.english)}</p>` : '<p style="margin:0 0 8pt"></p>'}`;
     });
     const words = withMeaning(data);
-    const table = words.length ? `<h2 style="font:bold 14pt Arial">Words</h2><table style="border-collapse:collapse;width:100%">${words.map(w => `<tr><td style="border-bottom:1px solid #ccc;font:15pt 'SimSun','Songti SC',serif;padding:3pt 8pt">${esc(w.word)}</td><td style="border-bottom:1px solid #ccc;font:11pt Arial;color:#2458d6;padding:3pt 8pt">${esc(w.pinyin)}</td><td style="border-bottom:1px solid #ccc;font:11pt Arial;padding:3pt 8pt">${esc(w.meaning)}</td></tr>`).join('')}</table>` : '';
-    return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Chinese with pinyin</title></head><body>${blocks.join('\n')}${table}</body></html>`;
+    const table = words.length ? `<h2 style="font:bold 14pt Arial">${T('Words')}</h2><table style="border-collapse:collapse;width:100%">${words.map(w => `<tr><td style="border-bottom:1px solid #ccc;font:15pt 'SimSun','Songti SC',serif;padding:3pt 8pt">${esc(w.word)}</td><td style="border-bottom:1px solid #ccc;font:11pt Arial;color:#2458d6;padding:3pt 8pt">${esc(w.pinyin)}</td><td style="border-bottom:1px solid #ccc;font:11pt Arial;padding:3pt 8pt">${esc(w.meaning)}</td></tr>`).join('')}</table>` : '';
+    return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${T('Chinese with pinyin')}</title></head><body>${blocks.join('\n')}${table}</body></html>`;
   }
   const csvCell = value => '"' + String(value).replace(/"/g, '""') + '"';
   function wordsCsv(data) {

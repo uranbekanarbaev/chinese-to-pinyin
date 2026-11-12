@@ -10,6 +10,13 @@
    The text recognition runs in the offscreen page of the extension (ocr/host.js, started by background.js): the page is not slowed
    down, and nothing leaves the device. */
 (() => {
+  // The words on the page are in the language of the person: asked of the extension (background.js), English until they arrive.
+  const WORDS_KEYS = ['Read the text', 'Copy text', 'Move the frame and pull its corners over the text', 'Close', 'Reading…', 'Copied', 'Could not copy', 'No Chinese text found in this part', 'Again'];
+  let words = {};
+  const S = key => words[key] || key;
+  function refreshWords() { try { chrome.runtime.sendMessage({ type: 'I18N', keys: WORDS_KEYS }, r => { void chrome.runtime.lastError; if (r && r.strings) words = r.strings; }); } catch (e) { /* English */ } }
+  refreshWords();
+  try { chrome.storage.onChanged.addListener((changes, area) => { if (area === 'sync' && changes.uiLang) refreshWords(); }); } catch (e) { /* no storage events */ }
   try { if (window.CTPOverlay) window.CTPOverlay.stopAll(); } catch (e) { /* an older copy */ }
 
   const HANZI = /[㐀-鿿豈-﫿]/;
@@ -93,9 +100,9 @@
     const frame = document.createElement('div'); frame.className = 'frame';
     for (const side of ['nw', 'ne', 'sw', 'se', 'n', 's', 'w', 'e']) { const h = document.createElement('div'); h.className = 'h ' + side; h.dataset.side = side; frame.appendChild(h); }
     const bar = document.createElement('div'); bar.className = 'bar';
-    const tip = document.createElement('span'); tip.className = 'tip'; tip.textContent = 'Move the frame and pull its corners over the text';
-    const go = document.createElement('button'); go.className = 'go'; go.textContent = 'Read the text';
-    const close = document.createElement('button'); close.className = 'x'; close.textContent = '✕'; close.title = 'Close'; close.setAttribute('aria-label', 'Close');
+    const tip = document.createElement('span'); tip.className = 'tip'; tip.textContent = S('Move the frame and pull its corners over the text');
+    const go = document.createElement('button'); go.className = 'go'; go.textContent = S('Read the text');
+    const close = document.createElement('button'); close.className = 'x'; close.textContent = '✕'; close.title = S('Close'); close.setAttribute('aria-label', S('Close'));
     bar.append(go, close, tip); frame.appendChild(bar);
     root.append(style, ...dims, frame);
     const W = () => window.innerWidth, H = () => window.innerHeight;
@@ -137,7 +144,7 @@
     window.addEventListener('resize', onResize);
     close.onclick = () => stopTool();
     go.onclick = async () => {
-      go.disabled = true; go.textContent = 'Reading…';
+      go.disabled = true; go.textContent = S('Reading…');
       const rect = { x: box.x, y: box.y, w: box.w, h: box.h };
       host.style.visibility = 'hidden';                       // the screenshot must not contain the frame
       await new Promise(resolve => setTimeout(resolve, 150));
@@ -174,14 +181,14 @@
     bar.style.cssText = 'position:absolute;pointer-events:auto;display:flex;gap:6px;align-items:center;justify-content:flex-start;font:12px/1 system-ui,-apple-system,sans-serif;';
     const button = (caption, onclick) => { const b = document.createElement('button'); b.textContent = caption; b.onclick = onclick; b.style.cssText = 'all:initial;height:28px;padding:0 11px;border-radius:7px;background:#2458d6;color:#fff;font:700 12px/28px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3);'; return b; };
     if (kept.length) {
-      const copy = button('Copy text', async () => { try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; } catch (e) { copy.textContent = 'Could not copy'; } setTimeout(() => { copy.textContent = 'Copy text'; }, 1500); });
+      const copy = button(S('Copy text'), async () => { try { await navigator.clipboard.writeText(text); copy.textContent = S('Copied'); } catch (e) { copy.textContent = S('Could not copy'); } setTimeout(() => { copy.textContent = S('Copy text'); }, 1500); });
       bar.appendChild(copy);
     } else {
-      const note = document.createElement('span'); note.textContent = 'No Chinese text found in this part';
+      const note = document.createElement('span'); note.textContent = S('No Chinese text found in this part');
       note.style.cssText = 'padding:7px 10px;border-radius:7px;background:#172033;color:#fff;';
       bar.appendChild(note);
     }
-    bar.append(button('Again', () => { clear('result'); clear('result-bar'); startTool(); }), button('✕', () => { clear('result'); clear('result-bar'); }));
+    bar.append(button(S('Again'), () => { clear('result'); clear('result-bar'); startTool(); }), button('✕', () => { clear('result'); clear('result-bar'); }));
     add('result-bar', bar, () => { const r = fixedRect(); return { left: r.left, top: Math.max(0, r.top - 34), width: r.width, height: 30 }; }, null, 1, 1);
     return { ok: true, count: kept.length, text };
   }

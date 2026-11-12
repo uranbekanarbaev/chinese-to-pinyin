@@ -3,7 +3,7 @@
   "name": "__MSG_name__",
   "description": "__MSG_description__",
   "default_locale": "en",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "icons": {
     "16": "icons/icon_16.png",
     "32": "icons/icon_32.png",
@@ -27,11 +27,16 @@
       "run_at": "document_idle",
       "all_frames": true,
       "match_about_blank": true
+    },
+    {
+      "matches": ["https://pinyinconvert.com/welcome-page/*", "https://pinyinconvert.com/welcome", "https://pinyinconvert.com/welcome/*"],
+      "js": ["welcome-bridge.js"],
+      "run_at": "document_start"
     }
   ],
   "background": {
     "service_worker": "background.js",
-    "scripts": ["lib/amplitude.js", "lib/ga4.js", "background.js"]
+    "scripts": ["lib/amplitude.js", "lib/ga4.js", "i18n/catalog.js", "lib/i18n.js", "background.js"]
   },
   "permissions": ["storage", "contextMenus", "scripting", "offscreen"],
   "content_security_policy": {

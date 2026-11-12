@@ -3,7 +3,7 @@
 (() => {
 // Guard against a duplicate injection of this exact live build. A newer build can replace an old
 // one without a page refresh; the popup clears these markers before recovering a stale context.
-const CONTENT_VERSION = '2.0.0-r3';
+const CONTENT_VERSION = '2.1.0-r1';
 if (window.__ctpContentLoaded && window.__ctpContentVersion === CONTENT_VERSION) return;
 try { window.__ctpContentTeardown?.(); } catch (_) { /* an older build may not support teardown */ }
 window.__ctpContentLoaded = true;
@@ -113,8 +113,10 @@ function getRT(char) {
 // A text node is read as a whole (lib/readings.js): 银行 is yín háng, 行长 háng zhǎng, 长得 zhǎng de — not one
 // character at a time. The word list (1.6 MB) is injected by the background only when a page is annotated.
 let sandhiOn = true;
-let toneColorsOn = false;
+let toneColorsOn = true;       // coloured tones are on unless the setting turns them off
 const TONE_COLORS = { 1: '#d64545', 2: '#c9741d', 3: '#2b8f55', 4: '#2f6fcf', 5: '#7b828c' };
+const setToneColors = on => { toneColorsOn = !!on; if (window.CTPLines) window.CTPLines.setColors(toneColorsOn); };
+const colorOfSyllable = text => (window.CTPLines ? window.CTPLines.toneColor(text) : (window.CTPReadings ? TONE_COLORS[window.CTPReadings.toneOf(text)] : '')) || '';
 let lexiconRequested = false;
 function engineOptions() {
   return { toneType: currentFormat === 'num' ? 'num' : currentFormat === 'none' ? 'none' : currentFormat === 'zhuyin' ? 'zhuyin' : 'symbol', sandhi: sandhiOn };
@@ -157,7 +159,9 @@ function getAnnotationColor(el) {
 }
 function getPinyinStyle(color, source = 'page') {
   const size = source === 'video' ? videoPinyinSize : pagePinyinSize;
-  return `font-size:${size}px;color:${color};font-weight:500;line-height:1;`;
+  // A little space keeps the pinyin of one character apart from the next. (A video caption's box has a fixed width: its line is kept
+  // in one piece instead, see applyAnnotations, so the extra width never breaks it in two.)
+  return `font-size:${size}px;color:${color};font-weight:500;line-height:1;padding:0 .1em;`;
 }
 
 // ── Per-sentence translation (only used when translateEnabled) ────────────
@@ -228,7 +232,7 @@ function buildPlainFragment(text, color, source = 'page') {
       ruby.appendChild(document.createTextNode(char));
       const rt = document.createElement('rt');
       rt.textContent = read ? read.syllables[index] : getRT(char);
-      rt.setAttribute('style', getPinyinStyle(toneColorsOn && window.CTPReadings ? TONE_COLORS[window.CTPReadings.toneOf(rt.textContent)] || color : color, source));
+      rt.setAttribute('style', getPinyinStyle((toneColorsOn && colorOfSyllable(rt.textContent)) || color, source));
       ruby.appendChild(rt);
       frag.appendChild(ruby);
     } else {
@@ -307,6 +311,7 @@ function applyAnnotations(nodes, source = 'page') {
         const wrapper = document.createElement('span');
         wrapper.setAttribute(ANNOTATION_ATTR, 'wrapper');
         wrapper.dataset.ctpAnnotationSource = source;
+        if (source === 'video') wrapper.style.whiteSpace = 'nowrap';   // a caption is one line of the video's own box: never broken by the pinyin's width
         wrapper.dataset.orig = orig;
         wrapper.appendChild(frag);
         node.parentNode.replaceChild(wrapper, node);
@@ -607,7 +612,7 @@ const onRuntimeMessage = (msg, _sender, sendResponse) => {
       sendResponse({ ok: true });
       break;
     case 'SET_TONE_COLORS':
-      toneColorsOn = !!msg.on;
+      setToneColors(msg.on);
       if (isAnnotated) annotatePage();
       sendResponse({ ok: true });
       break;
@@ -695,7 +700,7 @@ try {
     chrome.storage.sync.get(['autoAnnotate', 'autoVideo', 'pinyinFormat', 'pinyinColor', 'pagePinyinSize', 'videoPinyinSize', 'sandhi', 'toneColors'], data => {
       if (data.pinyinFormat) currentFormat = data.pinyinFormat;
       sandhiOn = data.sandhi !== false;
-      toneColorsOn = !!data.toneColors;
+      setToneColors(data.toneColors !== false);
       if (data.pinyinColor) pinyinColor = data.pinyinColor;
       if (data.pagePinyinSize) pagePinyinSize = Math.max(8, Math.min(32, Number(data.pagePinyinSize) || 14));
       if (data.videoPinyinSize) videoPinyinSize = Math.max(10, Math.min(40, Number(data.videoPinyinSize) || 18));

@@ -26,7 +26,7 @@ const fail = message => { console.error('✗ ' + message); process.exit(1); };
 
 function check(dir) {
   const manifest = JSON.parse(readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
-  const files = JSON.parse(readFileSync(path.join(dir, 'speech/models/manifest.json'), 'utf8')).packages;
+  const files = JSON.parse(readFileSync(path.join(dir, 'speech/models/files.json'), 'utf8')).packages;
   for (const [name, pkg] of Object.entries(files)) for (const f of pkg.files) {
     const file = path.join(dir, 'speech/models', name, f.path);
     if (!existsSync(file) || statSync(file).size !== f.size) fail(`${path.basename(dir)}: model file missing or wrong size: ${name}/${f.path} (run node scripts/fetch-local-models.mjs)`);

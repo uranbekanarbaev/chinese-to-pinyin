@@ -1,6 +1,6 @@
 import { SpeechEngineError, abortError } from "./errors.js";
 /**
- * Модели лежат в самом расширении (speech/models/<пакет>/…, список файлов — speech/models/manifest.json), а не на сервере:
+ * Модели лежат в самом расширении (speech/models/<пакет>/…, список файлов — speech/models/files.json (not manifest.json: the store reads one manifest per package)), а не на сервере:
  * ничего не скачивается, работает офлайн и в любом браузере. Интерфейс тот же, что был у загрузчика: fetchPackage(имя) →
  * { blob, files:[{path, offset, size}] } — файлы одним ArrayBuffer и таблица смещений для воркера.
  */
@@ -14,7 +14,7 @@ export class LocalModelProvider {
     async getManifest(signal) {
         if (this.manifest)
             return this.manifest;
-        const r = await this.f(this.o.baseUrl + 'manifest.json', { signal });
+        const r = await this.f(this.o.baseUrl + 'files.json', { signal });
         if (!r.ok)
             throw new SpeechEngineError('manifest', 'Нет списка моделей в расширении: HTTP ' + r.status);
         const m = (await r.json());

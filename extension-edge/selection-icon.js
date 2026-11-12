@@ -25,18 +25,26 @@
   const button = document.createElement('button');
   button.className = 'ctp2-select ctp2-hidden';
   button.textContent = '拼';
-  button.setAttribute('aria-label', 'Open Pinyin Converter');
+  button.setAttribute('aria-label', 'Open Chinese to Pinyin');
   const hint = document.createElement('div');
   hint.className = 'ctp2-hint ctp2-hidden';
   hint.setAttribute('role', 'status');
   root.append(style, button, hint);
 
+  // The words on the page are in the language of the person: asked of the extension (background.js), English until they arrive.
+  const WORDS_KEYS = ['Open Chinese to Pinyin', 'Click the extension icon in the toolbar to see the pinyin.'];
+  let words = {};
+  const S = key => words[key] || key;
+  function refreshWords() {
+    try { chrome.runtime.sendMessage({ type: 'I18N', keys: WORDS_KEYS }, r => { void chrome.runtime.lastError; if (r && r.strings) { words = r.strings; button.setAttribute('aria-label', S('Open Chinese to Pinyin')); } }); } catch (e) { /* English */ }
+  }
   let selected = '', enabled = true, hintTimer = null, stopped = false;
   const alive = () => { try { return !!chrome.runtime?.id; } catch (e) { return false; } };
   const hide = () => button.classList.add('ctp2-hidden');
   const metric = (event, props = {}) => { try { chrome.runtime.sendMessage({ type: 'AMP_TRACK', event, props: { ...props, surface: 'selection_icon' } }, () => void chrome.runtime.lastError); } catch (e) { /* analytics never matters here */ } };
   const onSettings = (changes, area) => {
     if (area !== 'sync') return;
+    if (changes.uiLang) refreshWords();
     if (changes.selectionIcon) {
       enabled = changes.selectionIcon.newValue !== false;
       if (!enabled) hide();
@@ -99,7 +107,7 @@
     metric('selection_popup_requested', { length: selected.length });
     chrome.runtime.sendMessage({ type: 'OPEN_POPUP', text: selected }, response => {
       void chrome.runtime.lastError;
-      if (!response || !response.opened) showHint('Click the extension icon in the toolbar to see the pinyin.');
+      if (!response || !response.opened) showHint(S('Click the extension icon in the toolbar to see the pinyin.'));
     });
   }), { signal: stop.signal });
 
@@ -109,6 +117,7 @@
       enabled = !data || data.selectionIcon !== false;
     });
     chrome.storage.onChanged.addListener(onSettings);
+    refreshWords();
   } catch (e) { return; }
   document.documentElement.append(root);
 })();

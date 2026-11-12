@@ -10,7 +10,7 @@
   const message = () => document.getElementById('startup-message');
   let finished = false;
   const slowTimer = setTimeout(() => {
-    if (!finished && message()) message().textContent = 'Still opening… If this continues, refresh the page and reopen the extension.';
+    if (!finished && message()) message().textContent = self.CTPI18n ? CTPI18n.t('Still opening… If this continues, refresh the page and reopen the extension.') : 'Still opening… If this continues, refresh the page and reopen the extension.';
   }, 3500);
 
   self.__ctpPopupBootAt = startedAt;
@@ -26,7 +26,7 @@
     clearTimeout(slowTimer);
     document.body.classList.add('failed');
     const el = message();
-    if (el) el.textContent = 'The popup could not finish loading. Refresh the page and reopen the extension.';
+    if (el) el.textContent = self.CTPI18n ? CTPI18n.t('The popup could not finish loading. Refresh the page and reopen the extension.') : 'The popup could not finish loading. Refresh the page and reopen the extension.';
   };
 
   addEventListener('error', () => self.__ctpPopupFail(), { once: true });

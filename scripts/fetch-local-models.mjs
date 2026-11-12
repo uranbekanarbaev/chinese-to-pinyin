@@ -80,5 +80,5 @@ for (const item of spec) {
   packages[m[1]].size += item.size;
 }
 for (const name of Object.keys(packages)) packages[name].files.sort((a, b) => a.path.localeCompare(b.path));
-writeFileSync(path.join(root, 'extension/speech/models/manifest.json'), JSON.stringify({ schema: 2, packages }, null, 1));
+writeFileSync(path.join(root, 'extension/speech/models/files.json'), JSON.stringify({ schema: 2, packages }, null, 1));
 console.log(`models: ${fetched} fetched, ${kept} already in place`);
