@@ -28,7 +28,7 @@
       "match_about_blank": true
     },
     {
-      "matches": ["https://pinyinconvert.com/welcome-page/*"],
+      "matches": ["https://pinyinconvert.com/welcome-page/*", "https://pinyinconvert.com/welcome", "https://pinyinconvert.com/welcome/*"],
       "js": ["welcome-bridge.js"],
       "run_at": "document_start"
     }

@@ -202,6 +202,87 @@ describe('the context menu', () => {
   });
 });
 
+describe('the new welcome page (pinyinconvert.com/welcome/)', () => {
+  let store;
+  beforeEach(() => {
+    store = {};
+    chromeMock.sidePanel = { setPanelBehavior: jest.fn(async () => {}), open: jest.fn(async () => {}) };
+    chromeMock.storage.local.set = jest.fn(async o => { Object.assign(store, o); });
+    chromeMock.storage.local.get = jest.fn(async k => ({ [k]: store[k] }));
+    chromeMock.action.getUserSettings = jest.fn(async () => ({ isOnToolbar: false }));
+  });
+  const view = path => ({ url: 'https://pinyinconvert.com' + path, frameId: 0, tab: { id: 41, windowId: 51 } });
+
+  test.each(['/welcome/', '/welcome', '/welcome/?amp_device_id=x&pinned=1', '/welcome/?pinned=0#usage'])('its button works from %s', async path => {
+    const response = await message({ type: 'WELCOME_REQUEST', action: 'start' }, view(path));
+    expect(response).toEqual({ ok: true, state: 'running' });
+    expect(chromeMock.sidePanel.open).toHaveBeenCalledWith({ windowId: 51 });
+  });
+  test('the older welcome pages that installed copies still open are answered too', async () => {
+    expect((await message({ type: 'WELCOME_REQUEST', action: 'start' }, view('/welcome-page/chinese-to-pinyin'))).ok).toBe(true);
+  });
+  test('other paths and other sites are not', async () => {
+    for (const bad of [view('/welcome-extra'), view('/welcomes/'), { ...view('/welcome/'), url: 'https://evil.example/welcome/' }]) expect((await message({ type: 'WELCOME_REQUEST', action: 'start' }, bad)).ok).toBe(false);
+  });
+  test('its status tells whether the icon is pinned, which decides the view the page shows', async () => {
+    chromeMock.action.getUserSettings = jest.fn(async () => ({ isOnToolbar: true }));
+    expect(await message({ type: 'WELCOME_REQUEST', action: 'status' }, view('/welcome/'))).toMatchObject({ ok: true, installed: true, pinned: true });
+    chromeMock.action.getUserSettings = jest.fn(async () => ({ isOnToolbar: false }));
+    expect((await message({ type: 'WELCOME_REQUEST', action: 'status' }, view('/welcome/'))).pinned).toBe(false);
+  });
+  test('the content script that talks to the page is declared for /welcome/ and the older pages', () => {
+    const manifest = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'extension', 'manifest.json'), 'utf8'));
+    const bridge = manifest.content_scripts.find(c => c.js.includes('welcome-bridge.js'));
+    expect(bridge.matches).toEqual(expect.arrayContaining(['https://pinyinconvert.com/welcome', 'https://pinyinconvert.com/welcome/*', 'https://pinyinconvert.com/welcome-page/*']));
+  });
+});
+
+describe('after an install the welcome page opens with the pin state', () => {
+  beforeEach(() => { jest.useFakeTimers(); });
+  afterEach(() => { jest.useRealTimers(); });
+  const settle = async () => { for (let i = 0; i < 6; i++) await Promise.resolve(); jest.advanceTimersByTime(1000); for (let i = 0; i < 12; i++) await Promise.resolve(); };
+  const opened = () => new URL(chromeMock.tabs.create.mock.calls.find(c => /pinyinconvert/.test(c[0].url))[0].url);
+
+  test('pinned: /welcome/?amp_device_id=…&pinned=1', async () => {
+    chromeMock.action.getUserSettings = jest.fn(async () => ({ isOnToolbar: true }));
+    listeners.installed({ reason: 'install' }); await settle();
+    const url = opened();
+    expect(url.origin + url.pathname).toBe('https://pinyinconvert.com/welcome/');
+    expect(url.searchParams.get('pinned')).toBe('1');
+    expect(url.searchParams.get('amp_device_id')).toBe('device-1');
+  });
+  test('not pinned: pinned=0', async () => {
+    chromeMock.action.getUserSettings = jest.fn(async () => ({ isOnToolbar: false }));
+    listeners.installed({ reason: 'install' }); await settle();
+    expect(opened().searchParams.get('pinned')).toBe('0');
+  });
+  test('a browser that cannot say: no pinned in the address, the page shows the pin guide', async () => {
+    delete chromeMock.action.getUserSettings;
+    listeners.installed({ reason: 'install' }); await settle();
+    expect(opened().searchParams.has('pinned')).toBe(false);
+  });
+  test('a failing question is no reason for no welcome page', async () => {
+    chromeMock.action.getUserSettings = jest.fn(async () => { throw new Error('nope'); });
+    listeners.installed({ reason: 'install' }); await settle();
+    expect(opened().searchParams.has('pinned')).toBe(false);
+  });
+  test('it waits a second first: Chrome may pin the icon just after the install', async () => {
+    chromeMock.action.getUserSettings = jest.fn(async () => ({ isOnToolbar: true }));
+    listeners.installed({ reason: 'install' });
+    for (let i = 0; i < 6; i++) await Promise.resolve();
+    jest.advanceTimersByTime(900);
+    for (let i = 0; i < 6; i++) await Promise.resolve();
+    expect(chromeMock.action.getUserSettings).not.toHaveBeenCalled();
+    jest.advanceTimersByTime(100);
+    for (let i = 0; i < 12; i++) await Promise.resolve();
+    expect(chromeMock.action.getUserSettings).toHaveBeenCalledTimes(1);
+  });
+  test('an update does not open it', async () => {
+    listeners.installed({ reason: 'update', previousVersion: '2.0.0' }); await settle();
+    expect(chromeMock.tabs.create.mock.calls.some(c => /pinyinconvert/.test(c[0].url))).toBe(false);
+  });
+});
+
 describe('after the extension is installed, reloaded or updated', () => {
   test('new installs receive readable page and video subtitle pinyin defaults', () => {
     listeners.installed({ reason: 'install' });

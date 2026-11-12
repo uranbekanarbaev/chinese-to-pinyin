@@ -20,6 +20,9 @@ writes `zips/pinyin-converter/`:
 
 The plain `node scripts/build-release.mjs` builds the current name (`zips/ChineseToPinyin_*`).
 
+The welcome page of the site (`deploy/static/welcome/`, address `/welcome/`) is not part of the extension package and says **Chinese to Pinyin**
+in its title bar and in the texts (`scripts/i18n/welcome/*.json`, the logo bar of `index.html`): change the name there too when the brand changes.
+
 ## Switch for good
 
 Copy `_locales/` over `extension/_locales/`, apply the replacement of `brand.json` to the files it lists, run

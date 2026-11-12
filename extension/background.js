@@ -12,9 +12,35 @@ self.addEventListener('unhandledrejection', e => {
   console.error('CTP background rejection:', e.reason);
 });
 
-const WELCOME_URL   = 'https://pinyinconvert.com/welcome-page/chinese-to-pinyin';
+const WELCOME_URL   = 'https://pinyinconvert.com/welcome/';   // one page for every browser: the pin guide, or "how to use" at #usage (see site welcome/)
 const UNINSTALL_URL = 'https://pinyinconvert.com/uninstall-page/chinese-to-pinyin';
 const CONTENT_FILES = ['lib/pinyin-pro.js', 'lib/zhuyin.js', 'lib/readings.js', 'lib/readings-hsk.js', 'lib/lexicon.js', 'lib/line-overlay.js', 'ocr-overlay.js', 'content.js', 'selection-icon.js'];
+
+// The welcome page has two views, and which one comes first depends on whether the icon is on the toolbar. Chrome may pin it a moment after
+// the install event fires, so we wait before asking; the page asks again by itself and switches the moment the person pins the icon.
+const PIN_CHECK_DELAY_MS = 1000;
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+// true / false when the browser says, null when it cannot (no such API, or an error)
+async function pinnedState() {
+  try {
+    if (!chrome.action || typeof chrome.action.getUserSettings !== 'function') return null;
+    const settings = await chrome.action.getUserSettings();
+    return Boolean(settings && settings.isOnToolbar);
+  } catch (_) { return null; }
+}
+function welcomeUrl(deviceId, pinned) {
+  const url = new URL(WELCOME_URL);
+  url.searchParams.set('amp_device_id', deviceId);
+  if (pinned !== null) url.searchParams.set('pinned', pinned ? '1' : '0');
+  return url.toString();
+}
+async function openWelcomePage() {
+  try {
+    const deviceId = await _ampGetDeviceId();
+    await delay(PIN_CHECK_DELAY_MS);
+    await chrome.tabs.create({ url: welcomeUrl(deviceId, await pinnedState()) });
+  } catch (_) { /* the welcome page is a courtesy: never an error */ }
+}
 
 // Uninstall URL includes device_id so funnel tracks the same user
 _ampGetDeviceId().then(deviceId => {
@@ -46,9 +72,7 @@ chrome.runtime.onInstalled.addListener(details => {
 
   if (details.reason === 'install') {
     chrome.storage.local.set({ installedAt: Date.now() }).catch?.(() => {});
-    _ampGetDeviceId().then(deviceId => {
-      chrome.tabs.create({ url: WELCOME_URL + '?amp_device_id=' + encodeURIComponent(deviceId) });
-    });
+    openWelcomePage();
     track('Расш_расширение_установлено', {
       версия: chrome.runtime.getManifest().version,
       язык:   chrome.i18n.getUILanguage(),
@@ -168,9 +192,9 @@ async function openPopupForText(text, windowId, tabId, extra) {
   }
 }
 
-// ---- welcome page (pinyinconvert.com/welcome-page/…): its "Show pinyin" button asks the extension to open with a sample ----
+// ---- welcome page (pinyinconvert.com/welcome/, and the older /welcome-page/… that installed copies still open): its "Show pinyin" button asks the extension to open with a sample ----
 const WELCOME_SAMPLE = '你好！我喜欢学习中文。';
-const WELCOME_PATHS = ['/welcome-page/chinese-to-pinyin', '/welcome-page/chinese-to-pinyin-edge', '/welcome-page/chinese-to-pinyin-firefox'];
+const WELCOME_PATHS = ['/welcome', '/welcome-page/chinese-to-pinyin', '/welcome-page/chinese-to-pinyin-edge', '/welcome-page/chinese-to-pinyin-firefox'];
 function trustedWelcome(sender) {
   try {
     const u = new URL(sender?.url || '');

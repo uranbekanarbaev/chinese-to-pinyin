@@ -2,7 +2,7 @@
      CTPI18n.t('Listen')                      the text in the current language (the English text itself when there is none)
      CTPI18n.t('Copied {what}', { what })     {name} is filled in
      CTPI18n.apply(root)                      writes the language into elements marked data-t (text) and data-t-title / data-t-aria /
-                                              data-t-placeholder (attributes); the English text in the page is the key
+                                              data-t-placeholder / data-t-alt (attributes); the English text in the page is the key
      CTPI18n.use('de')                        switches; listeners from onChange run
      CTPI18n.load()                           the saved choice (storage.sync uiLang), else the language of the browser
    The language is the browser's unless the person picked another one. Strings live in i18n/catalog.js (built from scripts/i18n/). */
@@ -42,8 +42,8 @@
     const doc = self.document;
     if (!doc) return;
     const scope = root || doc;
-    const attributes = [['data-t-title', 'title', 'data-tk-title'], ['data-t-aria', 'aria-label', 'data-tk-aria'], ['data-t-placeholder', 'placeholder', 'data-tk-placeholder']];
-    scope.querySelectorAll('[data-t],[data-t-title],[data-t-aria],[data-t-placeholder]').forEach(el => {
+    const attributes = [['data-t-title', 'title', 'data-tk-title'], ['data-t-aria', 'aria-label', 'data-tk-aria'], ['data-t-placeholder', 'placeholder', 'data-tk-placeholder'], ['data-t-alt', 'alt', 'data-tk-alt']];
+    scope.querySelectorAll('[data-t],[data-t-title],[data-t-aria],[data-t-placeholder],[data-t-alt]').forEach(el => {
       if (el.hasAttribute('data-t')) {
         if (el.getAttribute('data-tk') === null) el.setAttribute('data-tk', el.getAttribute('data-t') || el.textContent.trim());
         el.textContent = t(el.getAttribute('data-tk'));

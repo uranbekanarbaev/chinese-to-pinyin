@@ -1,4 +1,4 @@
-// Runs only on pinyinconvert.com/welcome-page/…: passes the "Show pinyin" button's request to the extension and the answer back.
+// Runs only on pinyinconvert.com/welcome/ (and the older welcome-page/…): passes the "Show pinyin" button's request to the extension and the answer back.
 (() => {
   if (window.top !== window || location.origin !== 'https://pinyinconvert.com') return;
   window.addEventListener('message', e => {

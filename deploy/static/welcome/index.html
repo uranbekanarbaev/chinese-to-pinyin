@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chinese to Pinyin: installed</title>
+<link rel="icon" type="image/png" sizes="128x128" href="/images/extensions/chinese-to-pinyin/icon128.png">
+<link rel="apple-touch-icon" href="/images/extensions/chinese-to-pinyin/icon128.png">
+<link rel="stylesheet" href="/welcome/welcome.css">
+<link rel="stylesheet" href="/welcome/language-picker.css">
+<script src="/welcome/welcome-i18n.js"></script>
+<script src="/welcome/i18n.js"></script>
+</head>
+<body data-view="pin">
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="/welcome/"><img class="mark" src="/images/extensions/chinese-to-pinyin/icon128.png" width="30" height="30" alt=""><span>Chinese to Pinyin</span></a>
+    <div id="lang-slot"></div>
+  </div>
+</header>
+
+<main>
+  <!-- the pin guide: shown while the icon is not on the toolbar (and when nothing is known) -->
+  <section id="view-pin" class="view" aria-labelledby="pin-title">
+    <div class="hero">
+      <div class="check" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h1 id="pin-title" data-t>Chinese to Pinyin is installed!</h1>
+      <p class="sub" data-t>One last step: pin it to the toolbar, so it is always one click away.</p>
+    </div>
+    <ol class="steps">
+      <li class="card step">
+        <div class="step-head"><span class="num">1</span><div><h2 data-t>Pin it to the toolbar</h2><p data-t>Click the puzzle piece (1) at the top right of your browser. Then click the pin (2) next to Chinese to Pinyin.</p></div></div>
+        <figure class="shot"><img id="shot-1" src="/welcome/img/pin-1.jpg" width="1600" height="814" alt="Pin Chinese to Pinyin in the extensions menu of your browser" data-t-alt=""></figure>
+      </li>
+      <li class="card step">
+        <div class="step-head"><span class="num">2</span><div><h2 data-t>Open it on any page</h2><p data-t>Click the extension icon (3) on any page to open it.</p></div></div>
+        <figure class="shot"><img id="shot-2" src="/welcome/img/pin-2.jpg" width="1600" height="820" alt="Click the Chinese to Pinyin icon to open it" data-t-alt="" loading="lazy"></figure>
+      </li>
+    </ol>
+    <p class="already"><span data-t>Already pinned?</span> <a id="to-usage" href="#usage" data-t>See how to use</a> <span aria-hidden="true">→</span></p>
+  </section>
+
+  <!-- how to use: shown once the icon is pinned, or when "See how to use" is pressed -->
+  <section id="view-usage" class="view" aria-labelledby="usage-title" hidden>
+    <div class="hero">
+      <p id="pinned-note" class="pill" data-t hidden>Pinned. Here is how to use it.</p>
+      <h1 id="usage-title" data-t>How to use Chinese to Pinyin</h1>
+      <p class="sub" data-t>Six things to try. Reading, translation, voice and pictures work on your device.</p>
+    </div>
+
+    <div class="card try">
+      <div class="demo" aria-hidden="true" dir="ltr">
+        <div class="demo-top"><i></i><i></i><i></i></div>
+        <div class="demo-body">
+          <div class="demo-zh"><div class="ln"><ruby>你<rt class="t3">nǐ</rt></ruby><ruby>好<rt class="t3">hǎo</rt></ruby><span class="p">！</span></div><div class="ln"><ruby>我<rt class="t3">wǒ</rt></ruby><ruby>喜<rt class="t3">xǐ</rt></ruby><ruby>欢<rt class="t5">huan</rt></ruby><ruby>学<rt class="t2">xué</rt></ruby><ruby>习<rt class="t2">xí</rt></ruby><ruby>中<rt class="t1">zhōng</rt></ruby><ruby>文<rt class="t2">wén</rt></ruby><span class="p">。</span></div></div>
+          <div class="demo-en">Hello! I like to learn Chinese.</div>
+        </div>
+      </div>
+      <div class="try-side">
+        <h2 data-t>Try it now</h2>
+        <button id="try" class="primary" type="button">Show pinyin</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <ol class="grid">
+      <li class="card tip"><span class="ico" aria-hidden="true">①</span><h2 data-t>Open the panel</h2><p data-t>Click the extension icon in the toolbar. The panel stays open while you move between tabs.</p></li>
+      <li class="card tip"><span class="ico" aria-hidden="true">②</span><h2 data-t>Type or paste Chinese</h2><p data-t>Pinyin and English appear under every line. Copy any of them with one click.</p></li>
+      <li class="card tip"><span class="ico" aria-hidden="true">③</span><h2 data-t>Add pinyin to any page</h2><p data-t>Press “Annotate page”, or select Chinese text on a page and click the small 拼 icon.</p></li>
+      <li class="card tip"><span class="ico" aria-hidden="true">④</span><h2 data-t>Read pictures and files</h2><p data-t>Open a photo, a PDF or a Word file, or press OCR and draw a frame over the text in a picture or a video.</p></li>
+      <li class="card tip"><span class="ico" aria-hidden="true">⑤</span><h2 data-t>Type pinyin, get characters</h2><p data-t>Switch on “Pinyin → 汉字”, type ni hao and pick 你好 with a number key.</p></li>
+      <li class="card tip"><span class="ico" aria-hidden="true">⑥</span><h2 data-t>Listen and adjust</h2><p data-t>Press Listen to hear the text read aloud. Settings (⚙) has the voice, colors, sizes and the language.</p></li>
+    </ol>
+
+    <p class="links"><a id="to-pin" href="#pin" data-t>Back to the pin guide</a><a href="https://pinyinconvert.com/" data-t>Open the converter on the website</a></p>
+  </section>
+</main>
+
+<script src="/assets/track.js"></script>
+<script src="/welcome/language-picker.js"></script>
+<script src="/welcome/welcome.js"></script>
+</body>
+</html>
