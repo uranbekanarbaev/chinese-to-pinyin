@@ -42,6 +42,7 @@ chrome.runtime.onInstalled.addListener(details => {
   });
 
   if (details.reason === 'install') {
+    chrome.storage.local.set({ installedAt: Date.now() }).catch?.(() => {});
     _ampGetDeviceId().then(deviceId => {
       chrome.tabs.create({ url: WELCOME_URL + '?amp_device_id=' + encodeURIComponent(deviceId) });
     });
@@ -178,6 +179,7 @@ async function welcomeRequest(action, sender) {
   if (action !== 'start') return { ok: false, error: 'Unsupported action' };
   // the panel opens first (inside the click), the job record comes after
   const opened = await openPopupForText(WELCOME_SAMPLE, sender.tab.windowId, sender.tab.id, { pendingWelcome: true });
+  try { track('welcome_button_clicked', { opened }); } catch (_) { /* analytics never matters */ }
   await chrome.storage.local.set({ welcomeJob: opened ? { tabId: sender.tab.id, state: 'running', startedAt: Date.now() } : { tabId: sender.tab.id, state: 'error', error: 'Click the extension icon in the toolbar to open it.', startedAt: Date.now() } });
   return opened ? { ok: true, state: 'running' } : { ok: false, error: 'Click the extension icon in the toolbar to open it.' };
 }
@@ -210,7 +212,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
   if (msg.type === 'WELCOME_DONE') {
     // sent by the panel once it has shown the sample
-    if (sender.url && sender.url.startsWith(chrome.runtime.getURL(''))) welcomeJob().then(job => { if (job && job.state === 'running') chrome.storage.local.set({ welcomeJob: { ...job, state: 'complete' } }); });
+    if (sender.url && sender.url.startsWith(chrome.runtime.getURL(''))) welcomeJob().then(job => { if (job && job.state === 'running') { chrome.storage.local.set({ welcomeJob: { ...job, state: 'complete' } }); try { track('welcome_demo_shown', { ms: Date.now() - job.startedAt }); } catch (_) { /* analytics never matters */ } } });
     return;
   }
   if (msg.type === 'LOAD_LEXICON') {

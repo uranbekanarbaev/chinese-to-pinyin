@@ -12,7 +12,7 @@
   const translationCache=new Map();
   const source=$('source'), status=$('status');
   const popupBootAt=Number(self.__ctpPopupBootAt)||performance.now();
-  function metric(name,properties={}) { try { track(name,{...properties,version:'2.0.0',surface:'popup'}); } catch {} }
+  function metric(name,properties={}) { try { const meta={version:'2.0.0',surface:'popup',ui:PANEL?'side_panel':'popup'}; track(name,{...properties,...meta}); if(self.CTPFeatures)CTPFeatures.record(name,properties,(n,p)=>track(n,{...p,...meta})); } catch {} }
   function setStatus(text,error=false) {status.textContent=text;status.style.color=error?'#b74141':'#157a51';}
   metric('popup_opened');
   const clampSize=(name,value)=>Math.max(SIZE_LIMITS[name][0],Math.min(SIZE_LIMITS[name][1],Number(value)||SIZE_LIMITS[name][0]));

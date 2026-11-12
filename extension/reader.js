@@ -12,7 +12,7 @@
   const translations = new Map();
   const options = () => ({ toneType: format === 'num' ? 'num' : format === 'none' ? 'none' : format === 'zhuyin' ? 'zhuyin' : 'symbol', sandhi, separator: ' ' });
   const status = (message, error = false) => { $('status').textContent = message; $('status').className = error ? 'error' : ''; };
-  const track = (name, props = {}) => { try { self.track(name, { ...props, surface: 'reader' }); } catch (e) { /* analytics never matters */ } };
+  const track = (name, props = {}) => { try { const send = (n, p) => self.track(n, { ...p, surface: 'reader' }); send(name, props); if (self.CTPFeatures) self.CTPFeatures.record(name, props, send); } catch (e) { /* analytics never matters */ } };
   const syllablesOf = line => (self.CTPText ? self.CTPText.syllables(line, options()) : null);
   const toneClass = syllable => {
     const marked = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(syllable);
