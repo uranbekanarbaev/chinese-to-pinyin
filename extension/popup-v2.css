@@ -95,3 +95,7 @@ html.panel .toggle-row,html.panel .tools,html.panel .page-actions,html.panel .in
 .ghost .caret{position:absolute;left:-6px;top:3px;width:2px;height:calc(var(--ctp-hanzi-size) * 1.05);background:var(--blue);animation:ctp-caret 1.1s steps(1) infinite}
 @keyframes ctp-caret{50%{opacity:0}}@keyframes ctp-breathe{0%,100%{opacity:.6}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.ghost,.ghost .caret{animation:none}}
+/* the hint that offers to move the letters in a box to the box that fits them */
+.suggest{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 0;font-size:11px;color:var(--muted)}
+.suggest .chip{height:26px;padding:0 9px;font-size:11px;border-color:#8eb0ff;background:#f3f7ff;color:var(--blue)}.suggest .chip:hover{background:#e8efff}
+

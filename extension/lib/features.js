@@ -25,6 +25,7 @@
     pinyin_format_changed: 'pinyin_style',
     tone_colors_changed: 'tone_colors',
     listen_voice_changed: 'voice_choice',
+    mode_suggestion_accepted: 'mode_suggestion',
   };
   const of = (name, props) => { const f = FEATURES[name]; const v = typeof f === 'function' ? f(props || {}) : f; return v || null; };
   const inflight = new Set();

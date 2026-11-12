@@ -476,7 +476,10 @@
     if(!handle){setDictating(false);return;}
     dictation=handle;
   }
-  $('clear').onclick=()=>{
+  $('clear').onclick=async()=>{
+    // In Pinyin → 汉字 or English → 汉字 the arrow goes back to the plain text view; in the plain view it clears the text.
+    if(inPinyinInputMode()){metric('mode_back',{from:'pinyin_to_chinese'});await $('pinyin-input-toggle').onclick();return;}
+    if(inEnglishMode()){metric('mode_back',{from:'english_to_chinese'});$('english-input').value='';setEnglishMode(false);source.focus();return;}
     modeBase='';source.replaceChildren();translationCache.clear();
     resetComposer();
     // Clearing means "start over", so bring the characters back — otherwise the field stays read-only.
@@ -804,6 +807,52 @@
     if(on&&inPinyinInputMode())$('pinyin-input-toggle').click();
     setEnglishMode(on);metric('input_mode_changed',{mode:on?'english_to_chinese':'chinese_to_pinyin'});
   };
+  // ---- a gentle hint when what is typed looks like another kind of input than the one that is open: one small button moves it there ----
+  const suggest=$('suggest');let suggestTimer=null;const suggestShown=new Set();
+  const modeNow=()=>inPinyinInputMode()?'pinyin':inEnglishMode()?'english':'chinese';
+  const boxText=()=>modeNow()==='pinyin'?$('pinyin-input').value:modeNow()==='english'?$('english-input').value:(source.contentEditable==='true'?extractPlainText(source):'');
+  function suggestionFor(){
+    const mode=modeNow(),text=boxText().trim();if(!text||!self.CTPKind)return null;
+    const seen=CTPKind.classify(text),options=[];
+    if(mode==='chinese'){if(seen.kind==='pinyin')options.push('pinyin');if(seen.kind==='english'||(seen.kind==='pinyin'&&seen.ambiguous))options.push('english');}
+    else if(mode==='pinyin'){if(seen.kind==='chinese')options.push('chinese');if(seen.kind==='english')options.push('english');}
+    else{if(seen.kind==='chinese')options.push('chinese');if(seen.kind==='pinyin'&&!seen.ambiguous)options.push('pinyin');}
+    return options.length?{kind:seen.kind,options}:null;
+  }
+  const SUGGEST_BUTTON={pinyin:'Pinyin → 汉字',english:'English → 汉字',chinese:'Chinese → pinyin'};
+  const SUGGEST_LABEL={pinyin:'Looks like pinyin',english:'Looks like English',chinese:'Looks like Chinese'};
+  function drawSuggestion(){
+    const found=suggestionFor();
+    if(!found){suggest.classList.add('hidden');return;}
+    $('suggest-label').textContent=SUGGEST_LABEL[found.kind];
+    [$('suggest-1'),$('suggest-2')].forEach((button,i)=>{const to=found.options[i];button.classList.toggle('hidden',!to);if(to){button.textContent=SUGGEST_BUTTON[to];button.dataset.to=to;}});
+    suggest.classList.remove('hidden');
+    const key=modeNow()+'>'+found.options.join('/');
+    if(!suggestShown.has(key)){suggestShown.add(key);metric('mode_suggestion_shown',{from:modeNow(),kind:found.kind,options:found.options.join('/')});}
+  }
+  const queueSuggestion=()=>{clearTimeout(suggestTimer);suggestTimer=setTimeout(drawSuggestion,450);};
+  async function followSuggestion(to){
+    const from=modeNow(),text=boxText().trim();if(!text)return;
+    metric('mode_suggestion_accepted',{from,to});
+    clearTimeout(suggestTimer);suggest.classList.add('hidden');
+    if(to==='chinese'){                                   // Chinese typed into a helper box: back to the text view, the characters join the text
+      if(from==='pinyin'){$('pinyin-input').value='';await $('pinyin-input-toggle').onclick();}
+      else{$('english-input').value='';setEnglishMode(false);}
+      const now=extractPlainText(source);if(!now.includes(text))source.textContent=now+text;modeBase=extractPlainText(source);scheduleRender();source.focus();return;
+    }
+    if(to==='pinyin'){                                    // the letters move into the pinyin helper, which then offers the characters
+      if(from==='chinese'){modeBase='';source.replaceChildren();}else $('english-input').value='';
+      await $('pinyin-input-toggle').onclick();
+      $('pinyin-input').value=text;convertComposer();$('pinyin-input').focus();return;
+    }
+    if(from==='chinese'){modeBase='';source.replaceChildren();scheduleRender();}else $('pinyin-input').value='';
+    $('english-input-toggle').onclick();                  // English: the letters move into the English helper
+    $('english-input').value=text;loadEnglishData().then(drawEnglish);$('english-input').focus();
+  }
+  for(const id of ['suggest-1','suggest-2'])$(id).onclick=()=>followSuggestion($(id).dataset.to);
+  document.addEventListener('input',queueSuggestion);
+  // the hint and the arrow's name follow the mode
+  new MutationObserver(()=>{drawSuggestion();const inMode=modeNow()!=='chinese';$('clear').setAttribute('aria-label',inMode?'Back to the text':'Clear text');$('clear').title=inMode?'Back to the text':'Clear text';}).observe(document.querySelector('main'),{attributes:true,attributeFilter:['class']});
   // Backspace in an empty helper box takes the last character off the text, like an input method does
   const deleteLastCharacter=()=>{const characters=Array.from(extractPlainText(source));characters.pop();source.textContent=characters.join('');if(inPinyinInputMode())modeBase=source.textContent;scheduleRender();};
   for(const id of ['pinyin-input','english-input'])$(id).addEventListener('keydown',event=>{if(event.key==='Backspace'&&!event.target.value&&!event.isComposing){event.preventDefault();deleteLastCharacter();}});

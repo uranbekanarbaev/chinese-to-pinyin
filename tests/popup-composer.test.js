@@ -530,15 +530,21 @@ describe('the exclusive Pinyin → Chinese mode', () => {
     expect(editorText()).toBe('中国你好');
   });
 
-  test('the ← button clears the text and the helper box, and the cursor goes to the text (the Chinese characters)', async () => {
-    source().textContent='中国';
+  test('the ← button in Pinyin → 汉字 goes back to the plain text view, and the text stays; in the plain view it clears', async () => {
+    source().textContent='中国';source().dispatchEvent(new Event('input',{bubbles:true}));await sleep(220);
+    await enterComposer();
     typeIntoComposer('ni hao');
+    click($('clear'));
+    await sleep(30);
+    expect(document.querySelector('main').classList.contains('pinyin-input-mode')).toBe(false);
+    expect($('pinyin-input-toggle').getAttribute('aria-pressed')).toBe('false');
+    expect(editorText()).toBe('中国你好');
+    expect(document.activeElement).toBe(source());
     click($('clear'));
     await sleep(20);
     expect(editorText()).toBe('');
     expect($('pinyin-input').value).toBe('');
     expect(preview()).toBe('');
-    expect(document.activeElement).toBe(source());
   });
 });
 
