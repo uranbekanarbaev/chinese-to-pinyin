@@ -66,6 +66,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await p.screenshot({ path: `${dir}/panel-${name}.png` });
     await p.close();
   }
+  // the models are downloaded once on first use (lib/model-store.js): do it here, in a page that stays open, so no panel is closed halfway through
+  const warm = await ctx.newPage();
+  await warm.goto('chrome-extension://' + id + '/popup-v2.html?panel=1');
+  await warm.evaluate(async () => { await CTPModels.ensure('translate-zhen'); await CTPModels.ensure('ocr'); });
+  await warm.close();
+  console.log('models ready');
   for (const code of codes) {
     const t0 = Date.now(), dir = `${OUT}/${code}`, rects = {};
     fs.mkdirSync(dir, { recursive: true });

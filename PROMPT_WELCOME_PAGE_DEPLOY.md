@@ -10,8 +10,8 @@
 
 Корень проекта: `/Users/uranbekanarbaev/Documents/Programmatica.com/site_parser/creatives_workfolder/gpt-moderation/taobao_search/chinese-to-pinyin`
 
-- **Новая страница (источник):** `deploy/static/welcome/` — `index.html`, `welcome.js`, `welcome.css`, `welcome-i18n.js` (все 28 языков), `i18n.js`, `language-picker.js`, `language-picker.css`, `img/` (картинки шагов и закрепления). Эти файлы закоммичены в проекте.
-- **Готовая сборка сайта:** `deploy/dist/` (в ней уже есть `welcome/`, проверено: идентична источнику) и архив `deploy/pinyin-site.zip` (16,3 МБ). Прежний архив сохранён как `deploy/pinyin-site.before-welcome-v3.zip` (откат).
+- **Новая страница (источник):** `deploy/static/welcome/` — `index.html`, `welcome.js`, `welcome.css`, `welcome-i18n.js` (все 28 языков), `i18n.js`, `language-picker.js`, `language-picker.css`, `img/` (картинки закрепления, шесть картинок шагов на английском и в подпапках `img/<код языка>/step-1…6.jpg` — интерфейс расширения на 27 других языках, 19 МБ). Эти файлы закоммичены в проекте.
+- **Готовая сборка сайта:** `deploy/dist/` (в ней уже есть `welcome/`, проверено: идентична источнику) и архив `deploy/pinyin-site.zip` (29,8 МБ, с картинками на 28 языках). Прежние архивы сохранены для отката: `deploy/pinyin-site.before-welcome-pictures.zip` (16,3 МБ, страница с английскими картинками) и `deploy/pinyin-site.before-welcome-v3.zip` (до новой страницы).
 - Сборка заново: `node deploy/build.js` (`--zip` — ещё и архив). Всё из `deploy/static/` копируется в сборку само.
 - Копия для репозитория сайта (GitLab): `website-production/deploy/static/welcome/` — идентична источнику, но в том репозитории **не закоммичена**.
 - **Старые страницы:** `deploy/static/welcome-page/chinese-to-pinyin.html`, `chinese-to-pinyin-edge.html`, `chinese-to-pinyin-firefox.html` (адреса `/welcome-page/chinese-to-pinyin`, `…-edge`, `…-firefox`).
@@ -39,14 +39,8 @@
 - Удали файлы `deploy/static/welcome-page/*.html` из проекта (и из `website-production/deploy/static/`), поправь тесты, которые ждут эти страницы, и `scripts/test-welcome-v2.cjs`. Страницы `uninstall-page/*` и `onboarding-v2/*` не трогай.
 - Позже, когда редирект побудет пару недель, его можно заменить на 301.
 
-### Шаг 3 (по желанию). Допилить картинки шагов на всех языках
-Сейчас шесть картинок шагов «Как пользоваться» только на английском; тексты вокруг них переведены на 28 языков. Скрипты для картинок на каждом языке готовы и описаны в `scripts/welcome-screens/README.md`:
-```
-npm i --no-save playwright-core@1.54          # и Chrome for Testing 1254 в ~/Library/Caches/ms-playwright
-node scripts/welcome-screens/capture.js       # все 28 языков, ~8 минут (или перечислить коды)
-node scripts/welcome-screens/compose.js       # img/<код>/step-1…6.jpg, английские остаются в img/step-N.jpg
-```
-Страница сама берёт картинки текущего языка и, если их нет, показывает английские. Проверить: `npx jest --testEnvironment jsdom tests/welcome-page.test.js` (тест требует, чтобы каждая существующая папка языка имела все 6 картинок до 250 КБ). После этого `node deploy/build.js --zip`, скопировать `deploy/static/welcome/` в `website-production/deploy/static/welcome/` и выложить, как в шаге 1. Расширение трогать не нужно.
+### Шаг 3 (уже сделан, только если нужно обновить)
+Картинки шагов «Как пользоваться» уже сняты на всех 28 языках (переведён только интерфейс расширения; китайский текст, демо-страница и окно браузера одинаковые). Страница сама берёт картинки текущего языка, а если их нет — английские. Если интерфейс расширения изменится и картинки надо переснять: `scripts/welcome-screens/README.md` (`npm i --no-save playwright-core@1.54`, Chrome for Testing 1254, `node scripts/welcome-screens/capture.js` ~10 минут, затем `compose.js`), проверка `npx jest --testEnvironment jsdom tests/welcome-page.test.js`, `node deploy/build.js --zip`, копия `deploy/static/welcome/` в `website-production/deploy/static/welcome/` и выкладка как в шаге 1.
 
 ## Как отчитаться
 Скажи по-русски: как сайт хостится, что именно выложено и куда, какие адреса проверены (и что они вернули), что сделано с редиректом (или почему шаг 2 отложен), где лежит бэкап прежнего состояния.
