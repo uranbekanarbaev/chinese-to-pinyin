@@ -185,5 +185,13 @@
 "In dieser Datei wurde kein chinesischer Text gefunden.",
 "Übersetzung nicht verfügbar",
 "Öffne ein Foto, ein PDF, eine Word-Datei, eine Textdatei oder Untertitel",
-"Foto oder Screenshot (.png .jpg .webp), PDF, Word (.docx), Text (.txt), Untertitel (.srt .vtt) oder Liedtext (.lrc). Hier ablegen oder auf „Andere Datei öffnen“ drücken. Die Datei wird auf diesem Gerät gelesen."
+"Foto oder Screenshot (.png .jpg .webp), PDF, Word (.docx), Text (.txt), Untertitel (.srt .vtt) oder Liedtext (.lrc). Hier ablegen oder auf „Andere Datei öffnen“ drücken. Die Datei wird auf diesem Gerät gelesen.",
+"{name} wird heruntergeladen … {percent} %",
+"{name} konnte nicht heruntergeladen werden. Prüfe die Verbindung und versuche es erneut.",
+"Übersetzung Chinesisch → Englisch",
+"Übersetzung Englisch → Chinesisch",
+"Text in Bildern",
+"Stimme Xiao Ya (Chinesisch)",
+"Xiao Ya (offline)",
+"Xiao Ya (offline, {size} MB Download)"
 ]

@@ -12,7 +12,7 @@
  *
  *   the same four files with another name and its store listings (brands/<name>/: _locales and brand.json), in zips/<name>/
  *
- * Before anything is built it checks that the models are there, that every locale is complete and within the store limits, and that the
+ * Before anything is built it checks that the model catalog is there and no model is packaged, that every locale is complete and within the store limits, and that the
  * manifest points at files that exist.
  */
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync, rmSync, mkdirSync, cpSync } from 'node:fs';
@@ -26,14 +26,14 @@ const fail = message => { console.error('✗ ' + message); process.exit(1); };
 
 function check(dir) {
   const manifest = JSON.parse(readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
-  const files = JSON.parse(readFileSync(path.join(dir, 'speech/models/files.json'), 'utf8')).packages;
-  for (const [name, pkg] of Object.entries(files)) for (const f of pkg.files) {
-    const file = path.join(dir, 'speech/models', name, f.path);
-    if (!existsSync(file) || statSync(file).size !== f.size) fail(`${path.basename(dir)}: model file missing or wrong size: ${name}/${f.path} (run node scripts/fetch-local-models.mjs)`);
-  }
-  for (const f of ['translate/bergamot.wasm', 'translate/bergamot.js', 'translate/worker.js', 'translate/models/zhen/model.bin', 'translate/models/enzh/model.bin', 'translate/models/zhen/lex.bin', 'translate/models/enzh/lex.bin']) {
+  // the models are not in the package (they are downloaded once, on first use): the catalog is, and nothing heavy may be left in
+  const catalog = JSON.parse(readFileSync(path.join(dir, 'models/catalog.json'), 'utf8'));
+  if (catalog.schema !== 1 || !Object.keys(catalog.packages).length) fail(`${path.basename(dir)}: models/catalog.json is empty`);
+  for (const [id, pkg] of Object.entries(catalog.packages)) for (const f of pkg.files) if (!/^[0-9a-f]{64}$/.test(f.sha256) || !(f.size > 0)) fail(`${path.basename(dir)}: bad catalog entry ${id}/${f.path}`);
+  for (const f of ['translate/bergamot.wasm', 'translate/bergamot.js', 'translate/worker.js', 'lib/model-store.js', 'ocr/ocr.worker.js', 'speech/worker/tts.worker.js']) {
     if (!existsSync(path.join(dir, f))) fail(`${path.basename(dir)}: missing ${f}`);
   }
+  for (const heavy of ['translate/models', 'ocr/models', 'speech/models']) if (existsSync(path.join(dir, heavy))) fail(`${path.basename(dir)}: ${heavy} must not be in the package (the models are downloaded)`);
   const locales = readdirSync(path.join(dir, '_locales'));
   for (const code of locales) {
     const m = JSON.parse(readFileSync(path.join(dir, '_locales', code, 'messages.json'), 'utf8'));

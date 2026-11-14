@@ -185,5 +185,13 @@
  "No Chinese text was found in this file.": "No Chinese text was found in this file.",
  "Translation not available": "Translation not available",
  "Open a photo, a PDF, a Word file, a text file or subtitles": "Open a photo, a PDF, a Word file, a text file or subtitles",
- "Photo or screenshot (.png .jpg .webp), PDF, Word (.docx), text (.txt), subtitles (.srt .vtt) or lyrics (.lrc). Drop it here or press “Open another file”. It is read on this device.": "Photo or screenshot (.png .jpg .webp), PDF, Word (.docx), text (.txt), subtitles (.srt .vtt) or lyrics (.lrc). Drop it here or press “Open another file”. It is read on this device."
+ "Photo or screenshot (.png .jpg .webp), PDF, Word (.docx), text (.txt), subtitles (.srt .vtt) or lyrics (.lrc). Drop it here or press “Open another file”. It is read on this device.": "Photo or screenshot (.png .jpg .webp), PDF, Word (.docx), text (.txt), subtitles (.srt .vtt) or lyrics (.lrc). Drop it here or press “Open another file”. It is read on this device.",
+ "Downloading {name}… {percent}%": "Downloading {name}… {percent}%",
+ "Could not download {name}. Check the connection and try again.": "Could not download {name}. Check the connection and try again.",
+ "Chinese → English translation": "Chinese → English translation",
+ "English → Chinese translation": "English → Chinese translation",
+ "Text in pictures": "Text in pictures",
+ "Voice Xiao Ya (Chinese)": "Voice Xiao Ya (Chinese)",
+ "Xiao Ya (offline)": "Xiao Ya (offline)",
+ "Xiao Ya (offline, {size} MB download)": "Xiao Ya (offline, {size} MB download)"
 }

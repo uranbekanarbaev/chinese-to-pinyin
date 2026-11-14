@@ -185,5 +185,13 @@
 "Tästä tiedostosta ei löytynyt kiinankielistä tekstiä.",
 "Käännös ei ole saatavilla",
 "Avaa valokuva, PDF-tiedosto, Word-tiedosto, tekstitiedosto tai tekstitykset",
-"Valokuva tai kuvakaappaus (.png .jpg .webp), PDF, Word (.docx), teksti (.txt), tekstitykset (.srt .vtt) tai laulun sanat (.lrc). Pudota se tähän tai paina ”Avaa toinen tiedosto”. Se luetaan tällä laitteella."
+"Valokuva tai kuvakaappaus (.png .jpg .webp), PDF, Word (.docx), teksti (.txt), tekstitykset (.srt .vtt) tai laulun sanat (.lrc). Pudota se tähän tai paina ”Avaa toinen tiedosto”. Se luetaan tällä laitteella.",
+"Ladataan: {name}… {percent} %",
+"Kohdetta {name} ei voitu ladata. Tarkista yhteys ja yritä uudelleen.",
+"Käännös kiina → englanti",
+"Käännös englanti → kiina",
+"Teksti kuvissa",
+"Ääni Xiao Ya (kiina)",
+"Xiao Ya (offline)",
+"Xiao Ya (offline, {size} Mt:n lataus)"
 ]

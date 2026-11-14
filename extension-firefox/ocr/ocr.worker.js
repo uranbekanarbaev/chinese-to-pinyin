@@ -1,10 +1,12 @@
 /* On-device text recognition for the popup: PaddleOCR PP-OCRv4 (text detection + CRNN recognition, Apache-2.0) run with
    ONNX Runtime Web (WebAssembly) in this worker. The same models and the same steps as the Android app
-   (android-app/.../PaddleOcr.kt), ~15 MB, no network, nothing is uploaded.
+   (android-app/.../PaddleOcr.kt), ~21 MB downloaded once (lib/model-store.js), nothing is uploaded.
 
    Messages:  {type:'run', id, bitmap}  →  {type:'result', id, lines:[{text, x, y, w, h, conf}], ms}  |  {type:'error', id, message}
    `bitmap` is an ImageBitmap (transferred). The engine starts on the first run. */
-importScripts('vendor/ort.wasm.min.js');
+importScripts('vendor/ort.wasm.min.js', '../lib/model-store.js');
+// the models are data that ocr-client.js has downloaded and kept before the first run (lib/model-store.js)
+const store = self.CTPModelsCreate({ catalogUrl: new URL('../models/catalog.json', self.location.href).href, noPublish: true });
 
 const DET_LIMIT = 960, BIN_THRESH = 0.3, BOX_THRESH = 0.6, UNCLIP = 1.5, REC_H = 48;
 const base = new URL('.', self.location.href).href;
@@ -16,8 +18,8 @@ let session = null, keys = null;
 async function load() {
   if (session) return session;
   const options = { executionProviders: ['wasm'], graphOptimizationLevel: 'all' };
-  const fetchBytes = async name => new Uint8Array(await (await fetch(base + 'models/' + name)).arrayBuffer());
-  const [detBytes, recBytes, keyText] = await Promise.all([fetchBytes('det.onnx'), fetchBytes('rec.onnx'), fetch(base + 'models/keys.txt').then(r => r.text())]);
+  const [detBytes, recBytes, keyBytes] = await Promise.all([store.bytes('ocr', 'det.onnx').then(b => new Uint8Array(b)), store.bytes('ocr', 'rec.onnx').then(b => new Uint8Array(b)), store.bytes('ocr', 'keys.txt')]);
+  const keyText = new TextDecoder().decode(keyBytes);
   const det = await ort.InferenceSession.create(detBytes, options);
   const rec = await ort.InferenceSession.create(recBytes, options);
   const lines = keyText.split('\n').map(line => line.replace(/\r$/, ''));

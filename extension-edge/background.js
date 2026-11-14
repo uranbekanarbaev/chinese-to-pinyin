@@ -277,6 +277,14 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     chrome.scripting.executeScript({ target, files: ['lib/hsk-words.js', 'lib/lexicon-data.js'] }).then(() => sendResponse({ ok: true }), () => sendResponse({ ok: false }));
     return true;
   }
+  if (msg.type === 'OCR_PREPARE') {
+    // before the first reading: the model of text recognition is downloaded (once) by the offscreen page, and the page shows how far it is
+    (async () => {
+      try { await ensureOcrHost(); sendResponse(await chrome.runtime.sendMessage({ target: 'ocr-host', action: 'prepare' })); }
+      catch (e) { sendResponse({ ok: false }); }
+    })();
+    return true;
+  }
   if (msg.type === 'OCR_REGION') {
     // The part of the page the person framed: screenshot of the tab → that part → the offscreen page (ocr/host.js) reads it → lines go back.
     (async () => {

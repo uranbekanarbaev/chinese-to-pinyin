@@ -1,11 +1,10 @@
-/* Local speech for the panel: one voice, Xiao Ya (Chinese, Piper), is a file of this extension (speech/models, ~21 MB), so nothing is
-   downloaded, nothing is sent anywhere and it works offline. Every other voice is one the device already has (lib/voices.js); dictation
-   uses the speech recognition of the browser itself. The browser's
-   own voice plays at once while the engine of the extension starts (first press of Listen); the better engine takes over
-   from the next sentence.
+/* Local speech for the panel: the voice Xiao Ya (Chinese, Piper) is an option in Settings. Its model (~20 MB) is data that is downloaded once,
+   when the person chooses that voice (lib/model-store.js: Cloudflare → GitHub → jsDelivr, every file checked against models/catalog.json),
+   and kept on the device; the engine (WebAssembly) and the workers are files of this extension. Every other voice is one the device
+   already has (lib/voices.js), and the voice of the device is what speaks by default. Dictation uses the speech recognition of the browser.
 
-   Same kit and engines as the HSK Tutor site (local-speech-kit + engine-sherpa), but the glue scripts, the WebAssembly and the models
-   are all packaged (Manifest V3 does not allow code that is loaded from a server). Workers run from speech/worker. */
+   Same kit and engines as the HSK Tutor site (local-speech-kit + engine-sherpa), but the glue scripts and the WebAssembly are packaged
+   (Manifest V3 does not allow code that is loaded from a server). Workers run from speech/worker. */
 import { LocalModelProvider, SherpaTtsEngine } from './engine/index.js';
 
 const here = path => chrome.runtime.getURL('speech/' + path);
@@ -13,9 +12,9 @@ const provider = new LocalModelProvider();
 const xiaoYa = () => new SherpaTtsEngine({ model: 'piper-zh', provider, workerUrl: here('worker/tts.worker.js'), wasmBaseUrl: here('vendor/tts/') });
 
 const kit = self.LocalSpeechKit.createSpeechKit({
-  manifests: {},                                     // nothing to download: the engines read the packaged files through the provider
+  manifests: {},                                     // the provider (CTPModels) downloads and keeps the model of the voice
   engines: {
-    tts: xiaoYa,                                       // the one packaged voice: Xiao Ya (Chinese). Other voices are the ones of the device
+    tts: xiaoYa,                                       // Xiao Ya (Chinese), when it is chosen. Other voices are the ones of the device
   },
   track: (name, props) => { try { if (typeof self.track === 'function') self.track(name, { ...props, surface: 'popup' }); } catch (e) { /* analytics never breaks speech */ } },
 });

@@ -185,5 +185,13 @@
 "Bu dosyada Çince metin bulunamadı.",
 "Çeviri kullanılamıyor",
 "Bir fotoğraf, PDF, Word dosyası, metin dosyası veya altyazı açın",
-"Fotoğraf veya ekran görüntüsü (.png .jpg .webp), PDF, Word (.docx), metin (.txt), altyazı (.srt .vtt) ya da şarkı sözü (.lrc). Buraya bırakın veya “Başka bir dosya aç” düğmesine basın. Bu cihazda okunur."
+"Fotoğraf veya ekran görüntüsü (.png .jpg .webp), PDF, Word (.docx), metin (.txt), altyazı (.srt .vtt) ya da şarkı sözü (.lrc). Buraya bırakın veya “Başka bir dosya aç” düğmesine basın. Bu cihazda okunur.",
+"{name} indiriliyor… %{percent}",
+"{name} indirilemedi. Bağlantıyı kontrol edip tekrar deneyin.",
+"Çince → İngilizce çeviri",
+"İngilizce → Çince çeviri",
+"Resimlerdeki metin",
+"Xiao Ya sesi (Çince)",
+"Xiao Ya (çevrimdışı)",
+"Xiao Ya (çevrimdışı, {size} MB indirme)"
 ]

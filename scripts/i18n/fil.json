@@ -185,5 +185,13 @@
 "Walang nakitang Chinese na text sa file na ito.",
 "Hindi available ang salin",
 "Magbukas ng larawan, PDF, Word file, text file, o subtitle",
-"Larawan o screenshot (.png .jpg .webp), PDF, Word (.docx), text (.txt), subtitle (.srt .vtt), o lyrics (.lrc). I-drop dito o pindutin ang “Magbukas ng ibang file”. Binabasa ito sa device na ito."
+"Larawan o screenshot (.png .jpg .webp), PDF, Word (.docx), text (.txt), subtitle (.srt .vtt), o lyrics (.lrc). I-drop dito o pindutin ang “Magbukas ng ibang file”. Binabasa ito sa device na ito.",
+"Dina-download ang {name}… {percent}%",
+"Hindi ma-download ang {name}. Suriin ang koneksyon at subukan muli.",
+"Pagsasalin Chinese → English",
+"Pagsasalin English → Chinese",
+"Teksto sa mga larawan",
+"Boses na Xiao Ya (Chinese)",
+"Xiao Ya (offline)",
+"Xiao Ya (offline, {size} MB na download)"
 ]

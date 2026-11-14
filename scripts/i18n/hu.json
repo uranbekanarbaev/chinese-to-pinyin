@@ -185,5 +185,13 @@
 "Ebben a fájlban nem található kínai szöveg.",
 "A fordítás nem érhető el",
 "Nyiss meg egy fotót, PDF-et, Word-fájlt, szövegfájlt vagy feliratot",
-"Fotó vagy képernyőkép (.png .jpg .webp), PDF, Word (.docx), szöveg (.txt), felirat (.srt .vtt) vagy dalszöveg (.lrc). Húzd ide, vagy nyomd meg a „Másik fájl megnyitása” gombot. A fájlt ezen az eszközön olvassuk be."
+"Fotó vagy képernyőkép (.png .jpg .webp), PDF, Word (.docx), szöveg (.txt), felirat (.srt .vtt) vagy dalszöveg (.lrc). Húzd ide, vagy nyomd meg a „Másik fájl megnyitása” gombot. A fájlt ezen az eszközön olvassuk be.",
+"{name} letöltése… {percent}%",
+"A(z) {name} letöltése nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.",
+"Fordítás kínairól angolra",
+"Fordítás angolról kínaira",
+"Szöveg a képeken",
+"Xiao Ya hang (kínai)",
+"Xiao Ya (offline)",
+"Xiao Ya (offline, {size} MB letöltés)"
 ]

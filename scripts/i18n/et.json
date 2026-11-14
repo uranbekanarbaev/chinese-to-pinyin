@@ -185,5 +185,13 @@
 "Sellest failist ei leitud hiinakeelset teksti.",
 "Tõlge pole saadaval",
 "Ava foto, PDF, Wordi fail, tekstifail või subtiitrid",
-"Foto või ekraanipilt (.png .jpg .webp), PDF, Word (.docx), tekst (.txt), subtiitrid (.srt .vtt) või laulusõnad (.lrc). Lohista see siia või vajuta „Ava teine fail“. Seda loetakse selles seadmes."
+"Foto või ekraanipilt (.png .jpg .webp), PDF, Word (.docx), tekst (.txt), subtiitrid (.srt .vtt) või laulusõnad (.lrc). Lohista see siia või vajuta „Ava teine fail“. Seda loetakse selles seadmes.",
+"{name} laaditakse alla… {percent}%",
+"{name} allalaadimine ebaõnnestus. Kontrolli ühendust ja proovi uuesti.",
+"Tõlge hiina → inglise",
+"Tõlge inglise → hiina",
+"Tekst piltidel",
+"Hääl Xiao Ya (hiina)",
+"Xiao Ya (võrguühenduseta)",
+"Xiao Ya (võrguühenduseta, allalaadimine {size} MB)"
 ]

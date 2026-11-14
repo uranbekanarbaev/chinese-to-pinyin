@@ -71,7 +71,7 @@ test('opened as the panel it fills the panel and follows the tab in front', asyn
 test('text sent from the page while the panel is open goes into it, and is taken out of the storage', async () => {
   const { store, events } = await openPanel('?panel=1');
   store.pendingText = '选中的字'; store.pendingTabId = 5;
-  events.changed[0]({ pendingText: { newValue: '选中的字' } }, 'local');
+  events.changed.forEach(fn => fn({ pendingText: { newValue: '选中的字' } }, 'local'));   // every listener hears it (the panel's, and the one of the model progress line)
   await sleep(100);
   expect(text()).toBe('选中的字');
   expect(store.pendingText).toBeUndefined();
@@ -82,5 +82,5 @@ test('the toolbar popup (no panel flag) does not watch tabs', async () => {
   const { events } = await openPanel('');
   expect(document.documentElement.classList.contains('panel')).toBe(false);
   expect(events.activated).toHaveLength(0);
-  expect(events.changed).toHaveLength(0);
+  expect(events.changed).toHaveLength(1);   // only the progress line of the models listens; nothing about pending text
 });

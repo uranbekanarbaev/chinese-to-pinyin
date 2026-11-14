@@ -19,7 +19,7 @@
     return worker;
   }
   // The browser's own text recognition (Shape Detection API, TextDetector) comes first when this browser has it and reads
-  // Chinese from the picture; otherwise the recognition bundled with the extension (ocr.worker.js) does the work.
+  // Chinese from the picture; otherwise the recognition of the extension (ocr.worker.js, with the models downloaded once) does the work.
   const HANZI = /[\u3400-\u9fff\uf900-\ufaff]/;
   async function nativeRecognize(bitmap) {
     if (typeof self.TextDetector !== 'function') return null;
@@ -42,6 +42,8 @@
     const bitmap = image instanceof ImageBitmap ? image : await createImageBitmap(image);
     const native = await nativeRecognize(bitmap);
     if (native) { bitmap.close && bitmap.close(); return { lines: native, ms: 0, text: native.map(line => line.text).join('\n'), engine: 'browser' }; }
+    // the recognition models are data, downloaded the first time (once; the panel / the page show the progress), then kept
+    try { if (self.CTPModels) await self.CTPModels.ensure('ocr'); } catch (error) { bitmap.close && bitmap.close(); const e = new Error('The text recognition model could not be downloaded.'); e.code = 'model'; throw e; }
     return new Promise((resolve, reject) => {
       const id = ++seq;
       waiting.set(id, { resolve: m => resolve({ lines: m.lines, ms: m.ms, text: m.lines.map(line => line.text).join('\n'), engine: 'bundled' }), reject });

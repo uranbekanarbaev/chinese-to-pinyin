@@ -297,7 +297,14 @@
     if (speaking) { kit && kit.stop(); speechSynthesis.cancel(); return; }
     const t = currentText().trim(); if (!t) return;
     speaking = true; button.textContent = '■ ' + T('Stop');
-    try { if (kit) await kit.speak(t, { speed: 1, lang: 'zh-CN' }); else await new Promise(resolve => { const u = new SpeechSynthesisUtterance(t); u.lang = 'zh-CN'; u.onend = u.onerror = resolve; speechSynthesis.speak(u); }); }
+    try {
+      // the voice of the device speaks, unless Xiao Ya was chosen in Settings or the device has no Chinese voice (then Xiao Ya is downloaded, once)
+      let stored = 'browser', deviceVoice = null;
+      try { stored = (await chrome.storage.local.get('listenVoice')).listenVoice || 'browser'; } catch (e) { /* the default */ }
+      try { if (self.CTPVoices) deviceVoice = await self.CTPVoices.pick('zh', stored !== 'xiaoya' && stored !== 'browser' ? stored : null); } catch (e) { /* none */ }
+      if (kit && (stored === 'xiaoya' || !deviceVoice)) await kit.speak(t, { speed: 1, lang: 'zh-CN' });
+      else await new Promise(resolve => { const u = new SpeechSynthesisUtterance(t); u.lang = deviceVoice ? deviceVoice.lang : 'zh-CN'; if (deviceVoice) u.voice = deviceVoice; u.onend = u.onerror = resolve; speechSynthesis.speak(u); });
+    }
     finally { speaking = false; button.textContent = '🔊 ' + T('Listen'); }
     track('reader_listen', { length: t.length });
   };
@@ -317,6 +324,14 @@
       try { chrome.storage.onChanged.addListener((changes, area) => { if (area === 'sync' && changes.uiLang && changes.uiLang.newValue && changes.uiLang.newValue !== self.CTPI18n.lang()) self.CTPI18n.use(changes.uiLang.newValue); }); } catch (e) { /* no storage events */ }
       await self.CTPI18n.load();
     }
+    // a model that is coming (translation, text in pictures, the voice): how far it is, whichever page is downloading it (lib/model-store.js)
+    const drawModel = p => {
+      const line = $('status');
+      if (p && p.state === 'downloading' && p.total) { line.dataset.k = ''; line.className = ''; line.textContent = T('Downloading {name}… {percent}%', { name: T(p.name), percent: Math.min(99, Math.floor(100 * p.loaded / p.total)) }); }
+      else if (p && p.state === 'failed' && Date.now() - p.ts < 20000) { line.dataset.k = ''; line.className = 'error'; line.textContent = T('Could not download {name}. Check the connection and try again.', { name: T(p.name) }); }
+      else if (!p && /…\s*\d+%$/.test(line.textContent) && !line.dataset.k) line.textContent = '';
+    };
+    try { chrome.storage.local.get('modelProgress').then(r => drawModel(r.modelProgress)); chrome.storage.onChanged.addListener((changes, area) => { if (area === 'local' && changes.modelProgress) drawModel(changes.modelProgress.newValue); }); } catch (e) { /* no storage events */ }
     track('reader_opened');
     try { const file = await self.CTPReaderStore.take(); if (file) await loadFile(file); } catch (e) { status('The file could not be opened. Choose it again.', true); }
   })();

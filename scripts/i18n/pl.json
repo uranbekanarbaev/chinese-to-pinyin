@@ -185,5 +185,13 @@
 "W tym pliku nie znaleziono tekstu chińskiego.",
 "Tłumaczenie niedostępne",
 "Otwórz zdjęcie, plik PDF, plik Word, plik tekstowy lub napisy",
-"Zdjęcie lub zrzut ekranu (.png .jpg .webp), PDF, Word (.docx), tekst (.txt), napisy (.srt .vtt) lub teksty piosenek (.lrc). Upuść tutaj lub naciśnij „Otwórz inny plik”. Plik jest odczytywany na tym urządzeniu."
+"Zdjęcie lub zrzut ekranu (.png .jpg .webp), PDF, Word (.docx), tekst (.txt), napisy (.srt .vtt) lub teksty piosenek (.lrc). Upuść tutaj lub naciśnij „Otwórz inny plik”. Plik jest odczytywany na tym urządzeniu.",
+"Pobieranie: {name}… {percent}%",
+"Nie udało się pobrać: {name}. Sprawdź połączenie i spróbuj ponownie.",
+"Tłumaczenie chiński → angielski",
+"Tłumaczenie angielski → chiński",
+"Tekst na obrazach",
+"Głos Xiao Ya (chiński)",
+"Xiao Ya (offline)",
+"Xiao Ya (offline, pobieranie {size} MB)"
 ]

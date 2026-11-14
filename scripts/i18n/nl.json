@@ -185,5 +185,13 @@
 "In dit bestand is geen Chinese tekst gevonden.",
 "Vertaling niet beschikbaar",
 "Open een foto, een pdf, een Word-bestand, een tekstbestand of ondertitels",
-"Foto of schermafbeelding (.png .jpg .webp), pdf, Word (.docx), tekst (.txt), ondertitels (.srt .vtt) of songteksten (.lrc). Sleep het hierheen of druk op ‘Ander bestand openen’. Het wordt op dit apparaat gelezen."
+"Foto of schermafbeelding (.png .jpg .webp), pdf, Word (.docx), tekst (.txt), ondertitels (.srt .vtt) of songteksten (.lrc). Sleep het hierheen of druk op ‘Ander bestand openen’. Het wordt op dit apparaat gelezen.",
+"{name} downloaden… {percent}%",
+"{name} kon niet worden gedownload. Controleer de verbinding en probeer het opnieuw.",
+"Vertaling Chinees → Engels",
+"Vertaling Engels → Chinees",
+"Tekst in afbeeldingen",
+"Stem Xiao Ya (Chinees)",
+"Xiao Ya (offline)",
+"Xiao Ya (offline, download van {size} MB)"
 ]

@@ -1,51 +1,43 @@
 import { SpeechEngineError, abortError } from "./errors.js";
 /**
- * Модели лежат в самом расширении (speech/models/<пакет>/…, список файлов — speech/models/files.json (not manifest.json: the store reads one manifest per package)), а не на сервере:
- * ничего не скачивается, работает офлайн и в любом браузере. Интерфейс тот же, что был у загрузчика: fetchPackage(имя) →
- * { blob, files:[{path, offset, size}] } — файлы одним ArrayBuffer и таблица смещений для воркера.
+ * Модель голоса — данные, а не часть пакета: она скачивается один раз, когда человек выбрал голос Xiao Ya (или прослушал им), и лежит
+ * на устройстве (lib/model-store.js: Cloudflare → GitHub → jsDelivr, каждый файл проверяется по sha256 из models/catalog.json в пакете).
+ * Интерфейс прежний: fetchPackage(имя) → { blob, files:[{path, offset, size}] } — файлы одним ArrayBuffer и таблица смещений для воркера.
  */
+const PACKAGES = { 'tts-zh': 'voice-xiaoya' };   // имя пакета в движке → пакет в каталоге моделей
 export class LocalModelProvider {
     o;
-    manifest = null;
-    constructor(o = {}) {
-        this.o = { baseUrl: typeof chrome !== 'undefined' && chrome.runtime?.getURL ? chrome.runtime.getURL('speech/models/') : 'models/', ...o };
+    constructor(o = {}) { this.o = o; }
+    get store() {
+        const store = this.o.store ?? globalThis.CTPModels;
+        if (!store)
+            throw new SpeechEngineError('manifest', 'Нет хранилища моделей (lib/model-store.js не подключён)');
+        return store;
     }
-    get f() { return this.o.fetchImpl ?? globalThis.fetch.bind(globalThis); }
-    async getManifest(signal) {
-        if (this.manifest)
-            return this.manifest;
-        const r = await this.f(this.o.baseUrl + 'files.json', { signal });
-        if (!r.ok)
-            throw new SpeechEngineError('manifest', 'Нет списка моделей в расширении: HTTP ' + r.status);
-        const m = (await r.json());
-        if (m.schema !== 2)
-            throw new SpeechEngineError('manifest', 'Неизвестная версия списка моделей: ' + m.schema);
-        return (this.manifest = m);
-    }
-    async isCached() { return true; }
+    async isCached(pkgName) { return this.store.has(PACKAGES[pkgName] ?? pkgName); }
     async fetchPackage(pkgName, opts = {}) {
         const { signal, onProgress } = opts;
-        const pkg = (await this.getManifest(signal)).packages[pkgName];
-        if (!pkg)
-            throw new SpeechEngineError('manifest', `В расширении нет модели ${pkgName}`);
+        const id = PACKAGES[pkgName] ?? pkgName;
+        try {
+            await this.store.ensure(id, { signal, onProgress: p => onProgress?.({ loaded: p.loaded, total: p.total }) });
+        }
+        catch (e) {
+            if (e?.name === 'AbortError')
+                throw abortError();
+            throw new SpeechEngineError('network', 'Не удалось скачать модель голоса: ' + (e?.message ?? e), e);
+        }
+        const catalog = await this.store.catalog();
+        const pkg = catalog.packages[id];
         const blob = new Uint8Array(pkg.size), files = [];
         let off = 0;
-        onProgress?.({ loaded: 0, total: pkg.size });
-        for (const file of pkg.files) {
+        for (const file of [...pkg.files].sort((a, b) => a.path.localeCompare(b.path))) {
             if (signal?.aborted)
                 throw abortError();
-            const r = await this.f(this.o.baseUrl + pkgName + '/' + file.path, { signal });
-            if (!r.ok)
-                throw new SpeechEngineError('network', `Файл модели не найден: ${pkgName}/${file.path}`);
-            const bytes = new Uint8Array(await r.arrayBuffer());
-            if (bytes.length !== file.size)
-                throw new SpeechEngineError('checksum', `Размер файла не совпал: ${pkgName}/${file.path}`);
-            blob.set(bytes, off);
+            blob.set(new Uint8Array(await this.store.bytes(id, file.path)), off);
             files.push({ path: file.path, offset: off, size: file.size });
             off += file.size;
-            onProgress?.({ loaded: off, total: pkg.size });
         }
         return { blob: blob.buffer, files };
     }
-    async remove() { return 0; }
+    async remove(pkgName) { return this.store.remove(PACKAGES[pkgName] ?? pkgName); }
 }

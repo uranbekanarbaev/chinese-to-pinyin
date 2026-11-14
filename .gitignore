@@ -4,6 +4,7 @@ pinyin-pro.bundle*.js
 chinese-to-pinyin-v1.0.0/
 deploy/dist/
 
-# Models packaged with the extension (fetched by scripts/fetch-local-models.mjs, listed with checksums in scripts/local-models.json)
-extension*/speech/models/*/
-extension*/translate/models/
+# Models are downloaded by the extension on first use (mirrors: Cloudflare R2 / GitHub chinese-to-pinyin-models); the originals for the mirror
+# are in models-src/ (scripts/fetch-local-models.mjs, scripts/build-model-catalog.mjs); the catalog with the sha256 of every file is extension/models/catalog.json
+models-src/
+dist/

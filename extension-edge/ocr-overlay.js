@@ -11,7 +11,7 @@
    down, and nothing leaves the device. */
 (() => {
   // The words on the page are in the language of the person: asked of the extension (background.js), English until they arrive.
-  const WORDS_KEYS = ['Read the text', 'Copy text', 'Move the frame and pull its corners over the text', 'Close', 'Reading…', 'Copied', 'Could not copy', 'No Chinese text found in this part', 'Again'];
+  const WORDS_KEYS = ['Read the text', 'Copy text', 'Move the frame and pull its corners over the text', 'Close', 'Reading…', 'Copied', 'Could not copy', 'No Chinese text found in this part', 'Again', 'Downloading {name}… {percent}%', 'Could not download {name}. Check the connection and try again.', 'Text in pictures'];
   let words = {};
   const S = key => words[key] || key;
   function refreshWords() { try { chrome.runtime.sendMessage({ type: 'I18N', keys: WORDS_KEYS }, r => { void chrome.runtime.lastError; if (r && r.strings) words = r.strings; }); } catch (e) { /* English */ } }
@@ -145,6 +145,17 @@
     close.onclick = () => stopTool();
     go.onclick = async () => {
       go.disabled = true; go.textContent = S('Reading…');
+      // the first time: the recognition model is downloaded (once); the button says how far it is
+      const fill = (key, vars) => S(key).replace(/\{(\w+)\}/g, (m, name) => (name in vars ? vars[name] : m));
+      const onProgress = (changes, area) => {
+        const p = area === 'local' && changes.modelProgress && changes.modelProgress.newValue;
+        if (p && p.state === 'downloading' && p.total) go.textContent = fill('Downloading {name}… {percent}%', { name: S('Text in pictures'), percent: Math.min(99, Math.floor(100 * p.loaded / p.total)) });
+      };
+      try { chrome.storage.onChanged.addListener(onProgress); } catch (e) { /* no storage events */ }
+      const prepared = await ask({ type: 'OCR_PREPARE' });
+      try { chrome.storage.onChanged.removeListener(onProgress); } catch (e) { /* gone */ }
+      if (!prepared || !prepared.ok) { go.textContent = fill('Could not download {name}. Check the connection and try again.', { name: S('Text in pictures') }); setTimeout(() => { go.disabled = false; go.textContent = S('Read the text'); }, 3500); return; }
+      go.textContent = S('Reading…');
       const rect = { x: box.x, y: box.y, w: box.w, h: box.h };
       host.style.visibility = 'hidden';                       // the screenshot must not contain the frame
       await new Promise(resolve => setTimeout(resolve, 150));

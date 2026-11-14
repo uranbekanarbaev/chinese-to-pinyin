@@ -185,5 +185,13 @@
 "Fant ingen kinesisk tekst i denne filen.",
 "Oversettelse ikke tilgjengelig",
 "Åpne et bilde, en PDF, en Word-fil, en tekstfil eller undertekster",
-"Bilde eller skjermbilde (.png .jpg .webp), PDF, Word (.docx), tekst (.txt), undertekster (.srt .vtt) eller sangtekster (.lrc). Slipp den her eller trykk på «Åpne en annen fil». Den leses på denne enheten."
+"Bilde eller skjermbilde (.png .jpg .webp), PDF, Word (.docx), tekst (.txt), undertekster (.srt .vtt) eller sangtekster (.lrc). Slipp den her eller trykk på «Åpne en annen fil». Den leses på denne enheten.",
+"Laster ned {name}… {percent} %",
+"Kunne ikke laste ned {name}. Sjekk tilkoblingen og prøv igjen.",
+"Oversettelse kinesisk → engelsk",
+"Oversettelse engelsk → kinesisk",
+"Tekst i bilder",
+"Stemmen Xiao Ya (kinesisk)",
+"Xiao Ya (frakoblet)",
+"Xiao Ya (frakoblet, nedlasting på {size} MB)"
 ]

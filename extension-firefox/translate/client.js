@@ -1,5 +1,7 @@
-/* Local translation (Chinese ↔ English) for extension pages: a worker that runs the Bergamot engine and the two small models that are
-   packaged in translate/. CTPLocalMT.translate(text, 'zh', 'en') → Promise<string>; rejects when it cannot translate. */
+/* Local translation (Chinese ↔ English) for extension pages: a worker that runs the Bergamot engine (packaged in translate/) on the
+   two models, which are downloaded the first time a direction is used and kept on the device (lib/model-store.js; the panel shows the
+   progress from storage.local.modelProgress). CTPLocalMT.translate(text, 'zh', 'en') → Promise<string>; rejects when it cannot translate.
+   CTPLocalMT.ready('zh', 'en') says whether that direction needs no download any more. */
 (() => {
   let worker = null, seq = 0, idleTimer = null;
   const IDLE_MS = 45000;   // the engine holds the models in memory: after this long without a request it is closed (the next request starts it again)
@@ -29,10 +31,15 @@
     worker.onerror = () => fail('The translation engine stopped.');
     return worker;
   }
-  function translate(text, from, to) {
-    if (!available()) return Promise.reject(new Error('Local translation is not available here.'));
+  const PACKAGE = { 'zh-en': 'translate-zhen', 'en-zh': 'translate-enzh' };
+  const ready = (from, to) => (PACKAGE[from + '-' + to] && self.CTPModels ? self.CTPModels.has(PACKAGE[from + '-' + to]) : Promise.resolve(false));
+  async function translate(text, from, to) {
+    if (!available()) throw new Error('Local translation is not available here.');
     const value = String(text || '').trim();
-    if (!value) return Promise.resolve('');
+    if (!value) return '';
+    const pkg = PACKAGE[from + '-' + to];
+    if (!pkg || !self.CTPModels) throw new Error('Unsupported direction');
+    await self.CTPModels.ensure(pkg);                 // the first time: downloads the model (once), with the progress in the panel
     return new Promise((resolve, reject) => {
       const id = ++seq;
       // the first call starts the engine and reads the model, so it may take a few seconds
@@ -41,5 +48,5 @@
       try { start().postMessage({ type: 'translate', id, from, to, text: value }); } catch (error) { waiting.delete(id); clearTimeout(timer); reject(error); }
     });
   }
-  self.CTPLocalMT = { translate, available, release: () => { clearTimeout(idleTimer); release(); }, isRunning: () => !!worker };
+  self.CTPLocalMT = { translate, available, ready, release: () => { clearTimeout(idleTimer); release(); }, isRunning: () => !!worker };
 })();

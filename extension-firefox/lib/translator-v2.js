@@ -31,12 +31,18 @@
     return pending;
   }
   async function translate(text, onProgress) {
-    // The engine and models packaged with the extension come first: they work offline, in every browser, with nothing to download.
-    if (self.CTPLocalMT && self.CTPLocalMT.available()) {
+    // Order: the model of this device that is already here, then the translator of the browser (nothing for us to download), and only
+    // when neither exists the model of the extension is downloaded (once; the panel shows the progress) and used from then on.
+    const localOk = !!(self.CTPLocalMT && self.CTPLocalMT.available());
+    const localKept = localOk && await self.CTPLocalMT.ready('zh', 'en');
+    if (localKept) {
       try { const local = await self.CTPLocalMT.translate(text, 'zh', 'en'); if (local) return {text: local, method: 'local_model'}; } catch {}
     }
     const translator = await getSession(onProgress);
     if (translator) {try{return {text:await timeout(translator.translate(text),20000),method:'browser_model'};}catch{failures++;}}
+    if (localOk && !localKept) {
+      try { const local = await self.CTPLocalMT.translate(text, 'zh', 'en'); if (local) return {text: local, method: 'local_model'}; } catch {}
+    }
     const word = String(text || '').trim();
     if (word && word.length <= 16 && !window.CDICT) await ensureDictionary();
     const hit = window.CDICT?.[word];

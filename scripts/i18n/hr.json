@@ -185,5 +185,13 @@
 "U ovoj datoteci nije pronađen kineski tekst.",
 "Prijevod nije dostupan",
 "Otvorite fotografiju, PDF, Word datoteku, tekstnu datoteku ili titlove",
-"Fotografija ili snimka zaslona (.png .jpg .webp), PDF, Word (.docx), tekst (.txt), titlovi (.srt .vtt) ili stihovi pjesama (.lrc). Ispustite je ovdje ili pritisnite „Otvori drugu datoteku”. Čita se na ovom uređaju."
+"Fotografija ili snimka zaslona (.png .jpg .webp), PDF, Word (.docx), tekst (.txt), titlovi (.srt .vtt) ili stihovi pjesama (.lrc). Ispustite je ovdje ili pritisnite „Otvori drugu datoteku”. Čita se na ovom uređaju.",
+"Preuzimanje: {name}… {percent} %",
+"Nije moguće preuzeti {name}. Provjerite vezu i pokušajte ponovno.",
+"Prijevod s kineskog na engleski",
+"Prijevod s engleskog na kineski",
+"Tekst na slikama",
+"Glas Xiao Ya (kineski)",
+"Xiao Ya (izvan mreže)",
+"Xiao Ya (izvan mreže, preuzimanje {size} MB)"
 ]

@@ -185,5 +185,13 @@
 "Nenhum texto chinês foi encontrado neste arquivo.",
 "Tradução indisponível",
 "Abra uma foto, um PDF, um arquivo do Word, um arquivo de texto ou legendas",
-"Foto ou captura de tela (.png .jpg .webp), PDF, Word (.docx), texto (.txt), legendas (.srt .vtt) ou letras de música (.lrc). Solte aqui ou toque em “Abrir outro arquivo”. Ele é lido neste dispositivo."
+"Foto ou captura de tela (.png .jpg .webp), PDF, Word (.docx), texto (.txt), legendas (.srt .vtt) ou letras de música (.lrc). Solte aqui ou toque em “Abrir outro arquivo”. Ele é lido neste dispositivo.",
+"Baixando {name}… {percent}%",
+"Não foi possível baixar {name}. Verifique a conexão e tente novamente.",
+"Tradução chinês → inglês",
+"Tradução inglês → chinês",
+"Texto em imagens",
+"Voz Xiao Ya (chinês)",
+"Xiao Ya (offline)",
+"Xiao Ya (offline, download de {size} MB)"
 ]

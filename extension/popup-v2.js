@@ -344,8 +344,16 @@
   const modelNote=$('model-note');
   const MODEL_NAMES={tts:'Offline voice'};
   let modelWatching=false;
+  // A model that is coming (translation, text in pictures, the voice Xiao Ya): its progress is in storage.local.modelProgress,
+  // whichever page or worker is downloading it (lib/model-store.js).
+  let modelProgress=null;
+  const MODEL_LABELS={'Chinese → English translation':1,'English → Chinese translation':1,'Text in pictures':1,'Voice Xiao Ya (Chinese)':1};
+  const modelLabel=name=>MODEL_LABELS[name]?t(name):name;
   function drawModelNote(state) {
     const rows=[];let bad=false;
+    const mp=modelProgress;
+    if(mp&&mp.state==='downloading'&&mp.total)rows.push({text:t('Downloading {name}… {percent}%',{name:modelLabel(mp.name),percent:Math.min(99,Math.floor(100*mp.loaded/mp.total))})});
+    else if(mp&&mp.state==='failed'&&Date.now()-mp.ts<20000){bad=true;rows.push({text:t('Could not download {name}. Check the connection and try again.',{name:modelLabel(mp.name)})});}
     for(const key of ['tts']){
       const item=state&&state[key];if(!item)continue;
       // starting is not shown: the voice loads quietly; only a failure is worth a line
@@ -361,31 +369,39 @@
     kit.subscribe(drawModelNote);
     modelNote.addEventListener('click',event=>{const row=event.target.closest('[data-retry]');if(row&&kit.retry)kit.retry(row.dataset.retry);});
     drawModelNote(kit.getState());
-    // The offline voice is made ready in the background once the popup has settled, so the first press of Listen already has it.
-    setTimeout(()=>{try{if(typeof kit.startDownload==='function'&&kit.getState().tts.phase==='idle')kit.startDownload('tts');}catch{}},1500);
   }
   self.addEventListener('ctp-speech-ready',watchModels);
+  const showProgress=value=>{modelProgress=value||null;try{drawModelNote(speech()?speech().getState():null);}catch{}};
+  try{chrome.storage.local.get('modelProgress').then(r=>showProgress(r.modelProgress));chrome.storage.onChanged.addListener((changes,area)=>{if(area==='local'&&changes.modelProgress)showProgress(changes.modelProgress.newValue);});}catch{}
   if(speech())watchModels();
   let speaking=false, dictation=null, browserVoice=null;
   function stopBrowserVoice(){if(browserVoice){browserVoice.stopped=true;if(typeof speechSynthesis?.cancel==='function')speechSynthesis.cancel();}}
   // ---- the voice: Xiao Ya (packaged, offline) for Chinese, or any voice the device has (lib/voices.js); English is always read by a voice of the device ----
-  let listenVoice='xiaoya', stopRequested=false;
+  let listenVoice='browser', stopRequested=false;
   async function populateVoices() {
     const select=$('voice-select');if(!select||!self.CTPVoices)return;
-    try{listenVoice=(await chrome.storage.local.get('listenVoice')).listenVoice||'xiaoya';}catch{}
+    try{listenVoice=(await chrome.storage.local.get('listenVoice')).listenVoice||'browser';}catch{}
+    const kept=!!(self.CTPModels&&await self.CTPModels.has('voice-xiaoya'));
     const add=(parent,value,label)=>{const option=document.createElement('option');option.value=value;option.textContent=label;parent.appendChild(option);};
     select.replaceChildren();
-    add(select,'xiaoya',t('Xiao Ya (offline, built in)'));
     add(select,'browser',t('Best voice of this device'));
     const voices=await CTPVoices.chinese();
     if(voices.length){const group=document.createElement('optgroup');group.label=t('Voices of this device');voices.forEach(voice=>add(group,voice.uri,`${voice.name} (${voice.lang}${voice.local?'':', '+t('online')})`));select.appendChild(group);}
-    select.value=[...select.options].some(option=>option.value===listenVoice)?listenVoice:'xiaoya';
-    listenVoice=select.value;   // a voice this computer does not have is not used: Xiao Ya is
+    add(select,'xiaoya',kept?t('Xiao Ya (offline)'):t('Xiao Ya (offline, {size} MB download)',{size:20}));
+    select.value=[...select.options].some(option=>option.value===listenVoice)?listenVoice:'browser';
+    listenVoice=select.value;   // a voice this computer does not have is not used: the best voice of the device is
   }
   $('voice-select')&&$('voice-select').addEventListener('change',async()=>{
     listenVoice=$('voice-select').value;
+    let downloaded=false;
+    if(listenVoice==='xiaoya'&&self.CTPModels&&!(await self.CTPModels.has('voice-xiaoya'))){
+      // chosen for the first time: download it now (once), the note shows how far it is
+      try{await self.CTPModels.ensure('voice-xiaoya');downloaded=true;metric('model_downloaded',{model:'voice-xiaoya'});}
+      catch{listenVoice='browser';$('voice-select').value='browser';metric('model_download_failed',{model:'voice-xiaoya'});}
+    }
     try{await chrome.storage.local.set({listenVoice});}catch{}
     metric('listen_voice_changed',{choice:listenVoice==='xiaoya'||listenVoice==='browser'?listenVoice:'device_voice'});
+    if(downloaded)populateVoices().catch(()=>{});
   });
   populateVoices().catch(()=>{});
   async function playBrowserVoice(text,lang='zh'){
@@ -419,9 +435,12 @@
       // Chinese and English runs of the text are read one after the other, each by its own voice.
       const parts=self.CTPVoices?CTPVoices.segments(spoken):[{lang:'zh',text:spoken}];
       let provider='browser',completed=true;
+      // a device with no Chinese voice at all: Xiao Ya is downloaded (once) because the person asked to listen
+      let noChineseVoice=false;
+      try{noChineseVoice=listenVoice==='browser'&&!!kit&&(!self.CTPVoices||(await CTPVoices.chinese()).length===0);}catch{}
       for(const part of parts){
         if(stopRequested){completed=false;break;}
-        if(part.lang==='zh'&&listenVoice==='xiaoya'&&kit){
+        if(part.lang==='zh'&&(listenVoice==='xiaoya'||noChineseVoice)&&kit){
           const done=await kit.speak(part.text,{speed:listenSpeed,lang:'zh-CN'});
           provider=kit.ttsEngine==='local'?'xiao_ya':'browser';
           if(!done&&stopRequested){completed=false;break;}
@@ -763,16 +782,25 @@
   // Whole sentences go through the translation engine packaged with the extension (translate/), then the translator of the browser (Chrome 138+); words and common phrases come from the glossary.
   let englishToChinese=null,englishToChineseFailed=false;
   async function translateToChinese(text) {
-    if(self.CTPLocalMT&&self.CTPLocalMT.available()){try{const local=await self.CTPLocalMT.translate(text,'en','zh');if(local)return local;}catch{}}
-    if(!('Translator' in self)||englishToChineseFailed)return null;
-    try{
-      if(!englishToChinese){
-        const available=await Translator.availability({sourceLanguage:'en',targetLanguage:'zh'});
-        if(available==='no'||available==='unavailable'){englishToChineseFailed=true;return null;}
-        englishToChinese=await Translator.create({sourceLanguage:'en',targetLanguage:'zh'});
-      }
-      return await englishToChinese.translate(text);
-    }catch{englishToChineseFailed=true;return null;}
+    // the model that is already on the device, then the translator of the browser; only without both the model is downloaded (once)
+    const localOk=!!(self.CTPLocalMT&&self.CTPLocalMT.available());
+    const localKept=localOk&&await self.CTPLocalMT.ready('en','zh');
+    if(localKept){try{const local=await self.CTPLocalMT.translate(text,'en','zh');if(local)return local;}catch{}}
+    const viaBrowser=async()=>{
+      if(!('Translator' in self)||englishToChineseFailed)return null;
+      try{
+        if(!englishToChinese){
+          const available=await Translator.availability({sourceLanguage:'en',targetLanguage:'zh'});
+          if(available==='no'||available==='unavailable'){englishToChineseFailed=true;return null;}
+          englishToChinese=await Translator.create({sourceLanguage:'en',targetLanguage:'zh'});
+        }
+        return await englishToChinese.translate(text);
+      }catch{englishToChineseFailed=true;return null;}
+    };
+    const viaBrowserResult=await viaBrowser();
+    if(viaBrowserResult)return viaBrowserResult;
+    if(localOk&&!localKept){try{const local=await self.CTPLocalMT.translate(text,'en','zh');if(local)return local;}catch{}}
+    return null;
   }
   let englishToken=0;
   function addEnglishRow(box,chinese,meaning,sentence) {

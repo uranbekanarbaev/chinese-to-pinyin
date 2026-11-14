@@ -185,5 +185,13 @@
 "Không tìm thấy văn bản tiếng Trung trong tệp này.",
 "Chưa có bản dịch",
 "Hãy mở ảnh, PDF, tệp Word, tệp văn bản hoặc phụ đề",
-"Ảnh hoặc ảnh chụp màn hình (.png .jpg .webp), PDF, Word (.docx), văn bản (.txt), phụ đề (.srt .vtt) hoặc lời bài hát (.lrc). Thả vào đây hoặc nhấn “Mở tệp khác”. Tệp được đọc ngay trên thiết bị này."
+"Ảnh hoặc ảnh chụp màn hình (.png .jpg .webp), PDF, Word (.docx), văn bản (.txt), phụ đề (.srt .vtt) hoặc lời bài hát (.lrc). Thả vào đây hoặc nhấn “Mở tệp khác”. Tệp được đọc ngay trên thiết bị này.",
+"Đang tải xuống {name}… {percent}%",
+"Không tải xuống được {name}. Hãy kiểm tra kết nối và thử lại.",
+"Dịch Trung → Anh",
+"Dịch Anh → Trung",
+"Chữ trong hình ảnh",
+"Giọng Xiao Ya (tiếng Trung)",
+"Xiao Ya (ngoại tuyến)",
+"Xiao Ya (ngoại tuyến, tải xuống {size} MB)"
 ]

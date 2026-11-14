@@ -185,5 +185,13 @@
 "Tidak ada teks Mandarin yang ditemukan di file ini.",
 "Terjemahan tidak tersedia",
 "Buka foto, PDF, file Word, file teks, atau subtitle",
-"Foto atau tangkapan layar (.png .jpg .webp), PDF, Word (.docx), teks (.txt), subtitle (.srt .vtt), atau lirik lagu (.lrc). Letakkan di sini atau tekan “Buka file lain”. File dibaca di perangkat ini."
+"Foto atau tangkapan layar (.png .jpg .webp), PDF, Word (.docx), teks (.txt), subtitle (.srt .vtt), atau lirik lagu (.lrc). Letakkan di sini atau tekan “Buka file lain”. File dibaca di perangkat ini.",
+"Mengunduh {name}… {percent}%",
+"Tidak dapat mengunduh {name}. Periksa koneksi dan coba lagi.",
+"Terjemahan Mandarin → Inggris",
+"Terjemahan Inggris → Mandarin",
+"Teks pada gambar",
+"Suara Xiao Ya (Mandarin)",
+"Xiao Ya (offline)",
+"Xiao Ya (offline, unduhan {size} MB)"
 ]

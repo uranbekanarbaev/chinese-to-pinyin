@@ -1,14 +1,16 @@
 /* Local translation, Chinese ↔ English: Bergamot (the Marian translation engine compiled to WebAssembly, the one inside Firefox
-   Translations) with its small "base-memory" models. Everything is a file of this extension; nothing is downloaded or sent anywhere.
+   Translations) with its small "base-memory" models. The engine is a file of this extension; the models are data that client.js had
+   downloaded and kept (lib/model-store.js) before this worker was asked for anything. Nothing is sent anywhere.
    Messages:  {type:'translate', id, from:'zh'|'en', to:'en'|'zh', text}  →  {type:'result', id, text} | {type:'error', id, message}
    The engine and each direction start on first use. */
-importScripts('bergamot.js');
+importScripts('bergamot.js', '../lib/model-store.js');
+const store = self.CTPModelsCreate({ catalogUrl: new URL('../models/catalog.json', self.location.href).href, noPublish: true });
 
 const BASE = new URL('.', self.location.href).href;
 const ALIGN = { model: 256, lex: 64, vocab: 64, srcvocab: 64, trgvocab: 64 };
 const DIRECTIONS = {
-  'zh-en': { dir: 'zhen', files: ['model', 'lex', 'vocab'], vocab: ['vocab'] },
-  'en-zh': { dir: 'enzh', files: ['model', 'lex', 'srcvocab', 'trgvocab'], vocab: ['srcvocab', 'trgvocab'] },
+  'zh-en': { pkg: 'translate-zhen', files: ['model', 'lex', 'vocab'], vocab: ['vocab'] },
+  'en-zh': { pkg: 'translate-enzh', files: ['model', 'lex', 'srcvocab', 'trgvocab'], vocab: ['srcvocab', 'trgvocab'] },
 };
 let bergamot = null, service = null;
 const models = {};
@@ -38,7 +40,7 @@ async function model(from, to) {
     const engine = await start();
     const memory = {};
     for (const name of spec.files) {
-      const bytes = new Uint8Array(await (await fetch(`${BASE}models/${spec.dir}/${name}.${name === 'model' || name === 'lex' ? 'bin' : 'spm'}`)).arrayBuffer());
+      const bytes = new Uint8Array(await store.bytes(spec.pkg, name + (name === 'model' || name === 'lex' ? '.bin' : '.spm')));
       const aligned = new engine.AlignedMemory(bytes.byteLength, ALIGN[name]);
       aligned.getByteArrayView().set(bytes);
       memory[name] = aligned;

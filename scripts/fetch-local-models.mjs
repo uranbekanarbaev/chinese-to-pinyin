@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-/* Fetches the models that are packaged with the extension (voices, dictation, translation: ~190 MB) into extension/, from their public
- * sources listed in scripts/local-models.json, and checks every file against its sha256. They are not kept in git; run this once after
- * cloning, then node scripts/sync-browser-copies.mjs.
+/* Fetches the translation and voice models (~110 MB) into models-src/<package>/, from their public sources listed in
+ * scripts/local-models.json, and checks every file against its sha256. The models are not in the extension package and not in git:
+ * they are downloaded by the extension on first use from our mirrors (Cloudflare R2 / GitHub, see lib/model-store.js).
+ * Run this to rebuild the mirror: then node scripts/build-model-catalog.mjs and upload dist/model-mirror/.
  *
  *   node scripts/fetch-local-models.mjs
  *
@@ -53,9 +54,15 @@ function firstPronunciations(text) {
   return out.join('\n') + '\n';
 }
 
+// the old layout of local-models.json → models-src/<package>/<file>
+function destFor(d) {
+  let m = /^translate\/models\/(zhen|enzh)\/(.+)$/.exec(d); if (m) return `translate-${m[1]}/${m[2]}`;
+  m = /^speech\/models\/tts-zh\/(.+)$/.exec(d); if (m) return `voice-xiaoya/${m[1]}`;
+  return null;
+}
 let fetched = 0, kept = 0;
-for (const item of spec) {
-  const dest = path.join(root, 'extension', item.dest);
+for (const item of spec.filter(i => destFor(i.dest))) {
+  const dest = path.join(root, 'models-src', destFor(item.dest));
   if (existsSync(dest) && sha(dest) === item.sha256) { kept++; continue; }
   mkdirSync(path.dirname(dest), { recursive: true });
   if (item.archive) {
@@ -71,14 +78,4 @@ for (const item of spec) {
   fetched++;
 }
 rmSync(work, { recursive: true, force: true });
-// The list of files of each speech model, which the extension reads at run time (speech/engine/local-models.js).
-const packages = {};
-for (const item of spec) {
-  const m = /^speech\/models\/([^/]+)\/(.+)$/.exec(item.dest);
-  if (!m) continue;
-  (packages[m[1]] ||= { files: [], size: 0 }).files.push({ path: m[2], size: item.size });
-  packages[m[1]].size += item.size;
-}
-for (const name of Object.keys(packages)) packages[name].files.sort((a, b) => a.path.localeCompare(b.path));
-writeFileSync(path.join(root, 'extension/speech/models/files.json'), JSON.stringify({ schema: 2, packages }, null, 1));
 console.log(`models: ${fetched} fetched, ${kept} already in place`);
