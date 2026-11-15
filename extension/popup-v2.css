@@ -105,3 +105,11 @@ html.panel .toggle-row,html.panel .tools,html.panel .page-actions,html.panel .in
 html[dir="rtl"] .setting,html[dir="rtl"] .suggest,html[dir="rtl"] .tools span{text-align:start}
 /* the language button stays at the top right in every language, Arabic included: the bar itself is not mirrored, the words inside the buttons still follow their own direction */
 .popup header{direction:ltr}.popup header button{unicode-bidi:plaintext}
+.gloss-zh.has-ruby{line-height:2.25;padding-top:2px}
+.gloss-zh ruby{ruby-align:center;ruby-position:over}
+.gloss-zh rt{font-family:Inter,sans-serif;font-size:calc(var(--ctp-pinyin-size) * 1.15);line-height:1;padding:0 2px;-webkit-user-select:none;user-select:none;cursor:text}
+.gloss-zh.has-ruby rt.t1{color:#d64545}.gloss-zh.has-ruby rt.t2{color:#c9741d}.gloss-zh.has-ruby rt.t3{color:#2b8f55}.gloss-zh.has-ruby rt.t4{color:#2f6fcf}.gloss-zh.has-ruby rt.t5{color:#7b828c}
+.interlinear{caret-color:var(--blue);cursor:text}
+.gloss-zh.pulse{animation:ctp-pulse 1.1s ease-out}
+@keyframes ctp-pulse{0%{background:#cfe0ff;box-shadow:0 0 0 3px #cfe0ff}100%{background:transparent;box-shadow:0 0 0 3px transparent}}
+.py-only,.gloss-en{cursor:text}

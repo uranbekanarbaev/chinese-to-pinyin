@@ -91,12 +91,29 @@
     if(last){const range=document.createRange();range.setStart(last,last.textContent.length);range.collapse(true);sel.removeAllRanges();sel.addRange(range);}
     else root.focus();
   }
-  // One sentence = three plain lines, each its own block, so a mouse selection copies cleanly:
-  // the Chinese (the editable text), the pinyin line under it, then the English.
+  // One sentence = the Chinese (the editable text) with the pinyin of every character right above it, then the English line.
+  // When the characters are hidden the pinyin stands alone in a line of its own (read-only).
+  const HANZI_ONE=/[\u3400-\u9fff\uf900-\ufaff]/;
   function buildChunk(sentence,showHanzi,showPinyin,showEnglish) {
     const chunk=document.createElement('div');chunk.className='chunk';
     const zh=document.createElement('div');zh.className='gloss-zh';
-    if(showHanzi){
+    const ruby=showHanzi&&showPinyin&&format!=='none'&&CHINESE_RE.test(sentence);
+    if(ruby){
+      // <ruby>字<rt>zì</rt></ruby> for every hanzi, everything else stays plain text; rt is a generated annotation (see isAnnotation)
+      zh.classList.add('has-ruby');
+      const characters=Array.from(sentence),readings=(self.CTPText&&CTPText.syllables(sentence,pinyinOptions()))||[];
+      let plain='';
+      const flush=()=>{if(plain){zh.appendChild(document.createTextNode(plain));plain='';}};
+      characters.forEach((character,at)=>{
+        const reading=readings[at];
+        if(HANZI_ONE.test(character)&&reading&&reading!==character){
+          flush();
+          const unit=document.createElement('ruby');unit.appendChild(document.createTextNode(character));
+          const rt=document.createElement('rt');rt.textContent=reading;rt.className=toneClass(reading);rt.contentEditable='false';unit.appendChild(rt);zh.appendChild(unit);
+        }else plain+=character;
+      });
+      flush();
+    } else if(showHanzi){
       zh.appendChild(document.createTextNode(sentence));
     } else {
       // Characters stay in the DOM, just hidden: they are the source text that the next
@@ -104,7 +121,7 @@
       const hidden=document.createElement('span');hidden.hidden=true;hidden.textContent=sentence;zh.appendChild(hidden);
     }
     chunk.appendChild(zh);
-    if(showPinyin&&CHINESE_RE.test(sentence)){
+    if(showPinyin&&!ruby&&CHINESE_RE.test(sentence)){
       const py=document.createElement('div');py.className='py-only';py.contentEditable='false';
       const line=fullPinyin(sentence);
       line.split(/(\s+)/).forEach(piece=>{
@@ -219,7 +236,7 @@
     // characters only is copied as typed. Hidden characters are not copied.
     holder.querySelectorAll('[hidden]').forEach(node=>node.remove());
     if(!holder.querySelector('.py-only,.gloss-en'))return extractPlainText(holder)||sel.toString();
-    const lines=[...holder.querySelectorAll('.gloss-zh,.py-only,.gloss-en')].map(node=>node.textContent.replace(/\s+$/,'')).filter(line=>line.trim());
+    const lines=[...holder.querySelectorAll('.gloss-zh,.py-only,.gloss-en')].map(node=>(node.classList.contains('gloss-zh')?extractPlainText(node):node.textContent).replace(/\s+$/,'')).filter(line=>line.trim());
     return lines.length?lines.join('\n'):sel.toString();
   }
   source.addEventListener('copy',e=>{const text=selectedSource();if(text===null)return;e.preventDefault();e.clipboardData.setData('text/plain',text);});
@@ -235,6 +252,79 @@
     const range=sel.getRangeAt(0);range.deleteContents();
     const node=document.createTextNode('\n');range.insertNode(node);
     range.setStartAfter(node);range.collapse(true);sel.removeAllRanges();sel.addRange(range);
+    queueRender();
+  });
+  // The Chinese is what is edited, so a click anywhere in the field lands there: on the pinyin or English line of a sentence (the caret
+  // goes to the end of that sentence's Chinese, which flashes), on the pinyin above a character (before or after that character), or
+  // on the empty part of the field (the end of the text).
+  const textNodesOf=root=>{const nodes=[],walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:node=>isAnnotation(node)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});let node;while((node=walker.nextNode()))nodes.push(node);return nodes;};
+  function caretAtEnd(root){
+    const nodes=textNodesOf(root),last=nodes[nodes.length-1],range=document.createRange(),sel=window.getSelection();
+    if(last)range.setStart(last,last.textContent.length);else range.setStart(root,0);
+    range.collapse(true);sel.removeAllRanges();sel.addRange(range);
+  }
+  function flash(element){if(!element)return;element.classList.remove('pulse');void element.offsetWidth;element.classList.add('pulse');setTimeout(()=>element.classList.remove('pulse'),1100);}
+  function focusSource(){if(source.contentEditable!=='true')return false;source.focus();return true;}
+  source.addEventListener('mousedown',e=>{
+    if(source.contentEditable!=='true'||e.button!==0)return;
+    const target=e.target instanceof Element?e.target:null;if(!target)return;
+    const note=target.closest('.py-only,.gloss-en');
+    if(note){
+      e.preventDefault();focusSource();
+      const zh=note.closest('.chunk')?.querySelector('.gloss-zh');
+      if(zh){caretAtEnd(zh);flash(zh);}
+      return;
+    }
+    const rt=target.closest('rt');
+    if(rt){
+      e.preventDefault();focusSource();
+      const unit=rt.closest('ruby'),base=unit&&unit.firstChild;
+      if(base&&base.nodeType===3){
+        const box=unit.getBoundingClientRect(),range=document.createRange(),sel=window.getSelection();
+        range.setStart(base,e.clientX>box.left+box.width/2?base.textContent.length:0);range.collapse(true);sel.removeAllRanges();sel.addRange(range);
+      }
+      return;
+    }
+    if(target===source){e.preventDefault();focusSource();caretAtEnd(source);}
+  });
+  // Backspace / Delete with the caret inside the Chinese delete exactly one character each time (the pinyin above the characters and the
+  // blocks of the sentences make the browser's own deletion skip a press at the joints). A selection is left to the browser.
+  source.addEventListener('keydown',e=>{
+    if((e.key!=='Backspace'&&e.key!=='Delete')||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||source.contentEditable!=='true')return;
+    const sel=window.getSelection();
+    if(!sel.rangeCount||!sel.isCollapsed||!source.contains(sel.getRangeAt(0).startContainer))return;
+    const text=extractPlainText(source),at=getCaretOffset(source);
+    if(at===null)return;
+    e.preventDefault();
+    let from=at,to=at;
+    if(e.key==='Backspace'){
+      if(at===0)return;
+      from=at-1;if(from>0&&/[\uDC00-\uDFFF]/.test(text[from])&&/[\uD800-\uDBFF]/.test(text[from-1]))from--;
+    }else{
+      if(at>=text.length)return;
+      to=at+1;if(/[\uD800-\uDBFF]/.test(text[at])&&/[\uDC00-\uDFFF]/.test(text[at+1]||''))to++;
+    }
+    source.textContent=text.slice(0,from)+text.slice(to);
+    setCaretOffset(source,from);
+    scheduleRender();queueInputMetric();
+  });
+  // Backspace / Delete / paste while nothing is being typed into (the page of the panel has the focus): they act on the Chinese text.
+  const typingInto=el=>!!el&&(el.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)||!!el.closest?.('.settings:not(.hidden)'));
+  document.addEventListener('keydown',e=>{
+    if((e.key!=='Backspace'&&e.key!=='Delete')||e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented)return;
+    if(typingInto(document.activeElement)||inPinyinInputMode()||inEnglishMode()||!focusSource())return;
+    e.preventDefault();
+    const sel=window.getSelection();
+    if(sel.rangeCount&&!sel.isCollapsed&&source.contains(sel.getRangeAt(0).commonAncestorContainer)){sel.getRangeAt(0).deleteContents();queueRender();return;}
+    caretAtEnd(source);deleteLastCharacter();
+  });
+  document.addEventListener('paste',e=>{
+    if(e.defaultPrevented||typingInto(document.activeElement)||inPinyinInputMode()||inEnglishMode())return;
+    const text=cleanPasted((e.clipboardData||window.clipboardData).getData('text/plain'));
+    if(!text||!focusSource())return;
+    e.preventDefault();caretAtEnd(source);
+    const sel=window.getSelection(),range=sel.getRangeAt(0),node=document.createTextNode(text);
+    range.insertNode(node);range.setStartAfter(node);range.collapse(true);sel.removeAllRanges();sel.addRange(range);
     queueRender();
   });
   const inPinyinInputMode=()=>document.querySelector('main').classList.contains('pinyin-input-mode');

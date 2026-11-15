@@ -597,19 +597,95 @@ describe('the editor only ever handles plain text', () => {
     expect(editorText()).toBe('');
   });
 
-  test('the Chinese, the pinyin and the English are three separate lines, and a mouse selection copies them as plain lines', async () => {
+  test('the Chinese has the pinyin of every character right above it, the English is its own line, and a mouse selection copies the Chinese and the English as plain lines', async () => {
     await fill('你好，世界。');
     const chunk = source().querySelector('.chunk');
-    expect([...chunk.children].map(c => c.className.split(' ')[0])).toEqual(['gloss-zh', 'py-only', 'gloss-en']);
-    expect(chunk.querySelector('.gloss-zh').textContent).toBe('你好，世界。');
+    expect([...chunk.children].map(c => c.className.split(' ')[0])).toEqual(['gloss-zh', 'gloss-en']);
+    expect([...chunk.querySelectorAll('ruby > rt')].map(rt => rt.textContent)).toEqual(['nǐ', 'hǎo', 'shì', 'jiè']);
+    expect(chunk.querySelectorAll('ruby')).toHaveLength(4);                 // the punctuation has no pinyin above it
+    expect(editorText()).toBe('你好，世界。');                               // what is typed is only the Chinese
     getSelection().selectAllChildren(source());
     const data = clipboard();
     const event = fire('copy', data);
     expect(event.defaultPrevented).toBe(true);
     const lines = data.store['text/plain'].split('\n');
     expect(lines[0]).toBe('你好，世界。');
-    expect(lines[1]).toMatch(/^nǐ hǎo/);
+    expect(data.store['text/plain']).not.toMatch(/nǐ|hǎo/);
     expect(Object.keys(data.store)).toEqual(['text/plain']);
+  });
+
+  test('with the characters hidden the pinyin stands alone in its own line', async () => {
+    $('hanzi-toggle').click(); await sleep(220);
+    await fill('你好');
+    const chunk = source().querySelector('.chunk');
+    expect(chunk.querySelector('.py-only').textContent).toBe('nǐ hǎo');
+    expect(chunk.querySelector('ruby')).toBeNull();
+    $('hanzi-toggle').click(); await sleep(220);
+  });
+
+  const mouseDown = el => { const event = new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 0 }); el.dispatchEvent(event); return event; };
+  const caretText = () => { const r = getSelection().getRangeAt(0); return { node: r.startContainer, offset: r.startOffset }; };
+
+  test('a click on the English line of a sentence puts the caret at the end of that Chinese, and the Chinese flashes', async () => {
+    await fill('你好。我很好');
+    const english = source().querySelectorAll('.gloss-en');
+    const event = mouseDown(english[0]);
+    expect(event.defaultPrevented).toBe(true);
+    const where = caretText();
+    expect(source().querySelectorAll('.chunk')[0].querySelector('.gloss-zh').contains(where.node)).toBe(true);
+    expect(source().querySelectorAll('.chunk')[0].querySelector('.gloss-zh').classList.contains('pulse')).toBe(true);
+  });
+
+  test('a click on the pinyin above a character puts the caret before or after that character', async () => {
+    await fill('你好');
+    const unit = source().querySelectorAll('ruby')[1];
+    unit.getBoundingClientRect = () => ({ left: 100, width: 20, right: 120, top: 0, bottom: 20, height: 20 });
+    const rt = unit.querySelector('rt');
+    const make = x => new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 0, clientX: x });
+    rt.dispatchEvent(make(104)); expect(caretText().offset).toBe(0);
+    rt.dispatchEvent(make(116)); expect(caretText().offset).toBe(1);
+    expect(unit.firstChild).toBe(caretText().node);
+  });
+
+  test('a click on the empty part of the field puts the caret at the end of the text', async () => {
+    await fill('你好');
+    const event = mouseDown(source());
+    expect(event.defaultPrevented).toBe(true);
+    expect(editorText()).toBe('你好');
+    expect(getSelection().isCollapsed).toBe(true);
+  });
+
+  test('Backspace and Delete with the caret in the Chinese remove exactly one character each press, wherever the caret is', async () => {
+    await fill('你好世界吗');
+    caretAt(2);                                         // 你好|世界吗
+    source().dispatchEvent(new KeyboardEvent('keydown', { key: 'Backspace', bubbles: true, cancelable: true }));
+    await sleep(220);
+    expect(editorText()).toBe('你世界吗');
+    const del = new KeyboardEvent('keydown', { key: 'Delete', bubbles: true, cancelable: true });
+    source().dispatchEvent(del);                        // 你|世界吗 → Delete takes 世
+    await sleep(220);
+    expect(del.defaultPrevented).toBe(true);
+    expect(editorText()).toBe('你界吗');
+  });
+
+  test('Backspace with nothing focused deletes from the Chinese text, so it can be started at once', async () => {
+    await fill('你好世');
+    document.activeElement && document.activeElement.blur && document.activeElement.blur();
+    const event = new KeyboardEvent('keydown', { key: 'Backspace', bubbles: true, cancelable: true });
+    document.body.dispatchEvent(event);
+    await sleep(220);
+    expect(event.defaultPrevented).toBe(true);
+    expect(editorText()).toBe('你好');
+  });
+
+  test('pasting with nothing focused goes into the Chinese text', async () => {
+    await fill('你');
+    document.activeElement && document.activeElement.blur && document.activeElement.blur();
+    const event = new Event('paste', { bubbles: true, cancelable: true });
+    event.clipboardData = clipboard({ 'text/plain': '好吗' });
+    document.body.dispatchEvent(event);
+    await sleep(220);
+    expect(editorText()).toBe('你好吗');
   });
 
   test('selecting only the characters copies only the characters', async () => {
@@ -629,8 +705,8 @@ describe('the editor only ever handles plain text', () => {
     let node;
     while ((node = walker.nextNode())) nodes.push(node);
     const range = document.createRange();
-    range.setStart(nodes[0], 1);   // 好
-    range.setEnd(nodes[0], 3);     // …世
+    range.setStart(nodes[1], 0);   // 好 (every character is the base of its own ruby)
+    range.setEnd(nodes[2], 1);     // …世
     getSelection().removeAllRanges(); getSelection().addRange(range);
     const data = clipboard();
     fire('copy', data);
@@ -715,7 +791,7 @@ describe('copying pinyin: digits and Latin text stay whole, and what is shown is
 
   test('the pinyin line is read in context, like the copied text (银行 is yín háng)', async () => {
     await fillEditor('银行');
-    expect(source().querySelector('.py-only').textContent).toBe('yín háng');
+    expect([...source().querySelectorAll('ruby > rt')].map(rt => rt.textContent).join(' ')).toBe('yín háng');
     click($('copy-pinyin'));
     await sleep(10);
     expect(written).toEqual(['yín háng']);
