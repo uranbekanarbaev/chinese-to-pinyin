@@ -3,7 +3,7 @@
     "message": "Kinesiska till Pinyin"
   },
   "description": {
-    "message": "Se kinesiska tecken i pinyin och engelska direkt vid hovring — smart kinesisk till pinyin-konverterare för varje kinesisk sida."
+    "message": "Se kinesiska tecken i pinyin och engelska direkt vid hovring — smart omvandlare från kinesiska till pinyin för varje sida och text."
   },
   "actionTitle": {
     "message": "Öppna Kinesiska till Pinyin"
@@ -12,7 +12,7 @@
     "message": "Kinesiska till Pinyin"
   },
   "shortDesc": {
-    "message": "Se kinesiska tecken i pinyin och engelska direkt vid hovring — smart kinesisk till pinyin-konverterare för varje kinesisk sida."
+    "message": "Se kinesiska tecken i pinyin och engelska direkt vid hovring — smart omvandlare från kinesiska till pinyin för varje sida och text."
   },
   "storeDesc": {
     "message": "Klistra in en mening, lägg till en bild eller en PDF, eller öppna en kinesisk webbsida: pinyin visas precis ovanför varje tecken. Den engelska betydelsen kan stå under om du vill.\n\nVad den gör\n• Annotera en hel sida eller undertexterna i en video med pinyin ovanför tecknen.\n• Läsa ord i sammanhang: 银行 är yín háng, 行长 är háng zhǎng.\n• Skriva pinyin och välja det kinesiska ordet du menade. Engelska till kinesiska fungerar också.\n• Läsa kinesiska i bilder, PDF-filer, Word-filer och undertextfiler.\n• Lyssna med en röst från din enhet eller den valfria rösten Xiao Ya, och diktera med mikrofonen.\n• Visa tontecken, tonsiffror eller zhuyin, med färgade toner om du vill.\n• Kopiera bara pinyin, tecknen med pinyin eller alla tre raderna. Exportera som HTML eller Word.\n• Gränssnittet följer webbläsarens språk, på 28 språk.\n\nIntegritet\nDet finns inget konto. Text, bilder och PDF-filer bearbetas på din enhet. Översättning, textigenkänning och rösten Xiao Ya använder små modeller som laddas ned en gång, första gången du använder dem, och sparas i din webbläsare. Dikteringen använder webbläsarens taligenkänning, som kan bearbeta ljud på sina servrar. Tillägget räknar anonyma användningshändelser, till exempel att en knapp trycktes, och aldrig din text.\n\nBra att veta\nUttalen skapas automatiskt, så namn och sällsynta ord kan förtjäna en titt i en ordbok. Både förenklad och traditionell kinesiska stöds."

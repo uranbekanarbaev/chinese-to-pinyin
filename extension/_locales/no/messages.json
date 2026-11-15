@@ -3,7 +3,7 @@
     "message": "Kinesisk til Pinyin"
   },
   "description": {
-    "message": "Se kinesiske tegn i pinyin og engelsk øyeblikkelig ved hover — smart kinesisk til pinyin-konverter for alle kinesiske sider."
+    "message": "Se kinesiske tegn i pinyin og engelsk med en gang ved hover — smart konverter fra kinesisk til pinyin for alle sider og tekster."
   },
   "actionTitle": {
     "message": "Åpne Kinesisk til Pinyin"
@@ -12,7 +12,7 @@
     "message": "Kinesisk til Pinyin"
   },
   "shortDesc": {
-    "message": "Se kinesiske tegn i pinyin og engelsk øyeblikkelig ved hover — smart kinesisk til pinyin-konverter for alle kinesiske sider."
+    "message": "Se kinesiske tegn i pinyin og engelsk med en gang ved hover — smart konverter fra kinesisk til pinyin for alle sider og tekster."
   },
   "storeDesc": {
     "message": "Lim inn en setning, legg til et bilde eller en PDF, eller åpne en kinesisk nettside: pinyin vises rett over hvert tegn. Den engelske betydningen kan stå under hvis du vil ha den.\n\nHva den gjør\n• Annotere en hel side eller undertekstene i en video med pinyin over tegnene.\n• Lese ord i sammenheng: 银行 er yín háng, 行长 er háng zhǎng.\n• Skrive pinyin og velge det kinesiske ordet du mente. Engelsk til kinesisk fungerer også.\n• Lese kinesisk i bilder, PDF-er, Word-filer og undertekstfiler.\n• Lytte med en stemme fra enheten din eller den valgfrie stemmen Xiao Ya, og diktere med mikrofonen.\n• Vise tonetegn, tonetall eller zhuyin, med fargede toner hvis du vil.\n• Kopiere bare pinyin, tegnene med pinyin eller alle tre linjene. Eksportere som HTML eller Word.\n• Grensesnittet følger språket i nettleseren din, på 28 språk.\n\nPersonvern\nDet finnes ingen konto. Tekst, bilder og PDF-er behandles på enheten din. Oversettelse, tekstgjenkjenning og stemmen Xiao Ya bruker små modeller som lastes ned én gang, første gang du bruker dem, og lagres i nettleseren din. Diktering bruker talegjenkjenningen i nettleseren din, som kan behandle lyd på sine servere. Utvidelsen teller anonyme brukshendelser, for eksempel at en knapp ble trykket, og aldri teksten din.\n\nGodt å vite\nUttalene genereres automatisk, så navn og sjeldne ord kan fortjene et blikk i en ordbok. Både forenklet og tradisjonell kinesisk støttes."

@@ -3,7 +3,7 @@
     "message": "Chinês para Pinyin"
   },
   "description": {
-    "message": "Veja caracteres chineses em pinyin e inglês instantaneamente ao passar o cursor — conversor inteligente para cada página chinesa."
+    "message": "Veja os carateres chineses em pinyin e inglês logo ao passar o cursor — conversor inteligente de chinês para pinyin."
   },
   "actionTitle": {
     "message": "Abrir Chinês para Pinyin"
@@ -12,7 +12,7 @@
     "message": "Chinês para Pinyin"
   },
   "shortDesc": {
-    "message": "Veja caracteres chineses em pinyin e inglês instantaneamente ao passar o cursor — conversor inteligente para cada página chinesa."
+    "message": "Veja os carateres chineses em pinyin e inglês logo ao passar o cursor — conversor inteligente de chinês para pinyin."
   },
   "storeDesc": {
     "message": "Cole uma frase, adicione uma imagem ou um PDF, ou abra uma página web em chinês: o pinyin aparece mesmo por cima de cada caráter. O significado em inglês pode ficar por baixo, se quiser.\n\nO que faz\n• Anotar uma página inteira, ou as legendas de um vídeo, com pinyin sobre os carateres.\n• Ler as palavras no contexto: 银行 é yín háng, 行长 é háng zhǎng.\n• Escrever pinyin e escolher a palavra chinesa que queria. Do inglês para o chinês também funciona.\n• Ler chinês em imagens, PDF, ficheiros do Word e ficheiros de legendas.\n• Ouvir com uma voz do seu dispositivo ou com a voz opcional Xiao Ya, e ditar com o microfone.\n• Mostrar marcas de tom, números de tom ou zhuyin, com tons coloridos se quiser.\n• Copiar só o pinyin, os carateres com pinyin ou as três linhas. Exportar para HTML ou Word.\n• A interface segue o idioma do seu navegador, em 28 idiomas.\n\nPrivacidade\nNão há conta. O texto, as imagens e os PDF são processados no seu dispositivo. A tradução, o reconhecimento de texto e a voz Xiao Ya usam modelos pequenos, transferidos uma vez, na primeira utilização, e guardados no seu navegador. O ditado usa o reconhecimento de voz do navegador, que pode processar o áudio nos seus servidores. A extensão conta eventos de utilização anónimos, por exemplo que um botão foi premido, e nunca o seu texto.\n\nConvém saber\nAs leituras são geradas automaticamente, por isso os nomes e as palavras raras podem merecer uma segunda vista de olhos num dicionário. O chinês simplificado e o tradicional são suportados."

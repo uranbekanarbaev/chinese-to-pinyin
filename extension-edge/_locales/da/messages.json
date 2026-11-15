@@ -3,7 +3,7 @@
     "message": "Kinesisk til Pinyin"
   },
   "description": {
-    "message": "Se kinesiske tegn i pinyin og engelsk øjeblikkeligt ved hover — smart kinesisk til pinyin-konverter til enhver kinesisk side."
+    "message": "Se kinesiske tegn i pinyin og engelsk med det samme ved hover — smart konverter fra kinesisk til pinyin til alle sider."
   },
   "actionTitle": {
     "message": "Åbn Kinesisk til Pinyin"
@@ -12,7 +12,7 @@
     "message": "Kinesisk til Pinyin"
   },
   "shortDesc": {
-    "message": "Se kinesiske tegn i pinyin og engelsk øjeblikkeligt ved hover — smart kinesisk til pinyin-konverter til enhver kinesisk side."
+    "message": "Se kinesiske tegn i pinyin og engelsk med det samme ved hover — smart konverter fra kinesisk til pinyin til alle sider."
   },
   "storeDesc": {
     "message": "Indsæt en sætning, tilføj et billede eller en PDF, eller åbn en kinesisk webside: pinyin vises lige over hvert tegn. Den engelske betydning kan stå under, hvis du vil have den.\n\nHvad den kan\n• Annotere en hel side eller undertekster i en video med pinyin over tegnene.\n• Læse ord i sammenhæng: 银行 er yín háng, 行长 er háng zhǎng.\n• Skrive pinyin og vælge det kinesiske ord, du mente. Engelsk til kinesisk virker også.\n• Læse kinesisk i billeder, PDF-filer, Word-filer og undertekstfiler.\n• Lytte med en stemme fra din enhed eller den valgfrie stemme Xiao Ya, og diktere med mikrofonen.\n• Vise tonetegn, tonetal eller zhuyin, med farvede toner hvis du vil.\n• Kopiere kun pinyin, tegnene med pinyin eller alle tre linjer. Eksportere som HTML eller Word.\n• Grænsefladen følger din browsers sprog, på 28 sprog.\n\nPrivatliv\nDer er ingen konto. Tekst, billeder og PDF-filer behandles på din enhed. Oversættelse, tekstgenkendelse og stemmen Xiao Ya bruger små modeller, som hentes én gang, første gang du bruger dem, og gemmes i din browser. Diktering bruger din browsers talegenkendelse, som kan behandle lyd på sine servere. Udvidelsen tæller anonyme brugshændelser, for eksempel at der blev trykket på en knap, og aldrig din tekst.\n\nGodt at vide\nUdtalerne genereres automatisk, så navne og sjældne ord kan fortjene et blik i en ordbog. Både forenklet og traditionel kinesisk understøttes."

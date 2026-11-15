@@ -3,7 +3,7 @@
     "message": "Kiina Pinyiniksi"
   },
   "description": {
-    "message": "Näe kiinalaiset merkit pinyinissä ja englanniksi välittömästi hoveraamalla — älykäs muunnin jokaiselle kiinalaiselle sivulle."
+    "message": "Näe kiinalaiset merkit heti pinyinillä ja englanniksi hiiren osoittaessa — älykäs kiinasta pinyiniksi -muunnin."
   },
   "actionTitle": {
     "message": "Avaa Kiina Pinyiniksi"
@@ -12,7 +12,7 @@
     "message": "Kiina Pinyiniksi"
   },
   "shortDesc": {
-    "message": "Näe kiinalaiset merkit pinyinissä ja englanniksi välittömästi hoveraamalla — älykäs muunnin jokaiselle kiinalaiselle sivulle."
+    "message": "Näe kiinalaiset merkit heti pinyinillä ja englanniksi hiiren osoittaessa — älykäs kiinasta pinyiniksi -muunnin."
   },
   "storeDesc": {
     "message": "Liitä lause, lisää kuva tai PDF tai avaa kiinankielinen verkkosivu: pinyin näkyy heti jokaisen merkin yläpuolella. Englanninkielinen merkitys voi olla sen alla, jos haluat.\n\nMitä se tekee\n• Merkitsee koko sivun tai videon tekstitykset pinyinillä merkkien päälle.\n• Lukee sanat asiayhteydessä: 银行 on yín háng, 行长 on háng zhǎng.\n• Kirjoita pinyiniä ja valitse tarkoittamasi kiinan sana. Englannista kiinaan toimii myös.\n• Lukee kiinaa kuvista, PDF-tiedostoista, Word-tiedostoista ja tekstitystiedostoista.\n• Kuuntele laitteesi äänellä tai valinnaisella Xiao Ya -äänellä ja saneele mikrofonilla.\n• Näyttää äänenpainomerkit, äänenpainonumerot tai zhuyinin, halutessasi värillisinä.\n• Kopioi vain pinyin, merkit pinyinin kanssa tai kaikki kolme riviä. Vie HTML- tai Word-tiedostoon.\n• Käyttöliittymä noudattaa selaimesi kieltä, 28 kielellä.\n\nTietosuoja\nTiliä ei ole. Teksti, kuvat ja PDF-tiedostot käsitellään laitteellasi. Käännös, tekstintunnistus ja Xiao Ya -ääni käyttävät pieniä malleja, jotka ladataan kerran ensimmäisellä käyttökerralla ja tallennetaan selaimeesi. Saneleminen käyttää selaimesi puheentunnistusta, joka voi käsitellä ääntä palvelimillaan. Laajennus laskee nimettömiä käyttötapahtumia, esimerkiksi että painiketta painettiin, mutta ei koskaan tekstiäsi.\n\nHyvä tietää\nLukutavat tuotetaan automaattisesti, joten nimet ja harvinaiset sanat voivat ansaita tarkistuksen sanakirjasta. Sekä yksinkertaistettu että perinteinen kiina ovat tuettuja."

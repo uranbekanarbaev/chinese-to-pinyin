@@ -3,7 +3,7 @@
     "message": "Tsino sa Pinyin"
   },
   "description": {
-    "message": "Tingnan agad ang mga Chinese character sa pinyin at Ingles — matalinong converter para sa bawat Chinese na pahina."
+    "message": "Tingnan agad ang mga Chinese character sa pinyin at Ingles sa hover — matalinong Chinese to pinyin converter."
   },
   "actionTitle": {
     "message": "Buksan ang Tsino sa Pinyin"
@@ -12,7 +12,7 @@
     "message": "Tsino sa Pinyin"
   },
   "shortDesc": {
-    "message": "Tingnan agad ang mga Chinese character sa pinyin at Ingles — matalinong converter para sa bawat Chinese na pahina."
+    "message": "Tingnan agad ang mga Chinese character sa pinyin at Ingles sa hover — matalinong Chinese to pinyin converter."
   },
   "storeDesc": {
     "message": "Mag-paste ng pangungusap, magdagdag ng larawan o PDF, o magbukas ng Chinese na web page: lalabas ang pinyin sa mismong ibabaw ng bawat character. Maaaring nasa ilalim nito ang kahulugan sa Ingles kung gusto mo.\n\nAno ang kaya nito\n• Naglalagay ng pinyin sa ibabaw ng mga character sa buong page o sa subtitle ng video.\n• Binabasa ang mga salita ayon sa konteksto: ang 银行 ay yín háng, ang 行长 ay háng zhǎng.\n• Mag-type ng pinyin at piliin ang Chinese na salitang tinutukoy mo. Gumagana rin mula Ingles papuntang Chinese.\n• Nagbabasa ng Chinese sa mga larawan, PDF, Word file, at subtitle file.\n• Making gamit ang boses ng device mo o ang opsyonal na boses na Xiao Ya, at mag-dictate gamit ang mikropono.\n• Ipinapakita ang mga tone mark, tone number, o zhuyin, may kulay na tono kung gusto mo.\n• Kopyahin ang pinyin lang, ang mga character na may pinyin, o ang lahat ng tatlong linya. I-export bilang HTML o Word.\n• Sinusunod ng interface ang wika ng browser mo, sa 28 wika.\n\nPrivacy\nWalang account. Pinoproseso sa device mo ang teksto, mga larawan, at PDF. Gumagamit ang pagsasalin, pagkilala ng teksto, at boses na Xiao Ya ng maliliit na model na dina-download nang isang beses, sa unang paggamit, at iniimbak sa browser mo. Gumagamit ang dictation ng speech recognition ng browser mo, na maaaring magproseso ng audio sa mga server nito. Nagbibilang ang extension ng mga anonymous na kaganapan sa paggamit, halimbawa na may pinindot na button, at hindi kailanman ang teksto mo.\n\nMabuting malaman\nAwtomatikong ginagawa ang mga pagbasa, kaya maaaring kailanganin ng mga pangalan at bihirang salita ang pangalawang tingin sa diksyunaryo. Sinusuportahan ang parehong Simplified at Traditional na Chinese."

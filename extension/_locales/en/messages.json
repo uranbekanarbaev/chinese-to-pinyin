@@ -3,7 +3,7 @@
     "message": "Chinese to Pinyin"
   },
   "description": {
-    "message": "Chinese to pinyin converter: paste text, a picture or PDF, add pinyin to any page. English, voice and dictation work on your device."
+    "message": "See Chinese characters in pinyin and English instantly on hover — smart Chinese to pinyin converter for every Chinese page and text."
   },
   "actionTitle": {
     "message": "Open Chinese to Pinyin"
@@ -12,7 +12,7 @@
     "message": "Chinese to Pinyin"
   },
   "shortDesc": {
-    "message": "Chinese to pinyin converter: paste text, a picture or PDF, add pinyin to any page. English, voice and dictation work on your device."
+    "message": "See Chinese characters in pinyin and English instantly on hover — smart Chinese to pinyin converter for every Chinese page and text."
   },
   "storeDesc": {
     "message": "Paste a sentence, add a picture or a PDF, or open a Chinese web page, and the pinyin appears right above every character. The English meaning can sit below it when you want it.\n\nWhat it does\n• Annotate a whole page, or the subtitles of a video, with pinyin above the characters.\n• Read words in context: 银行 is yín háng, 行长 is háng zhǎng.\n• Type pinyin and pick the Chinese word you meant. English to Chinese works too.\n• Read Chinese in pictures, PDFs, Word files and subtitle files.\n• Listen with a voice of your device or the optional voice Xiao Ya, and dictate with the microphone.\n• Show tone marks, tone numbers or zhuyin, with colored tones if you like.\n• Copy only the pinyin, the characters with pinyin, or all three lines. Export as HTML or Word.\n• The interface follows your browser's language, in 28 languages.\n\nPrivacy\nThere is no account. Text, pictures and PDFs are processed on your device. Translation, text recognition and the Xiao Ya voice use small models that are downloaded once, the first time you use them, and saved in your browser. Dictation uses the speech recognition of your browser, which may process audio on its servers. The extension counts anonymous usage events, for example that a button was pressed, and never your text.\n\nGood to know\nReadings are generated automatically, so names and rare words can deserve a second look in a dictionary. Simplified and Traditional Chinese are both supported."

@@ -3,7 +3,7 @@
     "message": "Cina ke Pinyin"
   },
   "description": {
-    "message": "Lihat karakter Cina dalam pinyin dan Inggris seketika saat hover — konverter pintar untuk setiap halaman berbahasa Cina."
+    "message": "Lihat karakter Mandarin dalam pinyin dan Inggris seketika saat disorot kursor — konverter Mandarin ke pinyin yang cerdas."
   },
   "actionTitle": {
     "message": "Buka Cina ke Pinyin"
@@ -12,7 +12,7 @@
     "message": "Cina ke Pinyin"
   },
   "shortDesc": {
-    "message": "Lihat karakter Cina dalam pinyin dan Inggris seketika saat hover — konverter pintar untuk setiap halaman berbahasa Cina."
+    "message": "Lihat karakter Mandarin dalam pinyin dan Inggris seketika saat disorot kursor — konverter Mandarin ke pinyin yang cerdas."
   },
   "storeDesc": {
     "message": "Tempel sebuah kalimat, tambahkan gambar atau PDF, atau buka halaman web berbahasa Mandarin: pinyin muncul tepat di atas setiap karakter. Arti dalam bahasa Inggris bisa ada di bawahnya jika Anda mau.\n\nFungsinya\n• Memberi pinyin di atas karakter pada seluruh halaman atau pada subtitle video.\n• Membaca kata sesuai konteks: 银行 dibaca yín háng, 行长 dibaca háng zhǎng.\n• Ketik pinyin lalu pilih kata Mandarin yang Anda maksud. Dari bahasa Inggris ke Mandarin juga bisa.\n• Membaca teks Mandarin pada gambar, PDF, berkas Word, dan berkas subtitle.\n• Dengarkan dengan suara perangkat Anda atau suara opsional Xiao Ya, dan diktekan lewat mikrofon.\n• Menampilkan tanda nada, angka nada, atau zhuyin, dengan nada berwarna jika Anda mau.\n• Salin pinyin saja, karakter beserta pinyin, atau ketiga barisnya. Ekspor sebagai HTML atau Word.\n• Antarmuka mengikuti bahasa browser Anda, dalam 28 bahasa.\n\nPrivasi\nTidak ada akun. Teks, gambar, dan PDF diproses di perangkat Anda. Terjemahan, pengenalan teks, dan suara Xiao Ya memakai model kecil yang diunduh satu kali, saat pertama kali dipakai, lalu disimpan di browser Anda. Dikte memakai pengenalan suara milik browser Anda, yang dapat memproses audio di servernya. Ekstensi menghitung peristiwa penggunaan anonim, misalnya sebuah tombol ditekan, dan tidak pernah teks Anda.\n\nPerlu diketahui\nBacaan dibuat otomatis, jadi nama dan kata langka kadang layak dicek lagi di kamus. Aksara Mandarin sederhana dan tradisional sama-sama didukung."

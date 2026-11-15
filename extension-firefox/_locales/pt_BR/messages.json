@@ -3,7 +3,7 @@
     "message": "Chinês para Pinyin"
   },
   "description": {
-    "message": "Veja caracteres chineses em pinyin e inglês na hora — conversor inteligente para qualquer página chinesa."
+    "message": "Veja caracteres chineses em pinyin e inglês na hora, ao passar o cursor — conversor inteligente de chinês para pinyin."
   },
   "actionTitle": {
     "message": "Abrir Chinês para Pinyin"
@@ -12,7 +12,7 @@
     "message": "Chinês para Pinyin"
   },
   "shortDesc": {
-    "message": "Veja caracteres chineses em pinyin e inglês na hora — conversor inteligente para qualquer página chinesa."
+    "message": "Veja caracteres chineses em pinyin e inglês na hora, ao passar o cursor — conversor inteligente de chinês para pinyin."
   },
   "storeDesc": {
     "message": "Cole uma frase, adicione uma imagem ou um PDF, ou abra uma página da web em chinês: o pinyin aparece logo acima de cada caractere. O significado em inglês pode ficar embaixo, quando você quiser.\n\nO que ela faz\n• Anotar uma página inteira, ou as legendas de um vídeo, com pinyin acima dos caracteres.\n• Ler as palavras no contexto: 银行 é yín háng, 行长 é háng zhǎng.\n• Digitar pinyin e escolher a palavra chinesa que você quis dizer. Do inglês para o chinês também funciona.\n• Ler chinês em imagens, PDFs, arquivos do Word e arquivos de legendas.\n• Ouvir com uma voz do seu dispositivo ou com a voz opcional Xiao Ya, e ditar pelo microfone.\n• Mostrar marcas de tom, números de tom ou zhuyin, com tons coloridos se quiser.\n• Copiar só o pinyin, os caracteres com pinyin ou as três linhas. Exportar em HTML ou Word.\n• A interface segue o idioma do seu navegador, em 28 idiomas.\n\nPrivacidade\nNão há conta. Texto, imagens e PDFs são processados no seu dispositivo. A tradução, o reconhecimento de texto e a voz Xiao Ya usam modelos pequenos, baixados uma vez, na primeira vez que você os usa, e salvos no seu navegador. O ditado usa o reconhecimento de fala do seu navegador, que pode processar o áudio nos servidores dele. A extensão conta eventos de uso anônimos, por exemplo que um botão foi clicado, e nunca o seu texto.\n\nBom saber\nAs leituras são geradas automaticamente, então nomes e palavras raras podem merecer uma segunda olhada em um dicionário. Chinês simplificado e tradicional são aceitos."

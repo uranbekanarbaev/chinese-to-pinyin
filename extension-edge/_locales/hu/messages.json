@@ -3,7 +3,7 @@
     "message": "Kínai Pinyinre"
   },
   "description": {
-    "message": "Lásd a kínai karaktereket pinyin és angol felirattal azonnal rámutatáskor — okos kínai-pinyin konverter minden kínai oldalhoz."
+    "message": "Lásd a kínai karaktereket pinyinnel és angolul azonnal rámutatáskor — okos kínai–pinyin átalakító minden oldalhoz."
   },
   "actionTitle": {
     "message": "Kínai Pinyinre megnyitása"
@@ -12,7 +12,7 @@
     "message": "Kínai Pinyinre"
   },
   "shortDesc": {
-    "message": "Lásd a kínai karaktereket pinyin és angol felirattal azonnal rámutatáskor — okos kínai-pinyin konverter minden kínai oldalhoz."
+    "message": "Lásd a kínai karaktereket pinyinnel és angolul azonnal rámutatáskor — okos kínai–pinyin átalakító minden oldalhoz."
   },
   "storeDesc": {
     "message": "Illessz be egy mondatot, adj hozzá képet vagy PDF-et, vagy nyiss meg egy kínai weboldalt: a pinyin közvetlenül minden karakter fölött megjelenik. Az angol jelentés alatta állhat, ha szeretnéd.\n\nMit tud\n• Pinyint tesz a karakterek fölé egy egész oldalon vagy egy videó feliratain.\n• Szavakat olvas szövegkörnyezetben: a 银行 yín háng, a 行长 háng zhǎng.\n• Írj be pinyint, és válaszd ki a kívánt kínai szót. Angolról kínaira is működik.\n• Kínaiul olvas képeken, PDF-ekben, Word-fájlokban és feliratfájlokban.\n• Hallgasd az eszközöd hangjával vagy a választható Xiao Ya hanggal, és diktálj mikrofonnal.\n• Hangjelölőket, hangszámokat vagy zhuyint mutat, kérésre színes hangokkal.\n• Másold csak a pinyint, a karaktereket pinyinnel vagy mind a három sort. Exportálj HTML-be vagy Wordbe.\n• A felület a böngésző nyelvét követi, 28 nyelven.\n\nAdatvédelem\nNincs fiók. A szöveg, a képek és a PDF-ek az eszközödön kerülnek feldolgozásra. A fordítás, a szövegfelismerés és a Xiao Ya hang kis modelleket használ, amelyek egyszer, az első használatkor töltődnek le, és a böngésződben maradnak. A diktálás a böngésző beszédfelismerését használja, amely a hangot a saját szervereiken dolgozhatja fel. A bővítmény névtelen használati eseményeket számol, például hogy megnyomtak egy gombot, a szöveged soha.\n\nJó tudni\nAz olvasatok automatikusan készülnek, ezért a nevek és a ritka szavak megérdemelhetnek egy pillantást a szótárban. Az egyszerűsített és a hagyományos kínai is támogatott."

@@ -3,7 +3,7 @@
     "message": "Kitajščina v Pinyin"
   },
   "description": {
-    "message": "Oglejte si kitajske znake v pinyinu in angleščini takoj ob prehodu miške — pametni pretvornik za vsako kitajsko stran."
+    "message": "Oglejte si kitajske znake v pinyinu in angleščini takoj ob prehodu miške — pametni pretvornik iz kitajščine v pinyin."
   },
   "actionTitle": {
     "message": "Odpri Kitajščino v Pinyin"
@@ -12,7 +12,7 @@
     "message": "Kitajščina v Pinyin"
   },
   "shortDesc": {
-    "message": "Oglejte si kitajske znake v pinyinu in angleščini takoj ob prehodu miške — pametni pretvornik za vsako kitajsko stran."
+    "message": "Oglejte si kitajske znake v pinyinu in angleščini takoj ob prehodu miške — pametni pretvornik iz kitajščine v pinyin."
   },
   "storeDesc": {
     "message": "Prilepite poved, dodajte sliko ali PDF ali odprite kitajsko spletno stran: pinyin se prikaže tik nad vsakim znakom. Angleški pomen je lahko pod njim, če ga želite.\n\nKaj zna\n• Doda pinyin nad znake na celi strani ali v podnapisih videa.\n• Bere besede v kontekstu: 银行 je yín háng, 行长 je háng zhǎng.\n• Vpišite pinyin in izberite kitajsko besedo, ki ste jo mislili. Iz angleščine v kitajščino prav tako deluje.\n• Bere kitajščino na slikah, v PDF-jih, datotekah Word in datotekah s podnapisi.\n• Poslušajte z glasom svoje naprave ali neobveznim glasom Xiao Ya in narekujte z mikrofonom.\n• Prikaže oznake tonov, številke tonov ali zhuyin, po želji z obarvanimi toni.\n• Kopirajte samo pinyin, znake s pinyinom ali vse tri vrstice. Izvozite kot HTML ali Word.\n• Vmesnik sledi jeziku vašega brskalnika in je na voljo v 28 jezikih.\n\nZasebnost\nRačuna ni. Besedilo, slike in PDF-ji se obdelajo v vaši napravi. Prevod, prepoznavanje besedila in glas Xiao Ya uporabljajo majhne modele, ki se prenesejo enkrat, ob prvi uporabi, in shranijo v vaš brskalnik. Narekovanje uporablja prepoznavanje govora brskalnika, ki lahko zvok obdela na svojih strežnikih. Razširitev šteje anonimne dogodke uporabe, na primer da je bil pritisnjen gumb, in nikoli vašega besedila.\n\nDobro je vedeti\nBranja se ustvarijo samodejno, zato imena in redke besede včasih zaslužijo pogled v slovar. Podprti sta poenostavljena in tradicionalna kitajščina."

@@ -3,7 +3,7 @@
     "message": "Xinès a Pinyin"
   },
   "description": {
-    "message": "Veieu caràcters xinesos en pinyin i anglès a l'instant — convertidor intel·ligent per a qualsevol pàgina xinesa."
+    "message": "Veu els caràcters xinesos en pinyin i anglès a l'instant en passar-hi el cursor — convertidor intel·ligent de xinès a pinyin."
   },
   "actionTitle": {
     "message": "Obre Xinès a Pinyin"
@@ -12,7 +12,7 @@
     "message": "Xinès a Pinyin"
   },
   "shortDesc": {
-    "message": "Veieu caràcters xinesos en pinyin i anglès a l'instant — convertidor intel·ligent per a qualsevol pàgina xinesa."
+    "message": "Veu els caràcters xinesos en pinyin i anglès a l'instant en passar-hi el cursor — convertidor intel·ligent de xinès a pinyin."
   },
   "storeDesc": {
     "message": "Enganxa una frase, afegeix una imatge o un PDF, o obre una pàgina web en xinès: el pinyin apareix just a sobre de cada caràcter. El significat en anglès pot anar a sota si el vols.\n\nQuè fa\n• Anota una pàgina sencera, o els subtítols d'un vídeo, amb pinyin sobre els caràcters.\n• Llegeix les paraules en context: 银行 és yín háng, 行长 és háng zhǎng.\n• Escriu pinyin i tria la paraula xinesa que volies. També funciona de l'anglès al xinès.\n• Llegeix xinès en imatges, PDF, fitxers de Word i fitxers de subtítols.\n• Escolta amb una veu del teu dispositiu o amb la veu opcional Xiao Ya, i dicta amb el micròfon.\n• Mostra marques de to, números de to o zhuyin, amb tons de colors si vols.\n• Copia només el pinyin, els caràcters amb pinyin o les tres línies. Exporta com a HTML o Word.\n• La interfície segueix l'idioma del navegador, en 28 idiomes.\n\nPrivadesa\nNo hi ha cap compte. El text, les imatges i els PDF es processen al teu dispositiu. La traducció, el reconeixement de text i la veu Xiao Ya fan servir models petits que es baixen una vegada, la primera vegada que els fas servir, i es desen al navegador. El dictat fa servir el reconeixement de veu del navegador, que pot processar l'àudio als seus servidors. L'extensió compta esdeveniments d'ús anònims, per exemple que s'ha premut un botó, i mai el teu text.\n\nConvé saber\nLes lectures es generen automàticament, de manera que els noms i les paraules rares poden valer una ullada al diccionari. S'admeten el xinès simplificat i el tradicional."

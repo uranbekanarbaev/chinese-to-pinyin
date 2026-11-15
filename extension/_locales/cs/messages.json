@@ -3,7 +3,7 @@
     "message": "Čínština do pinyinu"
   },
   "description": {
-    "message": "Zobrazte čínské znaky v pinyinu a angličtině okamžitě po najetí — chytrý převodník pro každou čínskou stránku."
+    "message": "Zobrazte čínské znaky v pinyinu a angličtině hned po najetí myší — chytrý převodník čínštiny do pinyinu pro každou stránku a text."
   },
   "actionTitle": {
     "message": "Otevřít Čínštinu do pinyinu"
@@ -12,7 +12,7 @@
     "message": "Čínština do pinyinu"
   },
   "shortDesc": {
-    "message": "Zobrazte čínské znaky v pinyinu a angličtině okamžitě po najetí — chytrý převodník pro každou čínskou stránku."
+    "message": "Zobrazte čínské znaky v pinyinu a angličtině hned po najetí myší — chytrý převodník čínštiny do pinyinu pro každou stránku a text."
   },
   "storeDesc": {
     "message": "Vložte větu, přidejte obrázek nebo PDF, nebo otevřete čínskou webovou stránku: pinyin se zobrazí přímo nad každým znakem. Anglický význam může být pod ním, pokud ho chcete.\n\nCo umí\n• Doplní pinyin nad znaky na celé stránce nebo ve titulcích videa.\n• Čte slova v kontextu: 银行 je yín háng, 行长 je háng zhǎng.\n• Napište pinyin a vyberte čínské slovo, které jste měli na mysli. Z angličtiny do čínštiny to funguje také.\n• Čte čínštinu v obrázcích, PDF, souborech Word a souborech s titulky.\n• Poslouchejte hlasem svého zařízení nebo volitelným hlasem Xiao Ya a diktujte mikrofonem.\n• Zobrazí značky tónů, čísla tónů nebo zhuyin, podle přání s barevnými tóny.\n• Kopírujte jen pinyin, znaky s pinyinem nebo všechny tři řádky. Exportujte jako HTML nebo Word.\n• Rozhraní sleduje jazyk vašeho prohlížeče a je ve 28 jazycích.\n\nSoukromí\nNení potřeba účet. Text, obrázky a PDF se zpracovávají ve vašem zařízení. Překlad, rozpoznávání textu a hlas Xiao Ya používají malé modely, které se stáhnou jednou, při prvním použití, a uloží se ve vašem prohlížeči. Diktování používá rozpoznávání řeči prohlížeče, které může zvuk zpracovávat na svých serverech. Rozšíření počítá anonymní události používání, například že bylo stisknuto tlačítko, a nikdy váš text.\n\nDobré vědět\nČtení se vytvářejí automaticky, proto si jména a vzácná slova někdy zaslouží pohled do slovníku. Podporována je zjednodušená i tradiční čínština."

@@ -3,7 +3,7 @@
     "message": "Çinceden Pinyine"
   },
   "description": {
-    "message": "Üzerine gelince Çin karakterlerini pinyin ve İngilizce olarak anında görün — her Çince sayfa için akıllı dönüştürücü."
+    "message": "Çince karakterleri üzerine gelince anında pinyin ve İngilizce görün — akıllı Çinceden pinyine dönüştürücü."
   },
   "actionTitle": {
     "message": "Çinceden Pinyine Aç"
@@ -12,7 +12,7 @@
     "message": "Çinceden Pinyine"
   },
   "shortDesc": {
-    "message": "Üzerine gelince Çin karakterlerini pinyin ve İngilizce olarak anında görün — her Çince sayfa için akıllı dönüştürücü."
+    "message": "Çince karakterleri üzerine gelince anında pinyin ve İngilizce görün — akıllı Çinceden pinyine dönüştürücü."
   },
   "storeDesc": {
     "message": "Bir cümle yapıştırın, bir resim veya PDF ekleyin ya da Çince bir web sayfası açın: pinyin her karakterin hemen üstünde görünür. İsterseniz İngilizce anlamı altında durabilir.\n\nNeler yapar\n• Karakterlerin üstüne pinyin ekleyerek bütün bir sayfayı veya bir videonun altyazılarını işaretler.\n• Sözcükleri bağlam içinde okur: 银行 yín háng, 行长 háng zhǎng okunur.\n• Pinyin yazın ve kastettiğiniz Çince sözcüğü seçin. İngilizceden Çinceye de çalışır.\n• Resimlerde, PDF'lerde, Word dosyalarında ve altyazı dosyalarında Çince okur.\n• Cihazınızın sesiyle veya isteğe bağlı Xiao Ya sesiyle dinleyin, mikrofonla dikte edin.\n• Ton işaretlerini, ton numaralarını veya zhuyin'i gösterir, isterseniz renkli tonlarla.\n• Yalnızca pinyini, karakterleri pinyinle birlikte ya da üç satırın hepsini kopyalayın. HTML veya Word olarak dışa aktarın.\n• Arayüz tarayıcınızın dilini izler, 28 dilde.\n\nGizlilik\nHesap yoktur. Metin, resimler ve PDF'ler cihazınızda işlenir. Çeviri, metin tanıma ve Xiao Ya sesi, ilk kullanımda bir kez indirilen ve tarayıcınızda saklanan küçük modeller kullanır. Dikte, tarayıcınızın konuşma tanımasını kullanır; bu, sesi kendi sunucularında işleyebilir. Uzantı, örneğin bir düğmeye basıldığı gibi anonim kullanım olaylarını sayar, metninizi asla.\n\nBilmekte fayda var\nOkunuşlar otomatik üretilir, bu yüzden adlar ve nadir sözcükler bir sözlükte kontrol edilmeyi hak edebilir. Basitleştirilmiş ve geleneksel Çince desteklenir."

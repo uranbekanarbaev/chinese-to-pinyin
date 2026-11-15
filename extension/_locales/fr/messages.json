@@ -3,7 +3,7 @@
     "message": "Chinois vers Pinyin"
   },
   "description": {
-    "message": "Affichez les caractères chinois en pinyin et en anglais au survol — convertisseur chinois pinyin pour chaque page chinoise."
+    "message": "Voyez les caractères chinois en pinyin et en anglais dès le survol — convertisseur intelligent du chinois en pinyin."
   },
   "actionTitle": {
     "message": "Ouvrir Chinois vers Pinyin"
@@ -12,7 +12,7 @@
     "message": "Chinois vers Pinyin"
   },
   "shortDesc": {
-    "message": "Affichez les caractères chinois en pinyin et en anglais au survol — convertisseur chinois pinyin pour chaque page chinoise."
+    "message": "Voyez les caractères chinois en pinyin et en anglais dès le survol — convertisseur intelligent du chinois en pinyin."
   },
   "storeDesc": {
     "message": "Collez une phrase, ajoutez une image ou un PDF, ou ouvrez une page web chinoise : le pinyin apparaît juste au-dessus de chaque caractère. Le sens en anglais peut s'afficher dessous si vous le souhaitez.\n\nCe que fait l'extension\n• Annoter une page entière, ou les sous-titres d'une vidéo, avec le pinyin au-dessus des caractères.\n• Lire les mots en contexte : 银行 se lit yín háng, 行长 se lit háng zhǎng.\n• Saisir du pinyin et choisir le mot chinois voulu. L'anglais vers le chinois fonctionne aussi.\n• Lire le chinois dans des images, des PDF, des fichiers Word et des fichiers de sous-titres.\n• Écouter avec une voix de votre appareil ou la voix facultative Xiao Ya, et dicter avec le microphone.\n• Afficher les accents de ton, les chiffres de ton ou le zhuyin, avec des tons en couleur si vous le souhaitez.\n• Copier seulement le pinyin, les caractères avec le pinyin, ou les trois lignes. Exporter en HTML ou en Word.\n• L'interface suit la langue de votre navigateur, en 28 langues.\n\nConfidentialité\nIl n'y a pas de compte. Le texte, les images et les PDF sont traités sur votre appareil. La traduction, la reconnaissance de texte et la voix Xiao Ya utilisent de petits modèles téléchargés une fois, à la première utilisation, puis enregistrés dans votre navigateur. La dictée utilise la reconnaissance vocale de votre navigateur, qui peut traiter l'audio sur ses serveurs. L'extension compte des événements d'usage anonymes, par exemple qu'un bouton a été utilisé, et jamais votre texte.\n\nBon à savoir\nLes lectures sont générées automatiquement : les noms et les mots rares méritent parfois un coup d'œil dans un dictionnaire. Le chinois simplifié et le chinois traditionnel sont pris en charge."

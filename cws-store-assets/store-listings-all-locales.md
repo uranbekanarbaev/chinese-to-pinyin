@@ -1,10 +1,14 @@
-# Chinese to Pinyin: full descriptions for the 52 store languages (paste into Store listing → language)
+# Chinese to Pinyin: title, short and full description for the 52 store languages
 
-The title of every language is its own translation of "Chinese to Pinyin" (English stays "Chinese to Pinyin"). The short description is left as it was.
+Title = each language's own "Chinese to Pinyin" (English stays "Chinese to Pinyin"). The short description (132 characters at most) is read by the store from the package (`description` in `_locales/<code>/messages.json`), the title too; the full description is pasted in Store listing → language.
 
 ## am
 
-**Title:** ቻይንኛ ወደ ፒንዪን
+**Title** (12): ቻይንኛ ወደ ፒንዪን
+
+**Short description** (96/132): የቻይንኛ ቁምፊዎችን በማንዣበብ ወዲያው በፒንዪን እና በእንግሊዝኛ ይመልከቱ — ለእያንዳንዱ የቻይንኛ ገጽና ጽሑፍ ብልህ የቻይንኛ ወደ ፒንዪን መቀየሪያ።
+
+**Full description** (1002):
 
 ```
 ዓረፍተ ነገር ለጥፉ፣ ምስል ወይም PDF ያክሉ፣ ወይም የቻይንኛ ድረ ገጽ ይክፈቱ፤ ፒንዪን ከእያንዳንዱ ቁምፊ በላይ በቀጥታ ይታያል። ከፈለጉ የእንግሊዝኛ ትርጉም ከሥሩ ሊቀመጥ ይችላል።
@@ -28,7 +32,11 @@ The title of every language is its own translation of "Chinese to Pinyin" (Engli
 
 ## ar
 
-**Title:** الصينية إلى بينيين
+**Title** (18): الصينية إلى بينيين
+
+**Short description** (113/132): شاهد الأحرف الصينية بالبينيين والإنجليزية فور تمرير المؤشر — محوّل ذكي من الصينية إلى البينيين لكل صفحة ونص صيني.
+
+**Full description** (1154):
 
 ```
 الصق جملة، أو أضف صورة أو ملف PDF، أو افتح صفحة ويب صينية: يظهر البينيين فوق كل حرف مباشرة. ويمكن أن يظهر المعنى بالإنجليزية تحته إن أردت.
@@ -52,7 +60,11 @@ The title of every language is its own translation of "Chinese to Pinyin" (Engli
 
 ## bg
 
-**Title:** Китайски към пинин
+**Title** (18): Китайски към пинин
+
+**Short description** (130/132): Вижте китайски знаци в пинин и на английски при посочване — умен конвертор от китайски в пинин за всяка китайска страница и текст.
+
+**Full description** (1457):
 
 ```
 Поставете изречение, добавете изображение или PDF, или отворете китайска уеб страница: пининът се появява точно над всеки знак. Английското значение може да стои отдолу, ако го искате.
@@ -76,7 +88,11 @@ The title of every language is its own translation of "Chinese to Pinyin" (Engli
 
 ## bn
 
-**Title:** চাইনিজ থেকে পিনইন
+**Title** (17): চাইনিজ থেকে পিনইন
+
+**Short description** (118/132): হোভার করলেই চাইনিজ অক্ষর পিনইন ও ইংরেজিতে দেখুন — প্রতিটি চাইনিজ পেজ ও লেখার জন্য স্মার্ট চাইনিজ থেকে পিনইন কনভার্টার।
+
+**Full description** (1275):
 
 ```
 একটি বাক্য পেস্ট করুন, ছবি বা PDF যোগ করুন, অথবা একটি চীনা ওয়েব পেজ খুলুন: পিনইন প্রতিটি অক্ষরের ঠিক উপরে দেখা যায়। চাইলে ইংরেজি অর্থ তার নিচে থাকতে পারে।
@@ -100,7 +116,11 @@ The title of every language is its own translation of "Chinese to Pinyin" (Engli
 
 ## ca
 
-**Title:** Xinès a Pinyin
+**Title** (14): Xinès a Pinyin
+
+**Short description** (125/132): Veu els caràcters xinesos en pinyin i anglès a l'instant en passar-hi el cursor — convertidor intel·ligent de xinès a pinyin.
+
+**Full description** (1496):
 
 ```
 Enganxa una frase, afegeix una imatge o un PDF, o obre una pàgina web en xinès: el pinyin apareix just a sobre de cada caràcter. El significat en anglès pot anar a sota si el vols.
@@ -124,7 +144,11 @@ Les lectures es generen automàticament, de manera que els noms i les paraules r
 
 ## cs
 
-**Title:** Čínština do pinyinu
+**Title** (19): Čínština do pinyinu
+
+**Short description** (130/132): Zobrazte čínské znaky v pinyinu a angličtině hned po najetí myší — chytrý převodník čínštiny do pinyinu pro každou stránku a text.
+
+**Full description** (1398):
 
 ```
 Vložte větu, přidejte obrázek nebo PDF, nebo otevřete čínskou webovou stránku: pinyin se zobrazí přímo nad každým znakem. Anglický význam může být pod ním, pokud ho chcete.
@@ -148,7 +172,11 @@ Dobré vědět
 
 ## da
 
-**Title:** Kinesisk til Pinyin
+**Title** (19): Kinesisk til Pinyin
+
+**Short description** (119/132): Se kinesiske tegn i pinyin og engelsk med det samme ved hover — smart konverter fra kinesisk til pinyin til alle sider.
+
+**Full description** (1381):
 
 ```
 Indsæt en sætning, tilføj et billede eller en PDF, eller åbn en kinesisk webside: pinyin vises lige over hvert tegn. Den engelske betydning kan stå under, hvis du vil have den.
@@ -172,7 +200,11 @@ Udtalerne genereres automatisk, så navne og sjældne ord kan fortjene et blik i
 
 ## de
 
-**Title:** Chinesisch zu Pinyin
+**Title** (20): Chinesisch zu Pinyin
+
+**Short description** (119/132): Sieh chinesische Zeichen beim Darüberfahren sofort in Pinyin und Englisch — smarter Konverter von Chinesisch zu Pinyin.
+
+**Full description** (1578):
 
 ```
 Füge einen Satz ein, öffne ein Bild oder PDF oder eine chinesische Webseite: Das Pinyin steht direkt über jedem Zeichen. Die englische Bedeutung kann darunter stehen, wenn du sie willst.
@@ -196,7 +228,11 @@ Die Lesungen werden automatisch erzeugt, deshalb lohnt bei Namen und seltenen W�
 
 ## el
 
-**Title:** Κινέζικα προς Πίνγιν
+**Title** (20): Κινέζικα προς Πίνγιν
+
+**Short description** (113/132): Δείτε κινεζικούς χαρακτήρες σε πίνγιν και αγγλικά αμέσως με το ποντίκι — έξυπνος μετατροπέας κινεζικών σε πίνγιν.
+
+**Full description** (1705):
 
 ```
 Επικολλήστε μια πρόταση, προσθέστε μια εικόνα ή ένα PDF ή ανοίξτε μια κινεζική ιστοσελίδα: το πίνγιν εμφανίζεται ακριβώς πάνω από κάθε χαρακτήρα. Η αγγλική σημασία μπορεί να βρίσκεται από κάτω, αν τη θέλετε.
@@ -220,7 +256,11 @@ Die Lesungen werden automatisch erzeugt, deshalb lohnt bei Namen und seltenen W�
 
 ## en
 
-**Title:** Chinese to Pinyin
+**Title** (17): Chinese to Pinyin
+
+**Short description** (132/132): See Chinese characters in pinyin and English instantly on hover — smart Chinese to pinyin converter for every Chinese page and text.
+
+**Full description** (1430):
 
 ```
 Paste a sentence, add a picture or a PDF, or open a Chinese web page, and the pinyin appears right above every character. The English meaning can sit below it when you want it.
@@ -244,7 +284,11 @@ Readings are generated automatically, so names and rare words can deserve a seco
 
 ## es
 
-**Title:** Chino a Pinyin
+**Title** (14): Chino a Pinyin
+
+**Short description** (117/132): Ve los caracteres chinos en pinyin e inglés al instante al pasar el cursor — conversor inteligente de chino a pinyin.
+
+**Full description** (1530):
 
 ```
 Pega una frase, añade una imagen o un PDF, o abre una página web en chino: el pinyin aparece justo encima de cada carácter. El significado en inglés puede mostrarse debajo cuando lo quieras.
@@ -268,7 +312,11 @@ Las lecturas se generan automáticamente, así que los nombres y las palabras ra
 
 ## es_419
 
-**Title:** Chino a Pinyin
+**Title** (14): Chino a Pinyin
+
+**Short description** (117/132): Ve los caracteres chinos en pinyin e inglés al instante al pasar el cursor — conversor inteligente de chino a pinyin.
+
+**Full description** (1533):
 
 ```
 Pega una frase, añade una imagen o un PDF, o abre una página web en chino: el pinyin aparece justo encima de cada carácter. El significado en inglés puede mostrarse debajo cuando lo quieras.
@@ -292,7 +340,11 @@ Las lecturas se generan automáticamente, así que los nombres y las palabras ra
 
 ## et
 
-**Title:** Hiina keelest pinyinisse
+**Title** (24): Hiina keelest pinyinisse
+
+**Short description** (114/132): Vaata hiina märke pinyinis ja inglise keeles kohe hiirega üle liikudes — nutikas hiina keelest pinyinisse muundur.
+
+**Full description** (1343):
 
 ```
 Kleebi lause, lisa pilt või PDF või ava hiina veebileht: pinyin ilmub otse iga märgi kohale. Ingliskeelne tähendus võib olla selle all, kui soovid.
@@ -316,7 +368,11 @@ Lugemised luuakse automaatselt, mistõttu nimed ja harvad sõnad võivad vääri
 
 ## fa
 
-**Title:** چینی به پین‌یین
+**Title** (15): چینی به پین‌یین
+
+**Short description** (121/132): نویسه‌های چینی را با بردن نشانگر فوراً به پین‌یین و انگلیسی ببینید — مبدل هوشمند چینی به پین‌یین برای هر صفحه و متن چینی.
+
+**Full description** (1418):
 
 ```
 جمله‌ای را جایگذاری کنید، تصویر یا PDF اضافه کنید یا یک صفحهٔ وب چینی باز کنید: پین‌یین درست بالای هر نویسه ظاهر می‌شود. معنای انگلیسی هم در صورت تمایل زیر آن می‌آید.
@@ -340,7 +396,11 @@ Lugemised luuakse automaatselt, mistõttu nimed ja harvad sõnad võivad vääri
 
 ## fi
 
-**Title:** Kiina Pinyiniksi
+**Title** (16): Kiina Pinyiniksi
+
+**Short description** (111/132): Näe kiinalaiset merkit heti pinyinillä ja englanniksi hiiren osoittaessa — älykäs kiinasta pinyiniksi -muunnin.
+
+**Full description** (1456):
 
 ```
 Liitä lause, lisää kuva tai PDF tai avaa kiinankielinen verkkosivu: pinyin näkyy heti jokaisen merkin yläpuolella. Englanninkielinen merkitys voi olla sen alla, jos haluat.
@@ -364,7 +424,11 @@ Lukutavat tuotetaan automaattisesti, joten nimet ja harvinaiset sanat voivat ans
 
 ## fil
 
-**Title:** Tsino sa Pinyin
+**Title** (15): Tsino sa Pinyin
+
+**Short description** (109/132): Tingnan agad ang mga Chinese character sa pinyin at Ingles sa hover — matalinong Chinese to pinyin converter.
+
+**Full description** (1698):
 
 ```
 Mag-paste ng pangungusap, magdagdag ng larawan o PDF, o magbukas ng Chinese na web page: lalabas ang pinyin sa mismong ibabaw ng bawat character. Maaaring nasa ilalim nito ang kahulugan sa Ingles kung gusto mo.
@@ -388,7 +452,11 @@ Awtomatikong ginagawa ang mga pagbasa, kaya maaaring kailanganin ng mga pangalan
 
 ## fr
 
-**Title:** Chinois vers Pinyin
+**Title** (19): Chinois vers Pinyin
+
+**Short description** (116/132): Voyez les caractères chinois en pinyin et en anglais dès le survol — convertisseur intelligent du chinois en pinyin.
+
+**Full description** (1696):
 
 ```
 Collez une phrase, ajoutez une image ou un PDF, ou ouvrez une page web chinoise : le pinyin apparaît juste au-dessus de chaque caractère. Le sens en anglais peut s'afficher dessous si vous le souhaitez.
@@ -412,7 +480,11 @@ Les lectures sont générées automatiquement : les noms et les mots rares méri
 
 ## gu
 
-**Title:** ચાઇનીઝ થી પિન્યિન
+**Title** (17): ચાઇનીઝ થી પિન્યિન
+
+**Short description** (122/132): હોવર કરતાં જ ચાઇનીઝ અક્ષરો પિન્યિન અને અંગ્રેજીમાં જુઓ — દરેક ચાઇનીઝ પેજ અને લખાણ માટે સ્માર્ટ ચાઇનીઝ થી પિન્યિન કન્વર્ટર.
+
+**Full description** (1324):
 
 ```
 કોઈ વાક્ય પેસ્ટ કરો, ચિત્ર કે PDF ઉમેરો અથવા ચાઇનીઝ વેબ પેજ ખોલો: પિન્યિન દરેક અક્ષરની બરાબર ઉપર દેખાય છે. અંગ્રેજી અર્થ જોઈએ તો તેની નીચે મૂકી શકાય છે.
@@ -436,7 +508,11 @@ Les lectures sont générées automatiquement : les noms et les mots rares méri
 
 ## he
 
-**Title:** סינית לפינין
+**Title** (12): סינית לפינין
+
+**Short description** (91/132): ראו תווים סיניים בפיניין ובאנגלית מיד בריחוף — ממיר חכם מסינית לפיניין לכל דף וטקסט בסינית.
+
+**Full description** (1136):
 
 ```
 הדביקו משפט, הוסיפו תמונה או קובץ PDF, או פתחו דף אינטרנט בסינית: הפיניין מופיע ממש מעל כל תו. המשמעות באנגלית יכולה להופיע מתחתיו, אם תרצו.
@@ -460,7 +536,11 @@ Les lectures sont générées automatiquement : les noms et les mots rares méri
 
 ## hi
 
-**Title:** चीनी से पिनयिन
+**Title** (14): चीनी से पिनयिन
+
+**Short description** (118/132): होवर करते ही चीनी अक्षर पिनयिन और अंग्रेज़ी में देखें — हर चीनी पेज और टेक्स्ट के लिए स्मार्ट चीनी से पिनयिन कन्वर्टर।
+
+**Full description** (1394):
 
 ```
 कोई वाक्य चिपकाएँ, चित्र या PDF जोड़ें, या कोई चीनी वेब पेज खोलें: पिनयिन हर अक्षर के ठीक ऊपर दिखाई देता है। अंग्रेज़ी अर्थ चाहें तो उसके नीचे आ सकता है।
@@ -484,7 +564,11 @@ Les lectures sont générées automatiquement : les noms et les mots rares méri
 
 ## hr
 
-**Title:** Kineski u Pinyin
+**Title** (16): Kineski u Pinyin
+
+**Short description** (110/132): Vidite kineske znakove u pinyinu i engleskom odmah pri prelasku mišem — pametni pretvarač s kineskog u pinyin.
+
+**Full description** (1424):
 
 ```
 Zalijepite rečenicu, dodajte sliku ili PDF ili otvorite kinesku web-stranicu: pinyin se pojavljuje točno iznad svakog znaka. Englesko značenje može stajati ispod, ako ga želite.
@@ -508,7 +592,11 @@ Dobro je znati
 
 ## hu
 
-**Title:** Kínai Pinyinre
+**Title** (14): Kínai Pinyinre
+
+**Short description** (114/132): Lásd a kínai karaktereket pinyinnel és angolul azonnal rámutatáskor — okos kínai–pinyin átalakító minden oldalhoz.
+
+**Full description** (1464):
 
 ```
 Illessz be egy mondatot, adj hozzá képet vagy PDF-et, vagy nyiss meg egy kínai weboldalt: a pinyin közvetlenül minden karakter fölött megjelenik. Az angol jelentés alatta állhat, ha szeretnéd.
@@ -532,7 +620,11 @@ Az olvasatok automatikusan készülnek, ezért a nevek és a ritka szavak megér
 
 ## id
 
-**Title:** Cina ke Pinyin
+**Title** (14): Cina ke Pinyin
+
+**Short description** (121/132): Lihat karakter Mandarin dalam pinyin dan Inggris seketika saat disorot kursor — konverter Mandarin ke pinyin yang cerdas.
+
+**Full description** (1472):
 
 ```
 Tempel sebuah kalimat, tambahkan gambar atau PDF, atau buka halaman web berbahasa Mandarin: pinyin muncul tepat di atas setiap karakter. Arti dalam bahasa Inggris bisa ada di bawahnya jika Anda mau.
@@ -556,7 +648,11 @@ Bacaan dibuat otomatis, jadi nama dan kata langka kadang layak dicek lagi di kam
 
 ## it
 
-**Title:** Cinese in Pinyin
+**Title** (16): Cinese in Pinyin
+
+**Short description** (121/132): Vedi i caratteri cinesi in pinyin e inglese subito al passaggio del mouse — convertitore intelligente da cinese a pinyin.
+
+**Full description** (1519):
 
 ```
 Incolla una frase, aggiungi un'immagine o un PDF, o apri una pagina web cinese: il pinyin compare subito sopra ogni carattere. Il significato in inglese può stare sotto, quando lo vuoi.
@@ -580,7 +676,11 @@ Le letture sono generate automaticamente, quindi nomi e parole rare possono meri
 
 ## ja
 
-**Title:** 中国語からピンインへ
+**Title** (10): 中国語からピンインへ
+
+**Short description** (71/132): 中国語の文字にカーソルを合わせるだけで、ピンインと英語をすぐに表示 — あらゆる中国語のページとテキストに使えるスマートなピンイン変換ツール。
+
+**Full description** (644):
 
 ```
 文章を貼り付けるか、画像やPDFを追加するか、中国語のWebページを開くと、すべての文字のすぐ上にピンインが表示されます。必要なら、その下に英語の意味も表示できます。
@@ -604,7 +704,11 @@ Le letture sono generate automaticamente, quindi nomi e parole rare possono meri
 
 ## kn
 
-**Title:** ಚೀನೀ ಭಾಷೆಯಿಂದ ಪಿನ್ಯಿನ್
+**Title** (22): ಚೀನೀ ಭಾಷೆಯಿಂದ ಪಿನ್ಯಿನ್
+
+**Short description** (108/132): ಹೋವರ್ ಮಾಡಿದ ತಕ್ಷಣ ಚೀನೀ ಅಕ್ಷರಗಳನ್ನು ಪಿನ್ಯಿನ್ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ನೋಡಿ — ಸ್ಮಾರ್ಟ್ ಚೀನೀ ಟು ಪಿನ್ಯಿನ್ ಕನ್ವರ್ಟರ್.
+
+**Full description** (1469):
 
 ```
 ಒಂದು ವಾಕ್ಯವನ್ನು ಅಂಟಿಸಿ, ಚಿತ್ರ ಅಥವಾ PDF ಸೇರಿಸಿ, ಅಥವಾ ಚೀನೀ ವೆಬ್ ಪುಟ ತೆರೆಯಿರಿ: ಪಿನ್ಯಿನ್ ಪ್ರತಿ ಅಕ್ಷರದ ಮೇಲೆಯೇ ಕಾಣಿಸುತ್ತದೆ. ಬೇಕಿದ್ದರೆ ಇಂಗ್ಲಿಷ್ ಅರ್ಥ ಅದರ ಕೆಳಗೆ ಇರಬಹುದು.
@@ -628,7 +732,11 @@ Le letture sono generate automaticamente, quindi nomi e parole rare possono meri
 
 ## ko
 
-**Title:** 중국어에서 병음으로
+**Title** (10): 중국어에서 병음으로
+
+**Short description** (64/132): 마우스를 올리면 한자를 병음과 영어로 바로 확인 — 모든 중국어 페이지와 텍스트를 위한 스마트 중국어 병음 변환기.
+
+**Full description** (773):
 
 ```
 문장을 붙여넣거나 이미지·PDF를 추가하거나 중국어 웹페이지를 열면, 모든 글자 바로 위에 병음이 나타납니다. 원하면 영어 뜻을 그 아래에 함께 볼 수 있습니다.
@@ -652,7 +760,11 @@ Le letture sono generate automaticamente, quindi nomi e parole rare possono meri
 
 ## lt
 
-**Title:** Kinų kalba į Pinyin
+**Title** (19): Kinų kalba į Pinyin
+
+**Short description** (127/132): Matykite kinų ženklus pinyin ir angliškai iškart užvedę pelę — išmanusis kinų–pinyin keitiklis kiekvienam puslapiui ir tekstui.
+
+**Full description** (1454):
 
 ```
 Įklijuokite sakinį, pridėkite paveikslėlį ar PDF arba atidarykite kinišką svetainę: pinyin atsiranda tiesiai virš kiekvieno ženklo. Angliška reikšmė gali būti apačioje, jei norite.
@@ -676,7 +788,11 @@ Skaitymai kuriami automatiškai, todėl vardai ir reti žodžiai kartais verti p
 
 ## lv
 
-**Title:** Ķīniešu uz Piņinu
+**Title** (17): Ķīniešu uz Piņinu
+
+**Short description** (110/132): Skatiet ķīniešu rakstzīmes piņjiņā un angliski uzreiz, uzvedot kursoru — viedais ķīniešu–piņjiņa pārveidotājs.
+
+**Full description** (1396):
 
 ```
 Ielīmējiet teikumu, pievienojiet attēlu vai PDF vai atveriet ķīniešu tīmekļa lapu: piņjiņs parādās tieši virs katras rakstzīmes. Angļu nozīme var būt zem tā, ja vēlaties.
@@ -700,7 +816,11 @@ Lasījumi tiek veidoti automātiski, tāpēc vārdi un retie vārdi dažkārt ir
 
 ## ml
 
-**Title:** ചൈനീസ് മുതൽ പിൻയിൻ
+**Title** (18): ചൈനീസ് മുതൽ പിൻയിൻ
+
+**Short description** (101/132): ഹോവർ ചെയ്താലുടൻ ചൈനീസ് അക്ഷരങ്ങൾ പിൻയിനിലും ഇംഗ്ലീഷിലും കാണുക — സ്മാർട്ട് ചൈനീസ് ടു പിൻയിൻ കൺവെർട്ടർ.
+
+**Full description** (1616):
 
 ```
 ഒരു വാക്യം ഒട്ടിക്കുക, ചിത്രമോ PDF-ഓ ചേർക്കുക, അല്ലെങ്കിൽ ഒരു ചൈനീസ് വെബ് പേജ് തുറക്കുക: പിൻയിൻ ഓരോ അക്ഷരത്തിനും തൊട്ടുമുകളിൽ കാണാം. വേണമെങ്കിൽ ഇംഗ്ലീഷ് അർത്ഥം അതിനു താഴെ വരാം.
@@ -724,7 +844,11 @@ Lasījumi tiek veidoti automātiski, tāpēc vārdi un retie vārdi dažkārt ir
 
 ## mr
 
-**Title:** चीनी ते पिनयिन
+**Title** (14): चीनी ते पिनयिन
+
+**Short description** (119/132): होव्हर करताच चिनी अक्षरे पिनयिन आणि इंग्रजीत पाहा — प्रत्येक चिनी पान आणि मजकुरासाठी स्मार्ट चिनी ते पिनयिन कन्व्हर्टर.
+
+**Full description** (1345):
 
 ```
 एखादे वाक्य पेस्ट करा, चित्र किंवा PDF जोडा, किंवा चिनी वेब पेज उघडा: पिनयिन प्रत्येक अक्षराच्या अगदी वर दिसते. हवे असल्यास इंग्रजी अर्थ त्याच्या खाली दिसू शकतो.
@@ -748,7 +872,11 @@ Lasījumi tiek veidoti automātiski, tāpēc vārdi un retie vārdi dažkārt ir
 
 ## ms
 
-**Title:** Cina ke Pinyin
+**Title** (14): Cina ke Pinyin
+
+**Short description** (103/132): Lihat aksara Cina dalam pinyin dan Inggeris serta-merta apabila tuding — penukar pintar Cina ke pinyin.
+
+**Full description** (1507):
 
 ```
 Tampal satu ayat, tambah imej atau PDF, atau buka laman web bahasa Cina: pinyin muncul tepat di atas setiap aksara. Maksud dalam bahasa Inggeris boleh berada di bawahnya jika anda mahu.
@@ -772,7 +900,11 @@ Bacaan dijana secara automatik, jadi nama dan perkataan jarang kadangkala wajar 
 
 ## nl
 
-**Title:** Chinees naar Pinyin
+**Title** (19): Chinees naar Pinyin
+
+**Short description** (125/132): Zie Chinese tekens direct in pinyin en Engels bij hover — slimme converter van Chinees naar pinyin voor elke pagina en tekst.
+
+**Full description** (1503):
 
 ```
 Plak een zin, voeg een afbeelding of pdf toe, of open een Chinese webpagina: het pinyin verschijnt direct boven elk teken. De Engelse betekenis kan eronder staan als je dat wilt.
@@ -796,7 +928,11 @@ De uitspraken worden automatisch gegenereerd, dus namen en zeldzame woorden verd
 
 ## no
 
-**Title:** Kinesisk til Pinyin
+**Title** (19): Kinesisk til Pinyin
+
+**Short description** (128/132): Se kinesiske tegn i pinyin og engelsk med en gang ved hover — smart konverter fra kinesisk til pinyin for alle sider og tekster.
+
+**Full description** (1402):
 
 ```
 Lim inn en setning, legg til et bilde eller en PDF, eller åpne en kinesisk nettside: pinyin vises rett over hvert tegn. Den engelske betydningen kan stå under hvis du vil ha den.
@@ -820,7 +956,11 @@ Uttalene genereres automatisk, så navn og sjeldne ord kan fortjene et blikk i e
 
 ## pl
 
-**Title:** Chiński na Pinyin
+**Title** (17): Chiński na Pinyin
+
+**Short description** (114/132): Zobacz znaki chińskie w pinyin i po angielsku od razu po najechaniu — inteligentny konwerter chińskiego na pinyin.
+
+**Full description** (1432):
 
 ```
 Wklej zdanie, dodaj obraz lub plik PDF albo otwórz chińską stronę internetową: pinyin pojawi się tuż nad każdym znakiem. Angielskie znaczenie może być pod spodem, gdy tego chcesz.
@@ -844,7 +984,11 @@ Odczyty są generowane automatycznie, więc nazwy i rzadkie słowa mogą zasług
 
 ## pt_BR
 
-**Title:** Chinês para Pinyin
+**Title** (18): Chinês para Pinyin
+
+**Short description** (118/132): Veja caracteres chineses em pinyin e inglês na hora, ao passar o cursor — conversor inteligente de chinês para pinyin.
+
+**Full description** (1495):
 
 ```
 Cole uma frase, adicione uma imagem ou um PDF, ou abra uma página da web em chinês: o pinyin aparece logo acima de cada caractere. O significado em inglês pode ficar embaixo, quando você quiser.
@@ -868,7 +1012,11 @@ As leituras são geradas automaticamente, então nomes e palavras raras podem me
 
 ## pt_PT
 
-**Title:** Chinês para Pinyin
+**Title** (18): Chinês para Pinyin
+
+**Short description** (116/132): Veja os carateres chineses em pinyin e inglês logo ao passar o cursor — conversor inteligente de chinês para pinyin.
+
+**Full description** (1508):
 
 ```
 Cole uma frase, adicione uma imagem ou um PDF, ou abra uma página web em chinês: o pinyin aparece mesmo por cima de cada caráter. O significado em inglês pode ficar por baixo, se quiser.
@@ -892,7 +1040,11 @@ As leituras são geradas automaticamente, por isso os nomes e as palavras raras 
 
 ## ro
 
-**Title:** Chineză în Pinyin
+**Title** (17): Chineză în Pinyin
+
+**Short description** (126/132): Vezi caracterele chinezești în pinyin și engleză instant, la trecerea cursorului — convertor inteligent din chineză în pinyin.
+
+**Full description** (1525):
 
 ```
 Lipește o propoziție, adaugă o imagine sau un PDF sau deschide o pagină web chineză: pinyinul apare chiar deasupra fiecărui caracter. Sensul în engleză poate sta dedesubt, dacă îl dorești.
@@ -916,7 +1068,11 @@ Citirile sunt generate automat, așa că numele și cuvintele rare pot merita o 
 
 ## ru
 
-**Title:** Китайский в пиньинь
+**Title** (19): Китайский в пиньинь
+
+**Short description** (114/132): Смотрите китайские иероглифы в пиньине и на английском сразу при наведении — умный конвертер китайского в пиньинь.
+
+**Full description** (1493):
 
 ```
 Вставьте предложение, добавьте картинку или PDF либо откройте китайскую веб-страницу: пиньинь появится прямо над каждым иероглифом. Английский перевод может стоять под ним, если он вам нужен.
@@ -940,7 +1096,11 @@ Citirile sunt generate automat, așa că numele și cuvintele rare pot merita o 
 
 ## sk
 
-**Title:** Čínština do pinyinu
+**Title** (19): Čínština do pinyinu
+
+**Short description** (115/132): Zobrazte čínske znaky v pinyine a angličtine ihneď po nabehnutí myšou — inteligentný prevodník čínštiny do pinyinu.
+
+**Full description** (1414):
 
 ```
 Vložte vetu, pridajte obrázok alebo PDF, alebo otvorte čínsku webovú stránku: pinyin sa zobrazí priamo nad každým znakom. Anglický význam môže byť pod ním, ak ho chcete.
@@ -964,7 +1124,11 @@ Dobré vedieť
 
 ## sl
 
-**Title:** Kitajščina v Pinyin
+**Title** (19): Kitajščina v Pinyin
+
+**Short description** (117/132): Oglejte si kitajske znake v pinyinu in angleščini takoj ob prehodu miške — pametni pretvornik iz kitajščine v pinyin.
+
+**Full description** (1410):
 
 ```
 Prilepite poved, dodajte sliko ali PDF ali odprite kitajsko spletno stran: pinyin se prikaže tik nad vsakim znakom. Angleški pomen je lahko pod njim, če ga želite.
@@ -988,7 +1152,11 @@ Branja se ustvarijo samodejno, zato imena in redke besede včasih zaslužijo pog
 
 ## sr
 
-**Title:** Кинески на пинјин
+**Title** (17): Кинески на пинјин
+
+**Short description** (116/132): Погледајте кинеске знакове у пињину и на енглеском одмах при преласку мишем — паметни претварач са кинеског у пињин.
+
+**Full description** (1386):
 
 ```
 Налепите реченицу, додајте слику или PDF, или отворите кинеску веб-страницу: пињин се појављује одмах изнад сваког знака. Енглеско значење може стајати испод, ако га желите.
@@ -1012,7 +1180,11 @@ Branja se ustvarijo samodejno, zato imena in redke besede včasih zaslužijo pog
 
 ## sv
 
-**Title:** Kinesiska till Pinyin
+**Title** (21): Kinesiska till Pinyin
+
+**Short description** (131/132): Se kinesiska tecken i pinyin och engelska direkt vid hovring — smart omvandlare från kinesiska till pinyin för varje sida och text.
+
+**Full description** (1407):
 
 ```
 Klistra in en mening, lägg till en bild eller en PDF, eller öppna en kinesisk webbsida: pinyin visas precis ovanför varje tecken. Den engelska betydelsen kan stå under om du vill.
@@ -1036,7 +1208,11 @@ Uttalen skapas automatiskt, så namn och sällsynta ord kan förtjäna en titt i
 
 ## sw
 
-**Title:** Kichina hadi Pinyin
+**Title** (19): Kichina hadi Pinyin
+
+**Short description** (120/132): Ona herufi za Kichina katika pinyin na Kiingereza papo hapo unapoelekeza — kibadilishaji mahiri cha Kichina hadi pinyin.
+
+**Full description** (1544):
 
 ```
 Bandika sentensi, ongeza picha au PDF, au fungua ukurasa wa wavuti wa Kichina: pinyin inaonekana juu ya kila herufi. Maana ya Kiingereza inaweza kuwa chini yake ukipenda.
@@ -1060,7 +1236,11 @@ Usomaji huundwa kiotomatiki, kwa hivyo majina na maneno adimu yanaweza kustahili
 
 ## ta
 
-**Title:** சீனம் முதல் பின்யின்
+**Title** (20): சீனம் முதல் பின்யின்
+
+**Short description** (110/132): சுட்டியை வைத்தவுடன் சீன எழுத்துகளை பின்யின் மற்றும் ஆங்கிலத்தில் உடனே பாருங்கள் — சீனம் முதல் பின்யின் மாற்றி.
+
+**Full description** (1635):
 
 ```
 ஒரு வாக்கியத்தை ஒட்டவும், படம் அல்லது PDF சேர்க்கவும், அல்லது சீன இணையப் பக்கத்தைத் திறக்கவும்: பின்யின் ஒவ்வொரு எழுத்தின் மேலேயே தெரியும். விரும்பினால் ஆங்கில அர்த்தம் அதன் கீழே இருக்கலாம்.
@@ -1084,7 +1264,11 @@ Usomaji huundwa kiotomatiki, kwa hivyo majina na maneno adimu yanaweza kustahili
 
 ## te
 
-**Title:** చైనీస్ నుండి పిన్యిన్
+**Title** (21): చైనీస్ నుండి పిన్యిన్
+
+**Short description** (108/132): హోవర్ చేయగానే చైనీస్ అక్షరాలను పిన్యిన్ మరియు ఇంగ్లీష్‌లో చూడండి — స్మార్ట్ చైనీస్ నుండి పిన్యిన్ కన్వర్టర్.
+
+**Full description** (1430):
 
 ```
 ఒక వాక్యాన్ని పేస్ట్ చేయండి, చిత్రం లేదా PDF జోడించండి, లేదా చైనీస్ వెబ్ పేజీని తెరవండి: పిన్యిన్ ప్రతి అక్షరం పైనే కనిపిస్తుంది. కావాలంటే ఇంగ్లీష్ అర్థం దాని కింద ఉండవచ్చు.
@@ -1108,7 +1292,11 @@ Usomaji huundwa kiotomatiki, kwa hivyo majina na maneno adimu yanaweza kustahili
 
 ## th
 
-**Title:** จีนเป็นพินอิน
+**Title** (13): จีนเป็นพินอิน
+
+**Short description** (117/132): ดูอักขระจีนเป็นพินอินและภาษาอังกฤษทันทีเมื่อเลื่อนเมาส์ไปชี้ — ตัวแปลงจีนเป็นพินอินอัจฉริยะสำหรับทุกหน้าและทุกข้อความ
+
+**Full description** (1244):
 
 ```
 วางประโยค เพิ่มรูปภาพหรือ PDF หรือเปิดเว็บเพจภาษาจีน แล้วพินอินจะปรากฏอยู่เหนืออักขระทุกตัวพอดี ความหมายภาษาอังกฤษจะอยู่ด้านล่างได้ถ้าต้องการ
@@ -1132,7 +1320,11 @@ Usomaji huundwa kiotomatiki, kwa hivyo majina na maneno adimu yanaweza kustahili
 
 ## tr
 
-**Title:** Çinceden Pinyine
+**Title** (16): Çinceden Pinyine
+
+**Short description** (106/132): Çince karakterleri üzerine gelince anında pinyin ve İngilizce görün — akıllı Çinceden pinyine dönüştürücü.
+
+**Full description** (1427):
 
 ```
 Bir cümle yapıştırın, bir resim veya PDF ekleyin ya da Çince bir web sayfası açın: pinyin her karakterin hemen üstünde görünür. İsterseniz İngilizce anlamı altında durabilir.
@@ -1156,7 +1348,11 @@ Okunuşlar otomatik üretilir, bu yüzden adlar ve nadir sözcükler bir sözlü
 
 ## uk
 
-**Title:** Китайська в Піньїнь
+**Title** (19): Китайська в Піньїнь
+
+**Short description** (116/132): Дивіться китайські ієрогліфи в піньїні й англійською одразу при наведенні — розумний конвертер китайської в піньїнь.
+
+**Full description** (1499):
 
 ```
 Вставте речення, додайте зображення чи PDF або відкрийте китайську вебсторінку: піньїнь з'явиться просто над кожним ієрогліфом. Англійський переклад може стояти під ним, якщо він вам потрібен.
@@ -1180,7 +1376,11 @@ Okunuşlar otomatik üretilir, bu yüzden adlar ve nadir sözcükler bir sözlü
 
 ## vi
 
-**Title:** Tiếng Trung sang Pinyin
+**Title** (23): Tiếng Trung sang Pinyin
+
+**Short description** (131/132): Xem chữ Hán bằng pinyin và tiếng Anh ngay khi di chuột — bộ chuyển đổi tiếng Trung sang pinyin thông minh cho mọi trang và văn bản.
+
+**Full description** (1393):
 
 ```
 Dán một câu, thêm hình ảnh hoặc PDF, hoặc mở một trang web tiếng Trung: pinyin hiện ngay phía trên từng chữ. Nghĩa tiếng Anh có thể nằm bên dưới nếu bạn muốn.
@@ -1204,7 +1404,11 @@ Cách đọc được tạo tự động, nên tên riêng và từ hiếm đôi
 
 ## zh_CN
 
-**Title:** 汉字转拼音
+**Title** (5): 汉字转拼音
+
+**Short description** (44/132): 鼠标悬停即可立即查看汉字的拼音和英文 — 适用于每个中文网页和文本的智能汉字转拼音工具。
+
+**Full description** (498):
 
 ```
 粘贴一句话，添加图片或 PDF，或者打开一个中文网页，每个汉字的正上方都会出现拼音。需要的话，英文释义可以显示在下方。
@@ -1228,7 +1432,11 @@ Cách đọc được tạo tự động, nên tên riêng và từ hiếm đôi
 
 ## zh_TW
 
-**Title:** 中文轉拼音
+**Title** (5): 中文轉拼音
+
+**Short description** (44/132): 滑鼠懸停即可立即查看漢字的拼音和英文 — 適用於每個中文網頁和文字的智慧中文轉拼音工具。
+
+**Full description** (493):
 
 ```
 貼上一句話，加入圖片或 PDF，或開啟中文網頁，每個漢字的正上方都會出現拼音。需要的話，英文釋義可以顯示在下方。

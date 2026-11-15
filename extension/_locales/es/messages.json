@@ -3,7 +3,7 @@
     "message": "Chino a Pinyin"
   },
   "description": {
-    "message": "Ve caracteres chinos en pinyin e inglés al instante al pasar el cursor — conversor inteligente para cualquier página china."
+    "message": "Ve los caracteres chinos en pinyin e inglés al instante al pasar el cursor — conversor inteligente de chino a pinyin."
   },
   "actionTitle": {
     "message": "Abrir Chino a Pinyin"
@@ -12,7 +12,7 @@
     "message": "Chino a Pinyin"
   },
   "shortDesc": {
-    "message": "Ve caracteres chinos en pinyin e inglés al instante al pasar el cursor — conversor inteligente para cualquier página china."
+    "message": "Ve los caracteres chinos en pinyin e inglés al instante al pasar el cursor — conversor inteligente de chino a pinyin."
   },
   "storeDesc": {
     "message": "Pega una frase, añade una imagen o un PDF, o abre una página web en chino: el pinyin aparece justo encima de cada carácter. El significado en inglés puede mostrarse debajo cuando lo quieras.\n\nQué hace\n• Anotar una página completa, o los subtítulos de un vídeo, con pinyin sobre los caracteres.\n• Leer las palabras en contexto: 银行 es yín háng, 行长 es háng zhǎng.\n• Escribir pinyin y elegir la palabra china que querías. También funciona del inglés al chino.\n• Leer chino en imágenes, PDF, archivos de Word y archivos de subtítulos.\n• Escuchar con una voz de tu dispositivo o con la voz opcional Xiao Ya, y dictar con el micrófono.\n• Mostrar marcas de tono, números de tono o zhuyin, con tonos de colores si quieres.\n• Copiar solo el pinyin, los caracteres con pinyin o las tres líneas. Exportar a HTML o Word.\n• La interfaz sigue el idioma de tu navegador, en 28 idiomas.\n\nPrivacidad\nNo hay cuenta. El texto, las imágenes y los PDF se procesan en tu dispositivo. La traducción, el reconocimiento de texto y la voz Xiao Ya usan modelos pequeños que se descargan una vez, la primera vez que los usas, y se guardan en tu navegador. El dictado usa el reconocimiento de voz de tu navegador, que puede procesar el audio en sus servidores. La extensión cuenta eventos de uso anónimos, por ejemplo que se pulsó un botón, y nunca tu texto.\n\nConviene saber\nLas lecturas se generan automáticamente, así que los nombres y las palabras raras pueden merecer una segunda mirada en un diccionario. Se admiten el chino simplificado y el tradicional."
