@@ -6,6 +6,12 @@
 
 Задача: на сайте **https://pinyinconvert.com** выложить новую страницу **https://pinyinconvert.com/welcome/** (она заменяет старые страницы `/welcome-page/chinese-to-pinyin…`), а старые страницы убрать (с редиректом на новую). Страница готова, дизайн и тексты НЕ переделывай. Сайт `hsk-tutor.com` и всё остальное на основном домене не трогай. Ключи и секреты не читай и не печатай.
 
+## Что именно выкладывать (коротко)
+
+- **Выложить только папку** `deploy/dist/welcome/` (она же `deploy/static/welcome/`, 19 МБ картинок + файлы страницы) как `https://pinyinconvert.com/welcome/`. Остальной сайт не перезаписывай: архив `deploy/pinyin-site.zip` — это сборка всего сайта, брать из него нужно только папку `welcome/`, если не уверен, что остальные страницы на сервере совпадают с ней.
+- Старые страницы `/welcome-page/…` убрать только после выхода расширения 2.1.0 в магазине (шаг 2).
+- Расширение, модели (`models.pinyinconvert.com`) и `hsk-tutor.com` не трогать.
+
 ## Где что лежит (абсолютные пути)
 
 Корень проекта: `/Users/uranbekanarbaev/Documents/Programmatica.com/site_parser/creatives_workfolder/gpt-moderation/taobao_search/chinese-to-pinyin`
