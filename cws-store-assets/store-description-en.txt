@@ -1,0 +1,20 @@
+Chinese to Pinyin shows how Chinese sounds and what it means. Paste a sentence, add a picture or a PDF, or open a Chinese web page: pinyin appears right above every character, with the English meaning below if you want it.
+
+What it does
+• Paste or type Chinese in the side panel, or select text on a page and press the small 拼 button.
+• "Annotate page" puts pinyin above the Chinese text of the page. Video subtitles (YouTube and others) can be annotated as they appear.
+• Readings follow the word, not the single character: 银行 is yín háng, 行长 is háng zhǎng. Neutral tones and the tone change of 一 and 不 can be switched.
+• Type pinyin (nǐ hǎo, ni3 hao3 or nihao) and pick the Chinese word you meant. English to Chinese works too.
+• Read Chinese from a picture, a screenshot, a PDF, a Word file or a subtitle file. Right-click a picture on a page, or draw a frame over text in a picture or a video.
+• Listen to the text with the best voice of your device, or choose the voice Xiao Ya. Slow it down to 0.75× or 0.5×. Dictate in Mandarin with the microphone.
+• Choose the style: tone marks, tone numbers, plain letters or zhuyin (ㄅㄆㄇ), with colored tones if you like.
+• Copy only the pinyin, the characters with pinyin, or all three lines. Export as HTML or a Word document, or print.
+• The interface speaks 28 languages and follows your browser.
+
+Private by design
+No account and no sign-in. Text, pictures and PDFs are processed on your device. Translation, text recognition and the Xiao Ya voice use small models that are downloaded once, the first time you use them, from our file host (with GitHub as a backup), and are saved in your browser. Dictation uses your browser's own speech recognition, which may process audio on its servers. The extension counts anonymous usage events (for example, that a button was pressed) and never your text.
+
+Good to know
+• Readings are generated automatically. Names and rare words can deserve a second look in a dictionary.
+• Whole sentences are translated by the model of the extension or by the translator built into Chrome; single words come from a built-in dictionary.
+• Simplified and Traditional Chinese are both supported.
