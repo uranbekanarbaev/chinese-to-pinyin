@@ -4,7 +4,7 @@
   // Opened as the side panel (manifest side_panel): it fills the panel and has no close button of its own.
   const PANEL=/(?:^|[?&])panel=1(?:&|$)/.test(location.search);
   if(PANEL)document.documentElement.classList.add('panel');
-  // The site the one small link at the bottom leads to (see siteLink below).
+  // The site the one small link at the bottom leads to (its home page; see siteLink below).
   const SITE_ORIGIN = 'https://pinyinconvert.com';
   let format='symbol', sandhi=true, toneColors=true, listenSpeed=1, tab=null, domain='', autoAnnotate=false, translationDefault=true, renderTimer=null, renderToken=0, composing=false;
   const SIZE_LIMITS={hanzi:[14,40],pinyin:[8,24],english:[10,28],pagePinyin:[8,32],videoPinyin:[10,40]};
@@ -129,7 +129,6 @@
   async function scheduleRender() {
     const token=++renderToken;
     const text=extractPlainText(source);
-    updateSiteLink(text);
     const showHanzi=$('hanzi-toggle').classList.contains('on');
     const showPinyin=$('pinyin-toggle').classList.contains('on');
     const showEnglish=$('translation-toggle').classList.contains('on');
@@ -580,7 +579,6 @@
     preview.replaceChildren();candidates.replaceChildren();
     const text=composedText();
     mirrorToEditor(text);
-    updateSiteLink(text);
     renderComposerDetails(text);
     if(!composed)return;
     for(const part of composed.parts){
@@ -777,7 +775,6 @@
     $('english-input-panel').classList.toggle('hidden',!on);
     document.querySelector('main').classList.toggle('english-input-mode',on);
     if(on){loadEnglishData().then(drawEnglish);$('english-input').focus();}
-    updateSiteLink(activeChineseText());
   }
   // Whole sentences go through the translation engine packaged with the extension (translate/), then the translator of the browser (Chrome 138+); words and common phrases come from the glossary.
   let englishToChinese=null,englishToChineseFailed=false;
@@ -914,28 +911,13 @@
   let englishTimer=null;
   $('english-input').addEventListener('input',()=>{clearTimeout(englishTimer);englishTimer=setTimeout(()=>loadEnglishData().then(drawEnglish),120);});
   $('dictate').onclick=toggleDictation;
-  // One small link at the bottom: what the website adds to what the text in front of you needs (never the text itself in the address).
+  // One small link at the bottom: it opens the home page of the website (the text itself is never put in the address).
   const siteLink=$('site-link');
-  function siteTarget(text){
-    const has=pattern=>pattern.test(text);
-    if(inEnglishMode())return {path:'english-to-pinyin/',cluster:'english',label:'English → pinyin, how to say it in Chinese ↗'};
-    if(inPinyinInputMode())return {path:'chinese-keyboard/',cluster:'keyboard',label:'Type Chinese online with a full keyboard ↗'};
-    if(!text)return null;
-    if(text.length>300)return {path:'',cluster:'long_text',label:'Open this text in the full converter: bigger view, Word, print ↗'};
-    if(/^[㐀-鿿]{2,4}$/.test(text)&&/^[王李张刘陈杨黄赵周吴徐孙朱马胡郭林何高梁郑罗宋谢唐韩曹许邓萧冯曾程蔡彭潘袁于董余苏叶吕魏蒋田杜丁沈姜范江傅钟卢汪戴崔任陆廖姚方金邱夏谭韦贾邹石熊孟秦阎薛侯雷白龙段郝孔邵史毛常万顾赖武康贺严尹钱施牛洪龚]/.test(text))return {path:'chinese-name-to-pinyin/',cluster:'name',label:'Chinese name → pinyin, surname first ↗'};
-    if(/[們這個學習國說書時間來點開發過還與會長門東車見話語為麼]/.test(text))return {path:'traditional-simplified-converter/',cluster:'traditional',label:'Traditional ↔ Simplified converter ↗'};
-    return null;
-  }
-  function updateSiteLink(text){
-    const target=inEnglishMode()?siteTarget(''):text&&text.trim()?siteTarget(text.trim()):(inPinyinInputMode()?siteTarget(''):null);
-    siteLink.hidden=!target;siteLink.dataset.cluster=target?target.cluster:'';siteLink.dataset.path=target?target.path:'';
-    if(target)siteLink.textContent=t(target.label);
-  }
   siteLink.onclick=()=>{
-    const u=new URL(SITE_ORIGIN+'/'+siteLink.dataset.path);
-    u.searchParams.set('utm_source','extension');u.searchParams.set('utm_medium','popup');u.searchParams.set('utm_campaign',siteLink.dataset.cluster||'tools');
+    const u=new URL(SITE_ORIGIN+'/');
+    u.searchParams.set('utm_source','extension');u.searchParams.set('utm_medium','popup');u.searchParams.set('utm_campaign','site_link');
     chrome.tabs.create({url:u.toString()});
-    metric('website_opened_from_extension',{button:'site_link',cluster:siteLink.dataset.cluster||'tools'});
+    metric('website_opened_from_extension',{button:'site_link'});
   };
   // "Annotate page" is one switch: on = pinyin on this page now and on every page you open (text of the page and pictures with text in
   // them), off = the pages are put back as they were.
@@ -1049,7 +1031,6 @@
     populateVoices().catch(()=>{});
     drawSuggestion();drawBack();
     status.textContent=status.dataset.k?t(status.dataset.k):'';
-    try{updateSiteLink(activeChineseText());}catch{}
     try{if(speech())drawModelNote(speech().getState());}catch{}
     try{if(inPinyinInputMode())renderComposerDetails();else if(inEnglishMode())drawEnglish();}catch{}
   }

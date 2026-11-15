@@ -113,9 +113,10 @@ describe('label', () => {
     expect($('subtitles').getAttribute('aria-pressed')).toBe('false');
   });
 
-  test('has the five-star rating and one small site link that stays hidden until there is something to say', () => {
+  test('has the five-star rating and one small site link, always the same', () => {
     expect([...$('stars').querySelectorAll('button')]).toHaveLength(5);
-    expect($('site-link').hidden).toBe(true);
+    expect($('site-link').hidden).toBe(false);
+    expect($('site-link').textContent).toBe('Try it on the website ↗');
     expect($('save')).toBeNull();
     expect($('dictionary')).toBeNull();
   });
@@ -493,20 +494,21 @@ describe('the exclusive Pinyin → Chinese mode', () => {
     delete global.CTPSpeech;
   });
 
-  test('the site link in reverse mode offers a full keyboard, with UTM marks and without the text', async () => {
-    chrome.tabs.create.mockClear();
-    typeIntoComposer('ni3 hao3');
-    await sleep(10);
-    expect($('site-link').hidden).toBe(false);
-    expect($('site-link').textContent).toMatch(/Type Chinese online/);
-    click($('site-link'));
-    await sleep(10);
-    const opened=new URL(chrome.tabs.create.mock.calls.at(-1)[0].url);
-    expect(opened.pathname).toBe('/chinese-keyboard/');
-    expect(opened.searchParams.get('utm_source')).toBe('extension');
-    expect(opened.searchParams.get('utm_medium')).toBe('popup');
-    expect(opened.searchParams.get('utm_campaign')).toBe('keyboard');
-    expect([...opened.searchParams.keys()].filter(key=>!key.startsWith('utm_'))).toEqual([]);
+  test('the site link opens the home page of the website, with UTM marks and without the text, whatever the mode', async () => {
+    for (const setup of [() => {}, () => typeIntoComposer('ni3 hao3')]) {
+      chrome.tabs.create.mockClear();
+      setup();
+      await sleep(10);
+      expect($('site-link').hidden).toBe(false);
+      click($('site-link'));
+      await sleep(10);
+      const opened=new URL(chrome.tabs.create.mock.calls.at(-1)[0].url);
+      expect(opened.origin+opened.pathname).toBe('https://pinyinconvert.com/');
+      expect(opened.searchParams.get('utm_source')).toBe('extension');
+      expect(opened.searchParams.get('utm_medium')).toBe('popup');
+      expect(opened.searchParams.get('utm_campaign')).toBe('site_link');
+      expect([...opened.searchParams.keys()].filter(key=>!key.startsWith('utm_'))).toEqual([]);
+    }
   });
 
   test('a mixed line keeps its punctuation and typed-through words as the final result', () => {

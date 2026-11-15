@@ -151,11 +151,6 @@
  "Click the extension icon in the toolbar to see the pinyin.": "Click the extension icon in the toolbar to see the pinyin.",
  "Show pinyin": "Show pinyin",
  "Pinyin for the text in this picture": "Pinyin for the text in this picture",
- "English → pinyin, how to say it in Chinese ↗": "English → pinyin, how to say it in Chinese ↗",
- "Type Chinese online with a full keyboard ↗": "Type Chinese online with a full keyboard ↗",
- "Open this text in the full converter: bigger view, Word, print ↗": "Open this text in the full converter: bigger view, Word, print ↗",
- "Chinese name → pinyin, surname first ↗": "Chinese name → pinyin, surname first ↗",
- "Traditional ↔ Simplified converter ↗": "Traditional ↔ Simplified converter ↗",
  "Document tools": "Document tools",
  "Document": "Document",
  "Text": "Text",
@@ -193,5 +188,6 @@
  "Text in pictures": "Text in pictures",
  "Voice Xiao Ya (Chinese)": "Voice Xiao Ya (Chinese)",
  "Xiao Ya (offline)": "Xiao Ya (offline)",
- "Xiao Ya (offline, {size} MB download)": "Xiao Ya (offline, {size} MB download)"
+ "Xiao Ya (offline, {size} MB download)": "Xiao Ya (offline, {size} MB download)",
+ "Try it on the website ↗": "Try it on the website ↗"
 }

@@ -151,11 +151,6 @@
 "Haz clic en el icono de la extensión de la barra de herramientas para ver el pinyin.",
 "Mostrar pinyin",
 "Pinyin del texto de esta imagen",
-"Inglés → pinyin: cómo decirlo en chino ↗",
-"Escribir chino en línea con un teclado completo ↗",
-"Abrir este texto en el conversor completo: vista más grande, Word, impresión ↗",
-"Nombre chino → pinyin, apellido primero ↗",
-"Conversor tradicional ↔ simplificado ↗",
 "Herramientas del documento",
 "Documento",
 "Texto",
@@ -193,5 +188,6 @@
 "Texto en imágenes",
 "Voz Xiao Ya (chino)",
 "Xiao Ya (sin conexión)",
-"Xiao Ya (sin conexión, descarga de {size} MB)"
+"Xiao Ya (sin conexión, descarga de {size} MB)",
+"Pruébalo en el sitio web ↗"
 ]

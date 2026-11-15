@@ -151,11 +151,6 @@
 "Näet pinyinin napsauttamalla laajennuksen kuvaketta työkalupalkissa.",
 "Näytä pinyin",
 "Pinyin tämän kuvan tekstille",
-"Englanti → pinyin: miten sanotaan kiinaksi ↗",
-"Kirjoita kiinaa verkossa täydellä näppäimistöllä ↗",
-"Avaa tämä teksti täydessä muuntimessa: suurempi näkymä, Word, tulostus ↗",
-"Kiinalainen nimi → pinyin, sukunimi ensin ↗",
-"Perinteinen ↔ yksinkertaistettu -muunnin ↗",
 "Asiakirjan työkalut",
 "Asiakirja",
 "Teksti",
@@ -193,5 +188,6 @@
 "Teksti kuvissa",
 "Ääni Xiao Ya (kiina)",
 "Xiao Ya (offline)",
-"Xiao Ya (offline, {size} Mt:n lataus)"
+"Xiao Ya (offline, {size} Mt:n lataus)",
+"Kokeile verkkosivustolla ↗"
 ]
