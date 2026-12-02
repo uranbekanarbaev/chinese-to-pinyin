@@ -247,6 +247,47 @@ async function ensureOcrHost() {
 }
 
 // Relay ampTrack / ampIdentify calls from content.js
+// ---- "Reload the page" in the panel: after the reload the page annotates itself (content.js asks with CONTENT_READY) ----
+const sessionArea = () => (chrome.storage.session || chrome.storage.local);
+async function setReloadAction(tabId, action) {
+  if (!Number.isInteger(tabId)) return;
+  await sessionArea().set({ ['reloadAction_' + tabId]: { action: action === 'annotate' ? 'annotate' : 'open', at: Date.now() } });
+}
+async function takeReloadAction(sender) {
+  const tabId = sender.tab && sender.tab.id;
+  if (!Number.isInteger(tabId) || sender.frameId !== 0) return null;
+  const key = 'reloadAction_' + tabId, saved = (await sessionArea().get(key))[key];
+  if (!saved) return null;
+  await sessionArea().remove(key);
+  if (Date.now() - saved.at > 120000) return null;
+  let domain = ''; try { domain = new URL(sender.url).hostname; } catch (_) { /* none */ }
+  track('popup_recovered_after_reload', { domain, action: saved.action, after_ms: Date.now() - saved.at });
+  return saved.action;
+}
+// ---- events that would eat the analytics quota: selection_icon_shown once per tab and site a session, annotation_empty once per site a day ----
+const THROTTLED = new Set(['selection_icon_shown', 'annotation_empty']);
+async function throttled(event, props, sender) {
+  try {
+    if (event === 'selection_icon_shown') {
+      let host = ''; try { host = new URL(sender.url).hostname; } catch (_) { /* none */ }
+      const key = 'metricOnce', seen = (await sessionArea().get(key))[key] || {};
+      const id = (sender.tab ? sender.tab.id : 'x') + '|' + host;
+      if (seen[id]) return false;
+      seen[id] = 1; const ids = Object.keys(seen); if (ids.length > 300) for (const old of ids.slice(0, ids.length - 300)) delete seen[old];
+      await sessionArea().set({ [key]: seen });
+      return true;
+    }
+    if (event === 'annotation_empty' && props.source !== 'manual') {
+      const day = Math.floor(Date.now() / 864e5), key = 'metricDaily', seen = (await chrome.storage.local.get(key))[key] || {};
+      const id = String(props.domain || '');
+      if (seen[id] === day) return false;
+      for (const old of Object.keys(seen)) if (seen[old] !== day) delete seen[old];
+      seen[id] = day; await chrome.storage.local.set({ [key]: seen });
+      return true;
+    }
+  } catch (_) { /* when in doubt, send */ }
+  return true;
+}
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.type === 'OPEN_POPUP') {
     openPopupForText(msg.text || '', sender.tab?.windowId, sender.tab?.id)
@@ -302,6 +343,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     })();
     return true;
   }
-  if (msg.type === 'AMP_TRACK')    { track(msg.event, msg.props || {}); return; }
+  if (msg.type === 'AMP_TRACK')    { if (!THROTTLED.has(msg.event)) track(msg.event, msg.props || {}); else throttled(msg.event, msg.props || {}, sender).then(send => { if (send) track(msg.event, msg.props || {}); }); return; }
+  if (msg.type === 'RELOAD_ACTION') { setReloadAction(msg.tabId, msg.action).then(() => sendResponse({ ok: true }), () => sendResponse({ ok: false })); return true; }
+  if (msg.type === 'CONTENT_READY') { takeReloadAction(sender).then(action => sendResponse({ action }), () => sendResponse({ action: null })); return true; }
   if (msg.type === 'AMP_IDENTIFY') { ampIdentify(msg.props || {}); return; }
 });

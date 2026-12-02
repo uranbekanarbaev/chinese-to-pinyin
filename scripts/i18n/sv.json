@@ -189,5 +189,17 @@
 "Rösten Xiao Ya (kinesiska)",
 "Xiao Ya (offline)",
 "Xiao Ya (offline, nedladdning på {size} MB)",
-"Testa på webbplatsen ↗"
+"Testa på webbplatsen ↗",
+"Skriv eller klistra in kinesisk text ovan för att se dess pinyin.",
+"Prova på en sida med kinesisk text",
+"Tillägg fungerar inte på butikssidor. Öppna valfri webbplats med kinesisk text, eller klistra in text i fältet ovan.",
+"Öppna en exempelsida",
+"Din organisation tillåter inte tillägg på den här webbplatsen. Klistra in texten i fältet ovan.",
+"Sidan lästes inte in. Öppna den igen.",
+"Pinyin fungerar ännu inte i PDF-filer. Kopiera texten till fältet ovan.",
+"Om du vill lägga till pinyin i filer på datorn tillåter du åtkomst till fil-URL:er i tilläggets inställningar.",
+"Öppna tilläggets inställningar",
+"I den här webbläsaren går det inte att lägga till pinyin i filer på datorn. Kopiera texten till fältet ovan.",
+"Den här sidan är inte ansluten än.",
+"Läs in sidan igen"
 ]

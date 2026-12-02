@@ -3,7 +3,7 @@
 (() => {
 // Guard against a duplicate injection of this exact live build. A newer build can replace an old
 // one without a page refresh; the popup clears these markers before recovering a stale context.
-const CONTENT_VERSION = '2.1.0-r1';
+const CONTENT_VERSION = '2.3.0-r1';
 if (window.__ctpContentLoaded && window.__ctpContentVersion === CONTENT_VERSION) return;
 try { window.__ctpContentTeardown?.(); } catch (_) { /* an older build may not support teardown */ }
 window.__ctpContentLoaded = true;
@@ -760,4 +760,13 @@ window.__ctpContentTeardown = () => {
   document._ctpTooltipAttached = false;
 };
 
+// The panel's "Reload the page" left an action for this tab: annotate now, without another click (background.js: CONTENT_READY).
+if (window === window.top) {
+  try {
+    chrome.runtime.sendMessage({ type: 'CONTENT_READY' }, reply => {
+      void chrome.runtime.lastError;
+      if (reply && reply.action === 'annotate') runWhenReady(() => Promise.resolve(annotatePage()).then(annotationDone).catch(() => {}));
+    });
+  } catch (_) { /* the extension was reloaded: nothing to do */ }
+}
 })();

@@ -189,5 +189,17 @@
 "Voix Xiao Ya (chinois)",
 "Xiao Ya (hors ligne)",
 "Xiao Ya (hors ligne, téléchargement de {size} Mo)",
-"Essayer sur le site ↗"
+"Essayer sur le site ↗",
+"Saisissez ou collez du texte chinois ci-dessus pour voir son pinyin.",
+"Essayer sur une page avec du texte chinois",
+"Les extensions ne fonctionnent pas sur les pages de la boutique. Ouvrez n’importe quel site avec du texte chinois, ou collez du texte dans le champ ci-dessus.",
+"Ouvrir une page d’exemple",
+"Votre organisation n’autorise pas les extensions sur ce site. Collez le texte dans le champ ci-dessus.",
+"La page ne s’est pas chargée. Ouvrez-la de nouveau.",
+"Le pinyin ne fonctionne pas encore dans les fichiers PDF. Copiez le texte dans le champ ci-dessus.",
+"Pour ajouter le pinyin aux fichiers de votre ordinateur, autorisez l’accès aux URL de fichiers dans les paramètres de l’extension.",
+"Ouvrir les paramètres de l’extension",
+"Dans ce navigateur, le pinyin ne peut pas être ajouté aux fichiers de votre ordinateur. Copiez le texte dans le champ ci-dessus.",
+"Cette page n’est pas encore connectée.",
+"Recharger la page"
 ]

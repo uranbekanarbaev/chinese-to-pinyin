@@ -370,8 +370,9 @@ describe('after the extension is installed, reloaded or updated', () => {
 });
 
 describe('analytics relay keeps working', () => {
-  test('AMP_TRACK and AMP_IDENTIFY are forwarded', () => {
+  test('AMP_TRACK and AMP_IDENTIFY are forwarded', async () => {
     listeners.message({ type: 'AMP_TRACK', event: 'selection_icon_shown', props: { length: 2 } }, {}, () => {});
+    await flush();
     expect(global.track).toHaveBeenCalledWith('selection_icon_shown', { length: 2 });
     listeners.message({ type: 'AMP_IDENTIFY', props: { a: 1 } }, {}, () => {});
     expect(global.ampIdentify).toHaveBeenCalledWith({ a: 1 });

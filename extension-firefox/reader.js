@@ -291,10 +291,10 @@
     else { await chrome.storage.local.set({ printJob: self.CTPExport.studyHtml(data) }); chrome.tabs.create({ url: chrome.runtime.getURL('print.html') }); }
     track('reader_export', { format: kind, length: t.length });
   });
-  let speaking = false;
+  let speaking = false, serverVoice = null;
   $('listen').onclick = async () => {
     const kit = self.CTPSpeech, button = $('listen');
-    if (speaking) { kit && kit.stop(); speechSynthesis.cancel(); return; }
+    if (speaking) { kit && kit.stop(); speechSynthesis.cancel(); if (serverVoice) serverVoice.stop(); return; }
     const t = currentText().trim(); if (!t) return;
     speaking = true; button.textContent = '■ ' + T('Stop');
     try {
@@ -302,8 +302,13 @@
       let stored = 'browser', deviceVoice = null;
       try { stored = (await chrome.storage.local.get('listenVoice')).listenVoice || 'browser'; } catch (e) { /* the default */ }
       try { if (self.CTPVoices) deviceVoice = await self.CTPVoices.pick('zh', stored !== 'xiaoya' && stored !== 'browser' ? stored : null); } catch (e) { /* none */ }
-      if (kit && (stored === 'xiaoya' || !deviceVoice)) await kit.speak(t, { speed: 1, lang: 'zh-CN' });
-      else await new Promise(resolve => { const u = new SpeechSynthesisUtterance(t); u.lang = deviceVoice ? deviceVoice.lang : 'zh-CN'; if (deviceVoice) u.voice = deviceVoice; u.onend = u.onerror = resolve; speechSynthesis.speak(u); });
+      let spoken = false;
+      let downloaded = true;
+      if (self.CTPCloud && (stored === 'xiaoya' || !deviceVoice) && self.CTPModels) { try { downloaded = await self.CTPModels.has('voice-xiaoya'); } catch (e) { /* assume it is there */ } }
+      if (!downloaded) self.CTPCloud.keeper.keep('voice-xiaoya', () => self.CTPModels.ensure('voice-xiaoya'));
+      else if (kit && (stored === 'xiaoya' || !deviceVoice)) { try { spoken = !!(await kit.speak(t, { speed: 1, lang: 'zh-CN' })); } catch (e) { if (!self.CTPCloud) throw e; } }
+      else spoken = await new Promise(resolve => { const u = new SpeechSynthesisUtterance(t); u.lang = deviceVoice ? deviceVoice.lang : 'zh-CN'; if (deviceVoice) u.voice = deviceVoice; u.onend = () => resolve(true); u.onerror = event => resolve(event.error === 'canceled' || event.error === 'interrupted'); speechSynthesis.speak(u); });
+      if (!spoken && self.CTPCloud) { serverVoice = self.CTPCloud.speak(t); try { await serverVoice.done; } catch (e) { status('Could not play audio', true); } finally { serverVoice = null; } }
     }
     finally { speaking = false; button.textContent = '🔊 ' + T('Listen'); }
     track('reader_listen', { length: t.length });

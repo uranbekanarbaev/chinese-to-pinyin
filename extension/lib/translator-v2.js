@@ -30,7 +30,7 @@
     })().catch(() => {failures++;return null;}).finally(() => {pending=null;});
     return pending;
   }
-  async function translate(text, onProgress) {
+  async function deviceTranslate(text, onProgress) {
     // Order: the model of this device that is already here, then the translator of the browser (nothing for us to download), and only
     // when neither exists the model of the extension is downloaded (once; the panel shows the progress) and used from then on.
     const localOk = !!(self.CTPLocalMT && self.CTPLocalMT.available());
@@ -48,6 +48,23 @@
     const hit = window.CDICT?.[word];
     if (hit) return {text:Array.isArray(hit)?String(hit[1]||hit[0]):String(hit),method:'dictionary'};
     return {text:null,method:'unavailable'};
+  }
+  // This device first; when it cannot answer in time (still downloading, broken, too slow) the server of the site translates.
+  async function translate(text, onProgress) {
+    const cloud = self.CTPCloud, value = String(text || '').trim();
+    if (!cloud || !/[\u3400-\u9fff\uf900-\ufaff]/.test(value) || value.length > 2000) return deviceTranslate(text, onProgress);
+    const localOk = !!(self.CTPLocalMT && self.CTPLocalMT.available());
+    let kept = false;
+    try { kept = localOk && await self.CTPLocalMT.ready('zh', 'en'); } catch (e) { /* not there */ }
+    const browser = 'Translator' in self && failures < 3;
+    try {
+      return (await cloud.run({
+        feature: 'translate', ready: () => kept || browser, good: result => !!(result && result.text),
+        warm: localOk && !kept && !browser && self.CTPModels ? ['translate-zhen', () => self.CTPModels.ensure('translate-zhen')] : null,
+        local: async () => { const result = await deviceTranslate(text, onProgress); if (!result.text) throw new Error('unavailable'); return result; },
+        remote: async stop => ({ text: await cloud.api.translate(value, 'zh', stop), method: 'server_model' }),
+      })).value;
+    } catch (e) { return { text: null, method: 'unavailable' }; }
   }
   self.CTPTranslator = { translate, getSession, ensureDictionary };
 })();

@@ -113,3 +113,12 @@ html[dir="rtl"] .setting,html[dir="rtl"] .suggest,html[dir="rtl"] .tools span{te
 .gloss-zh.pulse{animation:ctp-pulse 1.1s ease-out}
 @keyframes ctp-pulse{0%{background:#cfe0ff;box-shadow:0 0 0 3px #cfe0ff}100%{background:transparent;box-shadow:0 0 0 3px transparent}}
 .py-only,.gloss-en{cursor:text}
+
+/* why this page has no pinyin: calm, with what to do instead */
+.page-note{margin:8px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#f6f8fc;color:#33415a;font-size:12px;line-height:1.45}
+.page-note.hidden{display:none}
+.page-note p{margin:0}
+.page-note-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.page-note-link{border:1px solid #c9d6f2;border-radius:8px;background:#fff;color:var(--blue);font:inherit;font-weight:700;padding:6px 10px;cursor:pointer}
+.page-note-big{flex:1 1 100%;min-height:40px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.page-note-link:focus-visible,.page-note-big:focus-visible{outline:3px solid #9db8ff;outline-offset:2px}

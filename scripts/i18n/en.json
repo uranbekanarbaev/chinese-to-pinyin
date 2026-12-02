@@ -189,5 +189,17 @@
  "Voice Xiao Ya (Chinese)": "Voice Xiao Ya (Chinese)",
  "Xiao Ya (offline)": "Xiao Ya (offline)",
  "Xiao Ya (offline, {size} MB download)": "Xiao Ya (offline, {size} MB download)",
- "Try it on the website ↗": "Try it on the website ↗"
+ "Try it on the website ↗": "Try it on the website ↗",
+ "Type or paste Chinese above to see its pinyin.": "Type or paste Chinese above to see its pinyin.",
+ "Try it on a page with Chinese text": "Try it on a page with Chinese text",
+ "Extensions cannot work on store pages. Open any site with Chinese text, or paste text in the field above.": "Extensions cannot work on store pages. Open any site with Chinese text, or paste text in the field above.",
+ "Open a sample page": "Open a sample page",
+ "Your organization does not allow extensions on this site. Paste the text in the field above.": "Your organization does not allow extensions on this site. Paste the text in the field above.",
+ "The page did not load. Open it again.": "The page did not load. Open it again.",
+ "Pinyin does not work inside PDF files yet. Copy the text into the field above.": "Pinyin does not work inside PDF files yet. Copy the text into the field above.",
+ "To add pinyin to files on your computer, allow access to file URLs in the extension settings.": "To add pinyin to files on your computer, allow access to file URLs in the extension settings.",
+ "Open extension settings": "Open extension settings",
+ "Pinyin cannot be added to files on your computer in this browser. Copy the text into the field above.": "Pinyin cannot be added to files on your computer in this browser. Copy the text into the field above.",
+ "This page is not connected yet.": "This page is not connected yet.",
+ "Reload the page": "Reload the page"
 }
