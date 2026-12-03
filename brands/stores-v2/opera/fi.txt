@@ -1,0 +1,34 @@
+Pinyin-muunnin - Pinyin Converter
+Operaan: hanzin ääntämys sävyineen kirjoitetaan verkkosivulle merkin yläpuolelle, kuuntelunappi löytyy paneelista.
+---
+🗣️ Ääntämys heti sivulla
+Operassa paneeli ilmestyy suoraan verkkosivulle, eikä työkalupalkista tarvitse painaa mitään. Jokaisen hanzin yläpuolelle tulee, miten se sanotaan, ja itse teksti pysyy paikoillaan.
+
+🔴 Aloitus
+① Asenna laajennus ja kiinnitä se valikkoon
+② Maalaa tai liitä jokin kiinankielinen pätkä
+③ Katso ääntämys tai anna merkitä koko sivu
+
+📌 Mihin sitä käyttää
+- Kiinalaisten uutisportaalien selailuun
+- Katukyltin, ruokalistan tai viestin ymmärtämiseen
+- Sävyn varmistamiseen ennen kuin sanot jotain ääneen
+
+✨ Mitä se osaa
+• Sävy tarkkeena, numerona, ilman merkkiä tai bopomofona
+• Neljä sävyä neljällä eri värillä
+• Myös pidemmät virkkeet ja kokonaiset kappaleet
+
+🖼️ Kuvat, asiakirjat, puhe
+Valokuvista, skannatuista sivuista, PDF:istä ja .docx-tiedostoista teksti etsitään omalla koneellasi. Kuuntele lukee sen ääneen, ja mikrofonilla voi sanella mandariinikiinaa.
+
+⚠️ Hakutulokset
+Opera ei päästä laajennuksia hakusivuille ennen kuin itse annat luvan. Mene osoitteeseen opera://extensions, hae Pinyin Converter ja salli sen toimia niillä sivuilla.
+
+Virallinen sivusto: pinyinconvert.com
+
+🔐 Tiedot
+Kirjautumista ei ole. Muunnos ja kuvista lukeminen tapahtuvat koneellasi. Kun paikallinen käännös tai puhe ei onnistu, työn tekee pinyinconvert.com, joka myös muuttaa sanelun tekstiksi; mitään ei arkistoida. Laskuriin menee vain nimettömiä klikkauksia ilman tekstiä.
+
+❓ Mitä pinyin tarkoittaa?
+👉 Tapaa kirjoittaa kiinan ääntämys latinalaisilla aakkosilla.

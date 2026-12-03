@@ -1,0 +1,38 @@
+Convertidor de chino a pinyin - Pinyin Converter
+Para Firefox: sílabas con tono encima de cada hanzi, en una barra lateral que se abre desde la barra de herramientas.
+---
+🦊 Una barra lateral para leer chino
+Encima de cada carácter chino aparece cómo se pronuncia, escrito en pinyin. Todo vive en la barra lateral de Firefox: un botón de la barra de herramientas la muestra u oculta, y sigue ahí aunque cambies de pestaña.
+
+✅ Para empezar
+1️⃣ Añade la extensión a Firefox y deja el icono a mano
+2️⃣ Despliega la barra lateral y pega un fragmento en chino
+3️⃣ Copia lo obtenido tal como lo necesiten tus apuntes
+
+🧾 Lo que sabe hacer
+▸ Trabaja con una palabra, una oración o un texto largo
+▸ Escribe los tonos con tildes, con cifras o en bopomofo
+▸ Enseña juntas la escritura simplificada y la tradicional
+▸ Pasa de un sonido tecleado al hanzi, y también de una palabra inglesa
+▸ Anota un artículo completo, línea por línea
+
+🗺️ Situaciones típicas
+• Seguir la prensa y las redes en chino
+• Entender un letrero o la carta de un restaurante
+• Confirmar un tono antes de decir algo en voz alta
+• Consultar una tabla pinyin sin cambiar de página
+
+📚 Rutina de estudio
+Con un párrafo de periódico tienes de sobra. Léelo en alto mirando los tonos; después quita la anotación y repite. Apunta lo que se te escape. Si quieres oírlo, pulsa Escuchar.
+
+Sitio web oficial: pinyinconvert.com
+
+🛡️ Privacidad
+No hace falta registrarse. El pinyin y la lectura de texto en imágenes ocurren en tu dispositivo. La traducción y la escucha reciben respuesta de nuestro servidor pinyinconvert.com cuando no hay modelo local, y el dictado siempre se transcribe allí, sin guardar nada. Los recuentos anónimos de uso son opcionales y Firefox te pregunta antes; lo que escribes nunca forma parte de ellos.
+
+❔ ¿Pinyin que es?
+💡 Una forma de escribir con letras latinas y marcas de tono cómo suena el chino.
+❔ ¿Sirve en sentido contrario?
+💡 Sí: teclea la sílaba y elige el hanzi entre las opciones.
+❔ ¿En qué webs funciona?
+💡 En toda página con chino, menos las páginas internas del navegador.

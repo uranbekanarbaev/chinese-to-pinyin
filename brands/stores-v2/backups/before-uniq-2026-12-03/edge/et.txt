@@ -1,0 +1,29 @@
+Pinyini teisendaja - Pinyin Converter
+Pinyin Edge'is: külgpaneel paneb toonid iga hanzi kohale ja ingliskeelse tähenduse selle alla.
+---
+🔍 Lugemine iga märgi kohal
+Pinyin Converter paneb lugemise iga hiina märgi kohale. Edge'i külgpaneel jääb lehe kõrvale lahti, nii et tekst on silme ees ja toonid selle kohal.
+
+🚀 Kolme sammuga
+1️⃣ Lisage laiendus ja kinnitage see menüüst
+2️⃣ Avage külgpaneel ning kleepige või valige hiinakeelne tekst
+3️⃣ Lugege toone või lülitage lehel sisse märkimine
+
+🎯 Võimalused
+➤ Toonimärgid, numbrid või lihtsad tähed, nagu soovite
+➤ Üksikud sõnad, laused ja pikad lõigud korraga
+➤ Kirjutage heli ja valige otsitud hanzi
+➤ Kirjutage ingliskeelne sõna ja saate hanzi koos lugemisega
+
+📷 Pildid, failid ja hääl
+Pildid, skaneeringud, PDF-id ja Wordi dokumendid tuvastatakse teie seadmes. Nupp loeb ette ja mikrofon dikteerib mandariini keeles.
+
+Ametlik koduleht: pinyinconvert.com
+
+🔒 Privaatsus
+Kontot pole ja teksti ei saadeta kuhugi. Kõik toimub brauseris; väikesed tõlke-, tuvastus- ja häälemudelid laaditakse alla korra. Loetakse ainult anonüümseid sündmusi.
+
+❓ Mis on pinyin?
+💡 Hiina hääldus kirjutatuna ladina tähtedega ja toonimärkidega.
+❓ Kas see töötab igal lehel?
+💡 Igal hiinakeelsel lehel, välja arvatud brauseri sisemised lehed.

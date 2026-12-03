@@ -1,0 +1,36 @@
+Pinyin-konverterer - Pinyin Converter
+Enkelt — Pinyin-konverterer i sidepanelet: toner over tegnene, og hanzi finnes ut fra lyden.
+---
+Pinyin Converter setter uttalen over hvert tegn. Åpne hurtigvinduet i Firefox, lim inn en setning eller merk noen ord.
+
+🚀 Slik kommer du i gang
+1️⃣ Installer utvidelsen og fest den på verktøylinjen
+2️⃣ Åpne hurtigvinduet, lim inn kinesisk tekst, eller besøk en kinesisk side
+3️⃣ Slå på sidemerking slik at uttalen står over hver linje, og kopier resultatet
+
+🎯 Hva den kan
+➤ Tonetegn, tonenumre eller vanlige bokstaver
+➤ Enkeltord, hele setninger og lange avsnitt
+➤ Forenklede og tradisjonelle tegn på samme skjerm
+➤ Skriv en lyd og velg hanzi fra listen; skriv et engelsk ord og få hanzi med uttale
+
+Uttalen avhenger av sammenhengen: 银行 leses yín háng, og 行长 leses háng zhǎng.
+
+📖 Når den hjelper
+• Lese kinesiske nyheter og innlegg
+• Sjekke tonen før du sier noe: mā, má, mǎ og mà er fire ulike ord
+• Lese skilt og menyer uten ordbok
+
+🎓 For deg som lærer
+Start med en kort tekst. Les høyt med tonetegn, slå av merkingen og les igjen. Åpne et bilde, en skanning, en PDF eller et Word-dokument i panelet: gjenkjenningen kjører på enheten din. Knappen Lytt leser teksten, og mikrofonen dikterer på mandarin.
+
+🔒 Personvern
+Ingen konto. Tekst, bilder og PDF-er behandles på enheten din. Små modeller for oversettelse, gjenkjenning og stemmen Xiao Ya lastes ned bare én gang. Utvidelsen teller bare anonyme bruksfunn og leser ikke teksten din.
+
+❓ Hva er pinyin?
+💡 Uttalen av hanzi skrevet med latinske bokstaver og tonetegn.
+
+Offisielt nettsted: pinyinconvert.com
+
+❓ Fungerer det på alle sider?
+💡 På alle sider med kinesisk tekst. Nettleserens interne sider kan ikke merkes.

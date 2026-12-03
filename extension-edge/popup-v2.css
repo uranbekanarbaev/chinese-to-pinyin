@@ -122,3 +122,17 @@ html[dir="rtl"] .setting,html[dir="rtl"] .suggest,html[dir="rtl"] .tools span{te
 .page-note-link{border:1px solid #c9d6f2;border-radius:8px;background:#fff;color:var(--blue);font:inherit;font-weight:700;padding:6px 10px;cursor:pointer}
 .page-note-big{flex:1 1 100%;min-height:40px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .page-note-link:focus-visible,.page-note-big:focus-visible{outline:3px solid #9db8ff;outline-offset:2px}
+/* inline candidates for Latin letters typed in the text (pinyin chips blue, the English translation orange) */
+.suggest-cands{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip.cand{font-size:16px}
+.chip.cand-en{border-color:#f3c48b;background:#fff8ef}
+.cand-wait{font-size:12px;color:#6b7280}
+
+/* the collapse button: clearly visible, a blue pill with a word (owner, 2026-12-03) */
+header #mini-open{width:auto;padding:0 10px;gap:4px;display:inline-flex;align-items:center;border:1px solid #8eb0ff;background:#e8efff;color:var(--blue);font-size:12px;font-weight:750}header #mini-open span:first-child{font-size:15px}header #mini-open:hover{background:var(--blue);color:#fff}
+
+/* ✕ in the corner of the text: empties the field */
+.source-wrap{position:relative}.source-clear{position:absolute;top:4px;inset-inline-end:2px;width:28px;height:28px;border:0;border-radius:50%;background:var(--blue);color:#fff;font-size:18px;font-weight:700;line-height:1;z-index:1;box-shadow:0 2px 8px rgba(36,88,214,.35);display:grid;place-items:center}.source-clear:hover{background:#1d4ab8}.source-clear:focus-visible{outline:2px solid #8eb0ff;outline-offset:2px}
+
+/* the text never runs under the ✕ */
+.source-wrap .interlinear{padding-inline-end:36px}

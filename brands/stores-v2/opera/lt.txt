@@ -1,0 +1,35 @@
+Pinyin keitiklis - Pinyin Converter
+Pinyin Converter naršyklei Opera: kinų žodžių tarimas atsiranda ant to paties puslapio, o išgirsti jį galima vienu paspaudimu.
+---
+🌐 Kaip tai atrodo Opera naršyklėje
+Ieškoti mygtuko įrankių juostoje nereikia. Mažas langelis iššoka ant straipsnio, kurį dabar skaitote. Originalus tekstas lieka, kur buvo, tik virš raidžių atsiranda pinyin.
+
+▶️ Pradžia
+① Pridėkite plėtinį iš Opera priedų katalogo ir prisekite meniu
+② Pele pažymėkite kinišką eilutę arba įklijuokite ją į langelį
+③ Jei norite, įjunkite tarimą visam puslapiui
+
+🍜 Kur praverčia
+- Restorane meniu pamatėte 饺子 ir norite žinoti, kad tai jiǎozi
+- Reikia suprasti WeChat žinutę arba gatvės iškabos nuotrauką
+- Lėtai skaitote straipsnį iš Weibo
+- Prieš sakydami kiniečiui draugui frazę, norite pasitikrinti toną
+
+🛠️ Nustatymai
+• Tonas gali būti rodomas ženklu, skaitmeniu, be tono arba bopomofo
+• Keturi tonai, keturios skirtingos spalvos
+• Vienas sakinys ar visa straipsnio pastraipa apdorojami iš karto
+
+🎧 Nuotraukos, dokumentai, kalba
+Tekstą iš nuotraukos, skenuoto lapo, PDF ar Word failo ištraukia pats jūsų kompiuteris. Paspaudus Klausyti, sakinys nuskamba garsiai. Paspaudus mikrofoną ir pasakius ką nors kiniškai, žodžiai virsta tekstu.
+
+🔎 Jei neveikia Google paieškos rezultatuose
+Opera iš anksto blokuoja plėtinius paieškos puslapiuose. Adreso juostoje įveskite opera://extensions ir Pinyin Converter kortelėje įjunkite leidimą paieškos puslapiams.
+
+Oficiali svetainė: pinyinconvert.com
+
+🔐 Apie duomenis
+Prisijungti nereikia. Pinyin ir raidžių atpažinimas paveikslėliuose skaičiuojami jūsų kompiuteryje. Kai vietinio modelio nėra, vertimą ir balsą pateikia pinyinconvert.com serveris, jis taip pat užrašo diktavimą, bet nieko neįrašo į diską. Fiksuojamas tik bevardis naudojimo skaičius, ne turinys.
+
+❓ Kas tas pinyin?
+👉 Būdas kinų garsus užrašyti lotyniška abėcėle.

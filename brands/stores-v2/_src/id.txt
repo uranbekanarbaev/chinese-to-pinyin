@@ -1,0 +1,266 @@
+=== chrome
+Konverter Hanzi Mandarin - Pinyin Converter
+Hanzi to pinyin di panel samping: pinyin converter yang menaruh nada di atas teks Mandarin dan mencari hanzi dari bunyi.
+---
+🔍 Pinyin di atas setiap hanzi
+Pinyin Converter menaruh cara baca di atas tiap aksara Mandarin, dan arti bahasa Inggris bisa tampil di bawahnya kalau Anda mau. Buka panel samping di sebelah halaman apa pun, tempel satu kalimat, atau sorot beberapa kata.
+
+🚀 Cara memulai
+1️⃣ Pasang ekstensi lalu sematkan ikonnya di bilah alat
+2️⃣ Buka panel samping pinyin converter dan tempel teks Mandarin, atau kunjungi halaman berbahasa Mandarin
+3️⃣ Baca hasilnya, atau nyalakan anotasi halaman agar bacaan muncul di atas setiap baris
+4️⃣ Salin hasil dalam format yang cocok untuk catatan Anda
+
+🎯 Yang dilakukan pinyin converter ini
+➤ Hanzi to pinyin dengan tanda nada, angka nada, atau huruf polos
+➤ Satu kata, kalimat utuh, sampai paragraf panjang
+➤ Aksara sederhana dan tradisional dalam satu chinese pinyin converter
+➤ Pinyin to hanzi: ketik bunyinya, lalu pilih aksara yang Anda maksud dari daftar
+➤ Kata Inggris menjadi aksara Mandarin, untuk melihat cara menulisnya
+
+Panel tetap terbuka saat Anda menggulir, jadi konverter berada di samping artikel dan tidak menggantikannya. Bacaan mengikuti konteks: 银行 dibaca yín háng, sedangkan 行长 dibaca háng zhǎng.
+
+📖 Kapan berguna
+• Membaca berita dan unggahan media sosial berbahasa Mandarin
+• Mengecek nada sebelum mengucapkan sebuah kata, sebab mā, má, mǎ, mà adalah empat kata berbeda
+• Menyalin pinyin mandarin ke kartu hafalan atau lembar belajar
+• Menulis pesan saat Anda hanya ingat bunyinya
+• Mencari tulisan pinyin mandarin yang ingin Anda tiru, atau menyusun kosakata dengan pinyin converter
+
+🧭 Dua cara membaca satu kata
+Kadang yang dibutuhkan bunyinya, kadang aksaranya. Sorot kata mana pun dan panel menampilkan cara bacanya, atau tempel satu paragraf dan pakai panel yang sama sebagai mandarin pinyin converter untuk seluruh teks. Cara baca pinyin mandarin dari menu restoran atau papan petunjuk muncul tanpa membuka tab kamus.
+
+Untuk arah sebaliknya, hanzi to pinyin converter dan pinyin converter ke aksara memakai satu kolom: ketik bunyi, pilih aksara, lalu salin keduanya. Pinyin keyboard tambahan tidak diperlukan.
+
+🎓 Untuk pelajar
+Mulailah dari teks pendek. Satu paragraf dari situs berita cukup untuk sesi pertama. Baca keras-keras dengan tanda nada menyala, matikan anotasi, lalu baca lagi. Kata yang tidak teringat adalah kata yang layak masuk daftar belajar Anda. Belajar pinyin dengan cara ini lebih cepat dari satu sesi panjang seminggu sekali.
+
+Mode video membantu latihan menyimak. Takarir dengan bacaan memungkinkan Anda mendengar kalimat dan melihat tulisannya pada saat yang sama.
+
+📷 Gambar, berkas, dan suara
+Buka foto, hasil pindai, PDF, atau dokumen Word di panel. Pengenalan teks berjalan di perangkat Anda, dan bacaan muncul begitu tulisannya ditemukan. Tombol Dengarkan membacakan teks, dan tombol mikrofon mendikte dalam bahasa Mandarin saat mengetik aksara terasa lambat.
+
+Perlu artinya juga? Di bawah tiap kata panel menaruh arti bahasa Inggris, jadi pinyin translator ini menunjukkan bunyi dan makna sekaligus.
+
+⚙️ Opsi bacaan pinyin converter
+- Tanda nada (pīnyīn), suku kata berjarak, angka nada, atau bopomofo
+- Nada berwarna agar mudah dikenali
+- Perubahan nada pada 一 dan 不, supaya yí gè dan bú shì terbaca seperti ucapan asli
+- Ukuran teks yang bisa diatur di panel dan pada bacaan halaman
+
+🔒 Privasi
+Tidak perlu akun untuk pinyin converter ini. Teks, gambar, dan PDF diproses di perangkat Anda. Terjemahan, pengenalan teks, dan suara Xiao Ya memakai model kecil yang diunduh sekali saat pertama dipakai, lalu disimpan di browser. Ekstensi menghitung peristiwa pemakaian anonim dan tidak pernah membaca teks Anda.
+
+❓ Pinyin adalah apa, dan apa fungsi pinyin converter?
+💡 Pinyin menuliskan pelafalan aksara Mandarin dengan huruf Latin dan tanda nada. Ekstensi ini melakukannya di panel samping dan di halaman web.
+❓ Apa itu pinyin kalau dibandingkan dengan hanzi?
+💡 Hanzi adalah aksaranya, pinyin adalah bunyinya. Perbedaan hanzi dan pinyin terlihat jelas saat keduanya tampil bertumpuk.
+❓ Bisakah hanzi dan pinyin dibalik?
+💡 Bisa. Ketik bunyinya, lalu pilih aksara dari daftar. Han yu pin yin yang ditulis berjarak juga dikenali.
+
+❓ Bagaimana dengan teks tradisional?
+💡 Sederhana maupun tradisional dibaca. Nama dan kata langka sebaiknya dicek lagi di kamus karena bacaan dibuat otomatis.
+❓ Apakah pinyin converter jalan di semua situs?
+💡 Di halaman mana pun yang berisi teks Mandarin, dan panel samping tetap berada di sebelahnya.
+❓ Adakah mode pinyin converter dari bahasa Inggris?
+💡 Ketik kata Inggris dan aksara Mandarin kembali bersama bacaannya.
+
+=== edge
+Konverter Hanzi Mandarin - Pinyin Converter
+Hanzi dan pinyin di Edge: translate mandarin to pinyin di halaman, plus pinyin converter yang membaca teks yang Anda tempel.
+---
+📌 Pinyin di halaman yang sedang dibaca
+Pinyin Converter menambahkan pinyin pada teks Mandarin yang Anda buka di Edge. Halaman, takarir video, teks tempelan, dan berkas mendapat perlakuan yang sama, dan arti bahasa Inggris bisa tampil di bawah bacaan kalau Anda memilihnya.
+
+🧩 Pasang di Edge
+1️⃣ Tambahkan ekstensi dari Edge Add-ons dan tampilkan di bilah alat
+2️⃣ Klik ikonnya untuk membuka panel pinyin converter
+3️⃣ Tempel teks, atau tekan tombol halaman untuk menganotasi tab yang sedang dibuka
+4️⃣ Pilih tampilan bacaan lalu salin
+
+💼 Siapa yang memakai pinyin converter ini
+▸ Penerjemah yang memeriksa nama sebelum masuk ke dokumen
+▸ Guru yang menyiapkan lembar bacaan
+▸ Pelajar dengan daftar hanzi dan pinyin yang ingin dihafal
+▸ Wisatawan di depan menu, rambu jalan, atau papan pengumuman stasiun
+▸ Rekan kerja yang membaca Mandarin pelan dan ingin bunyinya di sebelah aksara
+
+🎯 Yang dikonversi
+➤ Hanzi mandarin menjadi pinyin dengan tanda nada, angka nada, atau huruf polos
+➤ Kata, kalimat, dan artikel panjang
+➤ Pinyin dan hanzi dalam satu tampilan, dengan arti bahasa Inggris di bawah kata
+➤ Pinyin to hanzi: ketik suku kata dan pilih aksara dari kandidat
+➤ Teks sederhana dan tradisional, dibaca oleh chinese pinyin converter yang sama
+
+Konteks menentukan bacaan, jadi 银行 adalah yín háng dan 行长 adalah háng zhǎng. Hanzi to pinyin converter yang mengabaikan konteks akan salah di kedua kata itu.
+
+🌐 Membaca tanpa meninggalkan tab
+Layanan daring meminta Anda menyalin teks dari halaman dan menempelkannya di tempat lain. Di sini bacaan muncul di halaman itu sendiri. Tekan tombol halaman, dan setiap baris Mandarin mendapat pinyin di atas aksara. Tekan lagi untuk mencabutnya. Contoh pinyin tampil langsung pada artikel yang sedang Anda baca.
+
+Untuk satu kata, sorot kata itu dan ikon kecil muncul di sampingnya. Satu klik menampilkan bunyinya.
+
+🧰 Tips untuk Edge
+Tab vertikal dan panel samping menyisakan ruang untuk bacaan di sebelah artikel. Di samping halaman, pinyin converter menjaga posisi Anda dalam teks yang panjang, dan pinyin converter untuk teks tradisional dari Taiwan atau Hong Kong memberi bacaan yang sama dengan teks sederhana.
+
+🔤 Mengetik dan mencari
+Ada juga arah sebaliknya. Ketik satu suku kata dan panel mencantumkan aksara yang cocok, dengan bacaan di sebelah tiap kandidat. Huruf pinyin untuk nada dapat ditulis dengan tanda atau angka. Convert mandarin to pinyin untuk satu kalimat cukup dengan satu kali menempel, dan arti bahasa Inggris di bawah tiap kata melengkapi translate hanzi to pinyin dengan makna.
+
+📷 Gambar, PDF, dan suara
+Buka tangkapan layar, hasil pindai, PDF, atau dokumen Word di panel. Pengenalan teks berjalan di perangkat Anda, dan bacaan muncul setelah teks ditemukan. Tombol Dengarkan membacakan teks, dan mikrofon mendikte dalam bahasa Mandarin.
+
+🛠️ Pengaturan pinyin converter
+- Tampilan bacaan: tanda nada, suku kata berjarak, angka nada, atau bopomofo
+- Satu warna untuk tiap nada
+- Aturan 一 dan 不 agar yí gè dan bú shì sesuai ucapan
+- Ukuran teks untuk panel dan untuk bacaan di halaman
+
+💡 Rutinitas singkat untuk pelajar
+Baca satu kalimat keras-keras saat nada terlihat. Sembunyikan anotasi dan baca lagi. Salin kata yang tersandung ke daftar. Sepuluh menit sehari dengan pinyin converter ini lebih berguna daripada satu sesi panjang tiap minggu.
+
+🔒 Yang tetap ada di komputer Anda
+Pinyin converter tidak butuh akun. Teks, gambar, dan PDF diproses di perangkat. Model untuk terjemahan, pengenalan teks, dan suara Xiao Ya diunduh sekali saat pertama dipakai dan disimpan di browser. Ekstensi menghitung peristiwa anonim, misalnya penekanan tombol, dan tidak membaca teks Anda.
+
+❓ Pinyin itu apa, dan apa bedanya dengan hanzi?
+💡 Pinyin adalah bunyi yang ditulis dengan huruf Latin. Hanzi adalah aksaranya.
+❓ Apakah pinyin converter membaca halaman secara otomatis?
+💡 Ia menganotasi halaman saat tombol ditekan. Anotasi otomatis untuk semua halaman bisa dinyalakan di pengaturan.
+❓ Apakah pinyin generator ini mengerti takarir?
+💡 Ya, takarir video mendapat bacaan di atas aksara dengan gaya yang sama dengan halaman.
+
+❓ Apakah pinyin converter bekerja di tab mana pun?
+💡 Ia bekerja di halaman yang mengizinkan ekstensi. Halaman internal browser tidak bisa dianotasi.
+❓ Apakah pinyin artinya bisa diketahui?
+💡 Arti bahasa Inggris tampil di bawah kata. Nama dan kata langka sebaiknya dicek di kamus.
+
+=== firefox
+Konverter Hanzi Mandarin - Pinyin Converter
+Pinyin mandarin untuk Firefox: hanzi to pinyin di halaman, pinyin converter yang menjaga teks Anda di perangkat sendiri.
+---
+🦊 Pinyin untuk Firefox
+Pinyin Converter menulis cara baca di atas aksara Mandarin, di jendela kecil yang Anda buka dari bilah alat dan pada halaman yang Anda baca. Teks tetap di browser, dan tidak ada yang dikirim ke server untuk dikonversi.
+
+📍 Menit pertama
+1️⃣ Tambahkan ekstensi ke Firefox dan sematkan ke bilah alat
+2️⃣ Buka jendela pinyin converter dan tempel satu kalimat Mandarin
+3️⃣ Baca pinyin di atas setiap aksara, lalu salin
+4️⃣ Tekan tombol halaman untuk menganotasi tab yang sedang terbuka
+
+🎯 Yang bisa dilakukan pinyin converter
+➤ Hanzi mandarin menjadi pinyin dengan tanda nada, angka nada, atau huruf polos
+➤ Kata tunggal, kalimat, sampai paragraf panjang
+➤ Aksara sederhana dan tradisional dalam satu chinese pinyin converter
+➤ Pinyin dan hanzi: ketik suku kata dan pilih aksara dari daftar
+➤ Pinyin bahasa mandarin langsung di halaman, di atas setiap baris teks
+
+Bacaan mengikuti konteks. Pada 银行 karakter kedua dibaca háng, dan pada 行长 karakter pertama háng, kedua zhǎng. Konverter yang membaca aksara satu per satu akan melewatkan hal itu.
+
+🀄 Dua aksara, satu bacaan
+Mandarin pinyin converter yang baik harus membaca kedua aksara. Teks tradisional dari Taiwan atau Hong Kong mendapat bacaan yang sama dengan teks sederhana dari daratan, dan hanzi to pinyin converter ini membiarkan kata Inggris di halaman dwibahasa apa adanya. Chinese pinyin converter semacam ini tidak mengubah tata letak.
+
+🧠 Membaca halaman
+Tekan tombol halaman dan setiap baris Mandarin mendapat pinyin di atas aksara. Tekan lagi dan halaman kembali seperti semula. Sorot satu kata dan ikon kecil muncul di sampingnya, sehingga Anda bisa mengecek satu bunyi tanpa menganotasi apa pun.
+
+Bacaan menempel pada teks. Menggulir, mencari, dan menyorot tetap bekerja seperti biasa, dan tata letak halaman tidak berubah.
+
+⌨️ Mengetik bunyi
+Hanyu pinyin bisa diketik di jendela ekstensi. Tulis suku kata dengan angka nada, tanda nada, atau tanpa nada, lalu pinyin keyboard bawaan menampilkan aksara yang cocok. Pilih satu, dan kata itu masuk ke teks bersama bacaannya. Kata yang sudah dipilih bisa diganti kandidat lain atau dipecah menjadi suku kata, sehingga nama tidak perlu diketik sepotong-sepotong.
+
+✏️ Kegunaan untuk belajar
+• Menyiapkan lembar bacaan dengan pinyin di atas setiap baris lewat pinyin converter
+• Mengecek nada sebelum mengucapkan kata: mā, má, mǎ, mà adalah empat kata berbeda
+• Menyalin pinyin saja, atau aksara beserta pinyin, ke daftar kartu
+• Membaca halaman Mandarin dengan pinyin converter saat aksara lebih jauh dari kosakata Anda
+• Mencari aksara dari bunyi setelah mendengar kata dalam video
+
+🔧 Opsi pinyin converter
+- Tanda nada (pīnyīn), suku kata berjarak, angka nada, atau bopomofo
+- Nada berwarna, satu warna untuk tiap nada
+- Perubahan nada pada 一 dan 不 agar yí gè dan bú shì terbaca seperti ucapan
+- Ukuran teks untuk jendela dan untuk bacaan di halaman web
+
+🧭 Untuk yang banyak membaca
+Pakai pinyin converter pada kutipan pendek dulu. Satu paragraf berita atau pesan dari teman cukup untuk satu sesi. Baca keras dengan tanda nada terlihat, sembunyikan bacaan, baca lagi, dan catat kata yang membuat Anda tersandung. Seminggu kemudian daftar itu menunjukkan aksara mana yang terus kembali.
+
+Halaman daring biasa menuntut salin dan tempel. Di sini bacaan berada di halaman yang sudah terbuka, dan Anda tidak kehilangan posisi dalam teks panjang. Untuk daftar kartu, pinyin dan hanzi dapat disalin dari jendela dalam satu langkah.
+
+🔒 Data Anda di Firefox
+Tidak ada akun untuk pinyin converter. Konversi berjalan di perangkat Anda. Hitungan pemakaian, misalnya penekanan tombol, bersifat anonim dan opsional: Firefox meminta persetujuan Anda untuk data semacam ini, dan ekstensi tidak mengirim apa pun jika Anda menolak. Teks Anda tidak pernah termasuk di dalamnya.
+
+❓ Pinyin itu apa, dan perlukah internet?
+💡 Pinyin menuliskan pelafalan aksara dengan huruf Latin. Konversi berjalan di perangkat, jadi membaca satu kalimat atau halaman tidak butuh koneksi.
+❓ Aksara apa yang dibaca?
+💡 Sederhana dan tradisional. Nama dan kata langka sebaiknya dicek di kamus.
+
+❓ Apakah pinyin converter butuh akun?
+💡 Tidak. Konversi berjalan di perangkat.
+❓ Cocokkah untuk artikel panjang?
+💡 Ya, lewat tombol halaman. Halaman panjang dianotasi bertahap agar halaman tetap responsif.
+❓ Ada pinyin translator untuk satu aksara?
+💡 Sorot aksara dan klik ikon kecil di sampingnya.
+
+=== opera
+Konverter Hanzi Mandarin - Pinyin Converter
+Baca halaman Mandarin di Opera: pinyin converter, hanzi mandarin ke pinyin, dan pinyin to hanzi lewat bunyi.
+---
+🔠 Mandarin yang bisa dibaca keras-keras
+Pinyin Converter berada di bilah alat Opera dan menulis pinyin di atas aksara Mandarin. Cocok untuk utas forum, berita, halaman produk, dan pesan obrolan, atau tempel teks apa saja ke jendelanya.
+
+1. Tambahkan ekstensi pinyin converter ke Opera dan sematkan ikonnya
+2. Buka jendelanya, tempel teks Mandarin, dan baca pinyin di atasnya
+3. Tekan tombol halaman untuk menganotasi tab yang sedang Anda lihat
+4. Salin pinyin, atau aksara beserta pinyinnya
+
+🎯 Di dalam pinyin converter
+➤ Hanzi dengan pinyin di atasnya: nada berupa tanda, angka, atau huruf tanpa nada
+➤ Translate hanzi to pinyin untuk satu kata, kalimat, atau artikel utuh
+➤ Pinyin dan hanzi: ketik bunyi, aksara yang cocok muncul sebagai daftar
+➤ Pencarian aksara dengan bacaan di samping tiap kandidat
+➤ Teks sederhana dan tradisional dibaca dengan cara yang sama
+
+Satu kata bisa punya beberapa bacaan, dan teks di sekitarnya memilih yang tepat. 重 dibaca chóng pada 重新 dan zhòng pada 重要. Pinyin generator yang melihat satu aksara saja akan salah pada separuh kasus seperti ini.
+
+📰 Membaca di halaman
+Saat anotasi menyala, tiap baris Mandarin membawa pinyin di atas aksara, dan tata letak halaman tetap seperti semula. Matikan, dan halaman kembali polos. Untuk satu kata asing, sorot kata itu, dan ikon kecil membuka bacaannya tanpa menyentuh bagian lain.
+
+Takarir juga bisa. Nyalakan opsi takarir dan baris video mendapat bacaan di atasnya, sehingga Anda bisa mendengar kalimat dan melihat cara membacanya.
+
+⌨️ Mengetik, bukan menyalin
+Pinyin keyboard tambahan tidak perlu. Masukkan suku kata dengan angka atau tanda nada, lalu pilih aksara dari daftar. Pinyin itu apa terasa jelas di arah ini, misalnya saat teman mengirim pesan suara dan Anda ingin membalas dengan aksara.
+
+Ketik satu kata Inggris dan jendela mengembalikan aksara Mandarin beserta bacaannya, jadi frasa pendek untuk perjalanan bisa dicari langsung.
+
+🍎 Untuk guru dan obrolan kelompok
+Pinyin converter menghemat waktu saat menyiapkan lembar bacaan. Untuk lembar bacaan, hasil convert chinese characters to pinyin langsung bisa disalin: tempel teks, pilih gaya, dan salin pinyin dengan aksara di atasnya. Kolom bacaan membantu murid yang masih belajar mengenali aksara.
+
+📸 Foto, berkas, dan suara
+Jatuhkan foto, hasil pindai, PDF, atau berkas Word ke jendela. Ekstensi menemukan teks di perangkat lalu menambahkan bacaan. Tekan Dengarkan untuk mendengar teks, atau pakai mikrofon untuk mendikte dalam bahasa Mandarin. Arti bahasa Inggris tampil di bawah kata, jadi pinyin dan maknanya terlihat bersamaan.
+
+🪄 Pengaturan pinyin converter di Opera
+- Gaya bacaan: tanda di atas vokal, suku kata berjarak, angka untuk nada, atau bopomofo
+- Warna terpisah untuk tiap nada
+- Aturan 一 dan 不 untuk 一个 dan 不是
+- Ukuran font di jendela dan pada halaman yang dianotasi
+
+🧩 Satu jendela sepanjang hari
+Jendela menyimpan teks terakhir dan gaya Anda, jadi boleh ditutup untuk membaca lalu dibuka lagi tanpa mengulang. Pengaturan berlaku sekaligus untuk jendela dan bacaan di halaman, sehingga pinyin converter terlihat seragam di mana-mana.
+
+📚 Ide latihan
+• Ambil satu paragraf pendek, baca keras dengan pinyin, lalu tanpa pinyin
+• Tulis pinyin dan artinya untuk kata yang meleset, lalu uji diri dengan pinyin converter yang bacaannya disembunyikan
+• Bila sebuah aksara jarang, cocokkan cara baca pinyin mandarin dengan kamus
+• Baca riwayat obrolan dengan bacaan di samping tiap pesan, hasil dari pinyin converter
+
+🔐 Privasi
+Pinyin converter tidak butuh akun. Teks, foto, dan PDF Anda ditangani di perangkat. Terjemahan, pengenalan teks, dan suara Xiao Ya memakai model kecil yang diambil sekali saat pertama dipakai dan disimpan di browser. Dari ekstensi hanya keluar hitungan pemakaian anonim, bukan teks halaman.
+
+❓ Berfungsikah pinyin converter di semua tab?
+💡 Berfungsi di halaman yang mengizinkan ekstensi. Halaman internal browser tidak bisa dianotasi, dan jendela memberi tahu hal itu.
+❓ Apakah pinyin converter bisa membaca aksara tradisional?
+💡 Bisa, kedua jenis tulisan.
+❓ Apakah hanzi to pinyin converter terbatas pada halaman Mandarin?
+💡 Tidak, tempel teks dari mana saja ke jendela.
+
+❓ Dapatkah chinese pinyin converter ini menerima dikte?
+💡 Bisa, tombol mikrofon mendikte dalam bahasa Mandarin dan bacaan muncul langsung.
+❓ Bagaimana jika sebuah nama terbaca aneh?
+💡 Cek nama di kamus, karena bacaan dibuat otomatis.

@@ -1,0 +1,35 @@
+Kinesiska till pinyin-konverterare - Pinyin Converter
+För Opera: stavelser med toner dyker upp ovanför hanzi på själva sajten, och uppläsning finns bakom en knapp.
+---
+🧭 Hur det ser ut
+Du öppnar en kinesisk artikel i Opera och ovanför varje hanzi står stavelsen med sin ton. Rutan öppnas på själva sajten, du behöver inte leta efter ikonen, och texten flyttar sig inte.
+
+🛠️ Val
+• Ton som accent över vokalen, som siffra, utan markering eller i bopomofo
+• Var och en av de fyra tonerna kan få sin färg
+• Klarar en hel artikel, inte bara ett par ord
+• Ett engelskt ord blir chinese pinyin med hanzi
+
+✍️ Första gången
+① Lägg till tillägget och nåla fast det i Operas meny
+② Kopiera ett kinesiskt avsnitt eller dra över det med musen
+③ Läs stavelserna eller låt anteckningarna skrivas ut direkt på sajten
+
+🍜 Från vardagen
+- Restaurangmenyn, till exempel 麻婆豆腐
+- Gatuskyltar och meddelanden i chatten
+- En kort tidningsnotis
+
+📄 Foton, PDF och tal
+Ett foto, ett skannat ark, en PDF eller en Word-fil läses av på datorn. Knappen Lyssna säger meningen högt och mikrofonen skriver ner det du säger på mandarin.
+
+🔎 Google och andra sökmotorer
+Opera släpper som standard inte in tillägg på sökresultaten. Vill du ändra det, skriv opera://extensions i adressfältet och slå på det valet vid Pinyin Converter.
+
+Officiell webbplats: pinyinconvert.com
+
+🔐 Data
+Du behöver inget konto. Pinyin och bildigenkänning stannar på datorn. Diktering, och översättning eller röst när datorn inte räcker till, hanteras av vår server utan att sparas; bara antal användningar räknas, utan personuppgifter.
+
+❓ Vad betyder pinyin?
+👉 Det officiella sättet att skriva kinesiska ljud med vårt alfabet.

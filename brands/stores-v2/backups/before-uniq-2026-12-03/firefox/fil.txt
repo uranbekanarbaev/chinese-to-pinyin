@@ -1,0 +1,38 @@
+Converter ng Tsino sa Pinyin - Pinyin Converter
+Pinyin sa Firefox: nasa sidebar ang tone sa ibabaw ng hanzi, at nananatili ang lahat sa device mo.
+---
+🔊 Chinese na may basa sa sidebar
+Ipinapakita ng extension ang chinese pinyin, ang bigkas sa ibabaw ng mga Chinese na karakter. Nasa sidebar ito ng Firefox na binubuksan at isinasara ng toolbar button, at nananatili kapag nagpalit ka ng tab.
+
+⚙️ Ano ang ginagawa
+▸ Kino-convert ang salita, pangungusap, o buong talata
+▸ Binibigay ang tone bilang marka, numero, o bopomofo
+▸ Pinagtatabi ang Simplified at Traditional
+▸ Mula sa na-type na tunog papunta sa hanzi: pinyin to chinese, pati english to pinyin sa iisang panel
+
+💬 Para saan
+• Pagbasa ng balita at post sa Chinese
+• Pag-intindi ng karatula at menu
+• Pag-check ng tone bago magsalita
+• Paghahanap ng pinyin meaning at pinyin to english ng isang salita nang hindi lumalabas ng pahina
+
+📚 Para sa mga nag-aaral
+Sapat na ang isang talata mula sa news site para magsimula. Basahin muna nang malakas habang kita ang tone, tapos patayin ang annotation at ulitin. Ang makakalimutan mo ay mapupunta sa listahan mo. Pakinggan din ito sa Listen button para sa pinyin pronunciation.
+
+✅ Pag-install
+1️⃣ I-install ang extension at i-pin ang icon
+2️⃣ Buksan ang sidebar at i-paste ang teksto
+3️⃣ Kopyahin ang resulta sa format na hinihingi ng notes mo
+
+Opisyal na website: pinyinconvert.com
+
+🛡️ Privacy
+Hindi humihingi ng account. Nananatili sa device ang text, larawan, at PDF, at anonymous na event lang ang binibilang ng extension, hindi kailanman ang text mo.
+
+❔ What is pinyin?
+💡 Bigkas ng Chinese na isinulat gamit ang Latin letters at tone marks.
+
+❔ Puwede bang baliktarin?
+💡 Oo: mag-type ng tunog at kunin ang hanzi sa listahan.
+❔ Gumagana rin ba bilang english to chinese pinyin?
+💡 Oo, para sa mga pariralang pang-biyahe.

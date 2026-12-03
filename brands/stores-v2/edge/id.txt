@@ -1,0 +1,32 @@
+Konverter Hanzi Mandarin - Pinyin Converter
+Teks Mandarin di Edge jadi mudah dibaca: buka panel di sisi kanan, nada muncul di atas hanzi dan artinya di bawah.
+---
+📌 Untuk apa
+Sering ketemu kalimat Mandarin dan ragu melafalkannya? Ekstensi ini menuliskan bunyinya huruf demi huruf. Di Edge ia muncul di sisi jendela, jadi artikel yang sedang dibuka tetap kelihatan.
+
+🧠 Contoh: 长
+长城 dibaca cháng chéng, 校长 dibaca xiào zhǎng. Hanzi yang sama bisa punya bunyi lain, dan ekstensi melihat kata di sekitarnya untuk memilih bunyi yang tepat.
+
+🛠️ Memulai
+1️⃣ Pasang dari toko Edge, lalu sematkan ikonnya di menu
+2️⃣ Blok kalimat Mandarin, atau salin ke jendela samping
+3️⃣ Lihat nadanya, atau minta bacaan muncul di seluruh situs
+
+✏️ Yang bisa dilakukan
+➤ Memilih tampilan nada: tanda di atas huruf, angka, atau tanpa tanda
+➤ Hanzi to pinyin dan hanyu pinyin, satu kata atau satu artikel
+➤ Mencari dari bunyi: ketik "mao" lalu pilih 猫 atau 毛, jadi pinyin to hanzi tanpa kamus
+➤ Mulai dari kata Inggris: "cat" jadi 猫 plus pinyin bahasa mandarin
+
+🖼️ Foto, dokumen, dan audio
+Foto, lembar hasil scan, PDF, dan file Word juga bisa dibuka. Hurufnya dikenali oleh komputer Anda sendiri. Kalimatnya bisa diperdengarkan, atau Anda bicara ke mikrofon dalam Mandarin dan kalimat itu tertulis.
+
+Situs resmi: pinyinconvert.com
+
+🛡️ Data Anda
+Tanpa registrasi. Pinyin dan pengenalan tulisan di foto tetap di Edge. Bila komputer belum punya penerjemah atau suara yang siap, kalimat dikirim ke pinyinconvert.com lalu kembali sebagai terjemahan atau audio; rekaman dikte selalu ditranskripsi di sana. Semua diproses di memori dan tidak disimpan. Yang direkam hanya statistik klik tanpa nama.
+
+❓ Pinyin itu apa?
+💡 Ejaan Latin bertanda nada untuk lafal Mandarin.
+❓ Apakah semua situs didukung?
+💡 Ya, asal ada tulisan Mandarin. Kecuali halaman bawaan Edge sendiri.

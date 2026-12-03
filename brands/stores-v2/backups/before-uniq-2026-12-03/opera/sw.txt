@@ -1,0 +1,34 @@
+Kigeuzi cha Pinyin - Pinyin Converter
+Pinyin kwenye Opera: toni juu ya hanzi moja kwa moja kwenye ukurasa na sauti kwa mbofyo mmoja.
+---
+🗣️ Matamshi moja kwa moja kwenye ukurasa
+Kwenye Opera kiendelezi hufungua paneli kwenye ukurasa wenyewe, bila kubofya upau wa zana. Huweka matamshi juu ya hanzi na kuacha maandishi mahali yalipo.
+
+📌 Wakati unapofaa
+- Kusoma habari za Kichina
+- Kuelewa vibao, menyu na mazungumzo
+- Kuangalia toni kabla ya kuongea
+
+🔴 Jinsi ya kufanya
+① Sakinisha kiendelezi na ukiache kimebandikwa kwenye menyu
+② Chagua au bandika maandishi ya Kichina
+③ Soma matamshi au washa maelezo ya ukurasa
+
+✨ Uwezo
+• Toni kama alama, kama namba, kama herufi rahisi au kama bopomofo
+• Rangi yake kwa kila toni
+• Sentensi na aya ndefu
+
+🖼️ Faili na sauti
+Picha za kamera, kurasa zilizoskaniwa, PDF na faili za Word hupitishwa kwenye utambuzi wa maandishi ndani ya kifaa chenyewe. Bonyeza Sikiliza usikie ikisomwa, au sema kwenye kipaza sauti kiandike kwa Kimandarini.
+
+⚠️ Kurasa za utafutaji
+Opera huweka viendelezi mbali na matokeo ya utafutaji hadi uruhusu: fungua opera://extensions, tafuta Pinyin Converter na uwashe ufikiaji wa kurasa hizo.
+
+Tovuti rasmi: pinyinconvert.com
+
+🔐 Data yako
+Hakuna akaunti. Kila kitu hubaki kwenye kifaa chako, na ni matukio yasiyojulikana tu yanayoingia kwenye hesabu.
+
+❓ Pinyin ni nini?
+👉 Njia ya kuandika jinsi kila neno la Kichina linavyotamkwa, kwa alfabeti ya Kilatini.

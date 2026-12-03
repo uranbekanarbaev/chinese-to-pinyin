@@ -1,0 +1,31 @@
+Pinyin tiếng Trung - Pinyin Converter
+Dịch phiên âm pinyin trên Edge: bảng bên cạnh đặt thanh điệu trên chữ Hán, nghĩa tiếng Anh ở dưới.
+---
+🔍 Cách đọc nằm trên từng chữ
+Tiện ích đặt cách đọc ngay trên mỗi chữ Hán. Bảng bên cạnh của Edge luôn mở cạnh trang, nên văn bản vẫn nằm trong tầm mắt còn thanh điệu nằm phía trên.
+
+🚀 Ba bước
+1️⃣ Thêm tiện ích và ghim từ menu
+2️⃣ Mở bảng bên cạnh, dán hoặc chọn văn bản tiếng Trung
+3️⃣ Đọc thanh điệu hoặc bật chú thích ngay trên trang
+
+🎯 Tính năng
+➤ Dấu thanh, số thanh hoặc chữ cái thường, tùy bạn
+➤ Từ đơn, câu và đoạn dài trong một lần
+➤ Gõ âm rồi chọn chữ Hán, không cần bảng tra
+➤ Gõ từ tiếng Anh để nhận chữ Hán kèm phiên âm pinyin
+
+📷 Hình ảnh, tệp và giọng nói
+Hình ảnh, trang quét, PDF và tài liệu Word được nhận dạng ngay trên thiết bị. Một nút đọc to văn bản, micro đọc chính tả bằng tiếng Quan Thoại. Như một công cụ dịch pinyin, bảng còn hiện nghĩa tiếng Anh dưới từng từ.
+
+Trang web chính thức: pinyinconvert.com
+
+🔒 Quyền riêng tư
+Không cần tài khoản và không gửi văn bản đi đâu. Mọi thứ chạy trong trình duyệt; các mô hình nhỏ cho dịch, nhận dạng và giọng nói chỉ tải một lần. Chỉ đếm sự kiện ẩn danh.
+
+❓ Pinyin là gì?
+💡 Cách viết phát âm tiếng Trung bằng chữ cái Latinh kèm dấu thanh.
+❓ Có cần bàn phím pinyin riêng không?
+💡 Không, chỉ cần dán văn bản vào bảng bên cạnh.
+❓ Dùng để học thế nào?
+💡 Để học pinyin, đọc to với thanh điệu hiện rồi tắt chú thích và đọc lại. Luyện đọc pinyin với nút Nghe để nghe phát âm pinyin của từng câu.

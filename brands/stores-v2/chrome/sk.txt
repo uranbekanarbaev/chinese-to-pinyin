@@ -1,0 +1,37 @@
+Prevodník pinyin - Pinyin Converter
+Jednoducho — Prevodník pinyin v bočnom paneli: tóny nad znakmi a hanzi nájdené podľa zvuku.
+---
+🔍 Výslovnosť nad každým znakom
+Pinyin Converter stavia výslovnosť nad každý znak. Otvorte bočný panel v prehliadači Chrome, vložte vetu alebo označte pár slov.
+
+🚀 Ako začať
+1️⃣ Nainštalujte rozšírenie a pripnite ho na lištu
+2️⃣ Otvorte bočný panel, vložte čínsku vetu alebo navštívte čínsku stránku
+3️⃣ Zapnite anotáciu stránky, aby sa výslovnosť zobrazila nad každým riadkom, a výsledok skopírujte
+
+🎯 Čo vie
+➤ Značky tónov, čísla tónov alebo obyčajné písmená
+➤ Jednotlivé slová, celé vety aj dlhé odseky
+➤ Zjednodušené aj tradičné znaky na jednej obrazovke
+➤ Napíšte zvuk a vyberte hanzi zo zoznamu; napíšte anglické slovo a dostanete hanzi s čítaním
+
+Výslovnosť závisí od kontextu: 银行 sa číta yín háng a 行长 sa číta háng zhǎng.
+
+📖 Kedy pomôže
+• Čítanie čínskych správ a príspevkov
+• Kontrola tónu pred hovorením: mā, má, mǎ a mà sú štyri rôzne slová
+• Rozumenie tabuliam a jedálnym lístkom bez slovníka
+
+🎓 Pre študentov
+Začnite krátkym textom. Čítajte nahlas s viditeľnými tónmi, vypnite anotáciu a skúste znova. V paneli otvorte obrázok, sken, PDF alebo dokument Word: rozpoznanie textu beží vo vašom zariadení. Tlačidlo Počúvať text prečíta a mikrofón diktuje v mandarínčine.
+
+🔒 Súkromie
+Bez účtu. Pinyin a rozpoznanie textu na obrázkoch prebiehajú lokálne; preklad a hlas Xiao Ya tiež, keď sú ich malé modely stiahnuté, inak odpovie náš náš server. Diktovanie z mikrofónu prepisuje vždy server, ktorý ho spracuje len v pamäti a nič neukladá. Rozšírenie počíta iba anonymné udalosti použitia, nikdy nie váš text.
+
+❓ Čo je pinyin?
+💡 Zápis výslovnosti hanzi latinkou so značkami tónov.
+
+Oficiálna stránka: pinyinconvert.com
+
+❓ Funguje na každej stránke?
+💡 Na každej stránke s čínskym textom. Interné stránky prehliadača anotovať nemožno.

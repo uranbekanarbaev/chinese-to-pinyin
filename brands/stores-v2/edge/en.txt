@@ -1,0 +1,65 @@
+Pinyin Converter
+Hanyu pinyin converter for Microsoft Edge. Get tone marks over hanzi, or type a sound and pick the right character.
+---
+🧭 What you get in Edge
+Visit any Chinese article in Edge and click our icon: a side panel pops up spelling out how each hanzi is pronounced. Video captions, pasted snippets and opened files get identical treatment. English glosses can show underneath too, if you like.
+
+🛠️ Getting it running
+1️⃣ Get it from Edge Add-ons, then make its icon visible
+2️⃣ Click that icon so a side panel slides out
+3️⃣ Drop some Chinese in, or hit our page switch to mark up whatever tab you're on
+4️⃣ Choose a style, copy what you need
+
+🔄 Conversions it handles
+➤ Hanzi with accents, with digits, or as bare Latin letters
+➤ One word up to an entire article, chinese to mandarin pinyin in one go
+➤ A typed syllable becomes a shortlist, so pinyin to chinese character means one click
+➤ Glosses beneath every word, so chinese to pinyin and english live side by side
+➤ Mainland script or Taiwan script, both handled by one chinese characters pinyin converter
+
+Neighbours change pronunciation. Take 长: inside 长城 it's cháng, inside 校长 it's zhǎng. Any chinese hanyu pinyin converter looking at lone glyphs gets one wrong.
+
+👥 Who reaches for it
+▸ Translators double-checking somebody's name
+▸ Teachers building Monday's worksheet
+▸ Students working down a chinese word to pinyin vocab list
+▸ Tourists puzzling over a menu or station board
+▸ Office staff who read Chinese slowly and like pronunciation close by
+
+📄 Pronunciation printed onto sites
+Most web converters make you copy text into some separate box. Ours prints pronunciation directly onto websites. Hit that page switch once: every Chinese line gets annotated. Hit it twice: gone.
+
+Need only one word? Highlight it. A tiny icon appears beside your highlight; click for pronunciation.
+
+✍️ Starting from sound or English
+Go backwards too. Key in a syllable, and matching hanzi show up, a hanyu pinyin to chinese characters lookup where every candidate carries its pronunciation. Key in English, and Chinese comes back spelled out, useful for finding the pinyin of an English word on a menu or in a quick text. Drop a full sentence for pinyin translation; glosses beneath each word handle pinyin to english.
+
+🖼️ Screenshots, PDFs, dictation
+Screenshots, scans, PDFs and .docx files open there as well. Your PC locates their words locally, with pronunciation added right after. Listen plays everything aloud. A mic button lets you dictate Mandarin.
+
+🪟 A tip for Edge users
+Switch on vertical tabs, keep that side panel docked. Articles stay centred, pronunciation stays at right, and a chinese character pinyin converter this close means you never lose your line.
+
+🎚️ Display settings
+- Pīnyīn with accents, gaps between syllables, digits as tones, or bopomofo
+- Four tones, four colours
+- 一 and 不 shifts, shown as yí gè and bú shì like natural speech
+- Separate font sizes for panel and for websites
+
+📝 Ten minutes daily
+Speak one sentence aloud while tones show. Hide them, speak again. Whatever made you stumble goes onto your vocab list. Daily practice beats one Sunday marathon.
+
+🔒 Your data
+Nothing to sign up for. Pinyin and words found in pictures are worked out on your PC. If Edge has no local model ready for translating or reading aloud, the sentence goes to pinyinconvert.com and comes back; dictation is always transcribed there. Nothing is stored on that server. Anonymous tallies like "switch pressed" get collected; whatever you read does not.
+
+❓ Will it annotate Chinese sites by itself?
+💡 Normally it waits for our page switch. Automatic mode for all sites can be enabled in settings.
+❓ How does the mandarin pinyin converter deal with names?
+💡 Names go through like everything else. With names or uncommon words, a quick dictionary look helps.
+
+Official website: pinyinconvert.com
+
+❓ Can I read a document with it?
+💡 Yes. Open that file there, and pronunciation shows over each hanzi.
+❓ What about subtitles?
+💡 Video captions get pronunciation above them, styled like website text.

@@ -1,0 +1,1 @@
+{"phrase": "konwerter pinyin", "regex": "konwerter\\w*\\s+pinyin", "need_keys": 3, "note": "regex counts the inflected forms (konwertera pinyin, konwerterze pinyin)"}

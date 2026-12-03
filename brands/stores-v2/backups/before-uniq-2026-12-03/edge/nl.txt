@@ -1,0 +1,35 @@
+Chinees naar Pinyin - Pinyin Converter
+Chinees pinyin in Edge: het zijpaneel zet de tonen boven elk hanzi, met de Engelse betekenis eronder.
+---
+🔍 De lezing boven elk teken
+Pinyin Converter zet de uitspraak boven elk Chinees teken. Het zijpaneel van Edge blijft naast de pagina open, zodat de tekst in beeld blijft en de tonen erboven staan.
+
+🚀 In drie stappen
+1️⃣ Voeg de extensie toe en zet haar vast via het menu
+2️⃣ Open het zijpaneel en plak of selecteer Chinese tekst
+3️⃣ Lees de tonen of zet de annotatie op de pagina aan
+
+🎯 Functies
+➤ Toontekens, cijfers of gewone letters, naar keuze
+➤ Losse woorden, zinnen en lange alinea’s in één keer
+➤ Typ een klank en kies het hanzi dat je zocht
+➤ Typ een Engels woord en krijg hanzi met uitspraak
+➤ Een chinese pinyin generator voor hele pagina’s
+
+🧠 De context beslist
+银行 lees je als yín háng en 行长 als háng zhǎng. De omzetting kijkt naar wat om het teken staat en kiest de juiste lettergreep.
+
+📷 Beelden, bestanden en stem
+Beelden, scans, pdf’s en Word-bestanden worden op je apparaat herkend. Een knop leest voor en de microfoon dicteert in het Mandarijn.
+
+Officiële website: pinyinconvert.com
+
+🔒 Privacy
+Geen account en geen tekst die wegstuurd wordt. Alles gebeurt in de browser; de kleine modellen voor vertaling, herkenning en stem worden eenmaal geladen. Alleen anonieme gebeurtenissen worden geteld.
+
+❓ Wat is pinyin?
+💡 Het opschrijven van de Chinese uitspraak in Latijnse letters met toontekens.
+❓ Een pin yin per woord?
+💡 Selecteer een woord en de uitspraak staat erboven.
+❓ Kan ik vertalen nederlands chinees pinyin?
+💡 Typ het Engelse woord om hanzi met uitspraak te krijgen.

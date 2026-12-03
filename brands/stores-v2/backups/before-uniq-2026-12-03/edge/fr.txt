@@ -1,0 +1,43 @@
+Convertisseur de chinois en pinyin - Pinyin Converter
+Convertisseur pinyin pour Edge : le panneau latéral met les tons au-dessus des hanzi, l’anglais en dessous.
+---
+🔍 La prononciation sur chaque caractère
+L’extension inscrit la prononciation juste au-dessus de chaque caractère chinois. Le panneau latéral d’Edge reste ouvert à côté de la page : le texte reste sous vos yeux, les tons juste au-dessus.
+
+🚀 En trois étapes
+1️⃣ Ajoutez l’extension et épinglez-la depuis le menu
+2️⃣ Ouvrez le panneau latéral et collez ou sélectionnez du texte chinois
+3️⃣ Lisez les tons ou activez l’annotation sur la page
+
+🎯 Fonctions
+➤ Tons notés par accents, chiffres ou lettres simples, comme vous préférez
+➤ D’un mot seul à un long paragraphe, en une fois
+➤ Saisissez un son et touchez le hanzi recherché
+➤ Saisissez un mot anglais : les hanzi arrivent avec leur prononciation
+➤ Un chinois pinyin pour toute une page, grâce à l’annotation
+
+🧠 Le contexte tranche
+银行 se lit yín háng et 行长 se lit háng zhǎng. La conversion regarde ce qui entoure le caractère et pose la bonne syllabe.
+
+📷 Images, fichiers et voix
+Photos, pages numérisées, PDF et fichiers Word sont lus par la reconnaissance de texte dans votre appareil. Un bouton lit à voix haute ; le micro transcrit ce que vous dites en mandarin.
+
+⚙️ Réglages
+- Tons en accents, chiffres ou bopomofo
+- Des couleurs différentes selon le ton
+- Changements de ton de 一 et 不 à l’oral
+- Taille des caractères du panneau et des pages
+
+Site officiel : pinyinconvert.com
+
+🔒 Confidentialité
+Pas de compte, aucun texte envoyé. Tout se passe dans le navigateur ; les petits modèles de traduction, de reconnaissance et de voix se téléchargent une fois. Seuls des événements anonymes sont comptés.
+
+❓ Qu’est-ce que le pinyin ?
+💡 La façon d’écrire comment se prononce le chinois, avec l’alphabet latin et des signes de ton.
+❓ Est-ce un traducteur pinyin ?
+💡 Il écrit la lecture au-dessus des hanzi ; la ligne anglaise est une aide, pas une traduction automatique du texte.
+❓ Comment travailler la pinyin pronunciation ?
+💡 En relisant une ligne avec les tons visibles, puis sans.
+❓ Un pinyin chinois pour toute page ?
+💡 Pour toute page contenant du chinois, hors pages internes du navigateur.

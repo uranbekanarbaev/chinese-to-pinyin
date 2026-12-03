@@ -1,0 +1,253 @@
+=== chrome
+Kinesiska till pinyin-konverterare - Pinyin Converter
+Kinesiska till pinyin i sidopanelen: en pinyin-konverterare som sätter toner över tecknen och hittar hanzi utifrån ljudet.
+---
+🔍 Pinyin över varje tecken
+Pinyin Converter sätter uttalet över varje kinesiskt tecken och, om du vill, den engelska betydelsen under. Öppna sidopanelen bredvid vilken sida som helst, klistra in en mening eller markera några ord.
+
+🚀 Så kommer du igång
+1️⃣ Installera tillägget och fäst det i verktygsfältet
+2️⃣ Öppna sidopanelen för pinyin-konverteraren och klistra in kinesisk text, eller besök en sida på kinesiska
+3️⃣ Läs resultatet, eller slå på sidannotering för att se uttalet över varje rad
+4️⃣ Kopiera resultatet i det format som dina anteckningar behöver
+
+🎯 Vad pinyin-konverteraren gör
+➤ Från tecken till pinyin, med tonmarkeringar, tontal eller vanliga bokstäver
+➤ Ett ord, en hel mening eller ett långt stycke
+➤ Förenklade och traditionella tecken i samma pinyin-konverterare
+➤ Från pinyin till tecken: skriv ett ljud och välj rätt hanzi i listan
+➤ Från engelska till kinesiska tecken, för att se hur ett ord skrivs
+
+Panelen förblir öppen medan du scrollar, så pinyin-konverteraren står bredvid artikeln och döljer den inte. Uttalet följer sammanhanget: 银行 läses yín háng och 行长 läses háng zhǎng.
+
+📖 När det hjälper
+• Läsa nyheter och inlägg i sociala medier på kinesiska
+• Kontrollera en ton innan du säger ordet, eftersom mā, má, mǎ och mà är fyra olika ord
+• Kopiera uttal till en kortlista eller ett studieblad
+• Skriva ett meddelande när du bara minns ljudet
+• Hitta chinese pinyin för ett tecken på en meny eller skylt utan att öppna en ordboksflik
+
+🧭 Två sätt att läsa ett ord
+Ibland behövs ljudet, ibland tecknet. Markera ett ord så visas uttalet, eller klistra in ett stycke och använd samma panel som pinyin-konverterare för hela texten. Den som funderar på vad pinyin är ser det direkt över tecknet.
+
+I andra riktningen delar pinyin-konverteraren och teckensökningen ett enda fält: skriv ljudet, välj tecknet och kopiera båda. Ett separat pinyin-tangentbord behövs inte.
+
+🎓 För dig som studerar
+Börja med en kort text. Ett stycke från en nyhetssajt räcker för det första passet. Läs högt med tonerna synliga, stäng av annoteringen och läs igen. Orden du inte mindes är de som hör hemma på din studielista. Videoläget hjälper till att lyssna: undertexter med uttal låter dig höra en fras och se hur den skrivs samtidigt.
+
+📷 Bilder, filer och röst
+Öppna ett foto, en inskannad sida, en pdf eller ett Word-dokument i panelen. Textigenkänningen körs på din enhet och uttalet visas så fort texten hittats. Knappen Lyssna läser upp texten, och mikrofonknappen dikterar på mandarin när det går långsamt att skriva tecken.
+
+Vill du ha betydelsen också? Under varje ord lägger panelen den engelska översättningen, så den här pinyin-konverteraren visar ljud och mening tillsammans.
+
+⚙️ Alternativ i pinyin-konverteraren
+- Tonmarkeringar (pīnyīn), åtskilda stavelser, tontal eller bopomofo
+- Färgade toner för att känna igen dem direkt
+- Tonbyte hos 一 och 不, så att yí gè och bú shì låter som i tal
+- Justerbar textstorlek i panelen och i uttalet på webbsidor
+
+🔒 Integritet
+Pinyin-konverteraren kräver inget konto. Text, bilder och pdf-filer bearbetas på din enhet. Översättning, textigenkänning och rösten Xiao Ya använder små modeller som laddas ned en gång vid första användningen och sparas i webbläsaren. Tillägget räknar anonyma användningshändelser och läser aldrig din text.
+
+❓ Vad är pinyin och vad gör en pinyin-konverterare?
+💡 Pinyin skriver uttalet av kinesiska tecken med latinska bokstäver och tonmarkeringar. Tillägget gör det i sidopanelen och på webbsidor.
+❓ Går det att göra tvärtom?
+💡 Ja. Skriv ljudet och välj i listan.
+❓ Fungerar pinyin-konverteraren på alla sajter?
+💡 På varje sida med kinesisk text, och sidopanelen står bredvid.
+❓ Hur är det med traditionella tecken?
+💡 Både förenklade och traditionella läses. Namn och sällsynta ord bör kontrolleras i en ordbok, eftersom uttalet skapas automatiskt.
+❓ Finns chinese pinyin to english i panelen?
+💡 Ja, den engelska betydelsen visas under varje ord, så chinese pinyin to english syns på samma skärm.
+=== edge
+Kinesiska till pinyin-konverterare - Pinyin Converter
+Pinyin i Edge: uttal över tecknen på sidan, med en pinyin-konverterare för inklistrad text, undertexter och filer.
+---
+📌 Pinyin på sidan du läser
+Pinyin Converter lägger till pinyin på den kinesiska text du öppnar i Edge. Sidor, videoundertexter, inklistrad text och filer behandlas på samma sätt, och den engelska betydelsen kan stå under uttalet om du väljer det.
+
+🧩 Inställning i Edge
+1️⃣ Lägg till tillägget från Edge Add-ons och visa det i verktygsfältet
+2️⃣ Klicka på ikonen för att öppna panelen för pinyin-konverteraren
+3️⃣ Klistra in text, eller tryck på sidknappen för att annotera den aktuella fliken
+4️⃣ Välj hur uttalet ser ut och kopiera det
+
+💼 Vem som använder pinyin-konverteraren
+▸ Översättare som kontrollerar ett namn innan det hamnar i ett dokument
+▸ Lärare som förbereder ett läsblad
+▸ Studenter med en lista tecken att lära sig
+▸ Resenärer framför en meny, en skylt eller ett stationsmeddelande
+▸ Kollegor som läser kinesiska långsamt och vill ha ljudet bredvid tecknet
+
+🎯 Vad som konverteras
+➤ Från tecken till pinyin, med tonmarkeringar, tontal eller vanliga bokstäver
+➤ Ord, meningar och långa artiklar
+➤ Tecken och pinyin i en och samma vy, med den engelska betydelsen under ordet
+➤ Från pinyin till tecken: skriv en stavelse och välj bland kandidaterna
+➤ Förenklade och traditionella tecken läses av samma pinyin-konverterare
+
+Sammanhanget avgör uttalet, så 银行 är yín háng och 行长 är háng zhǎng. En pinyin-konverterare som ignorerar sammanhanget skulle ha fel på båda orden.
+
+🌐 Läs utan att lämna fliken
+Onlinetjänster ber dig kopiera text från sidan och klistra in den någon annanstans. Här visas uttalet på själva sidan. Tryck på sidknappen så får varje kinesisk rad pinyin över tecknen. Tryck igen för att ta bort det.
+
+För ett enskilt ord markerar du det, och en liten ikon visas bredvid. Ett klick visar ljudet.
+
+🏢 Användning i arbetet
+När du läser e-post, avtal eller produktsidor på kinesiska hjälper pinyin-konverteraren dig att uttala en samarbetspartners namn rätt. Klistra in namnet i panelen, titta på tonerna och kopiera resultatet till mötesanteckningarna. Namn på personer och platser bör ändå bekräftas i källan, och den engelska betydelsen under varje ord underlättar den kontrollen.
+
+🧰 Tips för Edge
+Vertikala flikar och sidopanelen lämnar plats för uttalet bredvid artikeln. Bredvid sidan hjälper pinyin-konverteraren dig att hålla platsen i en lång text.
+
+📷 Bilder, pdf och röst
+Öppna en skärmdump, en skanning, en pdf eller ett Word-dokument i panelen. Textigenkänningen körs på din enhet och uttalet visas när texten hittats. Lyssna läser upp texten, mikrofonen dikterar på mandarin.
+
+🛠️ Inställningar för pinyin-konverteraren
+- Uttalets utseende: tonmarkeringar, åtskilda stavelser, tontal eller bopomofo
+- En färg för varje ton
+- Regler för 一 och 不 så att yí gè och bú shì stämmer med talet
+- Textstorlek för panelen och för uttalet på sidor
+
+💡 En kort vana för den som studerar
+Läs en mening högt medan tonerna syns. Dölj annoteringen och läs igen. Kopiera orden du snubblade på till listan. Tio minuter om dagen med pinyin-konverteraren ger mer än ett långt pass i veckan.
+
+🔒 Vad som stannar på din dator
+Pinyin-konverteraren kräver inget konto. Text, bilder och pdf-filer bearbetas på enheten. Modellerna för översättning, textigenkänning och rösten Xiao Ya laddas ned en gång vid första användningen och sparas i webbläsaren. Tillägget räknar anonyma händelser, till exempel ett knapptryck, och läser inte din text.
+
+❓ Vad är pinyin och hur skiljer det sig från hanzi?
+💡 Pinyin är ljudet skrivet med latinska bokstäver. Hanzi är tecknen.
+❓ Läser pinyin-konverteraren sidor automatiskt?
+💡 Den annoterar sidan när du trycker på knappen. I inställningarna kan du slå på automatisk annotering för alla sidor.
+❓ Förstår den undertexter?
+💡 Ja, videoundertexter får uttalet över tecknen, i samma stil som sidan.
+❓ Hur hittar jag chinese pinyin för ett namn?
+💡 Uttalet visas över tecknen och den engelska betydelsen under. Namn och sällsynta ord bör kontrolleras i en ordbok.
+❓ Är det en hanzi to pinyin converter?
+💡 Ja, hanzi to pinyin converter är just vad pinyin-konverteraren gör, och chinese pinyin to english syns under varje ord.
+=== firefox
+Kinesiska till pinyin-konverterare - Pinyin Converter
+Pinyin för Firefox: uttal över tecknen på sidan och en pinyin-konverterare som behåller din text på enheten.
+---
+🦊 Pinyin för Firefox
+Pinyin Converter skriver uttalet över kinesiska tecken, i ett litet fönster som du öppnar från verktygsfältet och på sidorna du läser. Texten stannar i webbläsaren och ingenting skickas till någon server för att konverteras.
+
+📍 Första minuten
+1️⃣ Lägg till tillägget i Firefox och fäst det i verktygsfältet
+2️⃣ Öppna fönstret för pinyin-konverteraren och klistra in en kinesisk mening
+3️⃣ Läs pinyin över varje tecken och kopiera det
+4️⃣ Tryck på sidknappen för att annotera den öppna fliken
+
+🎯 Vad pinyin-konverteraren kan
+➤ Från tecken till pinyin, med tonmarkeringar, tontal eller vanliga bokstäver
+➤ Ord, meningar och långa stycken
+➤ Förenklade och traditionella tecken i samma pinyin-konverterare
+➤ Från pinyin till tecken: skriv en stavelse och välj i listan
+➤ Direkt på sidan, över varje textrad
+
+Uttalet följer sammanhanget. I 银行 läses det andra tecknet háng, och i 行长 är det första háng och det andra zhǎng. Ett verktyg som läser tecken för tecken skulle missa det.
+
+🧠 Läsa en sida
+Tryck på sidknappen så får varje kinesisk rad pinyin över tecknen. Tryck igen och sidan är som förut. Markera ett ord så visas en liten ikon bredvid, så att du kan kontrollera ett ljud utan att annotera något.
+
+Uttalet sitter fast i texten. Att scrolla, söka och markera fungerar som vanligt, och sidans layout ändras inte.
+
+🀄 Två skriftsystem, ett uttal
+En pinyin-konverterare värd namnet måste läsa båda. Traditionell text från Taiwan eller Hongkong får samma uttal som förenklad text från fastlandet, och engelskan på tvåspråkiga sidor lämnas orörd.
+
+⌨️ Skriva ljudet
+Pinyininmatningen fungerar i tilläggets fönster. Skriv stavelser med tontal, tonmarkering eller utan ton, så listar det inbyggda pinyin-tangentbordet de tecken som passar. Välj ett, och ordet hamnar i texten med sitt uttal. Det valda ordet kan bytas mot en annan kandidat eller delas i stavelser, så att ett namn inte behöver skrivas bit för bit.
+
+✏️ Var det hjälper i studierna
+• Förbereda ett läsblad med pinyin över varje rad med pinyin-konverteraren
+• Kontrollera en ton innan du säger ett ord: mā, má, mǎ och mà är fyra olika ord
+• Kopiera bara pinyin, eller tecknen med sitt pinyin, till en kortlista
+• Läsa en kinesisk sida när tecknen ligger före ditt ordförråd
+
+🔧 Alternativ i pinyin-konverteraren
+- Tonmarkeringar (pīnyīn), åtskilda stavelser, tontal eller bopomofo
+- Färgade toner, en färg per ton
+- Tonbyte hos 一 och 不 så att yí gè och bú shì låter som i tal
+- Textstorlek för fönstret och för uttalet på webbsidor
+
+🧭 För dig som läser mycket
+Använd pinyin-konverteraren på korta avsnitt först. Ett nyhetsstycke eller ett meddelande från en vän räcker för ett pass. Läs högt med tonerna synliga, dölj uttalet, läs igen och anteckna orden du fastnade på. Efter en vecka visar listan vilka tecken som stup i ett kommer tillbaka.
+
+Webbsidor kräver oftast kopiera och klistra in. Här ligger uttalet på sidan som redan är öppen, och du tappar inte platsen i en lång text.
+
+🔒 Dina data i Firefox
+Pinyin-konverteraren har inget konto. Konverteringen sker på din enhet. Användningsräknare, till exempel ett knapptryck, är anonyma och valfria: Firefox frågar efter ditt samtycke till den här typen av data, och tillägget skickar ingenting om du avböjer. Din text ingår aldrig.
+
+❓ Vad är pinyin och behöver pinyin-konverteraren internet?
+💡 Pinyin skriver uttalet av kinesiska tecken med latinska bokstäver. Konverteringen sker på enheten, så att läsa en mening eller en sida kräver ingen anslutning.
+❓ Vilka tecken läser den?
+💡 Förenklade och traditionella. Namn och sällsynta ord bör kontrolleras i en ordbok.
+❓ Passar den för långa artiklar?
+💡 Ja, via sidknappen. Långa sidor annoteras i omgångar så att sidan förblir smidig.
+❓ Finns chinese pinyin to english för ett enda tecken?
+💡 Markera tecknet och klicka på den lilla ikonen bredvid.
+
+=== opera
+Kinesiska till pinyin-konverterare - Pinyin Converter
+Läs kinesiska sidor i Opera: pinyin-konverterare efter sammanhang, hanzi via ljudet och undertexter till video.
+---
+🔠 Kinesiska som går att läsa högt
+Pinyin Converter sitter i Operas verktygsfält och skriver pinyin över kinesiska tecken. Passar för forumtrådar, nyheter, produktsidor och chattmeddelanden, eller klistra in valfri text i fönstret.
+
+1. Lägg till tillägget för pinyin-konverteraren i Opera och fäst ikonen
+2. Öppna fönstret, klistra in kinesisk text och läs pinyin ovanför
+3. Tryck på sidknappen för att annotera fliken du tittar på
+4. Kopiera pinyin, eller tecknen tillsammans med pinyin
+
+🎯 Inuti pinyin-konverteraren
+➤ Tecken med pinyin ovanför: toner som markeringar, siffror eller bokstäver utan ton
+➤ Ett ord, en mening eller en hel artikel
+➤ Skriv ett ljud så visas passande tecken som en lista
+➤ Teckensökning med uttalet bredvid varje kandidat
+➤ Förenklad och traditionell text läses på samma sätt
+
+Ett ord kan ha flera uttal, och texten runtom väljer rätt. 重 läses chóng i 重新 och zhòng i 重要. Ett verktyg som bara tittar på ett tecken har fel i hälften av sådana fall.
+
+📰 Läsa på sidan
+När annoteringen är på har varje kinesisk rad pinyin över tecknen, och sidans layout förblir som den var. Stäng av den så är sidan vanlig igen. För ett okänt ord markerar du det, och en liten ikon öppnar uttalet utan att röra resten.
+
+Undertexter fungerar också. Slå på undertextalternativet så får videons rader uttal ovanför, så att du kan höra en fras och se hur den läses.
+
+⌨️ Skriva i stället för att kopiera
+Ett extra pinyin-tangentbord behövs inte. Ange en stavelse med tontal eller tonmarkering och välj tecknet i listan. I den riktningen hjälper pinyin-konverteraren mest, till exempel när en vän skickar ett röstmeddelande och du vill svara med tecken.
+
+Skriv ett engelskt ord så ger fönstret tillbaka kinesiska tecken med uttal, så korta resefraser hittas direkt.
+
+🍎 För lärare och gruppchattar
+Pinyin-konverteraren sparar tid när du förbereder ett läsblad: klistra in texten, välj stil och kopiera pinyin med tecknen ovanför. Kolumnen med uttal hjälper elever som fortfarande lär sig känna igen tecknen.
+
+🧩 Ett fönster hela dagen
+Fönstret minns den senaste texten och din stil, så du kan stänga det för att läsa och öppna det igen utan att börja om. Inställningarna gäller samtidigt för fönstret och uttalet på sidan, och pinyin-konverteraren ser likadan ut överallt.
+
+📸 Foton, filer och röst
+Släpp ett foto, en skanning, en pdf eller en Word-fil i fönstret. Tillägget hittar texten på enheten och lägger sedan till uttalet. Tryck på Lyssna för att höra texten, eller använd mikrofonen för att diktera på mandarin. Den engelska betydelsen visas under ordet, så pinyin och mening syns tillsammans.
+
+🪄 Inställningar för pinyin-konverteraren i Opera
+- Läsestil: markeringar över vokaler, åtskilda stavelser, siffror för tonerna eller bopomofo
+- En separat färg för varje ton
+- Reglerna för 一 och 不 gäller 一个 och 不是
+- Teckenstorlek i fönstret och på annoterade sidor
+
+📚 Övningsidéer
+• Ta ett kort stycke, läs det högt med pinyin och sedan utan
+• Skriv ner pinyin och betydelse för orden du missade och testa dig själv
+• När ett tecken är sällsynt, jämför pinyin-konverteraren med en ordbok
+• Läs historiken i en chatt med uttalet bredvid varje meddelande
+
+🔐 Integritet
+Pinyin-konverteraren kräver inget konto. Text, foton och pdf-filer hanteras på enheten. Översättning, textigenkänning och rösten Xiao Ya använder små modeller som hämtas en gång vid första starten och sparas i webbläsaren. Bara anonyma användningsräknare lämnar tillägget, aldrig sidans text.
+
+❓ Fungerar pinyin-konverteraren i varje flik?
+💡 Den fungerar på sidor som tillåter tillägg. Webbläsarens interna sidor kan inte annoteras, och fönstret säger till.
+❓ Läser den traditionella tecken?
+💡 Ja, båda skriftsystemen.
+❓ Går det att diktera?
+💡 Ja, mikrofonknappen dikterar på mandarin och uttalet visas direkt.
+❓ Vad gör jag om ett namn läses konstigt?
+💡 Kontrollera namnet i en ordbok, eftersom uttalet skapas automatiskt.
+❓ Är det en hanzi to pinyin converter med chinese pinyin?
+💡 Ja, pinyin-konverteraren skriver chinese pinyin över tecknen och visar betydelsen på engelska under.

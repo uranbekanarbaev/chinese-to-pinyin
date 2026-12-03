@@ -1,0 +1,38 @@
+Penukar Pinyin - Pinyin Converter
+Pinyin di Firefox: bar sisi letak nada di atas hanzi, dan semuanya kekal pada peranti anda.
+---
+🔊 Bahasa Cina dengan bacaan di bar sisi
+Sambungan ini menunjukkan sebutan di atas aksara Cina. Ia tinggal di bar sisi Firefox yang dibuka dan ditutup oleh butang bar alat, dan kekal apabila anda menukar tab.
+
+⚙️ Keupayaan
+▸ Menukar perkataan, ayat atau perenggan penuh, seperti pinyin translator
+▸ Memberi nada sebagai tanda, nombor atau bopomofo
+▸ Menunjukkan aksara ringkas dan tradisional bersebelahan
+▸ Daripada bunyi yang ditaip ke hanzi: pinyin to chinese hanya satu klik
+
+💬 Untuk apa
+• Membaca berita dan hantaran dalam bahasa Cina
+• Memahami papan tanda dan menu
+• Menyemak nada sebelum bercakap
+• Mengganti pinyin keyboard dengan panel di sebelah teks
+
+📚 Untuk pelajar
+Satu perenggan daripada laman berita sudah cukup untuk bermula. Baca kuat dahulu sambil nada kelihatan, kemudian matikan anotasi dan baca semula. Yang terlupa masuk senarai anda. Cuba hanyu pinyin dan chinese pinyin to chinese pada ayat yang sama. Butang Dengar membacakan ayat itu.
+
+✅ Pemasangan
+1️⃣ Pasang sambungan dan semat ikonnya
+2️⃣ Buka bar sisi dan tampal teks
+3️⃣ Salin hasil dalam format yang diperlukan nota anda
+
+Laman web rasmi: pinyinconvert.com
+
+🛡️ Privasi
+Tidak meminta akaun. Teks, gambar dan PDF kekal pada peranti, dan sambungan hanya mengira peristiwa tanpa nama, tidak pernah teks anda.
+
+❔ Apakah chinese pinyin?
+💡 Sebutan bahasa Cina yang ditulis dengan huruf Latin.
+
+❔ Apakah pinyin tones?
+💡 Empat nada bahasa Mandarin yang ditanda di atas huruf.
+❔ Boleh menaip bahasa Inggeris?
+💡 Boleh: english to chinese pinyin dalam satu langkah, hanzi muncul bersama bacaannya.

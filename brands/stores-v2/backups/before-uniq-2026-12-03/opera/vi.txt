@@ -1,0 +1,35 @@
+Pinyin tiếng Trung - Pinyin Converter
+Pinyin trên Opera: thanh điệu ngay trên chữ Hán của trang, nghe phát âm chỉ cần một cú nhấp.
+---
+🗣️ Cách đọc ngay trên trang
+Trên Opera, tiện ích mở bảng ngay trong trang, không cần nhấp vào thanh công cụ. Nó đặt cách đọc phía trên chữ Hán và để nguyên văn bản ở chỗ cũ. Nút Nghe đọc cách phát âm pinyin, còn phiên âm pinyin hiện ngay trên chữ.
+
+📌 Khi nào hữu ích
+- Đọc tin tức tiếng Trung
+- Hiểu biển hiệu, thực đơn và tin nhắn
+- Kiểm tra thanh điệu trước khi nói
+
+🔴 Cách làm
+① Cài tiện ích và ghim lên menu
+② Chọn hoặc dán văn bản tiếng Trung
+③ Đọc cách phát âm hoặc bật chú thích trang
+
+✨ Tính năng
+• Dấu thanh, số thanh, chữ cái hoặc chú âm
+• Mỗi thanh một màu riêng
+• Câu và đoạn dài, dịch pinyin sang nghĩa tiếng Anh dưới từng từ
+• Luyện đọc pinyin và học pinyin trong cùng một bảng
+
+🖼️ Tệp và giọng nói
+Hình ảnh, trang quét, PDF và tài liệu Word được nhận dạng trên thiết bị. Nút Nghe đọc to văn bản, micro đọc chính tả bằng tiếng Quan Thoại. Dùng để dịch phiên âm pinyin mà không cần bàn phím pinyin.
+
+⚠️ Trang tìm kiếm
+Opera giữ tiện ích tránh xa kết quả tìm kiếm cho đến khi bạn cho phép: mở opera://extensions, tìm Pinyin Converter và bật quyền truy cập các trang đó.
+
+Trang web chính thức: pinyinconvert.com
+
+🔐 Dữ liệu của bạn
+Không có tài khoản. Mọi thứ ở lại trên thiết bị của bạn và chỉ đếm sự kiện ẩn danh.
+
+❓ Pinyin là gì?
+👉 Cách viết phát âm tiếng Trung bằng chữ cái Latinh.

@@ -1,0 +1,31 @@
+Converter ng Tsino sa Pinyin - Pinyin Converter
+Para sa Microsoft Edge: tone sa itaas ng bawat hanzi sa side panel, at kahulugang English sa ibaba nito.
+---
+📌 Bigkas sa itaas ng hanzi
+Bawat Chinese na karakter ay may nakasulat na bigkas sa itaas. Sa Edge, bukas ang side panel katabi ng binabasa mo, kaya hindi natatakpan ang artikulo.
+
+🧩 Pagsisimula
+1️⃣ Kunin sa Edge Add-ons at i-pin sa menu
+2️⃣ Buksan ang panel, tapos mag-paste o mag-highlight ng Chinese
+3️⃣ Tingnan ang mga tone, o pindutin ang page button para lagyan ng annotation ang tab
+
+🛠️ Kaya nito
+➤ Tone na may tuldik, may numero, o walang marka
+➤ Isang salita man o isang buong talata, sabay na kino-convert
+➤ Pinyin to chinese: i-type ang pantig, i-click ang tamang hanzi
+➤ English to pinyin: i-type ang salitang English at lalabas ang hanzi na may bigkas; may pinyin to english din pabalik
+
+🖼️ Mga litrato, dokumento, at pagdidikta
+Sa computer mo mismo binabasa ang screenshot, scan, PDF, at .docx. May button na nagbabasa nang malakas, at may mikropono para magdikta sa Mandarin. Sa Listen button maririnig ang pinyin pronunciation, at puwede rin itong gamitin na english to chinese pinyin.
+
+Opisyal na website: pinyinconvert.com
+
+🔐 Datos mo
+Hindi kailangang mag-sign up. Nasa loob ng Edge ang pinyin at ang pagkilala ng teksto sa litrato. Kapag walang handang translator o boses sa computer, ipinapadala ang pangungusap sa pinyinconvert.com at bumabalik ang salin o audio; doon din laging isinusulat ang recording ng dikta. Sa memory lang ito pinoproseso at hindi sine-save. Mga anonymous na click lang ang binibilang.
+
+❓ Ano ang pinyin meaning?
+💡 Paraan ng pagsulat ng tunog ng Chinese sa letrang Latin, kasama ang tone marks.
+❓ What is pinyin?
+💡 Ito ang opisyal na romanisasyon ng Mandarin na itinuturo sa mga paaralan sa China.
+❓ Saang site ito gumagana?
+💡 Kahit saan na may Chinese, pero hindi sa sariling pahina ng browser.

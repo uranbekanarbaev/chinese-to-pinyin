@@ -1,0 +1,34 @@
+Pinyin keitiklis - Pinyin Converter
+Pinyin Firefox naršyklėje: šoninė juosta deda tonus virš hanzi, o viskas lieka jūsų įrenginyje.
+---
+🔊 Kinų kalba su tarimu šoninėje juostoje
+Plėtinys rodo tarimą pinyin raštu virš kinų ženklų. Jis gyvena Firefox šoninėje juostoje, kurią įrankių juostos mygtukas atidaro ir uždaro, ir išlieka keičiant skirtuką.
+
+⚙️ Ką daro
+▸ Konvertuoja žodžius, sakinius ar ištisas pastraipas
+▸ Tonus duoda kaip ženklus, skaičius ar bopomofo
+▸ Rodo supaprastintus ir tradicinius ženklus greta
+▸ Nuo įvesto garso iki hanzi, taip pat iš angliškų žodžių
+
+💬 Kam skirta
+• Skaityti kinų naujienas ir įrašus
+• Įminti iškabas ir valgiaraščius
+• Patikrinti toną prieš kalbant
+
+📚 Mokantis
+Pradžiai pakanka pastraipos iš naujienų svetainės. Pirmiausia skaitykite garsiai su matomais tonais, tada išjunkite žymėjimą ir skaitykite iš naujo. Ką pamiršite, keliauja į jūsų sąrašą. Mygtukas Klausyti perskaito sakinį.
+
+✅ Diegimas
+1️⃣ Įdiekite plėtinį ir prisekite piktogramą
+2️⃣ Atidarykite šoninę juostą ir įklijuokite tekstą
+3️⃣ Nukopijuokite rezultatą tokiu formatu, kokio reikia jūsų užrašams
+
+Oficiali svetainė: pinyinconvert.com
+
+🛡️ Privatumas
+Neprašo paskyros. Tekstai, paveikslėliai ir PDF lieka įrenginyje, o plėtinys skaičiuoja tik anonimiškus įvykius, niekada jūsų teksto.
+
+❔ Kas yra pinyin?
+💡 Kinų tarimas, užrašytas raidėmis ir tonais.
+❔ O atvirkščiai?
+💡 Taip: įveskite garsą ir pasirinkite hanzi iš sąrašo.

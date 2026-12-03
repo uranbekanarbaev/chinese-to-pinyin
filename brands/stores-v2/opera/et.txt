@@ -1,0 +1,34 @@
+Pinyini teisendaja - Pinyin Converter
+Operale: hanzi hääldus koos tooniga kirjutatakse veebilehel märgi peale, kuulamisnupp on paneelis.
+---
+🗣️ Hääldus kohe lehe peal
+Opera puhul ilmub paneel otse veebilehele, tööriistaribalt pole vaja midagi vajutada. Iga hanzi kohale kirjutatakse, kuidas seda öelda, ja tekst ise jääb paigale.
+
+🔴 Alustamine
+① Paigaldage laiendus ning kinnitage see menüüsse
+② Märkige või kleepige mõni hiinakeelne lõik
+③ Vaadake hääldust või laske kogu leht märgistada
+
+📌 Kus sellest kasu on
+- Hiina uudisteportaalide sirvimine
+- Tänavasildi, söögikaardi või sõnumi mõistmine
+- Tooni üle kontrollimine enne, kui midagi ütlete
+
+✨ Mida see oskab
+• Toon diakriitikuna, numbrina, ilma märgita või bopomofos
+• Neli tooni neljas eri värvis
+• Ka pikemad laused ja terved lõigud
+
+🖼️ Fotod, dokumendid, hääl
+Fotodelt, skaneeritud lehtedelt, PDF-idest ja .docx-failidest leitakse tekst arvutis endas. Kuula-nupp loeb selle valjult ette, mikrofoniga saab mandariini keeles dikteerida.
+
+⚠️ Otsingutulemused
+Opera ei lase laiendusi otsingulehtedele enne, kui ise lubate. Minge aadressile opera://extensions, otsige üles Pinyin Converter ja andke luba neil lehtedel töötada.
+
+Ametlik koduleht: pinyinconvert.com
+
+🔐 Andmed
+Registreerumist ei ole. Pinyin ja fotode tekst ei lahku teie arvutist. Kui seade ei saa ise tõlkida või hääldada, ja dikteerimisel alati, aitab pinyinconvert.com: tekst töödeldakse mälus ega salvestata. Arvestatakse vaid anonüümseid klikke.
+
+❓ Mis asi on pinyin?
+👉 Viis kirjutada hiina keele hääldust ladina tähestikus.

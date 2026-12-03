@@ -1,0 +1,29 @@
+Konverter Hanzi Mandarin - Pinyin Converter
+Pinyin mandarin di Edge: panel samping menaruh nada di atas hanzi dan arti Inggris di bawahnya.
+---
+🔍 Cara baca di atas tiap hanzi
+Pinyin Converter menaruh cara baca di atas setiap karakter Mandarin. Panel samping Edge terbuka di sebelah halaman, jadi teks tetap terlihat dan nada ada di atasnya. Pinyin adalah alat bantu baca, jadi hanzi dan pinyin tampil bersama.
+
+🚀 Tiga langkah
+1️⃣ Tambahkan ekstensi dan sematkan dari menu
+2️⃣ Buka panel samping, lalu tempel atau pilih teks Mandarin
+3️⃣ Baca nadanya atau aktifkan anotasi di halaman
+
+🎯 Fitur
+➤ Tanda nada, angka, atau huruf biasa, sesuka Anda
+➤ Dari hanzi to pinyin hingga hanyu pinyin, semuanya di satu panel
+➤ Ketik bunyi dan pilih hanzi: pinyin to hanzi tanpa tabel
+➤ Ketik kata Inggris, hasilnya hanzi dan pinyin bahasa mandarin
+
+📷 Gambar, berkas, dan suara
+Gambar, hasil pindai, PDF, dan dokumen Word dikenali di perangkat Anda. Satu tombol membacakan teks, mikrofon mendikte dalam bahasa Mandarin.
+
+Situs resmi: pinyinconvert.com
+
+🔒 Privasi
+Tanpa akun dan tanpa mengirim teks. Semua berjalan di peramban; model kecil untuk terjemahan, pengenalan, dan suara diunduh sekali. Hanya peristiwa anonim yang dihitung.
+
+❓ Apa itu pinyin?
+💡 Lafal bahasa Mandarin yang ditulis dengan huruf Latin dan tanda nada.
+❓ Bisa dipakai di semua halaman?
+💡 Di setiap halaman berisi teks Mandarin, kecuali halaman internal peramban.

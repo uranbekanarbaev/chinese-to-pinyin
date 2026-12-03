@@ -1,0 +1,31 @@
+Pinyin tiếng Trung - Pinyin Converter
+Tiện ích cho Opera: bôi đen một dòng chữ Hán là pinyin hiện lên phía trên, muốn nghe đọc thì bấm Nghe.
+---
+📰 Đang đọc báo Trung Quốc
+Giả sử bạn đang đọc một bài báo tiếng Trung. Trên Opera, tiện ích hiện một bảng ngay trên trang đó, không phải với lên thanh công cụ. Trên chữ 你好 sẽ có nǐ hǎo, và các dòng của bài không bị xô lệch.
+
+🧩 Tùy chỉnh
+• Kiểu thanh điệu: dấu, số, không dấu hoặc chú âm
+• Bốn thanh có bốn màu khác nhau
+• Từ một dòng cho tới cả đoạn dài, nghĩa tiếng Anh nằm dưới mỗi từ
+
+🛠️ Bắt đầu thế nào
+① Cài xong thì ghim tiện ích vào menu của Opera
+② Bôi đen đoạn tiếng Trung bằng chuột hoặc dán vào bảng
+③ Đọc phần hiện phía trên. Muốn cả trang có phiên âm thì bật chú thích
+
+🎙️ Ảnh quét, PDF, âm thanh
+Chữ Hán trong ảnh chụp, tờ giấy đã quét, PDF hay file Word tiện ích cũng tìm ra được, và việc đó diễn ra trên máy bạn. Bấm Nghe để nghe văn bản. Nói tiếng Quan Thoại vào micro, lời nói sẽ thành chữ. Không cần cài bàn phím pinyin.
+
+Ai cần đến nó? Người muốn hiểu thực đơn quán ăn, tấm biển ngoài đường hay tin nhắn bạn bè gửi. Người muốn chắc thanh điệu đúng rồi mới nói thành tiếng. Người đang tự học và tập đọc pinyin mỗi ngày.
+
+⚠️ Không chạy trên trang kết quả Google?
+Mặc định Opera không cho tiện ích hoạt động ở những trang này. Vào opera://extensions, trong thẻ Pinyin Converter bật quyền cho trang tìm kiếm là xong.
+
+Trang web chính thức: pinyinconvert.com
+
+🔐 Về dữ liệu
+Không phải đăng ký. Pinyin và nhận dạng ảnh ở lại trên máy. Nói thay gõ, cùng bản dịch hoặc giọng đọc lúc máy không làm được, đi qua máy chủ của chúng tôi và không được lưu. Chỉ có số liệu sử dụng ẩn danh được ghi lại.
+
+❓ Pinyin nghĩa là gì?
+👉 Cách ghi âm tiếng Trung bằng chữ Latinh.

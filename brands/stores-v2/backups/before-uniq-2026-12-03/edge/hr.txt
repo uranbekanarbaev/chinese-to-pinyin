@@ -1,0 +1,29 @@
+Pinyin pretvarač - Pinyin Converter
+Pinyin u Edgeu: bočna ploča stavlja tonove iznad svakog hanzija, a englesko značenje ispod njega.
+---
+🔍 Čitanje iznad svakog znaka
+Pinyin Converter stavlja čitanje iznad svakog kineskog znaka. Bočna ploča u Edgeu ostaje otvorena uz stranicu pa vam je tekst pred očima, a tonovi iznad njega.
+
+🚀 U tri koraka
+1️⃣ Dodajte proširenje i prikvačite ga u izborniku
+2️⃣ Otvorite bočnu ploču te zalijepite ili označite kineski tekst
+3️⃣ Čitajte tonove ili uključite bilježenje na stranici
+
+🎯 Mogućnosti
+➤ Oznake tonova, brojevi ili obična slova, kako želite
+➤ Pojedine riječi, rečenice i dugi odlomci odjednom
+➤ Upišite glas i odaberite hanzi koji tražite
+➤ Upišite englesku riječ i dobijte hanzi s čitanjem
+
+📷 Slike, datoteke i glas
+Slike, skenovi, PDF-ovi i Wordovi dokumenti prepoznaju se na vašem uređaju. Gumb čita naglas, a mikrofon diktira na mandarinskom.
+
+Službena stranica: pinyinconvert.com
+
+🔒 Privatnost
+Bez računa i bez slanja teksta. Sve se odvija u pregledniku; mali modeli za prijevod, prepoznavanje i glas preuzimaju se jednom. Broje se samo anonimni događaji.
+
+❓ Što je pinyin?
+💡 Zapis kineskog izgovora latinicom s oznakama tonova.
+❓ Radi li na svakoj stranici?
+💡 Na svakoj stranici s kineskim, osim internih stranica preglednika.

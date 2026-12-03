@@ -3,7 +3,7 @@
 (() => {
 // Guard against a duplicate injection of this exact live build. A newer build can replace an old
 // one without a page refresh; the popup clears these markers before recovering a stale context.
-const CONTENT_VERSION = '2.3.0-r1';
+const CONTENT_VERSION = '2.3.0-r3';
 if (window.__ctpContentLoaded && window.__ctpContentVersion === CONTENT_VERSION) return;
 try { window.__ctpContentTeardown?.(); } catch (_) { /* an older build may not support teardown */ }
 window.__ctpContentLoaded = true;
@@ -201,6 +201,21 @@ function isClamped(el) {
   }
   return false;
 }
+// Sentences on the page: the translator built into the browser when it is ready on this device, otherwise the server of the
+// site through the background (lib/smart-fallback.js there). Nothing big is downloaded for a web page.
+const CTPTranslator = self.CTPTranslator || {
+  async translate(text) {
+    try {
+      if (typeof Translator !== 'undefined' && (await Translator.availability({ sourceLanguage: 'zh', targetLanguage: 'en' })) === 'available') {
+        if (!this.session) this.session = Translator.create({ sourceLanguage: 'zh', targetLanguage: 'en' });
+        const out = await Promise.race([(await this.session).translate(text), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 5000))]);
+        if (out) return { text: out, method: 'browser_model' };
+      }
+    } catch (_) { /* the server is next */ }
+    const reply = await new Promise(resolve => { try { chrome.runtime.sendMessage({ type: 'CTP_TRANSLATE', text, from: 'zh' }, r => { void chrome.runtime.lastError; resolve(r); }); } catch (_) { resolve(null); } });
+    return reply && reply.text ? { text: reply.text, method: 'server_model' } : { text: null, method: 'unavailable' };
+  },
+};
 async function translateSentenceInto(sentence, target) {
   let text = translationCache.get(sentence);
   if (text === undefined) {
@@ -647,13 +662,30 @@ const onRuntimeMessage = (msg, _sender, sendResponse) => {
       sendResponse({ ok: true });
       break;
     case 'SET_TRANSLATE_ENABLED':
-      // Page-wide translation is intentionally disabled: it changes arbitrary
-      // site layouts and can trigger a large on-device model download. English
-      // remains available only for text typed into the extension popup.
-      translateEnabled = false;
+      // English under the sentences of the page: only when the person turns it on (the mini tool, the panel), and never with a
+      // model download for a web page (see CTPTranslator above: the browser's translator or the server)
+      translateEnabled = msg.on === true;
       if (isAnnotated) annotatePage();
       sendResponse({ ok: true });
       break;
+    case 'GET_PAGE_CHINESE': {
+      // the Chinese of the page, paragraph by paragraph, for the panel's empty field (the main text first: article / main)
+      const scope = document.querySelector('article, main, [role="main"]') || document.body;
+      const parts = [], seen = new Set(); let size = 0;
+      const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, { acceptNode: n => (CHINESE_RE.test(n.textContent) && !n.parentElement.closest('script,style,noscript,textarea,input,rt,rp,nav,footer,ctp-mini-tool,[data-pinyin-ext="gloss-en"],[aria-hidden="true"]') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP) });
+      let node, block = null, line = '';
+      const push = () => { const t = line.replace(/\s+/g, ' ').trim(); if (t && CHINESE_RE.test(t) && !seen.has(t)) { seen.add(t); parts.push(t); size += t.length; } line = ''; };
+      while ((node = walker.nextNode()) && size < (msg.limit || 800)) {
+        const b = node.parentElement.closest('p,div,li,h1,h2,h3,h4,h5,h6,td,dd,blockquote,section');
+        if (b !== block) { push(); block = b; }
+        line += node.textContent;
+      }
+      push();
+      let text = parts.join('\n');
+      if (text.length > (msg.limit || 800)) { const cut = text.slice(0, msg.limit || 800), end = Math.max(cut.lastIndexOf('。'), cut.lastIndexOf('！'), cut.lastIndexOf('？'), cut.lastIndexOf('\n')); text = end > 80 ? cut.slice(0, end + 1) : cut; }
+      sendResponse({ text, domain: location.hostname });
+      break;
+    }
     case 'PANEL_ANNOTATE':
       if (msg.format) currentFormat = msg.format;
       annotatePage();
@@ -663,6 +695,12 @@ const onRuntimeMessage = (msg, _sender, sendResponse) => {
   return true;
 };
 chrome.runtime.onMessage.addListener(onRuntimeMessage);
+// the mini tool (mini-tool.js) drives the same actions as the panel, without a round trip through the browser
+window.__ctpPage = {
+  annotated: () => findDeep(PAGE_WRAPPER).length > 0,
+  translating: () => translateEnabled,
+  ask: msg => new Promise(resolve => onRuntimeMessage(msg, {}, resolve)),
+};
 
 // ── Keeping the annotation ─────────────────────────────────────────────────
 // With "Annotate page" on, a page stays annotated when the address changes without a reload (single-page sites), when the page comes back

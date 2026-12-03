@@ -1,0 +1,29 @@
+Pinyin-konverter - Pinyin Converter
+Pinyin i Edge: sidepanelet lægger tonerne over hvert hanzi og den engelske betydning nedenunder.
+---
+🔍 Udtalen ovenpå skrifttegnene
+Pinyin Converter lægger udtalen over hvert kinesisk tegn. Edges sidepanel står åbent ved siden af siden, så teksten er stadig i øjenhøjde, og tonerne ligger ovenover.
+
+🚀 I tre trin
+1️⃣ Tilføj udvidelsen og fastgør den i menuen
+2️⃣ Åbn sidepanelet og indsæt eller markér kinesisk tekst
+3️⃣ Læs tonerne, eller slå annotering på siden til
+
+🎯 Funktioner
+➤ Tonetegn, tal eller helt almindelige bogstaver, som du vil
+➤ Enkelte ord, sætninger og lange afsnit på én gang
+➤ Skriv en lyd og vælg det hanzi, du ledte efter
+➤ Skriv et engelsk ord og få hanzi med udtale
+
+📷 Billeder, filer og stemme
+Billeder, scanninger, PDF-filer og Word-dokumenter genkendes på din enhed. En knap læser højt, og mikrofonen dikterer på mandarin.
+
+Officiel hjemmeside: pinyinconvert.com
+
+🔒 Privatliv
+Ingen konto og ingen tekst sendt væk. Alt foregår i browseren; de små modeller til oversættelse, genkendelse og stemme hentes én gang. Kun anonyme hændelser tælles.
+
+❓ Hvad er pinyin?
+💡 Kinesisk udtale skrevet med latinske bogstaver og tonetegn.
+❓ Virker det på alle sider?
+💡 På alle sider med kinesisk, undtagen browserens egne sider.

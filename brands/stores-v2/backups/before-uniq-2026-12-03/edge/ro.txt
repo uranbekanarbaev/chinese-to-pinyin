@@ -1,0 +1,29 @@
+Convertor pinyin - Pinyin Converter
+Pinyin în Edge: panoul lateral pune tonurile peste fiecare hanzi și sensul în engleză dedesubt.
+---
+🔍 Citirea peste fiecare caracter
+Pinyin Converter pune citirea peste fiecare caracter chinezesc. Panoul lateral din Edge rămâne deschis lângă pagină, așa că textul e la vedere, iar tonurile deasupra lui.
+
+🚀 În trei pași
+1️⃣ Adăugați extensia și fixați-o din meniu
+2️⃣ Deschideți panoul lateral și lipiți sau selectați text chinezesc
+3️⃣ Citiți tonurile sau porniți adnotarea pe pagină
+
+🎯 Funcții
+➤ Semne de ton, cifre sau litere simple, cum preferați
+➤ Cuvinte singure, propoziții și paragrafe lungi deodată
+➤ Scrieți un sunet și alegeți hanzi-ul căutat
+➤ Scrieți un cuvânt englezesc și primiți hanzi cu citire
+
+📷 Imagini, fișiere și voce
+Imaginile, scanările, PDF-urile și documentele Word sunt recunoscute pe dispozitivul dvs. Un buton citește cu voce tare, iar microfonul dictează în mandarină.
+
+Site-ul oficial: pinyinconvert.com
+
+🔒 Confidențialitate
+Fără cont și fără trimiterea textului. Totul se petrece în browser; modelele mici de traducere, recunoaștere și voce se descarcă o dată. Se numără doar evenimente anonime.
+
+❓ Ce este pinyin?
+💡 Scrierea pronunției chinezești cu litere latine și semne de ton.
+❓ Merge pe orice pagină?
+💡 Pe orice pagină cu chineză, în afară de paginile interne ale browserului.

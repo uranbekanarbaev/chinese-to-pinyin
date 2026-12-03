@@ -1,4 +1,7 @@
 importScripts('lib/amplitude.js');
+importScripts('lib/error-metrics.js');
+importScripts('lib/smart-fallback.js');
+importScripts('lib/cloud.js');
 importScripts('lib/ga4.js');
 importScripts('i18n/catalog.js');
 importScripts('lib/i18n.js');
@@ -14,7 +17,7 @@ self.addEventListener('unhandledrejection', e => {
 
 const WELCOME_URL   = 'https://pinyinconvert.com/welcome/';   // one page for every browser: the pin guide, or "how to use" at #usage (see site welcome/)
 const UNINSTALL_URL = 'https://pinyinconvert.com/uninstall-page/chinese-to-pinyin';
-const CONTENT_FILES = ['lib/pinyin-pro.js', 'lib/zhuyin.js', 'lib/readings.js', 'lib/readings-hsk.js', 'lib/lexicon.js', 'lib/line-overlay.js', 'ocr-overlay.js', 'content.js', 'selection-icon.js'];
+const CONTENT_FILES = ['lib/pinyin-pro.js', 'lib/zhuyin.js', 'lib/readings.js', 'lib/readings-hsk.js', 'lib/lexicon.js', 'lib/line-overlay.js', 'ocr-overlay.js', 'content.js', 'selection-icon.js', 'mini-tool.js'];
 
 // The welcome page has two views, and which one comes first depends on whether the icon is on the toolbar. Chrome may pin it a moment after
 // the install event fires, so we wait before asking; the page asks again by itself and switches the moment the person pins the icon.
@@ -293,6 +296,13 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     openPopupForText(msg.text || '', sender.tab?.windowId, sender.tab?.id)
       .then(opened => sendResponse({ opened }))
       .catch(() => sendResponse({ opened: false }));
+    return true;
+  }
+  if (msg.type === 'CTP_TRANSLATE') {   // a sentence of a web page: the server of the site (smart-fallback: retries, rest after errors)
+    const cloud = self.CTPCloud, text = String(msg.text || '').slice(0, 2000);
+    if (!cloud || !text.trim()) { sendResponse({ text: null }); return; }
+    cloud.run({ feature: 'translate', remote: stop => cloud.api.translate(text, msg.from === 'en' ? 'en' : 'zh', stop) })
+      .then(r => sendResponse({ text: r.value }), () => sendResponse({ text: null }));
     return true;
   }
   if (msg.type === 'I18N') {

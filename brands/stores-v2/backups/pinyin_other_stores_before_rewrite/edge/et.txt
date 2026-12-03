@@ -1,0 +1,36 @@
+Pinyini teisendaja - Pinyin Converter
+Lihtne — Pinyini teisendaja külgpaneelis: toonid märkide kohal ja hanzi leidmine heli järgi.
+---
+Pinyin Converter paneb hääldus iga märgi kohale. Ava külgpaneel brauseris Edge, kleebi lause või vali mõni sõna.
+
+🚀 Kuidas alustada
+1️⃣ Paigalda laiendus ja kinnita see tööriistaribale
+2️⃣ Ava külgpaneel, kleebi hiinakeelne lõik või külasta hiinakeelset lehte
+3️⃣ Lülita sisse lehe märkimine, et hääldus oleks iga rea kohal, ja kopeeri tulemus
+
+🎯 Mida see teeb
+➤ Tooni märgid, tooni numbrid või tavalised tähed
+➤ Üksikud sõnad, terved laused ja pikad lõigud
+➤ Lihtsustatud ja traditsioonilised märgid samal ekraanil
+➤ Sisesta heli ja vali hanzi loendist; sisesta ingliskeelne sõna ja saad hanzi koos hääldusega
+
+Hääldus sõltub kontekstist: 银行 loetakse yín háng ja 行长 loetakse háng zhǎng.
+
+📖 Millal see aitab
+• Hiina uudiste ja postituste lugemine
+• Tooni kontrollimine enne rääkimist: mā, má, mǎ ja mà on neli erinevat sõna
+• Siltide ja menüüde lugemine ilma sõnastikuta
+
+🎓 Õppijale
+Alusta lühikese tekstiga. Loe valjusti nähtavate toonidega, lülita märkimine välja ja loe uuesti. Ava paneelis pilt, skaneering, PDF või Wordi dokument: tekstituvastus töötab sinu seadmes. Nupp Kuula loeb teksti ette ja mikrofon dikteerib mandariini keeles.
+
+🔒 Privaatsus
+Kontot pole vaja. Tekst, pildid ja PDF-id töödeldakse sinu seadmes. Väikesed tõlke-, tuvastus- ja Xiao Ya häälemudelid laaditakse alla vaid üks kord. Laiendus loeb ainult anonüümseid kasutussündmusi ega loe sinu sisu.
+
+❓ Mis on pinyin?
+💡 Hanzi häälduse kirjutamine ladina tähtede ja tooni märkidega.
+
+Ametlik veebisait: pinyinconvert.com
+
+❓ Kas see töötab igal saidil?
+💡 Igal hiinakeelset teksti sisaldaval lehel. Brauseri sisemisi lehti ei saa märkida.

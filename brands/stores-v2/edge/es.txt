@@ -1,0 +1,40 @@
+Convertidor de chino a pinyin - Pinyin Converter
+Para Microsoft Edge: tonos encima de cada hanzi en un panel lateral, con la traducción inglesa justo debajo.
+---
+📌 Pronunciación encima del texto chino
+Encima de cada carácter aparece su sílaba con el tono. En Edge todo ocurre dentro de un panel lateral que se mantiene abierto mientras lees, así que el artículo no desaparece.
+
+🧩 Puesta en marcha
+1️⃣ Añádela desde Edge Add-ons y fíjala en el menú
+2️⃣ Abre ese panel, pega o selecciona algo escrito en chino
+3️⃣ Mira los tonos, o pulsa el botón de página para anotar la pestaña
+
+🧠 Mira la palabra entera
+长 suena cháng en 长城, pero zhǎng en 校长. Por eso la herramienta tiene en cuenta los caracteres vecinos antes de elegir sílaba.
+
+🛠️ Funciones
+➤ Tonos con tildes, con cifras o sin marcar: eliges tú
+➤ Vale para una sola palabra o para un párrafo completo
+➤ Tecleas un sonido, tocas el hanzi buscado
+➤ Tecleas algo en inglés y recibes hanzi con su pronunciación
+
+🖼️ Fotos, documentos y dictado
+Capturas, escaneos, PDF y archivos .docx se leen en tu propio ordenador. Un botón reproduce el texto en voz alta; con el micrófono puedes dictar en mandarín.
+
+🎚️ Opciones
+- Tildes de tono, cifras o bopomofo
+- Cuatro colores, uno por tono
+- 一 y 不 cambian de tono igual que en el habla
+- Letra más grande o más pequeña, en panel y en páginas
+
+Sitio web oficial: pinyinconvert.com
+
+🔐 Tus datos
+Nada de registro. El pinyin y el texto de las fotos se sacan en tu propio ordenador. Si el modelo local de traducción o de lectura en voz alta aún no está listo, el texto va a pinyinconvert.com, y allí también se pasa a texto lo que dictas. Se procesa en memoria y no se almacena; solo se cuentan clics anónimos.
+
+❓ ¿Pinyin que es?
+💡 Un sistema para escribir con alfabeto latino, más signos de tono, cómo suena el chino.
+❓ ¿Hay una tabla pinyin?
+💡 No hace falta: tecleas la sílaba en el panel y escoges el hanzi.
+❓ ¿Funciona en cualquier web?
+💡 Donde haya chino, salvo en las páginas propias del navegador.

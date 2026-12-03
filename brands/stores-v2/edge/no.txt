@@ -1,0 +1,29 @@
+Pinyin-konverterer - Pinyin Converter
+Microsoft Edge-sidepanel: uttalen står over hvert hanzi, og den engelske betydningen under.
+---
+🧭 Dette viser Edge-panelet
+Sidepanelet åpner seg til høyre for artikkelen, og selve siden blir liggende synlig. Over hvert kinesisk tegn i setningen du limer inn, dukker lesemåten opp.
+
+🧩 Hva som er med
+➤ Du bestemmer tonen: med merke, med siffer eller uten tone
+➤ Fra ett ord til en lang artikkel
+➤ Kjenner du bare lyden, for eksempel "xie xie", skriver du den og plukker 谢谢
+➤ Skriver du "water" på engelsk, får du 水 og shuǐ
+
+🪜 Fremgangsmåte
+1️⃣ Hent den fra Edge Add-ons og fest ikonet via menyen
+2️⃣ Åpne panelet. Marker en linje på siden, eller kopier den inn
+3️⃣ Les i panelet, eller legg lesemåten over hele siden
+
+🎤 Foto og tale
+I en skjermdump, en skannet side, en PDF eller en Word-fil finner datamaskinen din selv bokstavene. Høyttalerknappen spiller av setningen. Snakker du kinesisk i mikrofonen, blir det til tekst.
+
+🔒 Hvor havner teksten din?
+Pinyin og tegngjenkjenning i bilder blir på datamaskinen. Klarer ikke enheten å oversette eller lese høyt, behandler serveren pinyinconvert.com setningen, og et diktert opptak gjør den om til tekst og glemmer med en gang. Du trenger ikke registrere deg, og bare antall klikk uten navn blir registrert.
+
+Offisiell nettside: pinyinconvert.com
+
+❓ Hva betyr pinyin?
+💡 Kinesiske lyder skrevet med det latinske alfabetet, med tonemerker.
+❓ Hvor virker den ikke?
+💡 Bare på nettleserens interne sider som begynner med edge://. Andre sider med kinesisk går fint.

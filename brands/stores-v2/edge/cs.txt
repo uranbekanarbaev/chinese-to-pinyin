@@ -1,0 +1,29 @@
+Převodník pinyin - Pinyin Converter
+Pinyin v Edge: boční panel dává tóny nad každý hanzi a anglický význam pod něj.
+---
+🔍 Jak se který znak vyslovuje
+Rozšíření píše výslovnost v pinyinu nad čínské znaky. Postranní panel v Edge zůstává vedle článku, takže text vidíte celý a tóny máte hned nad ním.
+
+🚀 Tři kroky
+1️⃣ Přidejte doplněk z obchodu Edge a ikonu si připněte
+2️⃣ Rozbalte panel a čínštinu do něj zkopírujte, nebo ji na webu označte myší
+3️⃣ Tóny si přečtěte v panelu, případně je nechte vypsat rovnou nad řádky webu
+
+🎯 Možnosti
+➤ Tón jako čárka nad samohláskou, jako číslice, nebo vůbec
+➤ Od jednoho slova po celý článek v jednom kroku
+➤ Znáte jen zvuk? Vyťukejte ho a zvolte správný znak
+➤ Z anglického slova dostanete čínské znaky i s výslovností
+
+📷 Fotky, dokumenty a řeč
+Fotky, naskenované stránky, PDF a soubory Wordu se čtou přímo v počítači. Jedním tlačítkem si větu poslechnete, a co řeknete mandarínsky do mikrofonu, objeví se jako text.
+
+Oficiální web: pinyinconvert.com
+
+🔒 Soukromí
+Registrace není potřeba. Pinyin i text z fotek vzniká přímo v počítači. Když místní model pro překlad nebo předčítání ještě není připravený, odejde text na pinyinconvert.com; tam se zapisuje i hlasový diktát. Zpracuje se v paměti a neuloží se; sbírají se jen anonymní statistiky.
+
+❓ Co je pinyin?
+💡 Zápis čínské výslovnosti latinkou se značkami tónů.
+❓ Funguje na každé stránce?
+💡 Na každé stránce s čínštinou, kromě interních stránek prohlížeče.

@@ -1,0 +1,40 @@
+Conversor de pinyin chino - Pinyin Converter
+Para Microsoft Edge: tonos arriba de cada hanzi en un panel lateral, con la traducción al inglés justo abajo.
+---
+📌 Pronunciación arriba del texto chino
+Arriba de cada carácter aparece su sílaba con el tono. En Edge todo pasa dentro de un panel lateral que sigue abierto mientras leés, así que el artículo no se va de la pantalla.
+
+🧩 Puesta en marcha
+1️⃣ Agregala desde Edge Add-ons y fijala en el menú
+2️⃣ Abrí ese panel, pegá o seleccioná algo escrito en chino
+3️⃣ Mirá los tonos, o tocá el botón de página para anotar la pestaña
+
+🧠 Mirá la palabra entera
+长 suena cháng en 长城, pero zhǎng en 校长. Por eso la herramienta tiene en cuenta los caracteres vecinos antes de elegir sílaba.
+
+🛠️ Funciones
+➤ Tonos con tildes, con cifras o sin marcar: elegís vos
+➤ Sirve para una sola palabra o para un párrafo completo
+➤ Tecleás un sonido, tocás el hanzi buscado
+➤ Tecleás algo en inglés y recibís hanzi con su pronunciación
+
+🖼️ Fotos, documentos y dictado
+Capturas, escaneos, PDF y archivos .docx se leen en tu propia computadora. Un botón reproduce el texto en voz alta; con el micrófono podés dictar en mandarín.
+
+🎚️ Opciones
+- Tildes de tono, cifras o bopomofo
+- Cuatro colores, uno por tono
+- 一 y 不 cambian de tono igual que en el habla
+- Letra más grande o más chica, en panel y en páginas
+
+Sitio web oficial: pinyinconvert.com
+
+🔐 Tus datos
+Nada de registro. El pinyin y el texto de las fotos se obtienen en tu propia computadora. Si el modelo local de traducción o de lectura en voz alta todavía no está listo, el texto va a pinyinconvert.com, y ahí también se pasa a texto lo que dictás. Se procesa en memoria y no se almacena; solo se cuentan clics anónimos.
+
+❓ ¿Qué es el pinyin?
+💡 Un sistema para escribir con alfabeto latino, más signos de tono, cómo suena el chino.
+❓ ¿Hay una pinyin chart?
+💡 No hace falta: tecleás la sílaba en el panel y escogés el hanzi.
+❓ ¿Funciona en cualquier web?
+💡 Donde haya chino, salvo en las páginas propias del navegador.

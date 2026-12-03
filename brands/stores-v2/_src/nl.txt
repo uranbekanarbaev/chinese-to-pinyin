@@ -1,0 +1,246 @@
+=== chrome
+Chinees naar Pinyin - Pinyin Converter
+In het zijpaneel chinees naar pinyin: tonen boven elk teken en hanzi vinden aan de hand van het geluid.
+---
+🔍 Pinyin boven elk teken
+Pinyin Converter zet de uitspraak boven elk Chinees teken en, als je dat wilt, de Engelse betekenis eronder. Open het zijpaneel naast een willekeurige pagina, plak een zin of selecteer een paar woorden.
+
+🚀 Zo begin je
+1️⃣ Installeer de extensie en zet hem vast in de werkbalk
+2️⃣ Open het zijpaneel voor chinees naar pinyin en plak een Chinese tekst, of bezoek een Chinese pagina
+3️⃣ Lees het resultaat, of zet paginaannotatie aan om boven elke regel de uitspraak te zien
+4️⃣ Kopieer het resultaat in het formaat dat je aantekeningen nodig hebben
+
+🎯 Wat chinees naar pinyin hier doet
+➤ Van tekens naar pinyin, met toonmarkeringen, toonnummers of gewone letters
+➤ Een woord, een hele zin of een lange alinea
+➤ Vereenvoudigd en traditioneel in dezelfde converter van chinees naar pinyin
+➤ Van pinyin naar tekens: typ een klank en kies het juiste hanzi uit de lijst
+➤ Van Engels naar Chinese tekens, om te zien hoe een woord geschreven wordt
+
+Het paneel blijft open terwijl je scrolt, dus de converter staat naast het artikel en bedekt het niet. De uitspraak volgt de context: 银行 lees je als yín háng en 行长 als háng zhǎng.
+
+📖 Wanneer het helpt
+• Nieuws en berichten op sociale media in het Chinees lezen
+• Een toon controleren voordat je het woord zegt, want mā, má, mǎ en mà zijn vier verschillende woorden
+• Uitspraken kopiëren naar een flashcardlijst of een leerblad
+• Een bericht schrijven als je alleen de klank nog weet
+• Het pinyin van een teken op een menu of bord opzoeken zonder een woordenboektabblad te openen
+
+🧭 Twee manieren om een woord te lezen
+Soms heb je de klank nodig, soms het teken. Selecteer een woord en de uitspraak verschijnt, of plak een alinea en gebruik hetzelfde paneel als chinees naar pinyin voor de hele tekst. Wie het wil spellen als pin yin, ziet het meteen boven het teken.
+
+In de andere richting delen de converter en de tekenzoeker één veld: typ de klank, kies het teken en kopieer beide. Een apart pinyin-toetsenbord is niet nodig.
+
+🎓 Voor wie studeert
+Begin met een korte tekst. Een alinea van een nieuwssite is genoeg voor een eerste sessie. Lees hardop met de tonen zichtbaar, zet de annotatie uit en lees opnieuw. De woorden die je niet meer wist, horen op je studielijst. De videomodus helpt bij het luisteren: ondertitels met uitspraak laten je een zin horen en tegelijk zien hoe hij geschreven wordt.
+
+📷 Afbeeldingen, bestanden en stem
+Open in het paneel een foto, een gescande pagina, een pdf of een Word-document. Tekstherkenning draait op je eigen apparaat en de uitspraak verschijnt zodra de tekst gevonden is. De knop Luisteren leest de tekst voor en de microfoonknop dicteert in het Mandarijn als tekens typen traag gaat.
+
+Wil je ook de betekenis? Onder elk woord zet het paneel de Engelse vertaling, zodat deze chinese pinyin generator klank en betekenis samen toont.
+
+⚙️ Opties voor chinees naar pinyin
+- Toonmarkeringen (pīnyīn), gescheiden lettergrepen, toonnummers of bopomofo
+- Gekleurde tonen om ze meteen te herkennen
+- Toonwisseling bij 一 en 不, zodat yí gè en bú shì klinken zoals je ze zegt
+- Tekstgrootte aanpasbaar in het paneel en bij de uitspraak op webpagina's
+
+🔒 Privacy
+Voor chinees naar pinyin hoef je geen account te maken. Tekst, afbeeldingen en pdf's worden op je apparaat verwerkt. Vertaling, tekstherkenning en de stem Xiao Ya gebruiken kleine modellen die bij het eerste gebruik één keer worden gedownload en in de browser worden bewaard. De extensie telt anonieme gebruiksgebeurtenissen en leest nooit je tekst.
+
+❓ Wat is pinyin en waar dient chinees naar pinyin voor?
+💡 Pinyin schrijft de uitspraak van Chinese tekens in Latijnse letters met toonmarkeringen. De extensie doet dat in het zijpaneel en op webpagina's.
+❓ Kan het ook andersom?
+💡 Ja. Typ de klank en kies uit de lijst.
+❓ Werkt chinees naar pinyin op alle sites?
+💡 Op elke pagina met Chinese tekst, en het zijpaneel staat ernaast.
+❓ En traditionele tekens?
+💡 Vereenvoudigde en traditionele tekens worden gelezen. Namen en zeldzame woorden controleer je beter in een woordenboek, omdat de uitspraak automatisch wordt gemaakt.
+
+=== edge
+Chinees naar Pinyin - Pinyin Converter
+Pinyin in Edge: chinees naar pinyin op de pagina, met een converter voor geplakte tekst en ondertitels.
+---
+📌 Pinyin op de pagina die je leest
+Pinyin Converter voegt pinyin toe aan de Chinese tekst die je in Edge opent. Pagina's, videoondertitels, geplakte tekst en bestanden worden hetzelfde behandeld, en de Engelse betekenis kan onder de uitspraak staan als je daarvoor kiest.
+
+🧩 Instellen in Edge
+1️⃣ Voeg de extensie toe via Edge Add-ons en toon hem in de werkbalk
+2️⃣ Klik op het pictogram om het paneel voor chinees naar pinyin te openen
+3️⃣ Plak een tekst, of druk op de paginaknop om het huidige tabblad te annoteren
+4️⃣ Kies hoe de uitspraak eruitziet en kopieer hem
+
+💼 Wie chinees naar pinyin gebruikt
+▸ Vertalers die een naam controleren voordat hij in een document komt
+▸ Docenten die een leesblad voorbereiden
+▸ Studenten met een lijst tekens om te leren
+▸ Reizigers voor een menu, een bord of een stationsmelding
+▸ Collega's die langzaam Chinees lezen en de klank naast het teken willen
+
+🎯 Wat wordt omgezet
+➤ Van tekens naar pinyin, met toonmarkeringen, toonnummers of gewone letters
+➤ Woorden, zinnen en lange artikelen
+➤ Tekens en pinyin in één weergave, met de Engelse betekenis onder het woord
+➤ Van pinyin naar tekens: typ een lettergreep en kies uit de kandidaten
+➤ Vereenvoudigd en traditioneel, gelezen door dezelfde converter van chinees naar pinyin
+
+De context bepaalt de uitspraak, dus 银行 is yín háng en 行长 is háng zhǎng. Een converter van chinees naar pinyin die de context negeert, zou beide woorden fout hebben.
+
+🌐 Lezen zonder het tabblad te verlaten
+Online diensten laten je tekst van de pagina kopiëren en elders plakken. Hier verschijnt de uitspraak op de pagina zelf. Druk op de paginaknop en elke Chinese regel krijgt pinyin boven de tekens. Druk nog eens om het weg te halen.
+
+Voor één woord selecteer je het en verschijnt er een klein pictogram ernaast. Eén klik toont de klank.
+
+🧰 Tip voor Edge
+Verticale tabbladen en het zijpaneel laten ruimte voor de uitspraak naast het artikel. Naast de pagina helpt chinees naar pinyin je de plek te bewaren in een lange tekst.
+
+📷 Afbeeldingen, pdf en stem
+Open in het paneel een screenshot, een scan, een pdf of een Word-document. Tekstherkenning draait op je apparaat en de uitspraak verschijnt nadat de tekst is gevonden. Luisteren leest de tekst voor, de microfoon dicteert in het Mandarijn.
+
+🛠️ Instellingen voor chinees naar pinyin
+- Weergave van de uitspraak: toonmarkeringen, gescheiden lettergrepen, toonnummers of bopomofo
+- Eén kleur per toon
+- Regels voor 一 en 不 zodat yí gè en bú shì bij het spreken passen
+- Tekstgrootte voor het paneel en voor de uitspraak op pagina's
+
+💡 Een korte gewoonte voor studenten
+Lees een zin hardop terwijl de tonen zichtbaar zijn. Verberg de annotatie en lees opnieuw. Kopieer de woorden waarover je struikelde naar de lijst. Tien minuten per dag met chinees naar pinyin levert meer op dan één lange sessie per week.
+
+🔒 Wat op je computer blijft
+Chinees naar pinyin vraagt geen account. Tekst, afbeeldingen en pdf's worden op het apparaat verwerkt. De modellen voor vertaling, tekstherkenning en de stem Xiao Ya worden bij het eerste gebruik één keer gedownload en in de browser bewaard. De extensie telt anonieme gebeurtenissen, bijvoorbeeld een druk op een knop, en leest je tekst niet.
+
+❓ Wat is pinyin en hoe verschilt het van hanzi?
+💡 Pinyin is de klank in Latijnse letters, ook wel pin yin gespeld. Hanzi zijn de tekens.
+❓ Leest chinees naar pinyin pagina's automatisch?
+💡 Het annoteert de pagina als je op de knop drukt. In de instellingen kun je automatische annotatie voor alle pagina's aanzetten.
+❓ Begrijpt het ondertitels?
+💡 Ja, videoondertitels krijgen de uitspraak boven de tekens, in dezelfde stijl als de pagina.
+❓ Is dit een chinese pinyin generator voor namen?
+💡 De uitspraak verschijnt boven de tekens en de Engelse betekenis eronder. Namen en zeldzame woorden controleer je beter in een woordenboek.
+
+=== firefox
+Chinees naar Pinyin - Pinyin Converter
+Pinyin voor Firefox: chinees naar pinyin op de pagina, met een converter die je tekst op je apparaat houdt.
+---
+🦊 Pinyin voor Firefox
+Pinyin Converter schrijft de uitspraak boven Chinese tekens, in een klein venster dat je opent via de werkbalk en op de pagina's die je leest. De tekst blijft in de browser en er wordt niets naar een server gestuurd om te converteren.
+
+📍 De eerste minuut
+1️⃣ Voeg de extensie toe aan Firefox en zet hem vast in de werkbalk
+2️⃣ Open het venster voor chinees naar pinyin en plak een Chinese zin
+3️⃣ Lees de pinyin boven elk teken en kopieer hem
+4️⃣ Druk op de paginaknop om het geopende tabblad te annoteren
+
+🎯 Wat chinees naar pinyin kan
+➤ Van tekens naar pinyin, met toonmarkeringen, toonnummers of gewone letters
+➤ Woorden, zinnen en lange alinea's
+➤ Vereenvoudigd en traditioneel in dezelfde converter van chinees naar pinyin
+➤ Van pinyin naar tekens: typ een lettergreep en kies uit de lijst
+➤ Direct op de pagina, boven elke tekstregel
+
+De uitspraak volgt de context. In 银行 lees je het tweede teken als háng, en in 行长 is het eerste háng en het tweede zhǎng. Een hulpmiddel dat teken voor teken leest, zou dat missen.
+
+🧠 Een pagina lezen
+Druk op de paginaknop en elke Chinese regel krijgt pinyin boven de tekens. Druk nog eens en de pagina is weer zoals eerst. Selecteer een woord en er verschijnt een klein pictogram ernaast, zodat je één klank kunt controleren zonder iets te annoteren.
+
+De uitspraak blijft aan de tekst vastzitten. Scrollen, zoeken en selecteren werken zoals altijd en de opmaak van de pagina verandert niet.
+
+🀄 Twee schriften, één uitspraak
+Een goede converter van chinees naar pinyin moet beide schriften lezen. Traditionele tekst uit Taiwan of Hongkong krijgt dezelfde uitspraak als vereenvoudigde tekst van het vasteland, en Engels op tweetalige pagina's blijft ongemoeid.
+
+⌨️ De klank typen
+Pinyininvoer werkt in het venster van de extensie. Typ lettergrepen met toonnummer, toonmarkering of zonder toon en het ingebouwde pinyin-toetsenbord toont de passende tekens. Kies er één en het woord komt met zijn uitspraak in de tekst. Het gekozen woord kun je vervangen door een andere kandidaat of splitsen in lettergrepen, zodat je een naam niet in stukjes hoeft te typen.
+
+✏️ Waar het helpt bij het leren
+• Een leesblad voorbereiden met pinyin boven elke regel via chinees naar pinyin
+• Een toon controleren voordat je een woord zegt: mā, má, mǎ en mà zijn vier verschillende woorden
+• Alleen de pinyin, of de tekens met hun pinyin, naar een kaartenlijst kopiëren
+• Een Chinese pagina lezen als de tekens je woordenschat vooruit zijn
+
+🔧 Opties voor chinees naar pinyin
+- Toonmarkeringen (pīnyīn), gescheiden lettergrepen, toonnummers of bopomofo
+- Gekleurde tonen, één kleur per toon
+- Toonwisseling bij 一 en 不 zodat yí gè en bú shì klinken zoals gesproken
+- Tekstgrootte voor het venster en voor de uitspraak op webpagina's
+
+🧭 Voor veellezers
+Gebruik chinees naar pinyin eerst op korte stukjes. Een nieuwsalinea of een bericht van een vriend is genoeg voor een sessie. Lees hardop met zichtbare toonmarkeringen, verberg de uitspraak, lees opnieuw en noteer de woorden waarop je haperde. Na een week laat de lijst zien welke tekens steeds terugkomen.
+
+Online pagina's vragen meestal om kopiëren en plakken. Hier staat de uitspraak op de pagina die al open is en raak je de plek in een lange tekst niet kwijt.
+
+🔒 Je gegevens in Firefox
+Voor chinees naar pinyin is er geen account. De omzetting gebeurt op je apparaat. Gebruikstellingen, bijvoorbeeld een druk op een knop, zijn anoniem en optioneel: Firefox vraagt je toestemming voor dit soort gegevens en de extensie stuurt niets als je weigert. Je tekst maakt er nooit deel van uit.
+
+❓ Wat is pinyin en heeft chinees naar pinyin internet nodig?
+💡 Pinyin schrijft de uitspraak van Chinese tekens in Latijnse letters, ook wel pin yin. De omzetting gebeurt op het apparaat, dus een zin of pagina lezen vraagt geen verbinding.
+❓ Welke tekens worden gelezen?
+💡 Vereenvoudigde en traditionele. Namen en zeldzame woorden controleer je beter in een woordenboek.
+❓ Is het geschikt voor lange artikelen?
+💡 Ja, via de paginaknop. Lange pagina's worden in delen geannoteerd zodat de pagina soepel blijft.
+❓ Is er een chinese pinyin generator voor één teken?
+💡 Selecteer het teken en klik op het kleine pictogram ernaast.
+
+=== opera
+Chinees naar Pinyin - Pinyin Converter
+Chinese pagina's lezen in Opera: chinees naar pinyin op basis van context, hanzi via klank en ondertitels van video's.
+---
+🔠 Chinees dat je hardop kunt lezen
+Pinyin Converter zit in de Opera-werkbalk en schrijft pinyin boven Chinese tekens. Handig voor forumdraden, nieuws, productpagina's en chatberichten, of plak willekeurige tekst in het venster.
+
+1. Voeg de extensie voor chinees naar pinyin toe aan Opera en zet het pictogram vast
+2. Open het venster, plak de Chinese tekst en lees de pinyin erboven
+3. Druk op de paginaknop om het tabblad dat je bekijkt te annoteren
+4. Kopieer de pinyin, of de tekens samen met de pinyin
+
+🎯 In chinees naar pinyin
+➤ Tekens met pinyin erboven: tonen als markeringen, cijfers of letters zonder toon
+➤ Een woord, een zin of een heel artikel
+➤ Typ een klank en de passende tekens verschijnen als lijst
+➤ Tekens zoeken met de uitspraak naast elke kandidaat
+➤ Vereenvoudigde en traditionele tekst worden op dezelfde manier gelezen
+
+Een woord kan meer dan één uitspraak hebben en de omringende tekst kiest de juiste. 重 lees je als chóng in 重新 en als zhòng in 重要. Een hulpmiddel dat naar één teken kijkt, zit bij de helft van zulke gevallen fout.
+
+📰 Lezen op de pagina
+Met annotatie aan draagt elke Chinese regel de pinyin boven de tekens en blijft de opmaak van de pagina zoals hij was. Zet je hem uit, dan is de pagina weer gewoon. Bij een onbekend woord selecteer je het en opent een klein pictogram de uitspraak zonder de rest aan te raken.
+
+Ondertitels werken ook. Zet de ondertiteloptie aan en de regels van de video krijgen de uitspraak erboven, zodat je een zin hoort en ziet hoe hij gelezen wordt.
+
+⌨️ Typen in plaats van kopiëren
+Een extra pinyin-toetsenbord is niet nodig. Voer een lettergreep in met toonnummer of toonmarkering en kies het teken uit de lijst. In deze richting helpt chinees naar pinyin het meest, bijvoorbeeld als een vriend een spraakbericht stuurt en je met tekens wilt antwoorden.
+
+Typ een Engels woord en het venster geeft Chinese tekens met uitspraak terug, zodat korte reiszinnen meteen te vinden zijn.
+
+🍎 Voor docenten en groepschats
+Chinees naar pinyin scheelt tijd bij het voorbereiden van een leesblad: plak de tekst, kies de stijl en kopieer de pinyin met de tekens erboven. De kolom met uitspraak helpt leerlingen die de tekens nog leren herkennen.
+
+🧩 Eén venster voor de hele dag
+Het venster onthoudt de laatste tekst en je stijl, dus je kunt het sluiten om te lezen en weer openen zonder opnieuw te beginnen. De instellingen gelden tegelijk voor het venster en voor de uitspraak op de pagina, en chinees naar pinyin ziet er overal hetzelfde uit.
+
+📸 Foto's, bestanden en stem
+Sleep een foto, een scan, een pdf of een Word-bestand naar het venster. De extensie vindt de tekst op het apparaat en voegt dan de uitspraak toe. Druk op Luisteren om de tekst te horen, of gebruik de microfoon om in het Mandarijn te dicteren. De Engelse betekenis staat onder het woord, zodat pinyin en betekenis samen te zien zijn.
+
+🪄 Instellingen voor chinees naar pinyin in Opera
+- Leesstijl: markeringen boven klinkers, gescheiden lettergrepen, cijfers voor de tonen of bopomofo
+- Een aparte kleur voor elke toon
+- De regels voor 一 en 不 gelden voor 一个 en 不是
+- Lettergrootte in het venster en op geannoteerde pagina's
+
+📚 Oefenideeën
+• Neem een korte alinea, lees hem hardop met pinyin en daarna zonder
+• Schrijf de pinyin en betekenis van de foute woorden op en test jezelf
+• Vergelijk bij een zeldzaam teken chinees naar pinyin met een woordenboek
+• Lees de geschiedenis van een chat met de uitspraak naast elk bericht
+
+🔐 Privacy
+Chinees naar pinyin vraagt geen account. Tekst, foto's en pdf's worden op het apparaat verwerkt. Vertaling, tekstherkenning en de stem Xiao Ya gebruiken kleine modellen die bij de eerste start één keer worden opgehaald en in de browser bewaard. Alleen anonieme gebruikstellingen verlaten de extensie, nooit de tekst van de pagina.
+
+❓ Werkt chinees naar pinyin in elk tabblad?
+💡 Het werkt op pagina's die extensies toestaan. Interne browserpagina's kunnen niet worden geannoteerd en het venster meldt dat.
+❓ Leest het traditionele tekens?
+💡 Ja, beide schriften.
+❓ Kan ik dicteren?
+💡 Ja, de microfoonknop dicteert in het Mandarijn en de uitspraak verschijnt meteen.
+❓ En als een naam raar wordt gelezen?
+💡 Controleer de naam in een woordenboek, want de uitspraak wordt automatisch gemaakt.

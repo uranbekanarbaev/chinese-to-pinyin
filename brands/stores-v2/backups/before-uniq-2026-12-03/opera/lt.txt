@@ -1,0 +1,34 @@
+Pinyin keitiklis - Pinyin Converter
+Pinyin Opera naršyklėje: tonai virš hanzi tiesiog puslapyje, garsas vienu spustelėjimu skydelyje.
+---
+🗣️ Tarimas tiesiog puslapyje
+Opera naršyklėje plėtinys atidaro skydelį tiesiai puslapyje, nespustelėjus įrankių juostoje. Jis deda tarimą virš hanzi, o tekstą palieka savo vietoje.
+
+📌 Kada praverčia
+- Kinų naujienų skaitymas
+- Iškabų, valgiaraščių ir pokalbių įminimas
+- Tonų tikrinimas prieš kalbant
+
+🔴 Kaip
+① Įdiekite plėtinį ir prisekite jį meniu
+② Pažymėkite ar įklijuokite kinų tekstą
+③ Skaitykite tarimą arba įjunkite puslapio žymėjimą
+
+✨ Galimybės
+• Tono ženklai, skaičiai, raidės ar bopomofo
+• Kiekvienam tonui sava spalva
+• Sakiniai ir ilgos pastraipos
+
+🖼️ Failai ir balsas
+Paveikslėliai, nuskaitymai, PDF ir Word dokumentai atpažįstami įrenginyje. Mygtukas Klausyti skaito garsiai, o mikrofonas diktuoja mandarinų kalba.
+
+⚠️ Paieškos puslapiai
+Opera laiko plėtinius atokiau nuo paieškos rezultatų, kol neleisite: atidarykite opera://extensions, suraskite Pinyin Converter ir įjunkite prieigą prie tų puslapių.
+
+Oficiali svetainė: pinyinconvert.com
+
+🔐 Jūsų duomenys
+Paskyros nėra. Viskas lieka jūsų įrenginyje, skaičiuojami tik anonimiški įvykiai.
+
+❓ Kas yra pinyin?
+👉 Kinų tarimas, užrašytas lotyniškomis raidėmis.

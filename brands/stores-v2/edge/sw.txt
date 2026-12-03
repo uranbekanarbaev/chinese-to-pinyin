@@ -1,0 +1,29 @@
+Kigeuzi cha Pinyin - Pinyin Converter
+Pinyin kwenye Edge: paneli ya pembeni huweka toni juu ya kila hanzi na maana ya Kiingereza chini yake.
+---
+👀 Toni unazoziona mara moja
+Ukiweka maandishi ya Kichina, kiendelezi huandika pinyin juu ya hanzi zote. Paneli ya pembeni ya Edge hubaki wazi kando ya ukurasa, kwa hivyo maandishi yanaonekana na toni ziko juu yake.
+
+🚀 Kwa hatua tatu
+1️⃣ Ongeza kiendelezi na kibandike kutoka kwenye menyu
+2️⃣ Fungua paneli ya pembeni na ubandike au uchague maandishi ya Kichina
+3️⃣ Soma toni au washa maelezo kwenye ukurasa
+
+🎯 Uwezo
+➤ Alama za toni, namba au herufi za kawaida, upendavyo
+➤ Maneno mmoja mmoja, sentensi na aya ndefu kwa pamoja
+➤ Andika sauti na uchague hanzi unayotafuta
+➤ Andika neno la Kiingereza upate hanzi pamoja na matamshi
+
+📷 Picha, faili na sauti
+Picha, skani, PDF na hati za Word hutambuliwa kwenye kifaa chako. Kitufe husoma kwa sauti, na kipaza sauti huandika kwa Kimandarini.
+
+Tovuti rasmi: pinyinconvert.com
+
+🔒 Faragha
+Huhitaji akaunti. Kugeuza kuwa pinyin na kusoma picha hufanyika ndani ya kivinjari. Ikiwa mtafsiri au sauti ya kifaa bado haiko tayari, seva yetu hushughulikia sentensi, vivyo hivyo rekodi ya imla, na hakuna kinachobaki kimehifadhiwa. Idadi ya mibofyo isiyojulikana tu, bila maudhui, ndiyo hurekodiwa.
+
+❓ Pinyin ni nini?
+💡 Matamshi ya Kichina yaliyoandikwa kwa herufi za Kilatini na alama za toni.
+❓ Je, inafanya kazi kila ukurasa?
+💡 Kwenye kila ukurasa wenye Kichina, isipokuwa kurasa za ndani za kivinjari.

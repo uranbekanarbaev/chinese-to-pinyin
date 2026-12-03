@@ -1,0 +1,35 @@
+Chinees naar Pinyin - Pinyin Converter
+Pinyin Converter voor Edge: plak een Chinese zin in het zijpaneel en lees de tonen erboven, met de Engelse betekenis eronder.
+---
+🧭 Wat u in Edge krijgt
+Boven ieder Chinees teken komt de klank in pinyin te staan. Het zijpaneel staat rechts van het artikel, dus u leest de originele tekst en hoeft niet heen en weer te springen tussen tabbladen.
+
+🧠 Waarom 行 niet altijd hetzelfde klinkt
+Hetzelfde teken kan twee lezingen hebben. In 银行 (bank) is het háng, in 旅行 (reizen) is het xíng. De extensie kijkt naar de woorden eromheen en kiest daarop de lettergreep.
+
+🛠️ Mogelijkheden
+➤ U kiest zelf: toontekens, cijfers of letters zonder tonen
+➤ Eén woord of een lange alinea, het maakt niet uit
+➤ Ken je alleen de klank, typ hem dan en wijs het juiste hanzi aan
+➤ Een Engels woord intypen levert hanzi plus uitspraak op
+➤ Hele pagina’s gaan in één keer, als een chinese pinyin generator
+
+▶️ Aan de slag
+1️⃣ Haal de extensie binnen en pin het pictogram via het menu
+2️⃣ Klik het zijpaneel open; plak tekst of markeer iets op de pagina
+3️⃣ Lees mee, of laat de pagina zelf annoteren
+
+🎙️ Foto’s, documenten en spraak
+Een foto, scan, pdf of .docx wordt op uw eigen computer uitgelezen. Een knop spreekt de zin uit, en wie liever praat dan typt, dicteert gewoon in het Chinees.
+
+🔒 Wat er met uw tekst gebeurt
+U maakt geen account aan. Pinyin en tekstherkenning in plaatjes blijven lokaal. Lukt vertalen of voorlezen niet op de computer zelf, dan verwerkt de server pinyinconvert.com de zin; een gedicteerde opname zet hij om in tekst en vergeet hij meteen. Gemeten wordt uitsluitend hoe vaak knoppen gebruikt worden, zonder naam.
+
+Officiële website: pinyinconvert.com
+
+❓ Wat betekent pinyin eigenlijk?
+💡 Zo schrijf je Chinese klanken op met ons alfabet, plus tekens voor de toon.
+❓ Kan ik pin yin voor één los woord zien?
+💡 Markeer het woord; de klank verschijnt erboven.
+❓ Hoe zit het met vertalen nederlands chinees pinyin?
+💡 Typ het woord in het Engels, dan krijgt u het hanzi met de uitspraak.

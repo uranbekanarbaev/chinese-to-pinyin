@@ -201,5 +201,7 @@
  "Open extension settings": "Open extension settings",
  "Pinyin cannot be added to files on your computer in this browser. Copy the text into the field above.": "Pinyin cannot be added to files on your computer in this browser. Copy the text into the field above.",
  "This page is not connected yet.": "This page is not connected yet.",
- "Reload the page": "Reload the page"
+ "Reload the page": "Reload the page",
+ "Collapse to a mini tool on the page": "Collapse to a mini tool on the page",
+ "Mini": "Mini"
 }

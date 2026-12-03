@@ -1,0 +1,1565 @@
+{
+ "en": {
+  "name_phrase": "pinyin converter",
+  "main": [
+   [
+    "hanyu pinyin converter",
+    880
+   ],
+   [
+    "pinyin converter",
+    880
+   ],
+   [
+    "chinese pinyin converter",
+    260
+   ],
+   [
+    "chinese to pinyin converter",
+    210
+   ],
+   [
+    "mandarin pinyin converter",
+    210
+   ],
+   [
+    "chinese characters pinyin converter",
+    140
+   ],
+   [
+    "chinese hanyu pinyin converter",
+    140
+   ],
+   [
+    "pinyin converter to chinese",
+    110
+   ],
+   [
+    "hanzi to pinyin converter",
+    110
+   ],
+   [
+    "characters to pinyin converter",
+    40
+   ],
+   [
+    "cantonese pinyin converter",
+    40
+   ],
+   [
+    "chinese character pinyin converter",
+    30
+   ],
+   [
+    "mandarin to pinyin converter",
+    30
+   ],
+   [
+    "english to pinyin converter",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "pinyin to chinese",
+    2900
+   ],
+   [
+    "han yu pin yin to chinese",
+    2400
+   ],
+   [
+    "chinese to pinyin",
+    1600
+   ],
+   [
+    "english to chinese pyngying",
+    1300
+   ],
+   [
+    "chinese to han yu pin yin",
+    1000
+   ],
+   [
+    "chinese to mandarin pinyin",
+    1000
+   ],
+   [
+    "han yu pin yin generator",
+    880
+   ],
+   [
+    "hanyu pinyin generator",
+    880
+   ],
+   [
+    "pinyin to english",
+    880
+   ],
+   [
+    "english to chinese characters",
+    880
+   ],
+   [
+    "pinyin translator",
+    590
+   ],
+   [
+    "hanyu pinyin input",
+    590
+   ],
+   [
+    "chinese hieroglyphics translator",
+    590
+   ],
+   [
+    "english to pinyin",
+    480
+   ],
+   [
+    "chinese characters to pinyin",
+    480
+   ],
+   [
+    "character to pinyin",
+    390
+   ],
+   [
+    "chinese pinyin to english",
+    390
+   ],
+   [
+    "hanyu pinyin to chinese characters",
+    390
+   ],
+   [
+    "pinyin to chinese character",
+    390
+   ],
+   [
+    "chinese hanzi to pinyin",
+    390
+   ],
+   [
+    "characters to pinyin",
+    320
+   ],
+   [
+    "online pinyin",
+    320
+   ],
+   [
+    "chinese words to pinyin",
+    320
+   ],
+   [
+    "chinese character to han yu pin yin",
+    320
+   ],
+   [
+    "chinese pinyin generator",
+    260
+   ],
+   [
+    "translate english to chinese pinyin",
+    260
+   ],
+   [
+    "chinese character to pinyin",
+    260
+   ],
+   [
+    "pinyin to character",
+    260
+   ],
+   [
+    "chinese pinyin input",
+    260
+   ],
+   [
+    "mandarin characters to pinyin",
+    260
+   ],
+   [
+    "chinese to pinyin and english",
+    210
+   ],
+   [
+    "pinyin into characters",
+    210
+   ],
+   [
+    "pinyin translation",
+    210
+   ],
+   [
+    "pinyin to characters",
+    210
+   ],
+   [
+    "chinese hanyu pinyin to english",
+    210
+   ],
+   [
+    "english to chinese pinyin",
+    210
+   ],
+   [
+    "chinese word to pinyin",
+    210
+   ],
+   [
+    "hanzi to pinyin",
+    210
+   ],
+   [
+    "english to mandarin pinyin",
+    210
+   ],
+   [
+    "pinyin to chinese characters",
+    210
+   ],
+   [
+    "pinyin online",
+    210
+   ],
+   [
+    "chinese pinyin to characters",
+    210
+   ],
+   [
+    "chinese pinyin translator",
+    210
+   ],
+   [
+    "chinese writing to pinyin",
+    210
+   ],
+   [
+    "translate pinyin to english",
+    210
+   ],
+   [
+    "hanyu to chinese character",
+    210
+   ],
+   [
+    "pinyin generator",
+    170
+   ],
+   [
+    "translate into pinyin",
+    170
+   ],
+   [
+    "hanyu pinyin translator",
+    170
+   ],
+   [
+    "translate chinese to pinyin",
+    170
+   ],
+   [
+    "chinese pinyin to chinese",
+    170
+   ],
+   [
+    "english to pinyin translator",
+    170
+   ],
+   [
+    "chinese pinyin to chinese character",
+    170
+   ],
+   [
+    "chinese to chinese pinyin translation",
+    170
+   ],
+   [
+    "translate in pinyin",
+    170
+   ],
+   [
+    "pinyin translate",
+    140
+   ],
+   [
+    "pinyin to hanzi",
+    140
+   ],
+   [
+    "translate mandarin to pinyin",
+    140
+   ],
+   [
+    "translate in chinese pinyin",
+    140
+   ],
+   [
+    "hanyu to chinese converter",
+    140
+   ],
+   [
+    "translate pinyin",
+    140
+   ],
+   [
+    "translate pinyin into english",
+    140
+   ],
+   [
+    "translate to pinyin",
+    110
+   ],
+   [
+    "chinese into pinyin",
+    110
+   ],
+   [
+    "translate chinese words to hanyu pinyin",
+    110
+   ],
+   [
+    "mandarin to pinyin",
+    110
+   ],
+   [
+    "pinyin to mandarin characters",
+    110
+   ],
+   [
+    "pinyin to mandarin converter",
+    110
+   ],
+   [
+    "translate hanzi to pinyin",
+    110
+   ],
+   [
+    "translate chinese to english pinyin",
+    110
+   ],
+   [
+    "translate chinese to pinyin and english",
+    110
+   ],
+   [
+    "chinese pinyin to chinese words",
+    90
+   ],
+   [
+    "chinese pinyin to hanzi",
+    90
+   ],
+   [
+    "translate characters to pinyin",
+    90
+   ],
+   [
+    "translate chinese pinyin to english",
+    90
+   ],
+   [
+    "hanyu pinyin to chinese",
+    70
+   ],
+   [
+    "pinyin to chinese converter online",
+    70
+   ],
+   [
+    "english to pinyin translation online",
+    70
+   ],
+   [
+    "translate hanyu pinyin to chinese",
+    50
+   ],
+   [
+    "pinyin to chinese converter",
+    50
+   ],
+   [
+    "convert chinese characters to pinyin",
+    50
+   ],
+   [
+    "hanzi to pinyin translator",
+    50
+   ],
+   [
+    "convert hanzi to pinyin",
+    50
+   ],
+   [
+    "pinyin english translation",
+    50
+   ],
+   [
+    "convert chinese characters into pinyin",
+    40
+   ],
+   [
+    "chinese characters to hanyu pinyin",
+    40
+   ],
+   [
+    "hanyu pinyin to chinese converter",
+    40
+   ],
+   [
+    "pinyin translate to english",
+    40
+   ],
+   [
+    "pinyin to english translator",
+    40
+   ],
+   [
+    "chinese characters to pinyin translator",
+    30
+   ],
+   [
+    "hanzi pinyin translator",
+    30
+   ]
+  ]
+ },
+ "ru": {
+  "name_phrase": "конвертер пиньинь",
+  "main_note": "в локальной базе нет «конвертер пиньинь»; взят естественный описатель из названия",
+  "main": [
+   [
+    "пиньинь",
+    1300
+   ],
+   [
+    "иероглифы в пиньинь",
+    110
+   ],
+   [
+    "пиньинь в иероглифы",
+    50
+   ],
+   [
+    "пиньинь переводчик",
+    110
+   ],
+   [
+    "китайские слова пиньинь",
+    50
+   ]
+  ],
+  "extra": [
+   [
+    "китайские иероглифы с переводом",
+    1900
+   ],
+   [
+    "перевод китайских иероглифов",
+    170
+   ],
+   [
+    "пиньинь таблица",
+    140
+   ],
+   [
+    "китайская транскрипция",
+    140
+   ],
+   [
+    "китайская клавиатура пиньинь",
+    70
+   ],
+   [
+    "русско китайский переводчик пиньинь",
+    70
+   ],
+   [
+    "что такое пиньинь",
+    70
+   ],
+   [
+    "китайский алфавит пиньинь",
+    50
+   ],
+   [
+    "перевод пиньинь на русский",
+    50
+   ]
+  ],
+  "skipped_features_missing": [
+   "русско китайский переводчик пиньинь",
+   "перевод пиньинь на русский",
+   "пиньинь таблица",
+   "китайский алфавит пиньинь"
+  ]
+ },
+ "ja": {
+  "primary": "ピンイン",
+  "main": [
+   [
+    "ピンイン",
+    6600
+   ],
+   [
+    "中国語ピンイン",
+    4400
+   ],
+   [
+    "ピンインとは",
+    2400
+   ]
+  ],
+  "extra": [
+   [
+    "ピンイン発音",
+    590
+   ],
+   [
+    "中国語ピンインから漢字",
+    320
+   ],
+   [
+    "ピンイン表記",
+    110
+   ],
+   [
+    "ピンイン翻訳",
+    140
+   ]
+  ]
+ },
+ "ko": {
+  "primary": "병음",
+  "main": [
+   [
+    "병음",
+    480
+   ],
+   [
+    "한어 병음",
+    1300
+   ],
+   [
+    "한어 병음 변환",
+    1000
+   ],
+   [
+    "한어병음 변환기",
+    880
+   ],
+   [
+    "중국어 병음",
+    390
+   ],
+   [
+    "한어 병음 번역기",
+    320
+   ],
+   [
+    "중국어 병음 변환",
+    170
+   ]
+  ],
+  "extra": [
+   [
+    "중국어 병음 입력기",
+    140
+   ]
+  ]
+ },
+ "vi": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "pinyin",
+    9900
+   ],
+   [
+    "pinyin tiếng trung",
+    1900
+   ],
+   [
+    "pinyin là gì",
+    1900
+   ],
+   [
+    "dịch phiên âm pinyin",
+    320
+   ],
+   [
+    "dịch pinyin",
+    260
+   ]
+  ],
+  "extra": [
+   [
+    "học pinyin",
+    390
+   ],
+   [
+    "phiên âm pinyin",
+    320
+   ],
+   [
+    "luyện đọc pinyin",
+    260
+   ],
+   [
+    "phát âm pinyin",
+    210
+   ],
+   [
+    "bàn phím pinyin",
+    1000
+   ]
+  ]
+ },
+ "th": {
+  "primary": "พินอิน",
+  "main": [
+   [
+    "พินอิน",
+    6600
+   ],
+   [
+    "พินอินภาษาจีน",
+    0
+   ],
+   [
+    "ตัวแปลงพินอิน",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "แปลงอักษรจีนเป็นพินอิน",
+    0
+   ],
+   [
+    "พินอินเป็นตัวอักษรจีน",
+    0
+   ],
+   [
+    "แปลพินอิน",
+    0
+   ]
+  ]
+ },
+ "zh_TW": {
+  "primary": "拼音",
+  "main": [
+   [
+    "拼音",
+    8100
+   ],
+   [
+    "拼音轉換",
+    2400
+   ],
+   [
+    "漢語拼音",
+    8100
+   ],
+   [
+    "中文拼音",
+    1300
+   ],
+   [
+    "簡體拼音",
+    1300
+   ]
+  ],
+  "extra": [
+   [
+    "羅馬拼音",
+    33100
+   ],
+   [
+    "拼音輸入法",
+    1600
+   ],
+   [
+    "英文拼音",
+    1900
+   ],
+   [
+    "大陸拼音轉換",
+    1300
+   ]
+  ]
+ },
+ "zh_CN": {
+  "primary": "拼音",
+  "main": [
+   [
+    "拼音",
+    720
+   ],
+   [
+    "汉语拼音",
+    880
+   ],
+   [
+    "拼音转换",
+    0
+   ],
+   [
+    "中文拼音",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "汉字转拼音",
+    260
+   ],
+   [
+    "拼音转汉字",
+    0
+   ],
+   [
+    "拼音输入法",
+    0
+   ]
+  ]
+ },
+ "id": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "pinyin mandarin",
+    2900
+   ],
+   [
+    "hanzi to pinyin",
+    1000
+   ],
+   [
+    "hanyu pinyin",
+    1000
+   ]
+  ],
+  "extra": [
+   [
+    "pinyin adalah",
+    1900
+   ],
+   [
+    "apa itu pinyin",
+    590
+   ],
+   [
+    "pinyin to hanzi",
+    880
+   ],
+   [
+    "hanzi dan pinyin",
+    880
+   ],
+   [
+    "pinyin bahasa mandarin",
+    480
+   ]
+  ]
+ },
+ "fil": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "chinese pinyin",
+    480
+   ],
+   [
+    "pinyin to chinese",
+    720
+   ],
+   [
+    "english to pinyin",
+    480
+   ]
+  ],
+  "extra": [
+   [
+    "pinyin meaning",
+    720
+   ],
+   [
+    "pinyin to english",
+    480
+   ],
+   [
+    "what is pinyin",
+    390
+   ],
+   [
+    "english to chinese pinyin",
+    210
+   ],
+   [
+    "pinyin pronunciation",
+    210
+   ]
+  ]
+ },
+ "ms": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "pinyin to chinese",
+    1600
+   ],
+   [
+    "chinese pinyin",
+    1000
+   ],
+   [
+    "hanyu pinyin",
+    1000
+   ],
+   [
+    "pinyin converter",
+    320
+   ],
+   [
+    "pinyin keyboard",
+    1300
+   ]
+  ],
+  "extra": [
+   [
+    "pinyin translator",
+    590
+   ],
+   [
+    "english to chinese pinyin",
+    170
+   ],
+   [
+    "pinyin tones",
+    210
+   ],
+   [
+    "chinese pinyin to chinese",
+    170
+   ]
+  ]
+ },
+ "it": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "convertitore pinyin",
+    140
+   ],
+   [
+    "pinyin cinese",
+    140
+   ],
+   [
+    "convert pinyin",
+    140
+   ],
+   [
+    "pin yin",
+    110
+   ]
+  ],
+  "extra": [
+   [
+    "pinyin generator",
+    40
+   ]
+  ]
+ },
+ "pt_BR": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "conversor de pinyin",
+    0
+   ],
+   [
+    "o que é pinyin",
+    50
+   ],
+   [
+    "pinyin to chinese",
+    50
+   ],
+   [
+    "teclado pinyin",
+    50
+   ]
+  ],
+  "extra": [
+   [
+    "alfabeto pinyin",
+    40
+   ]
+  ]
+ },
+ "es": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "convertidor de chino a pinyin",
+    0
+   ],
+   [
+    "pinyin chino",
+    170
+   ],
+   [
+    "pinyin que es",
+    70
+   ]
+  ],
+  "extra": [
+   [
+    "tabla pinyin",
+    40
+   ]
+  ]
+ },
+ "de": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "chinesisch in pinyin",
+    0
+   ],
+   [
+    "pinyin chinesisch",
+    50
+   ],
+   [
+    "was ist pinyin",
+    40
+   ],
+   [
+    "pinyin lernen",
+    40
+   ]
+  ],
+  "extra": [
+   [
+    "pinyin tabelle",
+    30
+   ]
+  ]
+ },
+ "es_419": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "conversor de pinyin chino",
+    0
+   ],
+   [
+    "pinyin chino",
+    390
+   ]
+  ],
+  "extra": [
+   [
+    "pinyin chart",
+    90
+   ]
+  ]
+ },
+ "nl": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "chinees naar pinyin",
+    0
+   ],
+   [
+    "chinese pinyin generator",
+    50
+   ],
+   [
+    "pin yin",
+    140
+   ]
+  ],
+  "extra": [
+   [
+    "vertalen nederlands chinees pinyin",
+    40
+   ]
+  ]
+ },
+ "pl": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "konwerter pinyin",
+    0
+   ],
+   [
+    "han yu pin yin",
+    40
+   ],
+   [
+    "hanyu pinyin",
+    40
+   ]
+  ],
+  "extra": [
+   [
+    "klawiatura pinyin",
+    110
+   ]
+  ]
+ },
+ "sv": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "kinesiska till pinyin",
+    0
+   ],
+   [
+    "pinyin-konverterare",
+    0
+   ],
+   [
+    "hanzi to pinyin converter",
+    30
+   ]
+  ],
+  "extra": [
+   [
+    "chinese pinyin",
+    30
+   ],
+   [
+    "chinese pinyin to english",
+    30
+   ]
+  ]
+ },
+ "fr": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "convertisseur pinyin",
+    0
+   ],
+   [
+    "pinyin chinois",
+    480
+   ],
+   [
+    "chinois pinyin",
+    320
+   ],
+   [
+    "traducteur pinyin",
+    40
+   ]
+  ],
+  "extra": [
+   [
+    "pinyin pronunciation",
+    40
+   ]
+  ]
+ },
+ "tr": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "pinyin çevirici",
+    0
+   ],
+   [
+    "pinyin ne demek",
+    90
+   ],
+   [
+    "pinyin nedir",
+    40
+   ],
+   [
+    "chinese pinyin",
+    30
+   ]
+  ],
+  "extra": [
+   [
+    "pinyin alfabesi",
+    110
+   ]
+  ]
+ },
+ "ca": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "pinyin",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "què és el pinyin",
+    0
+   ]
+  ]
+ },
+ "cs": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "pinyin",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "co je pinyin",
+    0
+   ]
+  ]
+ },
+ "da": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "pinyin",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "hvad er pinyin",
+    0
+   ]
+  ]
+ },
+ "fi": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "pinyin",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "mikä pinyin on",
+    0
+   ]
+  ]
+ },
+ "hr": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "pinyin",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "što je pinyin",
+    0
+   ]
+  ]
+ },
+ "hu": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "pinyin",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "mi a pinyin",
+    0
+   ]
+  ]
+ },
+ "no": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "pinyin",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "hva er pinyin",
+    0
+   ]
+  ]
+ },
+ "pt_PT": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "pinyin",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "o que é o pinyin",
+    0
+   ]
+  ]
+ },
+ "ro": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "pinyin",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "ce este pinyin",
+    0
+   ]
+  ]
+ },
+ "sk": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "pinyin",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "čo je pinyin",
+    0
+   ]
+  ]
+ },
+ "sl": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "pinyin",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "kaj je pinyin",
+    0
+   ]
+  ]
+ },
+ "lt": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "pinyin",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "kas yra pinyin",
+    0
+   ]
+  ]
+ },
+ "lv": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "pinyin",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "kas ir pinyin",
+    0
+   ]
+  ]
+ },
+ "et": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "pinyin",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "mis on pinyin",
+    0
+   ]
+  ]
+ },
+ "bg": {
+  "primary": "пинин",
+  "main": [
+   [
+    "пинин",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "какво е пинин",
+    0
+   ]
+  ]
+ },
+ "sr": {
+  "primary": "пињин",
+  "main": [
+   [
+    "пињин",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "шта је пињин",
+    0
+   ]
+  ]
+ },
+ "uk": {
+  "primary": "піньїнь",
+  "main": [
+   [
+    "піньїнь",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "що таке піньїнь",
+    0
+   ]
+  ]
+ },
+ "el": {
+  "primary": "πινγίν",
+  "main": [
+   [
+    "πινγίν",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "τι είναι το πινγίν",
+    0
+   ]
+  ]
+ },
+ "ar": {
+  "primary": "بينيين",
+  "main": [
+   [
+    "بينيين",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "ما هو بينيين",
+    0
+   ]
+  ]
+ },
+ "fa": {
+  "primary": "پین‌یین",
+  "main": [
+   [
+    "پین‌یین",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "پین‌یین چیست",
+    0
+   ]
+  ]
+ },
+ "he": {
+  "primary": "פיניין",
+  "main": [
+   [
+    "פיניין",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "מהו פיניין",
+    0
+   ]
+  ]
+ },
+ "hi": {
+  "primary": "पिनयिन",
+  "main": [
+   [
+    "पिनयिन",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "पिनयिन क्या है",
+    0
+   ]
+  ]
+ },
+ "bn": {
+  "primary": "পিনইন",
+  "main": [
+   [
+    "পিনইন",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "পিনইন কী",
+    0
+   ]
+  ]
+ },
+ "gu": {
+  "primary": "પિનયિન",
+  "main": [
+   [
+    "પિનયિન",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "પિનયિન શું છે",
+    0
+   ]
+  ]
+ },
+ "kn": {
+  "primary": "ಪಿನ್ಯಿನ್",
+  "main": [
+   [
+    "ಪಿನ್ಯಿನ್",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "ಪಿನ್ಯಿನ್ ಎಂದರೇನು",
+    0
+   ]
+  ]
+ },
+ "ml": {
+  "primary": "പിൻയിൻ",
+  "main": [
+   [
+    "പിൻയിൻ",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "പിൻയിൻ എന്താണ്",
+    0
+   ]
+  ]
+ },
+ "mr": {
+  "primary": "पिनयिन",
+  "main": [
+   [
+    "पिनयिन",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "पिनयिन म्हणजे काय",
+    0
+   ]
+  ]
+ },
+ "ta": {
+  "primary": "பின்யின்",
+  "main": [
+   [
+    "பின்யின்",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "பின்யின் என்றால் என்ன",
+    0
+   ]
+  ]
+ },
+ "te": {
+  "primary": "పిన్యిన్",
+  "main": [
+   [
+    "పిన్యిన్",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "పిన్యిన్ అంటే ఏమిటి",
+    0
+   ]
+  ]
+ },
+ "am": {
+  "primary": "ፒኒን",
+  "main": [
+   [
+    "ፒኒን",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "ፒኒን ምንድን ነው",
+    0
+   ]
+  ]
+ },
+ "sw": {
+  "primary": "pinyin",
+  "main": [
+   [
+    "pinyin",
+    0
+   ]
+  ],
+  "extra": [
+   [
+    "pinyin ni nini",
+    0
+   ]
+  ]
+ }
+}

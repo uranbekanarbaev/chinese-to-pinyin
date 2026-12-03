@@ -1,0 +1,36 @@
+Convertor pinyin - Pinyin Converter
+Simplu — Convertor pinyin în panoul lateral: tonurile deasupra caracterelor și hanzi găsit după sunet.
+---
+Pinyin Converter pune pronunția deasupra fiecărui caracter. Deschideți fereastra pop-up în Firefox, lipiți o propoziție sau selectați câteva cuvinte.
+
+🚀 Cum începeți
+1️⃣ Instalați extensia și fixați-o în bara de instrumente
+2️⃣ Deschideți fereastra pop-up, lipiți text chinezesc sau vizitați o pagină în chineză
+3️⃣ Porniți adnotarea paginii ca să vedeți pronunția deasupra fiecărui rând, apoi copiați rezultatul
+
+🎯 Ce face
+➤ Semne de ton, numere de ton sau litere simple
+➤ Cuvinte singure, propoziții întregi și paragrafe lungi
+➤ Caractere simplificate și tradiționale pe același ecran
+➤ Scrieți un sunet și alegeți hanzi din listă; scrieți un cuvânt în engleză și primiți hanzi cu citire
+
+Pronunția depinde de context: 银行 se citește yín háng, iar 行长 se citește háng zhǎng.
+
+📖 Când ajută
+• Citirea știrilor și a postărilor în chineză
+• Verificarea tonului înainte de a vorbi: mā, má, mǎ și mà sunt patru cuvinte diferite
+• Descifrarea indicatoarelor și a meniurilor fără dicționar
+
+🎓 Pentru cei care învață
+Începeți cu un text scurt. Citiți cu voce tare cu tonurile vizibile, opriți adnotarea și încercați din nou. Deschideți în panou o imagine, o scanare, un PDF sau un document Word: recunoașterea textului rulează pe dispozitivul dvs. Butonul Ascultă citește textul, iar microfonul dictează în mandarină.
+
+🔒 Confidențialitate
+Fără cont. Textul, imaginile și PDF-urile sunt procesate pe dispozitivul dvs. Modelele mici pentru traducere, recunoaștere și vocea Xiao Ya se descarcă o singură dată. Extensia numără doar evenimente anonime de utilizare și nu vă citește textul.
+
+❓ Ce este pinyin?
+💡 Scrierea pronunției hanzi cu litere latine și semne de ton.
+
+Site oficial: pinyinconvert.com
+
+❓ Funcționează pe toate site-urile?
+💡 Pe orice pagină cu text chinezesc. Paginile interne ale browserului nu pot fi adnotate.

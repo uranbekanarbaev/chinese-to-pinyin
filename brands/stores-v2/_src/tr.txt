@@ -1,0 +1,253 @@
+=== chrome
+Çinceden Pinyine Çevirici - Pinyin Converter
+Yan panelde Çinceden pinyine: karakterlerin üstüne tonları koyan ve sesten hanzi bulan bir pinyin çevirici.
+---
+🔍 Her karakterin üstünde pinyin
+Pinyin Converter, her Çince karakterin üstüne okunuşu, isterseniz altına İngilizce anlamı koyar. Herhangi bir sayfanın yanında yan paneli açın, bir cümle yapıştırın ya da birkaç sözcük seçin.
+
+🚀 Nasıl başlanır
+1️⃣ Eklentiyi kurun ve araç çubuğuna sabitleyin
+2️⃣ Pinyin çevirici yan panelini açın ve Çince metin yapıştırın ya da Çince bir sayfayı ziyaret edin
+3️⃣ Sonucu okuyun ya da sayfa notlandırmasını açıp her satırın üstünde okunuşları görün
+4️⃣ Sonucu notlarınızın istediği biçimde kopyalayın
+
+🎯 Bu pinyin çevirici ne yapar
+➤ Karakterlerden pinyine: ton işaretleri, ton numaraları ya da düz harflerle
+➤ Tek bir sözcük, tam bir cümle ya da uzun bir paragraf
+➤ Basitleştirilmiş ve geleneksel karakterler aynı pinyin çeviricide
+➤ Pinyinden karakterlere: bir ses yazın ve listeden doğru hanziyi seçin
+➤ İngilizceden Çince karakterlere, bir sözcüğün nasıl yazıldığını görmek için
+
+Siz kaydırırken panel açık kalır, bu yüzden pinyin çevirici makalenin yanında durur ve onu örtmez. Okunuş bağlama göre belirlenir: 银行 yín háng, 行长 ise háng zhǎng okunur.
+
+📖 Ne zaman işe yarar
+• Çince haberleri ve sosyal medya paylaşımlarını okurken
+• Sözcüğü söylemeden önce tonu kontrol ederken, çünkü mā, má, mǎ ve mà dört ayrı sözcüktür
+• Okunuşları bir kart listesine ya da çalışma kâğıdına kopyalarken
+• Yalnızca sesi hatırladığınızda mesaj yazarken
+• Menüdeki ya da tabeladaki bir karakterin chinese pinyin okunuşunu sözlük sekmesi açmadan bulurken
+
+🧭 Bir sözcüğü okumanın iki yolu
+Bazen ses lazım olur, bazen karakter. Bir sözcüğü seçin, okunuşu belirsin; ya da bir paragraf yapıştırın ve aynı paneli bütün metin için pinyin çevirici olarak kullanın. Pinyin ne demek diye merak eden, karakterin tam üstünde görür.
+
+Ters yönde, pinyin çevirici ve karakter arama tek bir alanı paylaşır: sesi yazın, karakteri seçin ve ikisini de kopyalayın. Ayrı bir pinyin klavyesine gerek yoktur.
+
+🎓 Öğrenenler için
+Kısa bir metinle başlayın. Bir haber sitesinden bir paragraf ilk oturum için yeter. Tonlar açıkken yüksek sesle okuyun, notlandırmayı kapatın ve yeniden okuyun. Hatırlayamadığınız sözcükler çalışma listenize girmesi gerekenlerdir. Video modu dinlemeye yardım eder: okunuşlu altyazılar bir cümleyi duyup aynı anda nasıl yazıldığını görmenizi sağlar.
+
+📷 Görseller, dosyalar ve ses
+Panelde bir fotoğraf, taranmış bir sayfa, PDF ya da Word belgesi açın. Metin tanıma cihazınızda çalışır ve metin bulunur bulunmaz okunuşlar belirir. Dinle düğmesi metni sesli okur, mikrofon düğmesi karakter yazmak yavaş olduğunda Mandarin dikte eder.
+
+Anlam da mı lazım? Her sözcüğün altına panel İngilizce çeviriyi koyar, böylece bu pinyin çevirici sesi ve anlamı birlikte gösterir.
+
+⚙️ Pinyin çevirici seçenekleri
+- Ton işaretleri (pīnyīn), ayrılmış heceler, ton numaraları ya da bopomofo
+- Hemen tanımak için renkli tonlar
+- 一 ve 不 için ton değişimi, yí gè ve bú shì konuşmadaki gibi okunsun diye
+- Panelde ve web sayfalarındaki okunuşlarda ayarlanabilir metin boyutu
+
+🔒 Gizlilik
+Bu pinyin çevirici için hesap gerekmez. Metin, görsel ve PDF'ler cihazınızda işlenir. Çeviri, metin tanıma ve Xiao Ya sesi, ilk kullanımda bir kez indirilip tarayıcıda saklanan küçük modeller kullanır. Eklenti anonim kullanım olaylarını sayar ve metninizi asla okumaz.
+
+❓ Pinyin nedir ve pinyin çevirici ne işe yarar?
+💡 Pinyin, Çince karakterlerin telaffuzunu Latin harfleri ve ton işaretleriyle yazar. Eklenti bunu yan panelde ve web sayfalarında yapar.
+❓ Tersi de yapılabilir mi?
+💡 Evet. Sesi yazın ve listeden seçin. Pinyin alfabesi harfleriyle yazılan heceler de tanınır.
+❓ Pinyin çevirici her sitede çalışır mı?
+💡 Çince metin içeren her sayfada, yan panel de onun yanında durur.
+❓ Geleneksel karakterler ne olacak?
+💡 Hem basitleştirilmiş hem geleneksel karakterler okunur. Okunuşlar otomatik üretildiği için adlar ve nadir sözcükler sözlükten kontrol edilmelidir.
+
+=== edge
+Çinceden Pinyine Çevirici - Pinyin Converter
+Edge'de pinyin: sayfadaki karakterlerin üstünde okunuş, yapıştırılan metin, altyazı ve dosyalar için pinyin çevirici.
+---
+📌 Okuduğunuz sayfada pinyin
+Pinyin Converter, Edge'de açtığınız Çince metne pinyin ekler. Sayfalar, video altyazıları, yapıştırılan metin ve dosyalar aynı şekilde işlenir, İngilizce anlam da isterseniz okunuşun altında durur.
+
+🧩 Edge'de kurulum
+1️⃣ Eklentiyi Edge Eklentileri'nden ekleyin ve araç çubuğunda gösterin
+2️⃣ Pinyin çevirici panelini açmak için simgeye tıklayın
+3️⃣ Metin yapıştırın ya da geçerli sekmeyi notlandırmak için sayfa düğmesine basın
+4️⃣ Okunuşun görünümünü seçin ve kopyalayın
+
+💼 Bu pinyin çeviriciyi kimler kullanır
+▸ Bir adı belgeye koymadan önce kontrol eden çevirmenler
+▸ Okuma föyü hazırlayan öğretmenler
+▸ Öğrenecek karakter listesi olan öğrenciler
+▸ Menü, tabela ya da istasyon duyurusu önündeki gezginler
+▸ Çinceyi yavaş okuyup sesi karakterin yanında görmek isteyen meslektaşlar
+
+🎯 Neler dönüştürülür
+➤ Karakterlerden pinyine: ton işaretleri, ton numaraları ya da düz harflerle
+➤ Sözcükler, cümleler ve uzun makaleler
+➤ Karakterler ve pinyin tek görünümde, sözcüğün altında İngilizce anlamla
+➤ Pinyinden karakterlere: bir hece yazın ve adaylar arasından seçin
+➤ Basitleştirilmiş ve geleneksel karakterler aynı pinyin çevirici tarafından okunur
+
+Bağlam okunuşu belirler, bu yüzden 银行 yín háng ve 行长 háng zhǎng olur. Bağlamı yok sayan bir pinyin çevirici ikisini de yanlış okurdu.
+
+🌐 Sekmeden çıkmadan okuma
+Çevrimiçi hizmetler metni sayfadan kopyalayıp başka yere yapıştırmanızı ister. Burada okunuş sayfanın kendisinde belirir. Sayfa düğmesine basın, her Çince satır karakterlerin üstünde pinyin alsın. Kaldırmak için yeniden basın.
+
+Tek bir sözcük için onu seçin, yanında küçük bir simge belirir. Bir tıklama sesi gösterir.
+
+🧰 Edge için ipucu
+Dikey sekmeler ve yan panel, makalenin yanında okunuşa yer bırakır. Sayfanın yanında pinyin çevirici, uzun bir metinde yerinizi kaybetmemenize yardım eder.
+
+📷 Görseller, PDF ve ses
+Panelde bir ekran görüntüsü, tarama, PDF ya da Word belgesi açın. Metin tanıma cihazınızda çalışır ve metin bulunduktan sonra okunuş belirir. Dinle metni okur, mikrofon Mandarin dikte eder.
+
+🛠️ Pinyin çevirici ayarları
+- Okunuş görünümü: ton işaretleri, ayrılmış heceler, ton numaraları ya da bopomofo
+- Her ton için bir renk
+- 一 ve 不 kuralları, yí gè ve bú shì konuşmaya uysun diye
+- Panel ve sayfalardaki okunuşlar için metin boyutu
+
+🏢 İş hayatında kullanım
+Çince e-postaları, sözleşmeleri ya da ürün sayfalarını okurken pinyin çevirici, bir iş ortağının adını doğru telaffuz etmenize yardım eder. Adı panele yapıştırın, tonlara bakın ve sonucu toplantı notlarına kopyalayın. Kişi ve yer adlarını yine de kaynağından doğrulamak iyidir, her sözcüğün altındaki İngilizce anlam bu kontrolü kolaylaştırır.
+
+💡 Öğrenenler için kısa bir alışkanlık
+Tonlar görünürken bir cümleyi yüksek sesle okuyun. Notlandırmayı gizleyin ve yeniden okuyun. Takıldığınız sözcükleri listeye kopyalayın. Bu pinyin çeviriciyle günde on dakika, haftada bir uzun oturumdan daha çok işe yarar.
+
+🔒 Bilgisayarınızda kalanlar
+Pinyin çevirici hesap istemez. Metin, görsel ve PDF'ler cihazda işlenir. Çeviri, metin tanıma ve Xiao Ya sesi modelleri ilk kullanımda bir kez indirilir ve tarayıcıda saklanır. Eklenti, bir düğmeye basılması gibi anonim olayları sayar ve metninizi okumaz.
+
+❓ Pinyin ne demek ve hanziden farkı nedir?
+💡 Pinyin, Latin harfleriyle yazılmış sestir. Hanzi karakterlerdir.
+❓ Pinyin çevirici sayfaları otomatik okur mu?
+💡 Düğmeye bastığınızda sayfayı notlandırır. Ayarlardan tüm sayfalar için otomatik notlandırma açılabilir.
+❓ Altyazıları anlar mı?
+💡 Evet, video altyazıları karakterlerin üstünde, sayfayla aynı stilde okunuş alır.
+❓ Bir adın chinese pinyin okunuşunu nasıl bulurum?
+💡 Okunuş karakterlerin üstünde, İngilizce anlam altında görünür. Adlar ve nadir sözcükler sözlükten kontrol edilmelidir.
+❓ Pinyin nedir ve pinyin alfabesi nasıl görünür?
+💡 Pinyin nedir sorusunun cevabı, Çince sesin Latin harfleriyle yazılmasıdır. Pinyin alfabesi harfleri karakterlerin üstünde görünür ve her sözcüğün altında İngilizce anlam durur.
+=== firefox
+Çinceden Pinyine Çevirici - Pinyin Converter
+Firefox için pinyin: sayfadaki karakterlerin üstünde okunuş ve metninizi cihazınızda tutan bir pinyin çevirici.
+---
+🦊 Firefox için pinyin
+Pinyin Converter, okunuşu Çince karakterlerin üstüne yazar: araç çubuğundan açtığınız küçük pencerede ve okuduğunuz sayfalarda. Metin tarayıcıda kalır, dönüştürmek için hiçbir şey sunucuya gönderilmez.
+
+📍 İlk dakika
+1️⃣ Eklentiyi Firefox'a ekleyin ve araç çubuğuna sabitleyin
+2️⃣ Pinyin çevirici penceresini açın ve bir Çince cümle yapıştırın
+3️⃣ Her karakterin üstündeki pinyini okuyun, sonra kopyalayın
+4️⃣ Açık sekmeyi notlandırmak için sayfa düğmesine basın
+
+🎯 Pinyin çevirici neler yapabilir
+➤ Karakterlerden pinyine: ton işaretleri, ton numaraları ya da düz harflerle
+➤ Sözcükler, cümleler ve uzun paragraflar
+➤ Basitleştirilmiş ve geleneksel karakterler aynı pinyin çeviricide
+➤ Pinyinden karakterlere: bir hece yazın ve listeden seçin
+➤ Doğrudan sayfada, her metin satırının üstünde
+
+Okunuş bağlama göre belirlenir. 银行'de ikinci karakter háng okunur, 行长'de ilki háng, ikincisi zhǎng. Karakter karakter okuyan bir araç bunu kaçırırdı.
+
+🧠 Sayfa okuma
+Sayfa düğmesine basın, her Çince satır karakterlerin üstünde pinyin alsın. Yeniden basın, sayfa eski haline dönsün. Bir sözcük seçin, yanında küçük bir simge belirir, böylece hiçbir şeyi notlandırmadan tek bir sesi kontrol edebilirsiniz.
+
+Okunuş metne yapışık kalır. Kaydırma, arama ve seçme her zamanki gibi çalışır, sayfanın düzeni değişmez.
+
+🀄 İki yazı, tek okunuş
+İyi bir pinyin çevirici ikisini de okumalıdır. Tayvan ya da Hong Kong'dan geleneksel metin, anakaradaki basitleştirilmiş metinle aynı okunuşları alır, iki dilli sayfalardaki İngilizceye dokunulmaz.
+
+⌨️ Sesi yazmak
+Pinyin girişi eklenti penceresinde çalışır. Heceleri ton numarasıyla, ton işaretiyle ya da tonsuz yazın, yerleşik pinyin klavyesi uyan karakterleri listeler. Birini seçin, sözcük okunuşuyla birlikte metne girer. Seçilen sözcük başka bir adayla değiştirilebilir ya da hecelere bölünebilir, böylece bir adı parça parça yazmanız gerekmez.
+
+✏️ Öğrenmede nerede işe yarar
+• Pinyin çeviriciyle her satırın üstünde pinyin olan bir okuma föyü hazırlamak
+• Bir sözcüğü söylemeden önce tonu kontrol etmek: mā, má, mǎ ve mà dört ayrı sözcüktür
+• Yalnızca pinyini ya da karakterleri pinyinleriyle bir kart listesine kopyalamak
+• Karakterler kelime dağarcığınızın önüne geçtiğinde Çince bir sayfayı okumak
+
+🔧 Pinyin çevirici seçenekleri
+- Ton işaretleri (pīnyīn), ayrılmış heceler, ton numaraları ya da bopomofo
+- Renkli tonlar, her ton için bir renk
+- 一 ve 不 için ton değişimi, yí gè ve bú shì konuşulduğu gibi okunsun diye
+- Pencere ve web sayfalarındaki okunuşlar için metin boyutu
+
+🧭 Çok okuyanlar için
+Önce pinyin çeviriciyi kısa parçalarda kullanın. Bir haber paragrafı ya da bir arkadaşınızdan gelen mesaj bir oturum için yeter. Tonlar görünürken yüksek sesle okuyun, okunuşları gizleyin, yeniden okuyun ve takıldığınız sözcükleri not edin. Bir hafta sonra liste, hangi karakterlerin sürekli geri geldiğini gösterir.
+
+Çevrimiçi sayfalar çoğunlukla kopyala-yapıştır ister. Burada okunuş zaten açık olan sayfadadır ve uzun bir metinde yerinizi kaybetmezsiniz.
+
+🔒 Firefox'taki verileriniz
+Pinyin çevirici için hesap yoktur. Dönüştürme cihazınızda gerçekleşir. Kullanım sayıları, örneğin bir düğmeye basılması, anonimdir ve isteğe bağlıdır: Firefox bu tür veriler için onayınızı ister, reddederseniz eklenti hiçbir şey göndermez. Metniniz hiçbir zaman bunların içinde değildir.
+
+❓ Pinyin nedir ve pinyin çevirici internet ister mi?
+💡 Pinyin, Çince karakterlerin telaffuzunu Latin harfleriyle yazar. Dönüştürme cihazda gerçekleşir, bir cümle ya da sayfa okumak için bağlantı gerekmez.
+❓ Hangi karakterleri okur?
+💡 Basitleştirilmiş ve geleneksel. Adlar ve nadir sözcükler sözlükten kontrol edilmelidir.
+❓ Uzun makalelere uygun mu?
+💡 Evet, sayfa düğmesiyle. Uzun sayfalar parça parça notlandırılır, böylece sayfa akıcı kalır.
+❓ Tek bir karakter için chinese pinyin var mı?
+💡 Karakteri seçin ve yanındaki küçük simgeye tıklayın.
+❓ Pinyin alfabesi hangi harflerle yazılır?
+💡 Latin harfleriyle, ton işaretleriyle birlikte. Pinyin çevirici bunları karakterin üstünde gösterir.
+=== opera
+Çinceden Pinyine Çevirici - Pinyin Converter
+Opera'da Çince sayfaları okuyun: bağlama göre pinyin çevirici, sesten hanzi bulma ve video altyazıları.
+---
+🔠 Sesli okunabilen Çince
+Pinyin Converter, Opera araç çubuğunda durur ve Çince karakterlerin üstüne pinyin yazar. Forum başlıkları, haberler, ürün sayfaları ve sohbet mesajları için uygundur, ya da penceresine istediğiniz metni yapıştırın.
+
+1. Pinyin çevirici eklentisini Opera'ya ekleyin ve simgeyi sabitleyin
+2. Pencereyi açın, Çince metni yapıştırın ve üstündeki pinyini okuyun
+3. Baktığınız sekmeyi notlandırmak için sayfa düğmesine basın
+4. Pinyini ya da karakterleri pinyinle birlikte kopyalayın
+
+🎯 Pinyin çeviricinin içinde
+➤ Üstünde pinyin olan karakterler: tonlar işaret, rakam ya da tonsuz harf olarak
+➤ Bir sözcük, bir cümle ya da tüm bir makale
+➤ Bir ses yazın, uyan karakterler liste olarak görünsün
+➤ Her adayın yanında okunuşuyla karakter arama
+➤ Basitleştirilmiş ve geleneksel metin aynı şekilde okunur
+
+Bir sözcüğün birkaç okunuşu olabilir, doğrusunu çevresindeki metin seçer. 重, 重新'de chóng, 重要'da zhòng okunur. Tek bir karaktere bakan bir araç, bu tür durumların yarısında yanılır.
+
+📰 Sayfada okuma
+Notlandırma açıkken her Çince satır karakterlerin üstünde pinyin taşır ve sayfa düzeni olduğu gibi kalır. Kapatın, sayfa yeniden sıradan olsun. Tanımadığınız bir sözcük için onu seçin, küçük simge geri kalana dokunmadan okunuşu açar.
+
+Altyazılar da çalışır. Altyazı seçeneğini açın, videonun satırları üstlerinde okunuş alsın, böylece bir cümleyi duyup nasıl okunduğunu görebilirsiniz.
+
+⌨️ Kopyalamak yerine yazmak
+Ek bir pinyin klavyesine gerek yok. Ton numarası ya da ton işaretiyle bir hece girin ve karakteri listeden seçin. Bu yönde pinyin çevirici en çok yardım eder, örneğin bir arkadaş sesli mesaj gönderdiğinde ve karakterlerle yanıt vermek istediğinizde.
+
+İngilizce bir sözcük yazın, pencere Çince karakterleri okunuşlarıyla geri versin, böylece kısa seyahat kalıpları hemen bulunur.
+
+🍎 Öğretmenler ve grup sohbetleri için
+Pinyin çevirici, okuma föyü hazırlarken zaman kazandırır: metni yapıştırın, stili seçin ve karakterlerin üstünde pinyin olacak şekilde kopyalayın. Okunuş sütunu, karakterleri tanımayı hâlâ öğrenen öğrencilere yardım eder.
+
+🧩 Bütün gün için tek pencere
+Pencere son metni ve stilinizi hatırlar, bu yüzden okumak için kapatıp baştan başlamadan yeniden açabilirsiniz. Ayarlar hem pencere hem sayfadaki okunuşlar için aynı anda geçerlidir ve pinyin çevirici her yerde aynı görünür.
+
+📸 Fotoğraflar, dosyalar ve ses
+Pencereye bir fotoğraf, tarama, PDF ya da Word dosyası bırakın. Eklenti metni cihazda bulur ve sonra okunuşları ekler. Metni duymak için Dinle'ye basın ya da Mandarin dikte etmek için mikrofonu kullanın. İngilizce anlam sözcüğün altında görünür, böylece pinyin ve anlam birlikte görülür.
+
+🪄 Opera'da pinyin çevirici ayarları
+- Okuma stili: ünlülerin üstünde işaretler, ayrılmış heceler, ton için rakamlar ya da bopomofo
+- Her ton için ayrı renk
+- 一 ve 不 kuralları 一个 ve 不是'yi kapsar
+- Pencerede ve notlandırılmış sayfalarda yazı tipi boyutu
+
+📚 Alıştırma fikirleri
+• Kısa bir paragraf alın, pinyinle yüksek sesle okuyun, sonra pinyinsiz
+• Yanlış okuduğunuz sözcüklerin pinyinini ve anlamını yazın, kendinizi sınayın
+• Bir karakter nadirse pinyin çeviriciyi sözlükle karşılaştırın
+• Bir sohbet geçmişini her mesajın yanında okunuşla okuyun
+
+🔐 Gizlilik
+Pinyin çevirici hesap istemez. Metin, fotoğraf ve PDF'ler cihazda işlenir. Çeviri, metin tanıma ve Xiao Ya sesi, ilk çalıştırmada bir kez alınıp tarayıcıda saklanan küçük modeller kullanır. Eklentiden yalnızca anonim kullanım sayıları çıkar, sayfa metni asla.
+
+❓ Pinyin çevirici her sekmede çalışır mı?
+💡 Eklentilere izin veren sayfalarda çalışır. Tarayıcının iç sayfaları notlandırılamaz, pencere bunu bildirir.
+❓ Geleneksel karakterleri okur mu?
+💡 Evet, iki yazı da okunur.
+❓ Dikte kullanılabilir mi?
+💡 Evet, mikrofon düğmesi Mandarin dikte eder ve okunuş hemen belirir.
+❓ Pinyin ne demek ve bir ad garip okunursa ne yapmalı?
+💡 Pinyin, Çince telaffuzun Latin harfleriyle yazılışıdır. Adı sözlükten kontrol edin, çünkü okunuşlar otomatik üretilir.
+❓ Pinyin nedir ve chinese pinyin nasıl görünür?
+💡 Pinyin nedir diye soranlar için: Çince sesin Latin harfleriyle yazılışı. Pinyin alfabesi harfleri karakterlerin üstünde görünür, chinese pinyin satır satır okunur.

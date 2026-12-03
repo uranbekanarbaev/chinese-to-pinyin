@@ -1,0 +1,258 @@
+=== chrome
+Convertisseur de chinois en pinyin - Pinyin Converter
+Le chinois en pinyin dans le panneau latéral : un convertisseur pinyin qui pose les tons et retrouve les hanzi au son.
+---
+🔍 Le pinyin au-dessus de chaque caractère
+Pinyin Converter place la lecture au-dessus de chaque caractère chinois et, si vous le voulez, le sens en anglais en dessous. Ouvrez le panneau latéral à côté de n'importe quelle page, collez une phrase ou sélectionnez quelques mots.
+
+🚀 Pour commencer
+1️⃣ Installez l'extension et épinglez-la dans la barre d'outils
+2️⃣ Ouvrez le panneau du convertisseur pinyin et collez un texte chinois, ou visitez une page en chinois
+3️⃣ Lisez le résultat, ou activez l'annotation de la page pour voir les lectures au-dessus de chaque ligne
+4️⃣ Copiez le résultat dans le format dont vos notes ont besoin
+
+🎯 Ce que fait ce convertisseur pinyin
+➤ Des caractères au pinyin, avec marques de ton, numéros de ton ou lettres simples
+➤ Un mot, une phrase entière ou un long paragraphe
+➤ Simplifié et traditionnel dans le même convertisseur de chinois en pinyin
+➤ Du pinyin aux caractères : tapez un son et choisissez le bon hanzi dans la liste
+➤ De l'anglais aux caractères chinois, pour voir comment s'écrit un mot
+
+Le panneau reste ouvert pendant que vous faites défiler la page, si bien que le convertisseur pinyin se tient à côté de l'article sans le recouvrir. La lecture suit le contexte : 银行 se lit yín háng, tandis que 行长 se lit háng zhǎng.
+
+📖 Quand c'est utile
+• Lire des actualités et des publications de réseaux sociaux en chinois
+• Vérifier un ton avant de dire le mot, car mā, má, mǎ et mà sont quatre mots différents
+• Copier les lectures dans une liste de cartes mémoire ou une fiche de révision
+• Écrire un message quand on ne se souvient que du son
+• Trouver le pinyin chinois d'un caractère sur un menu ou un panneau, sans ouvrir un onglet de dictionnaire
+
+🧭 Deux façons de lire un mot
+Parfois il faut le son, parfois le caractère. Sélectionnez un mot et sa lecture apparaît, ou collez un paragraphe et utilisez le même panneau comme convertisseur pinyin pour tout le texte. Pour savoir ce qu'est le pinyin, le voir juste au-dessus du caractère répond tout de suite.
+
+Dans l'autre sens, le convertisseur pinyin et la recherche de caractères partagent un seul champ : tapez le son, choisissez le caractère et copiez les deux. Un clavier pinyin séparé n'est pas nécessaire.
+
+🎓 Pour qui étudie
+Commencez par un texte court. Un paragraphe d'un site d'actualités suffit pour une première séance. Lisez à voix haute avec les tons affichés, désactivez l'annotation et relisez. Les mots dont vous ne vous souveniez pas sont ceux à ajouter à votre liste d'étude. Le mode vidéo aide à écouter : les sous-titres avec lecture permettent d'entendre une phrase et de voir comment elle s'écrit au même moment.
+
+📷 Images, fichiers et voix
+Ouvrez dans le panneau une photo, une page numérisée, un PDF ou un document Word. La reconnaissance de texte s'exécute sur votre appareil, et les lectures apparaissent dès que le texte est trouvé. Le bouton Écouter lit le texte à voix haute, et le bouton du micro dicte en mandarin quand saisir des caractères est lent.
+
+Besoin du sens aussi ? Sous chaque mot, le panneau place la traduction anglaise, si bien que ce traducteur pinyin montre le son et le sens ensemble.
+
+⚙️ Options du convertisseur pinyin
+- Marques de ton (pīnyīn), syllabes séparées, numéros de ton ou bopomofo
+- Tons en couleur pour les reconnaître d'un coup d'œil
+- Changement de ton de 一 et 不, pour que yí gè et bú shì se lisent comme à l'oral
+- Taille du texte réglable dans le panneau et pour les lectures sur les pages web
+
+🔒 Confidentialité
+Ce convertisseur pinyin ne demande aucun compte. Le texte, les images et les PDF sont traités sur votre appareil. La traduction, la reconnaissance de texte et la voix Xiao Ya utilisent de petits modèles téléchargés une fois à la première utilisation et conservés dans le navigateur. L'extension compte des événements d'usage anonymes et ne lit jamais votre texte.
+
+❓ Qu'est-ce que le pinyin et à quoi sert un convertisseur pinyin ?
+💡 Le pinyin écrit la prononciation des caractères chinois en lettres latines avec des marques de ton. L'extension le fait dans le panneau latéral et sur les pages web.
+❓ Peut-on faire l'inverse ?
+💡 Oui. Tapez le son et choisissez dans la liste.
+❓ Le convertisseur pinyin fonctionne-t-il sur tous les sites ?
+💡 Sur toute page contenant du texte chinois, et le panneau latéral reste à côté.
+❓ Et les caractères traditionnels ?
+💡 Simplifiés et traditionnels sont lus. Les noms et les mots rares méritent un contrôle dans un dictionnaire, car les lectures sont générées automatiquement.
+❓ Existe-t-il un traducteur pinyin avec chinois pinyin dans l'autre sens ?
+💡 Oui : le convertisseur pinyin lit le chinois en pinyin, et la saisie d'un son retrouve les caractères. La pinyin pronunciation s'affiche au-dessus de chaque caractère.
+=== edge
+Convertisseur de chinois en pinyin - Pinyin Converter
+Le pinyin chinois dans Edge : lectures sur la page, avec un convertisseur pinyin pour texte collé, sous-titres et fichiers.
+---
+📌 Le pinyin sur la page que vous lisez
+Pinyin Converter ajoute le pinyin au texte chinois que vous ouvrez dans Edge. Les pages, les sous-titres de vidéo, le texte collé et les fichiers reçoivent le même traitement, et le sens en anglais peut figurer sous la lecture si vous le choisissez.
+
+🧩 Mise en place dans Edge
+1️⃣ Ajoutez l'extension depuis Edge Add-ons et affichez-la dans la barre d'outils
+2️⃣ Cliquez sur l'icône pour ouvrir le panneau du convertisseur pinyin
+3️⃣ Collez un texte, ou appuyez sur le bouton de page pour annoter l'onglet actuel
+4️⃣ Choisissez l'apparence de la lecture et copiez-la
+
+💼 Qui utilise ce convertisseur pinyin
+▸ Les traducteurs qui vérifient un nom avant de l'insérer dans un document
+▸ Les enseignants qui préparent une fiche de lecture
+▸ Les étudiants avec une liste de caractères à apprendre
+▸ Les voyageurs devant un menu, un panneau ou une annonce de gare
+▸ Les collègues qui lisent le chinois lentement et veulent le son à côté du caractère
+
+🎯 Ce qui est converti
+➤ Des caractères au pinyin, avec marques de ton, numéros de ton ou lettres simples
+➤ Des mots, des phrases et de longs articles
+➤ Caractères et pinyin dans une seule vue, avec le sens anglais sous le mot
+➤ Du pinyin aux caractères : tapez une syllabe et choisissez parmi les candidats
+➤ Simplifié et traditionnel, lus par le même convertisseur pinyin
+
+Le contexte décide de la lecture, donc 银行 donne yín háng et 行长 donne háng zhǎng. Un convertisseur pinyin qui ignore le contexte se tromperait sur les deux mots.
+
+🌐 Lire sans quitter l'onglet
+Les services en ligne vous demandent de copier le texte de la page et de le coller ailleurs. Ici la lecture apparaît sur la page elle-même. Appuyez sur le bouton de page, et chaque ligne chinoise reçoit le pinyin au-dessus des caractères. Appuyez de nouveau pour le retirer.
+
+Pour un seul mot, sélectionnez-le et une petite icône apparaît à côté. Un clic montre le son.
+
+🧰 Astuce pour Edge
+Les onglets verticaux et le panneau latéral laissent de la place pour la lecture à côté de l'article. À côté de la page, le convertisseur pinyin vous aide à garder le fil dans un long texte.
+
+📷 Images, PDF et voix
+Ouvrez dans le panneau une capture d'écran, un scan, un PDF ou un document Word. La reconnaissance de texte s'exécute sur votre appareil et la lecture apparaît une fois le texte trouvé. Le bouton Écouter lit le texte, le micro dicte en mandarin.
+
+🛠️ Réglages du convertisseur pinyin
+- Apparence de la lecture : marques de ton, syllabes séparées, numéros de ton ou bopomofo
+- Une couleur pour chaque ton
+- Règles pour 一 et 不 afin que yí gè et bú shì collent à l'oral
+- Taille du texte pour le panneau et pour les lectures sur les pages
+
+💡 Une petite habitude pour étudier
+Lisez une phrase à voix haute pendant que les tons sont visibles. Masquez l'annotation et relisez. Copiez dans la liste les mots sur lesquels vous avez buté. Dix minutes par jour avec ce convertisseur pinyin valent mieux qu'une longue séance par semaine.
+
+🔒 Ce qui reste sur votre ordinateur
+Le convertisseur pinyin ne demande pas de compte. Texte, images et PDF sont traités sur l'appareil. Les modèles de traduction, de reconnaissance de texte et de voix Xiao Ya sont téléchargés une fois à la première utilisation et gardés dans le navigateur. L'extension compte des événements anonymes, par exemple l'appui sur un bouton, et ne lit pas votre texte.
+
+❓ Qu'est-ce que le pinyin et en quoi diffère-t-il du hanzi ?
+💡 Le pinyin est le son écrit en lettres latines. Les hanzi sont les caractères.
+❓ Le convertisseur pinyin lit-il les pages automatiquement ?
+💡 Il annote la page quand vous appuyez sur le bouton. Dans les réglages, on peut activer l'annotation automatique sur toutes les pages.
+❓ Comprend-il les sous-titres ?
+💡 Oui, les sous-titres de vidéo reçoivent la lecture au-dessus des caractères, dans le même style que la page.
+❓ Comment trouver le pinyin chinois d'un nom ?
+💡 La lecture apparaît au-dessus des caractères et le sens anglais en dessous. Les noms et les mots rares méritent un contrôle dans un dictionnaire.
+❓ Où voir la pinyin pronunciation d'un mot avec le convertisseur pinyin ?
+💡 Au-dessus des caractères, avec le sens anglais en dessous. Le chinois pinyin d'un nom s'obtient en le collant dans le panneau du convertisseur pinyin.
+❓ Existe-t-il un traducteur pinyin ?
+💡 Le panneau écrit le pinyin chinois et traduit chaque mot en anglais.
+=== firefox
+Convertisseur de chinois en pinyin - Pinyin Converter
+Le pinyin pour Firefox : lectures sur la page et un convertisseur pinyin qui garde le texte sur votre appareil.
+---
+🦊 Le pinyin pour Firefox
+Pinyin Converter écrit la lecture au-dessus des caractères chinois, dans une petite fenêtre ouverte depuis la barre d'outils et sur les pages que vous lisez. Le texte reste dans le navigateur, et rien n'est envoyé à un serveur pour être converti.
+
+📍 La première minute
+1️⃣ Ajoutez l'extension à Firefox et épinglez-la dans la barre d'outils
+2️⃣ Ouvrez la fenêtre du convertisseur pinyin et collez une phrase en chinois
+3️⃣ Lisez le pinyin au-dessus de chaque caractère, puis copiez-le
+4️⃣ Appuyez sur le bouton de page pour annoter l'onglet ouvert
+
+🎯 Ce que peut faire le convertisseur pinyin
+➤ Des caractères au pinyin, avec marques de ton, numéros de ton ou lettres simples
+➤ Des mots, des phrases et de longs paragraphes
+➤ Simplifié et traditionnel dans le même convertisseur de chinois en pinyin
+➤ Du pinyin aux caractères : tapez une syllabe et choisissez dans la liste
+➤ Directement sur la page, au-dessus de chaque ligne de texte
+
+La lecture suit le contexte. Dans 银行 le deuxième caractère se lit háng, et dans 行长 le premier est háng et le second zhǎng. Un outil qui lit caractère par caractère passerait à côté.
+
+🧠 Lire une page
+Appuyez sur le bouton de page et chaque ligne chinoise reçoit le pinyin au-dessus des caractères. Appuyez de nouveau et la page redevient comme avant. Sélectionnez un mot et une petite icône apparaît à côté, ce qui permet de vérifier un son sans rien annoter.
+
+La lecture reste attachée au texte. Le défilement, la recherche et la sélection fonctionnent comme d'habitude, et la mise en page ne change pas.
+
+🀄 Deux écritures, une lecture
+Un bon convertisseur pinyin doit lire les deux. Le texte traditionnel de Taïwan ou de Hong Kong reçoit les mêmes lectures que le simplifié de Chine continentale, et l'anglais des pages bilingues est laissé tel quel.
+
+⌨️ Taper le son
+La saisie du pinyin fonctionne dans la fenêtre de l'extension. Tapez des syllabes avec numéro de ton, marque de ton ou sans ton, et le clavier pinyin intégré liste les caractères correspondants. Choisissez-en un, et le mot entre dans le texte avec sa lecture. Le mot choisi peut être remplacé par un autre candidat ou découpé en syllabes, si bien qu'un nom n'a pas à être tapé en morceaux.
+
+✏️ Où cela sert pour étudier
+• Préparer une fiche de lecture avec le pinyin au-dessus de chaque ligne grâce au convertisseur pinyin
+• Passer un nom propre dans le convertisseur pinyin pour vérifier sa lecture
+• Vérifier un ton avant de dire un mot : mā, má, mǎ et mà sont quatre mots différents
+• Copier seulement le pinyin, ou les caractères avec leur pinyin, dans une liste de cartes
+• Lire une page chinoise quand les caractères dépassent votre vocabulaire
+
+🔧 Options du convertisseur pinyin
+- Marques de ton (pīnyīn), syllabes séparées, numéros de ton ou bopomofo
+- Tons en couleur, une couleur par ton
+- Changement de ton de 一 et 不 pour que yí gè et bú shì se lisent comme à l'oral
+- Taille du texte pour la fenêtre et pour les lectures sur les pages web
+
+🧭 Pour les grands lecteurs
+Utilisez d'abord le convertisseur pinyin sur de courts passages. Un paragraphe d'actualités ou un message d'un ami suffit pour une séance. Lisez à voix haute avec les tons visibles, masquez les lectures, relisez et notez les mots sur lesquels vous avez hésité. Au bout d'une semaine, la liste montre quels caractères reviennent sans cesse.
+
+Les pages en ligne demandent souvent de copier-coller. Ici la lecture est sur la page déjà ouverte, et vous ne perdez pas le fil dans un long texte.
+
+🔒 Vos données dans Firefox
+Il n'y a pas de compte pour le convertisseur pinyin. La conversion se fait sur votre appareil. Les comptages d'usage, par exemple l'appui sur un bouton, sont anonymes et facultatifs : Firefox demande votre consentement pour ce type de données, et l'extension n'envoie rien si vous refusez. Votre texte n'en fait jamais partie.
+
+❓ Qu'est-ce que le pinyin et le convertisseur pinyin a-t-il besoin d'internet ?
+💡 Le pinyin écrit la prononciation des caractères chinois en lettres latines. La conversion se fait sur l'appareil, donc lire une phrase ou une page ne demande pas de connexion.
+❓ Quels caractères lit-il ?
+💡 Simplifiés et traditionnels. Les noms et les mots rares méritent un contrôle dans un dictionnaire.
+❓ Convient-il aux longs articles ?
+💡 Oui, avec le bouton de page. Les longues pages sont annotées par portions pour que la page reste fluide.
+❓ Y a-t-il un traducteur pinyin pour un seul caractère ?
+💡 Sélectionnez le caractère et cliquez sur la petite icône à côté.
+❓ Peut-on lire le chinois pinyin d'un nom avec le convertisseur pinyin ?
+💡 Oui, collez le nom dans la fenêtre. La pinyin pronunciation s'affiche au-dessus de chaque caractère.
+❓ Est-ce un traducteur pinyin ?
+💡 Il écrit la lecture des caractères ; le pinyin chinois reste affiché sur la page.
+=== opera
+Convertisseur de chinois en pinyin - Pinyin Converter
+Lisez des pages chinoises dans Opera : convertisseur pinyin selon le contexte, hanzi retrouvés au son et sous-titres de vidéo.
+---
+🔠 Du chinois qu'on peut lire à voix haute
+Pinyin Converter se trouve dans la barre d'outils d'Opera et écrit le pinyin au-dessus des caractères chinois. Il convient aux fils de forums, aux actualités, aux pages produit et aux messages de discussion, ou collez n'importe quel texte dans sa fenêtre.
+
+1. Ajoutez l'extension du convertisseur pinyin à Opera et épinglez l'icône
+2. Ouvrez la fenêtre, collez le texte chinois et lisez le pinyin au-dessus
+3. Appuyez sur le bouton de page pour annoter l'onglet que vous regardez
+4. Copiez le pinyin, ou les caractères avec leur pinyin
+
+🎯 Dans le convertisseur pinyin
+➤ Des caractères avec le pinyin au-dessus : tons en marques, chiffres ou lettres sans ton
+➤ Un mot, une phrase ou un article entier
+➤ Tapez un son et les caractères correspondants s'affichent en liste
+➤ Recherche de caractères avec la lecture à côté de chaque candidat
+➤ Texte simplifié et traditionnel lus de la même façon
+
+Un mot peut avoir plusieurs lectures, et le texte autour choisit la bonne. 重 se lit chóng dans 重新 et zhòng dans 重要. Un outil qui ne regarde qu'un caractère se trompe dans la moitié de ces cas.
+
+📰 Lire sur la page
+Quand l'annotation est activée, chaque ligne chinoise porte le pinyin au-dessus des caractères, et la mise en page reste comme elle était. Désactivez-la et la page redevient normale. Pour un mot inconnu, sélectionnez-le, et une petite icône ouvre la lecture sans toucher au reste.
+
+Les sous-titres fonctionnent aussi. Activez l'option de sous-titres et les lignes de la vidéo reçoivent la lecture au-dessus, pour que vous entendiez une phrase et voyiez comment elle se lit.
+
+⌨️ Taper plutôt que copier
+Un clavier pinyin supplémentaire n'est pas nécessaire. Saisissez une syllabe avec numéro ou marque de ton et choisissez le caractère dans la liste. Dans ce sens, le convertisseur pinyin aide le plus, par exemple quand un ami envoie un message vocal et que vous voulez répondre en caractères.
+
+Tapez un mot en anglais et la fenêtre renvoie des caractères chinois avec leur lecture, si bien que les phrases courtes de voyage se trouvent aussitôt.
+
+🍎 Pour les enseignants et les discussions de groupe
+Le convertisseur pinyin fait gagner du temps pour préparer une fiche de lecture : collez le texte, choisissez le style et copiez le pinyin avec les caractères au-dessus. La colonne des lectures aide les élèves qui apprennent encore à reconnaître les caractères.
+
+🧩 Une fenêtre pour toute la journée
+La fenêtre garde le dernier texte et votre style, vous pouvez donc la fermer pour lire et la rouvrir sans repartir de zéro. À la fois pour la fenêtre et pour la page, les réglages restent identiques, donc le convertisseur pinyin a le même aspect partout.
+
+📸 Photos, fichiers et voix
+Déposez dans la fenêtre une photo, un scan, un PDF ou un fichier Word. L'extension trouve le texte sur l'appareil puis ajoute les lectures. Appuyez sur Écouter pour entendre le texte, ou utilisez le micro pour dicter en mandarin. Le sens en anglais apparaît sous le mot, si bien que le pinyin et le sens se voient ensemble.
+
+🪄 Réglages du convertisseur pinyin dans Opera
+- Style de lecture : marques sur les voyelles, syllabes séparées, chiffres pour les tons ou bopomofo
+- Une couleur distincte pour chaque ton
+- Les règles de 一 et 不 couvrent 一个 et 不是
+- Taille de police dans la fenêtre et sur les pages annotées
+
+📚 Idées d'entraînement
+• Prenez un court paragraphe, lisez-le à voix haute avec le pinyin, puis sans
+• Notez le pinyin et le sens des mots ratés, puis testez-vous
+• Quand un caractère est rare, comparez le convertisseur pinyin à un dictionnaire
+• Lisez l'historique d'une discussion avec la lecture à côté de chaque message
+
+🔐 Confidentialité
+Aucun compte n'est nécessaire pour le convertisseur pinyin. Texte, photos et PDF sont traités sur l'appareil. La traduction, la reconnaissance de texte et la voix Xiao Ya utilisent de petits modèles récupérés une fois au premier lancement et conservés dans le navigateur. Seuls des comptages d'usage anonymes sortent de l'extension, jamais le texte de la page.
+
+❓ Le convertisseur pinyin fonctionne-t-il dans tous les onglets ?
+💡 Il fonctionne sur les pages qui autorisent les extensions. Les pages internes du navigateur ne peuvent pas être annotées, et la fenêtre le signale.
+❓ Lit-il les caractères traditionnels ?
+💡 Oui, les deux écritures.
+❓ Peut-on utiliser la dictée ?
+💡 Oui, le bouton du micro dicte en mandarin et la lecture apparaît aussitôt.
+❓ Et si un nom est lu bizarrement ?
+💡 Vérifiez le nom dans un dictionnaire, car les lectures sont générées automatiquement.
+❓ Où voir le pinyin chinois et la pinyin pronunciation ?
+💡 Au-dessus des caractères. Le convertisseur pinyin affiche le chinois pinyin ligne par ligne.
+❓ Existe-t-il un traducteur pinyin dans Opera ?
+💡 Le convertisseur pinyin écrit la lecture et affiche le sens anglais sous chaque mot.

@@ -1,0 +1,65 @@
+Pinyin Converter
+Easy hanyu pinyin converter for Edge: a pinyin converter that adds tone marks to hanzi and turns typed sounds into characters.
+---
+📌 Tones on the page in front of you
+Pinyin Converter adds pinyin to the Chinese text you open in Edge. Pages, video subtitles, pasted text and files get the same treatment, and the English meaning can sit under the reading if you choose it.
+
+🧩 Set it up in Edge
+1️⃣ Add the extension from Edge Add-ons and show it in the toolbar
+2️⃣ Click the icon to open the side panel
+3️⃣ Paste text, or press the page button to annotate the tab you are on
+4️⃣ Choose how the reading looks and copy it
+
+💼 Where people use it
+▸ Translators checking a name before it goes into a document
+▸ Teachers preparing a reading handout
+▸ Students working through a chinese word to pinyin list
+▸ Travelers decoding a menu, a street sign or a train notice
+▸ Colleagues who are slow with Chinese and want the sound beside the character
+
+🎯 What it converts
+➤ Hanzi with tone marks, tone numbers or bare letters
+➤ Single words, sentences and long articles, for chinese to mandarin pinyin in one step
+➤ A typed sound with a list of candidates, so pinyin to chinese character takes a click
+➤ The English meaning below each word, so chinese to pinyin and english stay in one view
+➤ Simplified and Traditional text, read by the same chinese characters pinyin converter
+
+Context decides the sound, so 银行 is yín háng and 行长 is háng zhǎng. Both would come out wrong in a chinese hanyu pinyin converter that ignored context.
+
+🌐 Online pinyin without leaving the tab
+Web tools ask you to copy text out of the page and paste it somewhere else. Here the sound appears on the page itself. Press the page button, and every Chinese line gets its sound above the characters. Press it again to take them away.
+
+For a single word, select it and a small icon appears beside it. A click shows the sound.
+
+🧰 Edge tip
+Vertical tabs and the side panel leave room for the reading next to the article. Beside the page, a chinese character pinyin converter keeps your place in a long text.
+
+🔤 Typing and looking up
+Typing a sound works the other way round. Enter a syllable and the panel lists the matching characters, a hanyu pinyin to chinese characters lookup that keeps the readings next to each candidate. Type an English word and the panel answers in Chinese with a reading, which helps when you need the pinyin of an English word for a menu or a short message. Pinyin translation of a whole sentence is one paste away, and the meaning under every word covers pinyin to english.
+
+📷 Pictures, PDFs and voice
+Open a screenshot, a scanned page, a PDF or a Word document in the panel. Text recognition runs on your device, and readings appear once the text is found. A Listen button speaks the text aloud, and the microphone button dictates in Mandarin.
+
+🛠️ Settings
+- Tone marks (pīnyīn), spaced syllables, tone numbers or bopomofo
+- Colored tones, one color for each tone
+- Tone change of 一 and 不, so yí gè and bú shì match speech
+- Text size for the panel and for readings on pages
+
+💡 A short routine for learners
+Say a sentence aloud with the tone marks showing. Hide the annotation and say it again. Copy the words that slipped into your study list. Ten minutes a day adds up faster than one long session a week.
+
+🔒 What stays on your computer
+No account is needed. Text, pictures and PDFs are processed on your device. Models for translation, text recognition and the Xiao Ya voice are downloaded once, on first use, and stored in the browser. The extension counts anonymous usage events, such as a button press, and never your text.
+
+❓ Can it read pages in Chinese automatically?
+💡 It annotates the page when you press the page button. Auto-annotate for every page can be switched on in the settings.
+❓ Does the mandarin pinyin converter read names?
+💡 It reads names like any other text, but names and rare words can deserve a second look in a dictionary.
+
+Official website: pinyinconvert.com
+
+❓ How do I get a reading from a document?
+💡 Open the file in the panel and the readings are written above the characters.
+❓ Does it handle subtitles?
+💡 Yes. Video subtitles get their readings above the characters, in the same style as the page.

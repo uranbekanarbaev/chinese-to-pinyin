@@ -1,0 +1,50 @@
+Konwerter Pinyin - Pinyin Converter
+Łatwo — Konwerter pinyin w Edge: tony nad hanzi, angielskie znaczenie pod spodem.
+---
+Pinyin Converter dodaje odczyt do chińskiego tekstu czytanego w Edge. Strony, napisy do wideo, wklejony tekst i pliki traktuje tak samo.
+
+🚀 Jak zacząć
+1️⃣ Zainstaluj rozszerzenie i przypnij je do paska narzędzi
+2️⃣ Otwórz panel boczny, wklej chiński tekst albo wejdź na stronę po chińsku
+3️⃣ Przeczytaj wynik albo włącz adnotacje witryny, by nad każdym wierszem pojawił się odczyt
+4️⃣ Skopiuj wynik w formacie, którego potrzebują Twoje notatki
+
+🎯 Co potrafi
+➤ Znaki tonów, numery tonów albo zwykłe litery, do wyboru
+➤ Pojedyncze słowa, całe zdania i długie akapity
+➤ Znaki uproszczone i tradycyjne na tym samym ekranie
+➤ Wpisz dźwięk i wybierz hanzi z listy, czyli droga w odwrotnym kierunku
+➤ Wpisz angielskie słowo i dostań hanzi z odczytem
+
+Odczyt zależy od kontekstu: 银行 czyta się yín háng, a 行长 czyta się háng zhǎng.
+
+📖 Kiedy się przydaje
+• Czytanie chińskich wiadomości i postów
+• Sprawdzenie tonu przed wypowiedzeniem: mā, má, mǎ i mà to cztery różne słowa
+• Czytanie szyldów i menu bez otwierania słownika
+• Szukanie hanzi, gdy znasz tylko dźwięk, jak na klawiaturze pinyin w panelu
+
+🎓 Dla uczących się
+Zacznij od krótkiego fragmentu. Akapit z serwisu informacyjnego wystarczy na pierwszą sesję. Czytaj na głos, gdy widać znaki tonów, potem wyłącz adnotacje i przeczytaj jeszcze raz. Słowa, których nie pamiętasz, trafiają na listę do nauki. Żeby je usłyszeć, użyj też przycisku Słuchaj. Czytasz hanyu pinyin w notatkach? Wystarczy klawiatura pinyin w panelu, bez dodatkowych narzędzi.
+
+📷 Obrazy, pliki i głos
+Otwórz w panelu obraz, skan, plik PDF albo dokument Word. Rozpoznawanie tekstu działa na Twoim urządzeniu, a odczyt pojawia się, gdy zostanie znaleziony. Przycisk Słuchaj czyta go na głos, a przycisk mikrofonu dyktuje po mandaryńsku.
+
+⚙️ Ustawienia
+- Znaki tonów (pīnyīn), rozdzielone sylaby, numery tonów albo bopomofo
+- Osobny kolor dla każdego tonu
+- Zmiana tonu przy 一 i 不: yí gè i bú shì czyta się tak, jak się mówi
+- Rozmiar tekstu w panelu i w odczytach na stronach
+
+🔒 Prywatność
+Bez konta. Tekst, obrazy i pliki PDF są przetwarzane na Twoim urządzeniu. Tłumaczenie, rozpoznawanie tekstu i głos Xiao Ya używają małych modeli pobieranych raz przy pierwszym użyciu i zapisywanych w przeglądarce. Rozszerzenie liczy tylko anonimowe zdarzenia użycia i nie czyta tego, co piszesz.
+
+❓ Czym jest pinyin?
+💡 To zapis wymowy hanzi literami łacińskimi ze znakami tonów. Działa w panelu i w internecie.
+❓ Czy działa też odwrotnie?
+💡 Tak. Wpisz dźwięk i wybierz hanzi z listy.
+
+Oficjalna strona: pinyinconvert.com
+
+❓ Czy działa na każdej stronie?
+💡 Na każdej stronie z chińskim tekstem. Wewnętrznych stron przeglądarki nie da się opisać adnotacjami.

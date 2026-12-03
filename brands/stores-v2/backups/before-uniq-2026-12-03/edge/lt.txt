@@ -1,0 +1,29 @@
+Pinyin keitiklis - Pinyin Converter
+Pinyin Edge naršyklėje: šoninis skydelis deda tonus virš kiekvieno hanzi, o anglišką reikšmę po juo.
+---
+🔍 Tarimas virš kiekvieno ženklo
+Pinyin Converter deda tarimą virš kiekvieno kinų ženklo. Edge šoninis skydelis lieka atidarytas prie puslapio, todėl tekstas matomas, o tonai virš jo.
+
+🚀 Trimis žingsniais
+1️⃣ Pridėkite plėtinį ir prisekite jį meniu
+2️⃣ Atidarykite šoninį skydelį ir įklijuokite ar pažymėkite kinų tekstą
+3️⃣ Skaitykite tonus arba įjunkite žymėjimą puslapyje
+
+🎯 Galimybės
+➤ Tono ženklai, skaičiai ar paprastos raidės, kaip patinka
+➤ Pavieniai žodžiai, sakiniai ir ilgos pastraipos iškart
+➤ Įveskite garsą ir pasirinkite ieškomą hanzi
+➤ Įveskite anglišką žodį ir gaukite hanzi su tarimu
+
+📷 Paveikslėliai, failai ir balsas
+Paveikslėliai, nuskaitymai, PDF ir Word dokumentai atpažįstami jūsų įrenginyje. Mygtukas skaito garsiai, o mikrofonas diktuoja mandarinų kalba.
+
+Oficiali svetainė: pinyinconvert.com
+
+🔒 Privatumas
+Be paskyros ir be teksto siuntimo. Viskas vyksta naršyklėje; maži vertimo, atpažinimo ir balso modeliai atsisiunčiami vieną kartą. Skaičiuojami tik anonimiški įvykiai.
+
+❓ Kas yra pinyin?
+💡 Kinų tarimas, užrašytas lotyniškomis raidėmis ir tonų ženklais.
+❓ Ar veikia visuose puslapiuose?
+💡 Visuose puslapiuose su kinų kalba, išskyrus vidinius naršyklės puslapius.

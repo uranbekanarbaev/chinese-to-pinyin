@@ -1,0 +1,32 @@
+Konwerter Pinyin - Pinyin Converter
+Han yu pin yin w Edge: panel boczny stawia tony nad każdym hanzi, a angielskie znaczenie pod spodem.
+---
+🔍 Odczyt nad każdym znakiem
+Pinyin Converter stawia odczyt nad każdym chińskim znakiem. Panel boczny Edge zostaje otwarty obok strony, więc tekst jest przed oczami, a tony nad nim.
+
+🚀 W trzech krokach
+1️⃣ Dodaj rozszerzenie i przypnij je z menu
+2️⃣ Otwórz panel boczny i wklej lub zaznacz chiński tekst
+3️⃣ Czytaj tony albo włącz adnotację na stronie
+
+🎯 Funkcje
+➤ Znaki tonów, cyfry lub zwykłe litery, do wyboru
+➤ Pojedyncze słowa, zdania i długie akapity naraz
+➤ Wpisz dźwięk i wybierz szukany hanzi
+➤ Wpisz angielskie słowo i dostań hanzi z odczytem
+
+🧠 Decyduje kontekst
+银行 czyta się yín háng, a 行长 czyta się háng zhǎng. Konwersja patrzy na otoczenie znaku i wybiera właściwą sylabę.
+
+📷 Obrazy, pliki i głos
+Obrazy, skany, PDF-y i dokumenty Word są rozpoznawane na Twoim urządzeniu. Przycisk czyta na głos, a mikrofon dyktuje po mandaryńsku. Jak klawiatura pinyin, tylko na stronie.
+
+Oficjalna strona: pinyinconvert.com
+
+🔒 Prywatność
+Bez konta i bez wysyłania tekstu. Wszystko dzieje się w przeglądarce; małe modele tłumaczenia, rozpoznawania i głosu pobierają się raz. Liczone są tylko anonimowe zdarzenia.
+
+❓ Co to jest pinyin?
+💡 Zapis chińskiej wymowy literami łacińskimi ze znakami tonów.
+❓ Czy hanyu pinyin działa na każdej stronie?
+💡 Na każdej stronie z chińskim tekstem, poza wewnętrznymi stronami przeglądarki.

@@ -1,0 +1,38 @@
+Convertidor de chino a pinyin - Pinyin Converter
+Pinyin chino en Opera: los tonos sobre el hanzi en la propia página y el sonido a un clic en el panel.
+---
+🗣️ Pinyin en la propia página
+En Opera la extensión abre un panel en la página misma, sin hacer clic en la barra de herramientas. Pone la lectura sobre los hanzi y deja el texto donde estaba.
+
+📌 Buenos momentos
+- Leer noticias en chino
+- Descifrar carteles, cartas y chats
+- Hacer innecesaria una tabla pinyin
+- Comprobar los tonos antes de hablar
+
+🔴 Cómo se hace
+① Instala la extensión y fíjala en el menú
+② Marca o pega texto en chino
+③ Lee la pronunciación o activa la anotación de página
+
+✨ Funciones
+• Marcas de tono, números, letras o bopomofo
+• Un color para cada tono
+• Frases y párrafos largos
+• Escribir un sonido y elegir el hanzi, incluso desde palabras en inglés
+
+🖼️ Archivos y voz
+Imágenes, escaneos, PDF y documentos de Word se reconocen en el dispositivo. El botón Escuchar lee en voz alta y el micrófono dicta en mandarín.
+
+⚠️ Páginas de búsqueda
+Opera mantiene las extensiones fuera de los resultados de búsqueda hasta que lo permitas: abre opera://extensions, busca Pinyin Converter y activa el acceso a esas páginas.
+
+Sitio web oficial: pinyinconvert.com
+
+🔐 Tus datos
+No hay cuenta. Todo queda en tu dispositivo y solo se cuentan eventos anónimos.
+
+❓ ¿Pinyin que es?
+👉 La escritura de la pronunciación del chino con letras latinas.
+❓ ¿Debo descargar algo?
+👉 Solo una vez, modelos pequeños de traducción, reconocimiento de texto y voz.

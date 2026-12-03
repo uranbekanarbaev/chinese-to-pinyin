@@ -6,9 +6,21 @@ function normalizePinyin(s) { return String(s || '').toLowerCase().normalize('NF
 const TONE_OF = { 'ā':1,'á':2,'ǎ':3,'à':4, 'ē':1,'é':2,'ě':3,'è':4, 'ī':1,'í':2,'ǐ':3,'ì':4, 'ō':1,'ó':2,'ǒ':3,'ò':4, 'ū':1,'ú':2,'ǔ':3,'ù':4, 'ǖ':1,'ǘ':2,'ǚ':3,'ǜ':4 };
 const BASE_OF = { 'ā':'a','á':'a','ǎ':'a','à':'a', 'ē':'e','é':'e','ě':'e','è':'e', 'ī':'i','í':'i','ǐ':'i','ì':'i', 'ō':'o','ó':'o','ǒ':'o','ò':'o', 'ū':'u','ú':'u','ǔ':'u','ù':'u', 'ǖ':'v','ǘ':'v','ǚ':'v','ǜ':'v' };
 function syllableToNumbered(syllable) {
+  if (!/\p{L}/u.test(syllable)) return syllable; // digits or punctuation between syllables stay as they are
   let tone = 5, letters = '';
   for (const ch of syllable.toLowerCase()) { if (BASE_OF[ch]) { letters += BASE_OF[ch]; tone = TONE_OF[ch]; } else if (/[a-z]/.test(ch)) letters += ch; }
   return letters + tone;
+}
+// The same pinyin the three ways a learner may write it — all of which isCorrect accepts:
+// with tone marks, with tone numbers (5 = neutral), and with no tones at all.
+const stripTones = token => token.normalize('NFD').replace(/[\u0300\u0301\u0304\u030c]/g, '').normalize('NFC');
+function pinyinVariants(pinyin) {
+  const tokens = String(pinyin || '').trim().split(/\s+/).filter(Boolean);
+  return {
+    marks: tokens.join(' '),
+    numbers: tokens.map(token => syllableToNumbered(token).replace(/v/g, '\u00fc')).join(' '),
+    plain: tokens.map(stripTones).join(' '),
+  };
 }
 function pinyinToNumbered(pinyin) { return String(pinyin || '').trim().split(/\s+/).filter(Boolean).map(syllableToNumbered).join(''); }
 function normalizeNumbered(s) { return String(s || '').toLowerCase().replace(/ü/g, 'v').replace(/0/g, '5').replace(/[^a-z0-9]/g, ''); }
@@ -49,4 +61,4 @@ function chooseExercise(saved, attempts, mode, now = Date.now(), random = Math.r
   for (const row of weighted) { value -= row.weight; if (value < 0) return { ...row.item, mode }; }
   return { ...weighted[weighted.length - 1].item, mode };
 }
-module.exports = { MODES, normalizePinyin, pinyinToNumbered, isCorrect, chooseExercise };
+module.exports = { MODES, normalizePinyin, pinyinToNumbered, pinyinVariants, isCorrect, chooseExercise };

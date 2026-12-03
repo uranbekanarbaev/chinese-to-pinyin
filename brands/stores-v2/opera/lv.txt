@@ -1,0 +1,35 @@
+Pinyin pārveidotājs - Pinyin Converter
+Pinyin Converter pārlūkam Opera: ķīniešu vārdu izruna parādās turpat lapā, un to var noklausīties ar vienu klikšķi.
+---
+🌐 Kā tas izskatās Operā
+Rīkjoslā neko meklēt nevajag. Virs raksta, ko pašlaik lasāt, atveras neliels lodziņš. Oriģinālais teksts paliek savā vietā, tikai virs burtiem parādās pinyin.
+
+🍜 Kur tas noderēs
+- Restorāna ēdienkartē ieraudzījāt 饺子 un gribat zināt, ka tas ir jiǎozi
+- Jāsaprot WeChat ziņa vai ielas izkārtnes fotogrāfija
+- Lēnām lasāt rakstu no Weibo
+- Pirms pateikt frāzi ķīniešu draugam, gribat pārbaudīt toni
+
+▶️ Sākums
+① Pievienojiet paplašinājumu no Opera papildinājumu kataloga un piespraudiet izvēlnē
+② Ar peli iezīmējiet ķīniešu rindu vai ielīmējiet to lodziņā
+③ Ja vēlaties, ieslēdziet izrunu visai lapai
+
+🛠️ Iestatījumi
+• Toni var rādīt ar zīmi, ciparu, bez toņa vai bopomofo
+• Četri toņi, četras dažādas krāsas
+• Viens teikums vai vesela raksta rindkopa tiek apstrādāti uzreiz
+
+🎧 Foto, dokumenti, runa
+Tekstu no fotogrāfijas, skenētas lapas, PDF vai Word faila izvelk pats jūsu dators. Nospiežot Klausīties, teikums izskan balsī. Ja nospiežat mikrofonu un kaut ko pasakāt ķīniski, vārdi pārvēršas tekstā.
+
+🔎 Ja nestrādā Google meklēšanas rezultātos
+Opera jau sākotnēji bloķē paplašinājumus meklēšanas lapās. Adreses joslā ierakstiet opera://extensions un Pinyin Converter kartītē ieslēdziet atļauju meklēšanas lapām.
+
+Oficiālā vietne: pinyinconvert.com
+
+🔐 Par datiem
+Konts nav vajadzīgs. Pinyin un burtu atpazīšana attēlos tiek veikta jūsu datorā. Kad vietējā modeļa nav, tulkojumu un balsi sniedz serveris pinyinconvert.com, tas arī pieraksta diktēto, taču neko neieraksta diskā. Tiek fiksēts tikai bezvārda lietošanas skaits, ne saturs.
+
+❓ Kas tas pinyin?
+👉 Veids, kā ķīniešu skaņas pierakstīt ar latīņu alfabētu.

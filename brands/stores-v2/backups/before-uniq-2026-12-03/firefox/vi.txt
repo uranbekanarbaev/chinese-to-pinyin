@@ -1,0 +1,38 @@
+Pinyin tiếng Trung - Pinyin Converter
+Pinyin trên Firefox: thanh bên đặt thanh điệu trên chữ Hán, mọi thứ vẫn ở trên thiết bị của bạn.
+---
+🔊 Tiếng Trung kèm cách đọc ở thanh bên
+Tiện ích hiện cách phát âm phía trên chữ Hán. Nó nằm trong thanh bên của Firefox, được mở và đóng bằng nút trên thanh công cụ, và vẫn còn khi bạn đổi tab.
+
+⚙️ Làm được gì
+▸ Chuyển từ, câu hoặc cả đoạn văn
+▸ Cho thanh điệu dưới dạng dấu, số hoặc chú âm
+▸ Hiện chữ giản thể và phồn thể cạnh nhau
+▸ Từ âm đã gõ sang chữ Hán, kể cả từ tiếng Anh
+
+💬 Dùng để
+• Đọc tin tức và bài đăng bằng tiếng Trung
+• Hiểu biển hiệu và thực đơn
+• Kiểm tra một thanh trước khi nói
+• Luyện đọc pinyin ngay cạnh bài viết
+
+📚 Dành cho người học
+Một đoạn từ trang tin tức là đủ để bắt đầu. Đọc to trước khi thanh điệu còn hiện, sau đó tắt chú thích và đọc lại. Chữ nào quên sẽ vào danh sách của bạn. Nhiều bạn học pinyin bằng cách này: phát âm pinyin theo nút Nghe rồi so với phiên âm pinyin trên màn hình. Muốn dịch phiên âm pinyin hay dịch pinyin, dán đoạn văn vào là xong.
+
+✅ Cài đặt
+1️⃣ Cài tiện ích và ghim biểu tượng
+2️⃣ Mở thanh bên và dán văn bản
+3️⃣ Sao chép kết quả theo định dạng ghi chú của bạn cần
+
+Trang web chính thức: pinyinconvert.com
+
+🛡️ Quyền riêng tư
+Không đòi tài khoản. Văn bản, hình ảnh và PDF ở lại trên thiết bị, và tiện ích chỉ đếm sự kiện ẩn danh, không bao giờ đọc văn bản của bạn.
+
+❔ Tôi có thể đi từ âm sang chữ không?
+💡 Có, gõ âm và chọn chữ Hán trong danh sách.
+❔ Pinyin là gì?
+💡 Cách viết phát âm tiếng Trung bằng chữ cái và thanh điệu.
+
+❔ Có cần phần mềm gõ riêng không?
+💡 Không cần bàn phím pinyin; bảng nằm cạnh văn bản.

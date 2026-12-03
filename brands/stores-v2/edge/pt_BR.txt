@@ -1,0 +1,34 @@
+Conversor de Pinyin - Pinyin Converter
+Para o Edge: um painel ao lado da página mostra como se pronuncia cada hanzi e o que ele quer dizer em inglês.
+---
+📌 Para que serve
+Você abre uma notícia em chinês e trava em metade das palavras. Com a barra do Edge aberta à direita, cada hanzi ganha sua sílaba com tom logo acima, e o site continua ali do lado.
+
+🧩 Um caso comum
+O ideograma 长 vira cháng em 长城 e zhǎng em 校长. A extensão olha os vizinhos antes de decidir como ele soa.
+
+🛠️ O que tem dentro
+➤ Tom como acento sobre a vogal, como número ou sem marca
+➤ Um termo isolado ou vários blocos de texto de uma só vez
+➤ Busca pelo som: você digita a sílaba e clica no hanzi certo
+➤ Um termo em inglês vira hanzi, já com a pronúncia
+
+▶️ Primeiro uso
+1️⃣ Instale e deixe o ícone fixado no menu do Edge
+2️⃣ Clique no ícone, cole o texto ou marque um trecho
+3️⃣ Leia ali ou mande anotar o próprio site
+
+🎙️ Fotos, PDFs e fala
+Dá para abrir foto, folha escaneada, PDF ou arquivo do Word, e o texto é lido no próprio computador. Um botão fala a frase em voz alta; outro transcreve o que você diz em mandarim.
+
+Site oficial: pinyinconvert.com
+
+🛡️ Seus dados
+Ninguém pede cadastro. Pinyin e leitura de imagem ficam no computador. Quando o aparelho não consegue traduzir ou ler em voz alta, a frase vai para o servidor pinyinconvert.com, que também transforma o ditado em texto e esquece tudo em seguida. As estatísticas não identificam ninguém nem incluem o que você escreveu.
+
+❓ Pinyin é o quê?
+💡 É como se escreve o som do chinês usando o nosso alfabeto e sinais de tom.
+❓ Funciona ao contrário, do som para o ideograma?
+💡 Funciona: escreva a sílaba e clique no hanzi que aparecer.
+❓ Preciso decorar alguma tabela?
+💡 Não, a leitura já aparece em cima do texto.

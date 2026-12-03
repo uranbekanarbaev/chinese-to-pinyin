@@ -1,0 +1,249 @@
+=== chrome
+Konwerter Pinyin - Pinyin Converter
+Chiński na pinyin w panelu bocznym: konwerter pinyin stawia tony nad znakami i znajduje hanzi na podstawie dźwięku.
+---
+🔍 Pinyin nad każdym znakiem
+Pinyin Converter umieszcza odczyt nad każdym chińskim znakiem, a jeśli chcesz, angielskie znaczenie pod nim. Otwórz panel boczny obok dowolnej strony, wklej zdanie albo zaznacz kilka słów.
+
+🚀 Jak zacząć
+1️⃣ Zainstaluj rozszerzenie i przypnij je do paska narzędzi
+2️⃣ Otwórz panel konwertera pinyin i wklej chiński tekst albo wejdź na stronę po chińsku
+3️⃣ Przeczytaj wynik albo włącz adnotacje strony, aby zobaczyć odczyty nad każdym wierszem
+4️⃣ Skopiuj wynik w formacie potrzebnym do notatek
+
+🎯 Co robi ten konwerter pinyin
+➤ Ze znaków na pinyin, ze znakami tonów, numerami tonów albo zwykłymi literami
+➤ Pojedyncze słowo, całe zdanie lub długi akapit
+➤ Uproszczone i tradycyjne znaki w jednym konwerterze pinyin
+➤ Z pinyin na znaki: wpisz dźwięk i wybierz właściwe hanzi z listy
+➤ Z angielskiego na chińskie znaki, aby zobaczyć, jak zapisuje się słowo
+
+Panel pozostaje otwarty podczas przewijania, więc konwerter pinyin stoi obok artykułu i go nie zasłania. Odczyt zależy od kontekstu: 银行 czyta się yín háng, a 行长 czyta się háng zhǎng.
+
+📖 Kiedy się przydaje
+• Czytanie wiadomości i wpisów w mediach społecznościowych po chińsku
+• Sprawdzenie tonu przed wypowiedzeniem słowa, bo mā, má, mǎ i mà to cztery różne słowa
+• Kopiowanie odczytów do listy fiszek albo arkusza do nauki
+• Pisanie wiadomości, gdy pamiętasz tylko dźwięk
+• Sprawdzenie pinyin znaku na menu lub tablicy bez otwierania karty ze słownikiem
+
+🧭 Dwa sposoby czytania słowa
+Czasem potrzebny jest dźwięk, czasem znak. Zaznacz słowo, a pojawi się jego odczyt, albo wklej akapit i użyj tego samego panelu jako konwertera pinyin dla całego tekstu. Hanyu pinyin widać wprost nad znakiem.
+
+W drugą stronę konwerter pinyin i wyszukiwanie znaków korzystają z jednego pola: wpisz dźwięk, wybierz znak i skopiuj oba. Osobna pinyin keyboard nie jest potrzebna.
+
+🎓 Dla uczących się
+Zacznij od krótkiego tekstu. Akapit z serwisu informacyjnego wystarczy na pierwszą sesję. Przeczytaj na głos z włączonymi tonami, wyłącz adnotacje i przeczytaj jeszcze raz. Słowa, których nie pamiętałeś, powinny trafić na listę do nauki. Tryb wideo pomaga w słuchaniu: napisy z odczytem pozwalają usłyszeć zdanie i jednocześnie zobaczyć, jak się je zapisuje.
+
+📷 Obrazy, pliki i głos
+Otwórz w panelu zdjęcie, zeskanowaną stronę, plik PDF lub dokument Word. Rozpoznawanie tekstu działa na Twoim urządzeniu, a odczyty pojawiają się, gdy tekst zostanie znaleziony. Przycisk Słuchaj odczytuje tekst na głos, a przycisk mikrofonu dyktuje po mandaryńsku, gdy pisanie znaków jest wolne.
+
+Potrzebujesz też znaczenia? Pod każdym słowem panel umieszcza angielskie tłumaczenie, więc ten konwerter pinyin pokazuje dźwięk i sens razem.
+
+⚙️ Opcje konwertera pinyin
+- Znaki tonów (pīnyīn), rozdzielone sylaby, numery tonów lub bopomofo
+- Kolorowe tony, by rozpoznawać je od razu
+- Zmiana tonu przy 一 i 不, aby yí gè i bú shì brzmiały jak w mowie
+- Regulowany rozmiar tekstu w panelu i w odczytach na stronach internetowych
+
+🔒 Prywatność
+Ten konwerter pinyin nie wymaga konta. Tekst, obrazy i pliki PDF są przetwarzane na Twoim urządzeniu. Tłumaczenie, rozpoznawanie tekstu i głos Xiao Ya korzystają z małych modeli pobieranych raz przy pierwszym użyciu i zapisywanych w przeglądarce. Rozszerzenie zlicza anonimowe zdarzenia użycia i nigdy nie czyta Twojego tekstu.
+
+❓ Czym jest pinyin i do czego służy konwerter pinyin?
+💡 Pinyin zapisuje wymowę chińskich znaków literami łacińskimi ze znakami tonów. Rozszerzenie robi to w panelu bocznym i na stronach internetowych.
+❓ Czy można zrobić to w drugą stronę?
+💡 Tak. Wpisz dźwięk i wybierz z listy. Rozpoznawany jest też zapis han yu pin yin.
+❓ Czy konwerter pinyin działa na wszystkich stronach?
+💡 Na każdej stronie z chińskim tekstem, a panel boczny stoi obok niej.
+❓ A znaki tradycyjne?
+💡 Czytane są zarówno uproszczone, jak i tradycyjne. Imiona i rzadkie słowa warto sprawdzić w słowniku, bo odczyty są generowane automatycznie.
+
+=== edge
+Konwerter Pinyin - Pinyin Converter
+Pinyin w Edge: odczyty nad znakami na stronie, a do tego konwerter pinyin dla wklejonego tekstu, napisów i plików.
+---
+📌 Pinyin na stronie, którą czytasz
+Pinyin Converter dodaje pinyin do chińskiego tekstu otwartego w Edge. Strony, napisy do filmów, wklejony tekst i pliki traktowane są tak samo, a angielskie znaczenie może stać pod odczytem, jeśli je wybierzesz.
+
+🧩 Konfiguracja w Edge
+1️⃣ Dodaj rozszerzenie z Edge Add-ons i pokaż je na pasku narzędzi
+2️⃣ Kliknij ikonę, aby otworzyć panel konwertera pinyin
+3️⃣ Wklej tekst albo naciśnij przycisk strony, aby dodać adnotacje do bieżącej karty
+4️⃣ Wybierz wygląd odczytu i skopiuj go
+
+💼 Kto używa tego konwertera pinyin
+▸ Tłumacze sprawdzający imię, zanim trafi do dokumentu
+▸ Nauczyciele przygotowujący arkusz do czytania
+▸ Studenci z listą znaków do nauczenia
+▸ Podróżni przed menu, tablicą lub komunikatem na dworcu
+▸ Współpracownicy, którzy czytają po chińsku powoli i chcą dźwięku obok znaku
+
+🎯 Co jest konwertowane
+➤ Ze znaków na pinyin, ze znakami tonów, numerami tonów albo zwykłymi literami
+➤ Słowa, zdania i długie artykuły
+➤ Znaki i pinyin w jednym widoku, z angielskim znaczeniem pod słowem
+➤ Z pinyin na znaki: wpisz sylabę i wybierz spośród kandydatów
+➤ Uproszczone i tradycyjne, czytane przez ten sam konwerter pinyin
+
+Kontekst decyduje o odczycie, więc 银行 to yín háng, a 行长 to háng zhǎng. Konwerter pinyin, który ignoruje kontekst, pomyliłby oba słowa.
+
+🌐 Czytanie bez opuszczania karty
+Usługi online każą skopiować tekst ze strony i wkleić go gdzie indziej. Tutaj odczyt pojawia się na samej stronie. Naciśnij przycisk strony, a każdy chiński wiersz dostanie pinyin nad znakami. Naciśnij ponownie, aby go usunąć.
+
+Dla jednego słowa zaznacz je, a obok pojawi się mała ikona. Jedno kliknięcie pokazuje dźwięk.
+
+🏢 Użycie w pracy
+Gdy czytasz e-maile, umowy albo strony produktów po chińsku, konwerter pinyin pomaga poprawnie wymówić nazwę partnera. Wklej nazwę do panelu, spójrz na tony i skopiuj wynik do notatek ze spotkania. Imiona osób i nazwy miejsc warto mimo to potwierdzić w źródle, a angielskie znaczenie pod każdym słowem ułatwia to sprawdzenie.
+
+🧰 Wskazówka dla Edge
+Karty pionowe i panel boczny zostawiają miejsce na odczyt obok artykułu. Obok strony konwerter pinyin pomaga nie zgubić miejsca w długim tekście.
+
+📷 Obrazy, PDF i głos
+Otwórz w panelu zrzut ekranu, skan, plik PDF lub dokument Word. Rozpoznawanie tekstu działa na Twoim urządzeniu, a odczyt pojawia się po znalezieniu tekstu. Przycisk Słuchaj odczytuje tekst, a mikrofon dyktuje po mandaryńsku.
+
+🛠️ Ustawienia konwertera pinyin
+- Wygląd odczytu: znaki tonów, rozdzielone sylaby, numery tonów lub bopomofo
+- Jeden kolor dla każdego tonu
+- Reguły dla 一 i 不, aby yí gè i bú shì pasowały do mowy
+- Rozmiar tekstu dla panelu i dla odczytów na stronach
+
+💡 Krótki nawyk dla uczących się
+Przeczytaj zdanie na głos, gdy tony są widoczne. Ukryj adnotacje i przeczytaj jeszcze raz. Skopiuj do listy słowa, na których się potknąłeś. Dziesięć minut dziennie z tym konwerterem pinyin daje więcej niż jedna długa sesja w tygodniu.
+
+🔒 Co zostaje na Twoim komputerze
+Konwerter pinyin nie wymaga konta. Tekst, obrazy i pliki PDF są przetwarzane na urządzeniu. Modele tłumaczenia, rozpoznawania tekstu i głosu Xiao Ya są pobierane raz przy pierwszym użyciu i przechowywane w przeglądarce. Rozszerzenie zlicza anonimowe zdarzenia, na przykład naciśnięcie przycisku, i nie czyta Twojego tekstu.
+
+❓ Czym jest pinyin i czym różni się od hanzi?
+💡 Pinyin to dźwięk zapisany literami łacińskimi. Hanzi to znaki.
+❓ Czy konwerter pinyin czyta strony automatycznie?
+💡 Dodaje adnotacje do strony po naciśnięciu przycisku. W ustawieniach można włączyć automatyczne adnotacje dla wszystkich stron.
+❓ Czy rozumie napisy?
+💡 Tak, napisy do filmów dostają odczyt nad znakami w tym samym stylu co strona.
+❓ Jak sprawdzić hanyu pinyin imienia?
+💡 Odczyt pojawia się nad znakami, a angielskie znaczenie pod nimi. Imiona i rzadkie słowa warto sprawdzić w słowniku.
+
+=== firefox
+Konwerter Pinyin - Pinyin Converter
+Pinyin dla Firefoksa: odczyty nad znakami na stronie i konwerter pinyin, który zostawia tekst na Twoim urządzeniu.
+---
+🦊 Pinyin dla Firefoksa
+Pinyin Converter zapisuje odczyt nad chińskimi znakami, w małym oknie otwieranym z paska narzędzi i na czytanych stronach. Tekst zostaje w przeglądarce, a do konwersji nic nie jest wysyłane na serwer.
+
+📍 Pierwsza minuta
+1️⃣ Dodaj rozszerzenie do Firefoksa i przypnij je do paska narzędzi
+2️⃣ Otwórz okno konwertera pinyin i wklej chińskie zdanie
+3️⃣ Przeczytaj pinyin nad każdym znakiem, a potem skopiuj go
+4️⃣ Naciśnij przycisk strony, aby dodać adnotacje do otwartej karty
+
+🎯 Co potrafi konwerter pinyin
+➤ Ze znaków na pinyin, ze znakami tonów, numerami tonów albo zwykłymi literami
+➤ Słowa, zdania i długie akapity
+➤ Uproszczone i tradycyjne znaki w jednym konwerterze pinyin
+➤ Z pinyin na znaki: wpisz sylabę i wybierz z listy
+➤ Bezpośrednio na stronie, nad każdym wierszem tekstu
+
+Odczyt zależy od kontekstu. W 银行 drugi znak czyta się háng, a w 行长 pierwszy to háng, a drugi zhǎng. Narzędzie czytające znak po znaku by to przeoczyło.
+
+🧠 Czytanie strony
+Naciśnij przycisk strony, a każdy chiński wiersz dostanie pinyin nad znakami. Naciśnij ponownie, a strona wróci do dawnego wyglądu. Zaznacz słowo, a obok pojawi się mała ikona, dzięki której sprawdzisz jeden dźwięk bez adnotacji całej strony.
+
+Odczyt jest przyklejony do tekstu. Przewijanie, wyszukiwanie i zaznaczanie działają jak zwykle, a układ strony się nie zmienia.
+
+🀄 Dwa pisma, jeden odczyt
+Dobry konwerter pinyin musi czytać oba. Tradycyjny tekst z Tajwanu lub Hongkongu dostaje te same odczyty co uproszczony z kontynentu, a angielski na stronach dwujęzycznych zostaje nietknięty.
+
+⌨️ Wpisywanie dźwięku
+Wpisywanie pinyin działa w oknie rozszerzenia. Wpisuj sylaby z numerem tonu, znakiem tonu albo bez tonu, a wbudowana pinyin keyboard wyświetli pasujące znaki. Wybierz jeden, a słowo trafi do tekstu razem z odczytem. Wybrane słowo można zamienić na innego kandydata albo rozdzielić na sylaby, więc imienia nie trzeba wpisywać kawałkami.
+
+✏️ Gdzie to pomaga w nauce
+• Przygotowanie arkusza do czytania z pinyin nad każdym wierszem przez konwerter pinyin
+• Sprawdzenie tonu przed wypowiedzeniem słowa: mā, má, mǎ i mà to cztery różne słowa
+• Kopiowanie samego pinyin albo znaków z pinyin do listy kart
+• Czytanie chińskiej strony z konwerterem pinyin, gdy znaki wyprzedzają Twoje słownictwo
+
+🔧 Opcje konwertera pinyin
+- Znaki tonów (pīnyīn), rozdzielone sylaby, numery tonów lub bopomofo
+- Kolorowe tony, jeden kolor na ton
+- Zmiana tonu przy 一 i 不, aby yí gè i bú shì brzmiały jak w mowie
+- Rozmiar tekstu dla okna i dla odczytów na stronach internetowych
+
+🧭 Dla często czytających
+Najpierw użyj konwertera pinyin na krótkich fragmentach. Akapit wiadomości albo wiadomość od znajomego wystarczy na jedną sesję. Czytaj na głos z widocznymi tonami, ukryj odczyty, przeczytaj jeszcze raz i zapisz słowa, na których się zawahałeś. Po tygodniu lista pokaże, które znaki wracają najczęściej.
+
+Strony online zwykle każą kopiować i wklejać. Tutaj odczyt jest na stronie, która już jest otwarta, i nie gubisz miejsca w długim tekście.
+
+🔒 Twoje dane w Firefoksie
+Konwerter pinyin nie ma konta. Konwersja odbywa się na Twoim urządzeniu. Liczniki użycia, na przykład naciśnięcie przycisku, są anonimowe i opcjonalne: Firefox pyta o zgodę na tego rodzaju dane, a rozszerzenie nic nie wysyła, jeśli odmówisz. Twój tekst nigdy w nich nie jest.
+
+❓ Czym jest pinyin i czy konwerter pinyin potrzebuje internetu?
+💡 Pinyin zapisuje wymowę chińskich znaków literami łacińskimi. Konwersja odbywa się na urządzeniu, więc czytanie zdania lub strony nie wymaga połączenia.
+❓ Jakie znaki czyta?
+💡 Uproszczone i tradycyjne. Imiona i rzadkie słowa warto sprawdzić w słowniku.
+❓ Czy nadaje się do długich artykułów?
+💡 Tak, przez przycisk strony. Długie strony są opisywane porcjami, aby strona działała płynnie.
+❓ Czy jest hanyu pinyin dla jednego znaku?
+💡 Zaznacz znak i kliknij małą ikonę obok.
+
+=== opera
+Konwerter Pinyin - Pinyin Converter
+Czytaj chińskie strony w Operze: konwerter pinyin z odczytem według kontekstu, hanzi z dźwięku i napisy do filmów.
+---
+🔠 Chiński, który można przeczytać na głos
+Pinyin Converter jest na pasku narzędzi Opery i zapisuje pinyin nad chińskimi znakami. Nadaje się do wątków na forach, wiadomości, stron produktów i czatów, albo wklej dowolny tekst do jego okna.
+
+1. Dodaj rozszerzenie konwertera pinyin do Opery i przypnij ikonę
+2. Otwórz okno, wklej chiński tekst i przeczytaj pinyin nad nim
+3. Naciśnij przycisk strony, aby dodać adnotacje do oglądanej karty
+4. Skopiuj pinyin albo znaki razem z pinyin
+
+🎯 W środku konwertera pinyin
+➤ Znaki z pinyin nad nimi: tony jako znaki, cyfry albo litery bez tonu
+➤ Słowo, zdanie lub cały artykuł
+➤ Wpisz dźwięk, a pasujące znaki pojawią się na liście
+➤ Wyszukiwanie znaków z odczytem obok każdego kandydata
+➤ Tekst uproszczony i tradycyjny czytany jest tak samo
+
+Słowo może mieć kilka odczytów, a otaczający tekst wybiera właściwy. 重 czyta się chóng w 重新 i zhòng w 重要. Narzędzie patrzące na jeden znak myli się w połowie takich przypadków.
+
+📰 Czytanie na stronie
+Przy włączonych adnotacjach każdy chiński wiersz ma pinyin nad znakami, a układ strony zostaje taki, jaki był. Wyłącz je, a strona znów jest zwykła. Dla nieznanego słowa zaznacz je, a mała ikona otworzy odczyt, nie dotykając reszty.
+
+Napisy też działają. Włącz opcję napisów, a wiersze filmu dostaną odczyt nad sobą, abyś mógł usłyszeć zdanie i zobaczyć, jak się je czyta.
+
+⌨️ Pisanie zamiast kopiowania
+Dodatkowa pinyin keyboard nie jest potrzebna. Wpisz sylabę z numerem lub znakiem tonu i wybierz znak z listy. W tym kierunku konwerter pinyin pomaga najbardziej, na przykład gdy znajomy wyśle wiadomość głosową, a Ty chcesz odpowiedzieć znakami.
+
+Wpisz angielskie słowo, a okno zwróci chińskie znaki z odczytem, więc krótkie zwroty na podróż znajdziesz od razu.
+
+🍎 Dla nauczycieli i czatów grupowych
+Konwerter pinyin oszczędza czas przy przygotowaniu arkusza do czytania: wklej tekst, wybierz styl i skopiuj pinyin ze znakami nad nim. Kolumna odczytów pomaga uczniom, którzy dopiero uczą się rozpoznawać znaki.
+
+🧩 Jedno okno na cały dzień
+Okno pamięta ostatni tekst i Twój styl, więc można je zamknąć, by czytać, i otworzyć ponownie bez zaczynania od nowa. Ustawienia obowiązują jednocześnie w oknie i w odczytach na stronie, a konwerter pinyin wygląda wszędzie tak samo.
+
+📸 Zdjęcia, pliki i głos
+Upuść w oknie zdjęcie, skan, plik PDF lub plik Word. Rozszerzenie znajduje tekst na urządzeniu, a potem dodaje odczyty. Naciśnij Słuchaj, aby usłyszeć tekst, albo użyj mikrofonu, by dyktować po mandaryńsku. Angielskie znaczenie pojawia się pod słowem, więc pinyin i sens widać razem.
+
+🪄 Ustawienia konwertera pinyin w Operze
+- Styl odczytu: znaki nad samogłoskami, rozdzielone sylaby, cyfry dla tonów lub bopomofo
+- Osobny kolor dla każdego tonu
+- Reguły dla 一 i 不 obejmują 一个 i 不是
+- Rozmiar czcionki w oknie i na stronach z adnotacjami
+
+📚 Pomysły na ćwiczenia
+• Weź krótki akapit, przeczytaj go na głos z pinyin, a potem bez
+• Zapisz pinyin i znaczenie słów, które się nie udały, i sprawdź siebie
+• Gdy znak jest rzadki, porównaj hanyu pinyin z konwertera pinyin ze słownikiem
+• Przeczytaj historię czatu z odczytem obok każdej wiadomości
+
+🔐 Prywatność
+Konwerter pinyin nie wymaga konta. Tekst, zdjęcia i pliki PDF są obsługiwane na urządzeniu. Tłumaczenie, rozpoznawanie tekstu i głos Xiao Ya korzystają z małych modeli pobieranych raz przy pierwszym uruchomieniu i zapisywanych w przeglądarce. Z rozszerzenia wychodzą tylko anonimowe liczniki użycia, nigdy tekst strony.
+
+❓ Czy konwerter pinyin działa w każdej karcie?
+💡 Działa na stronach, które dopuszczają rozszerzenia. Wewnętrznych stron przeglądarki nie można opisać adnotacjami, a okno o tym informuje.
+❓ Czy czyta znaki tradycyjne?
+💡 Tak, oba pisma.
+❓ Czy można dyktować?
+💡 Tak, przycisk mikrofonu dyktuje po mandaryńsku, a odczyt pojawia się od razu.
+❓ Co, jeśli imię jest czytane dziwnie?
+💡 Sprawdź imię w słowniku, bo odczyty są generowane automatycznie.

@@ -1,0 +1,40 @@
+Chinesisch in Pinyin - Pinyin Converter
+Pinyin Chinesisch für Edge: Töne über jedem Hanzi im Seitenpanel, mit englischer Bedeutung darunter.
+---
+🔍 Die Lesung über jedem Zeichen
+Pinyin Converter setzt über jedes chinesische Zeichen seine Lesung. Das Seitenpanel von Edge bleibt neben der Seite offen, sodass der Text vor Ihnen liegt, während die Töne darüber stehen.
+
+🚀 In drei Schritten
+1️⃣ Erweiterung hinzufügen und im Menü anheften
+2️⃣ Seitenpanel öffnen und chinesischen Text einfügen oder markieren
+3️⃣ Töne lesen oder auf der Seite die Annotation einschalten
+
+🎯 Funktionen
+➤ Tonzeichen, Zahlen oder schlichte Buchstaben zur Wahl
+➤ Wörter, Sätze und lange Absätze in einem Zug
+➤ Klang eintippen und das passende Hanzi auswählen
+➤ Englisches Wort eintippen und Hanzi samt Lesung erhalten
+
+🧠 Der Kontext entscheidet
+银行 wird yín háng gelesen, 行长 dagegen háng zhǎng. Die Umwandlung wertet das Umfeld aus und setzt die passende Silbe.
+
+📷 Bilder, Dateien, Stimme
+Bilder, Scans, PDF- und Word-Dateien liest die Texterkennung auf dem Gerät. Zum Hören gibt es eine Taste, und per Mikrofon lässt sich auf Mandarin diktieren.
+
+⚙️ Einstellungen
+- Tonzeichen, Zahlen oder Bopomofo
+- Farbe für jeden Ton
+- Tonwechsel bei 一 und 不
+- Textgröße im Panel und auf Seiten
+
+Offizielle Website: pinyinconvert.com
+
+🔒 Datenschutz
+Kein Konto, keine Textübermittlung. Alles läuft im Browser; die kleinen Modelle für Übersetzung, Texterkennung und Stimme werden einmal geladen. Gezählt werden nur anonyme Ereignisse.
+
+❓ Was ist Pinyin?
+💡 Die Schreibung der chinesischen Aussprache in lateinischen Buchstaben, mit Tonzeichen.
+❓ Wer Pinyin lernen will, wo fängt er an?
+💡 Mit einem kurzen Absatz, erst mit sichtbaren Tönen, dann ohne.
+❓ Gibt es eine Pinyin Tabelle?
+💡 Die Tabelle ersetzt das Panel: Klang eintippen, Hanzi wählen.

@@ -1,0 +1,39 @@
+Chinees naar Pinyin - Pinyin Converter
+Chinees pinyin in Opera: de tonen boven het hanzi op de pagina zelf, de klank met één klik in het paneel.
+---
+🗣️ Pinyin op de pagina zelf
+In Opera opent de extensie een paneel op de pagina zelf, zonder klik op de werkbalk. Het zet de uitspraak boven de hanzi en laat de tekst waar hij staat.
+
+📌 Goede momenten
+- Chinees nieuws lezen
+- Borden, menukaarten en chats ontcijferen
+- Tonen controleren voordat je spreekt
+- Vertalen nederlands chinees pinyin zonder tabblad te wisselen
+
+🔴 Zo doe je het
+① Installeer de extensie en zet haar vast in het menu
+② Selecteer of plak Chinese tekst
+③ Lees de uitspraak of zet de paginaannotatie aan
+
+✨ Functies
+• Toontekens, cijfers, letters of bopomofo
+• Een eigen kleur voor elke toon
+• Zinnen en lange alinea’s
+• Een klank typen en het hanzi kiezen, ook vanuit een Engels woord
+• Een chinese pinyin generator op elke site
+
+🖼️ Bestanden en stem
+Beelden, scans, pdf’s en Word-bestanden worden op het apparaat herkend. De knop Luisteren leest voor en de microfoon dicteert in het Mandarijn.
+
+⚠️ Zoekpagina’s
+Opera houdt extensies weg van zoekresultaten tot je dat toestaat: open opera://extensions, zoek Pinyin Converter en zet de toegang tot deze pagina’s aan.
+
+Officiële website: pinyinconvert.com
+
+🔐 Jouw gegevens
+Geen account. Alles blijft op je apparaat en alleen anonieme gebeurtenissen worden geteld.
+
+❓ Wat is pinyin?
+👉 Het opschrijven van de Chinese uitspraak in Latijnse letters.
+❓ Moet ik iets downloaden?
+👉 Eenmalig kleine modellen voor vertaling, tekstherkenning en stem. Voor een pin yin op papier is dat niet nodig.

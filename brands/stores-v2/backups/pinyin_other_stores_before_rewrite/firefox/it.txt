@@ -1,0 +1,50 @@
+Convertitore Pinyin Cinese - Pinyin Converter
+Facile — Convertitore pinyin per Firefox: la finestra popup mette i toni sugli hanzi, tutto sul tuo dispositivo.
+---
+Pinyin Converter scrive la lettura sopra gli hanzi nella finestra della barra degli strumenti e nella pagina che stai leggendo. La conversione avviene nel browser.
+
+🚀 Come iniziare
+1️⃣ Installa l'estensione e fissala alla barra degli strumenti
+2️⃣ Apri il finestra popup, incolla testo cinese o visita una pagina in cinese
+3️⃣ Leggi il risultato, oppure attiva l'annotazione della pagina per avere la lettura sopra ogni riga
+4️⃣ Copia il risultato nel formato che servono ai tuoi appunti
+
+🎯 Cosa fa
+➤ Segni dei toni, numeri dei toni o semplici lettere, a tua scelta
+➤ Parole singole, frasi intere e paragrafi lunghi
+➤ Caratteri semplificati e tradizionali nella stessa schermata
+➤ Scrivi un suono e scegli l'hanzi dall'elenco, come in un pinyin cinese a ritroso
+➤ Scrivi una parola inglese e ottieni gli hanzi con la lettura
+
+La lettura dipende dal contesto: 银行 si legge yín háng, mentre 行长 si legge háng zhǎng.
+
+📖 Quando è utile
+• Leggere notizie e post sui social in cinese
+• Controllare il tono prima di parlare: mā, má, mǎ e mà sono quattro parole diverse
+• Leggere insegne e menu senza aprire un dizionario
+• Trovare l'hanzi quando conosci solo il suono, utile anche per un pin yin da incollare negli appunti
+
+🎓 Per chi studia
+Comincia con un testo breve. Un paragrafo di un sito di notizie basta per la prima sessione. Leggi ad alta voce con i toni visibili, poi disattiva l'annotazione e rileggi. Le parole che non ricordi sono quelle da mettere nella lista di studio. Per sentire il suono usa anche il pulsante Ascolta. Per convert pinyin di un intero paragrafo basta incollarlo.
+
+📷 Immagini, file e voce
+Apri nel pannello un'immagine, una scansione, un PDF o un documento Word. Il riconoscimento del testo funziona sul tuo dispositivo e la lettura compare appena il testo è trovato. Il pulsante Ascolta legge il testo e il pulsante del microfono detta in mandarino.
+
+⚙️ Impostazioni
+- Segni dei toni (pīnyīn), sillabe separate, numeri dei toni o bopomofo
+- Un colore diverso per ogni tono
+- Cambio di tono di 一 e 不: yí gè e bú shì si leggono come si dicono
+- Dimensione del testo nel pannello e nelle letture sulle pagine
+
+🔒 Privacy
+Nessun account. Testo, immagini e PDF sono elaborati sul tuo dispositivo. Traduzione, riconoscimento del testo e voce Xiao Ya usano piccoli modelli scaricati una volta al primo uso e conservati nel browser. L'estensione conta solo eventi d'uso anonimi e non legge il tuo testo.
+
+❓ Che cos'è il pinyin?
+💡 È la scrittura della pronuncia degli hanzi con lettere latine e segni dei toni. Funziona nel pannello e sulle pagine web.
+❓ Si può usare al contrario?
+💡 Sì. Scrivi un suono e scegli l'hanzi dall'elenco, come con un pinyin generator.
+
+Sito ufficiale: pinyinconvert.com
+
+❓ Funziona su ogni sito?
+💡 Su ogni pagina con testo cinese. Le pagine interne del browser non si possono annotare.

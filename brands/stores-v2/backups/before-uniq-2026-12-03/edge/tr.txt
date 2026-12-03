@@ -1,0 +1,29 @@
+Çinceden Pinyine Çevirici - Pinyin Converter
+Edge'de pinyin çevirici: yan panel tonları her hanzinin üstüne, İngilizce anlamı altına koyar.
+---
+🔍 Okunuş her karakterin üstünde
+Pinyin Converter okunuşu her Çince karakterin üstüne koyar. Edge'in yan paneli sayfanın yanında açık kalır; metin gözünüzün önünde, tonlar da hemen üstünde durur. Pinyin nedir diye merak edenler için en iyi cevap, bir metnin üstünde görmektir.
+
+🚀 Üç adımda
+1️⃣ Uzantıyı ekleyin ve menüden sabitleyin
+2️⃣ Yan paneli açın, Çince metin yapıştırın ya da seçin
+3️⃣ Tonları okuyun ya da sayfa notunu açın
+
+🎯 Özellikler
+➤ Ton işareti, ton numarası ya da düz harf, siz seçin
+➤ Tek kelime, tam cümle ve uzun paragraflar tek seferde
+➤ Bir ses yazın, listeden hanziyi seçin; pinyin alfabesi tablosuna bakmanız gerekmez
+➤ İngilizce bir kelime yazın, hanzi chinese pinyin okunuşuyla gelsin
+
+📷 Görsel, dosya ve ses
+Görseller, taramalar, PDF ve Word belgeleri cihazınızda tanınır. Bir düğme metni sesli okur, mikrofon ise Mandarin dikte eder.
+
+Resmi web sitesi: pinyinconvert.com
+
+🔒 Gizlilik
+Hesap yok, metin gönderimi yok. Her şey tarayıcıda olur; çeviri, tanıma ve ses için küçük modeller yalnızca bir kez iner. Sadece anonim olaylar sayılır.
+
+❓ Pinyin ne demek?
+💡 Çincenin söylenişinin Latin harfleri ve ton işaretleriyle yazılmasıdır.
+❓ Her sayfada çalışır mı?
+💡 Çince içeren her sayfada, tarayıcının iç sayfaları hariç.

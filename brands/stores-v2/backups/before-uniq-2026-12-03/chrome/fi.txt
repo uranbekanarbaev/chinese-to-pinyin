@@ -1,0 +1,37 @@
+Pinyin-muunnin - Pinyin Converter
+Helposti — Pinyin-muunnin sivupaneelissa: äänteet merkkien päällä ja hanzit löytyvät äänen perusteella.
+---
+🔍 Ääntäminen jokaisen merkin yllä
+Pinyin Converter asettaa ääntämyksen jokaisen merkin päälle. Avaa sivupaneeli selaimessa Chrome, liitä lause tai valitse muutama sana.
+
+🚀 Näin pääset alkuun
+1️⃣ Asenna laajennus ja kiinnitä se työkalupalkkiin
+2️⃣ Avaa sivupaneeli, liitä kiinankielinen katkelma tai avaa kiinankielinen verkkosivu
+3️⃣ Ota sivun merkintä käyttöön, jolloin ääntämys näkyy jokaisen rivin päällä, ja kopioi tulos
+
+🎯 Mitä se osaa
+➤ Sävymerkit, sävynumerot tai tavalliset kirjaimet
+➤ Yksittäiset sanat, kokonaiset lauseet ja pitkät kappaleet
+➤ Yksinkertaistetut ja perinteiset esitystavat samalla näytöllä
+➤ Kirjoita ääni ja valitse hanzi luettelosta; kirjoita englanninkielinen sana ja saat hanzit lukutapoineen
+
+Lukutapa riippuu asiayhteydestä: 银行 luetaan yín háng ja 行长 luetaan háng zhǎng.
+
+📖 Milloin siitä on apua
+• Kiinankielisten uutisten ja julkaisujen lukeminen
+• Sävyn tarkistaminen ennen puhumista: mā, má, mǎ ja mà ovat neljä eri sanaa
+• Kylttien ja ruokalistojen lukeminen ilman sanakirjaa
+
+🎓 Opiskelijalle
+Aloita lyhyellä pätkällä. Lue ääneen sävymerkkien kanssa, kytke se pois ja lue uudelleen. Avaa paneelissa kuva, skannaus, PDF tai Word-asiakirja: tekstintunnistus toimii laitteellasi. Kuuntele-painike lukee sen ääneen, ja mikrofoni sanelee mandariinia.
+
+🔒 Yksityisyys
+Ei tiliä. Teksti, kuvat ja PDF-tiedostot käsitellään laitteellasi. Pienet käännös-, tunnistus- ja Xiao Ya -äänimallit ladataan vain kerran. Laajennus laskee vain nimettömiä käyttötapahtumia eikä lue tekstiäsi.
+
+❓ Mikä pinyin on?
+💡 Hanzien ääntämys kirjoitettuna latinalaisin kirjaimin ja sävymerkein.
+
+Virallinen verkkosivusto: pinyinconvert.com
+
+❓ Toimiiko se kaikilla sivuilla?
+💡 Jokaisella verkkosivulla, jolla on kiinalaista tekstiä. Selaimen omia näkymiä ei voi merkitä.

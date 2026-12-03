@@ -1,0 +1,34 @@
+Převodník pinyin - Pinyin Converter
+Pinyin ve Firefoxu: postranní panel dává tóny nad hanzi a vše zůstává ve vašem zařízení.
+---
+🔊 Čínština se čtením v postranním panelu
+Rozšíření ukazuje výslovnost v pinyinu nad čínskými znaky. Žije v postranním panelu Firefoxu, který otevírá a zavírá tlačítko na liště, a zůstává při přepnutí karty.
+
+⚙️ Co umí
+▸ Převádí slova, věty i celé odstavce
+▸ Tóny podává jako značky, čísla nebo bopomofo
+▸ Ukazuje zjednodušené i tradiční znaky vedle sebe
+▸ Od napsaného zvuku k hanzi, i z anglických slov
+
+💬 K čemu
+• Číst čínské zprávy a příspěvky
+• Luštit cedule a jídelní lístky
+• Zkontrolovat tón před mluvením
+
+📚 Pro studující
+Na začátek stačí odstavec ze zpravodajského webu. Nejdřív čtěte nahlas se zobrazenými tóny, pak anotaci vypněte a čtěte znovu. Co zapomenete, přijde na váš seznam. Tlačítko Poslech přečte větu.
+
+✅ Instalace
+1️⃣ Nainstalujte rozšíření a připněte ikonu
+2️⃣ Otevřete postranní panel a vložte text
+3️⃣ Zkopírujte výsledek ve formátu, který vaše poznámky potřebují
+
+Oficiální web: pinyinconvert.com
+
+🛡️ Soukromí
+Nežádá účet. Texty, obrázky a PDF zůstávají v zařízení a rozšíření počítá jen anonymní události, nikdy váš text.
+
+❔ Co je pinyin?
+💡 Čínská výslovnost zapsaná písmeny s tóny.
+❔ A opačným směrem?
+💡 Ano: napište zvuk a vezměte hanzi ze seznamu.

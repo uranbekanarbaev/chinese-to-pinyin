@@ -1,0 +1,262 @@
+=== chrome
+Converter ng Tsino sa Pinyin - Pinyin Converter
+Chinese characters to pinyin sa side panel. Isang pinyin converter na naglalagay ng tone marks at naghahanap ng hanzi mula sa tunog.
+---
+🔍 Pinyin sa ibabaw ng bawat karakter
+Inilalagay ng Pinyin Converter ang pagbasa sa ibabaw ng bawat karakter na Tsino at, kung gusto mo, ang English na kahulugan sa ilalim. Buksan ang side panel sa tabi ng kahit anong page, mag-paste ng pangungusap, o pumili ng ilang salita.
+
+🚀 Paano magsimula
+1️⃣ I-install ang extension at i-pin sa toolbar
+2️⃣ Buksan ang side panel ng pinyin converter at mag-paste ng tekstong Tsino, o bumisita sa page na nasa Tsino
+3️⃣ Basahin ang resulta, o i-on ang page annotation para makita ang pagbasa sa ibabaw ng bawat linya
+4️⃣ Kopyahin ang resulta sa format na kailangan ng iyong notes
+
+🎯 Ano ang ginagawa ng pinyin converter na ito
+➤ Chinese characters to pinyin na may tone marks, tone numbers, o payak na letra
+➤ Isang salita, buong pangungusap, hanggang mahabang talata
+➤ Simplified at Traditional sa iisang chinese pinyin converter
+➤ Pinyin to chinese: mag-type ng tunog at piliin ang hanzi na tinutukoy mo
+➤ English to chinese pinyin: mag-type ng salitang English at makita kung paano ito isinusulat
+
+Nananatiling bukas ang panel habang nag-i-scroll ka, kaya nasa tabi ng artikulo ang hanyu pinyin converter at hindi ito humaharang. Sumusunod ang pagbasa sa konteksto: ang 银行 ay yín háng, at ang 行长 ay háng zhǎng.
+
+📖 Kailan ito nakakatulong
+• Pagbabasa ng balita at post sa social media na nasa Tsino
+• Pag-check ng tono bago bigkasin ang salita, dahil ang mā, má, mǎ, at mà ay apat na magkakaibang salita
+• Pagkopya ng pagbasa sa flashcard list o study sheet
+• Pagsulat ng mensahe kapag tunog lang ang natatandaan mo
+• Pag-alam sa pinyin pronunciation ng karakter sa menu o karatula, nang hindi nagbubukas ng dictionary tab
+
+🧭 Dalawang paraan ng pagbasa ng salita
+Minsan tunog ang kailangan, minsan karakter. Pumili ng kahit anong salita at lalabas ang pagbasa nito, o mag-paste ng talata at gamitin ang parehong panel bilang mandarin pinyin converter para sa buong teksto. Ang hanzi and pinyin ay magkatabi sa isang tingin.
+
+Para sa kabilang direksyon, iisang input ang gamit ng hanzi to pinyin converter at pinyin converter to chinese: mag-type ng tunog, pumili ng karakter, at kopyahin ang dalawa. Hindi mo na kailangan ng hiwalay na pinyin keyboard.
+
+🎓 Para sa mga nag-aaral
+Magsimula sa maikling teksto. Sapat na ang isang talata mula sa news site para sa unang session. Basahin nang malakas habang nakikita ang tone marks, patayin ang annotation, at basahin ulit. Ang mga salitang hindi mo naalala ang dapat mapunta sa study list mo.
+
+Gamitin ang video mode sa pakikinig: ang subtitles na may pagbasa ay nagbibigay-daan para marinig ang parirala at makita ang pagsulat nito nang sabay.
+
+📷 Mga larawan, file, at boses
+Magbukas ng larawan, na-scan na pahina, PDF, o Word document sa panel. Tumatakbo sa device mo ang pagkilala ng teksto, at lumalabas ang pagbasa kapag nakita na ang teksto. Binabasa ng Listen button ang teksto, at ang microphone button ay nagdidikta sa Mandarin kapag mabagal mag-type ng karakter.
+
+Kailangan din ang kahulugan? Sa ilalim ng bawat salita, naglalagay ang panel ng English na kahulugan, kaya ipinapakita ng pinyin translator na ito ang tunog at ang kahulugan nang magkasama.
+
+⚙️ Mga opsyon ng pinyin converter
+- Tone marks (pīnyīn), pinaghiwalay na pantig, tone numbers, o bopomofo
+- May kulay ang mga tono para madaling makilala
+- Pagbabago ng tono ng 一 at 不, para mabasa ang yí gè at bú shì gaya ng tunay na bigkas
+- Naaayos na laki ng teksto sa panel at sa mga pagbasa sa web page
+
+🔒 Privacy
+Walang account para sa pinyin converter na ito. Pino-process sa device mo ang teksto, larawan, at PDF. Ang translation, text recognition, at boses na Xiao Ya ay gumagamit ng maliliit na model na dina-download nang isang beses sa unang gamit at itinatago sa browser. Nagbibilang ang extension ng mga anonymous na usage event at hindi kailanman binabasa ang iyong teksto.
+
+❓ Ano ang pinyin, at ano ang ginagawa ng pinyin converter?
+💡 Isinusulat ng pinyin ang bigkas ng mga karakter na Tsino sa letrang Latin na may tone marks. Ginagawa ito ng extension sa side panel at sa mga web page.
+❓ Ano ang pinyin meaning kapag inihambing sa hanzi?
+💡 Ang hanzi ang karakter, ang pinyin ang tunog. Pareho silang lumalabas nang magkapatong.
+
+❓ Puwede bang baligtarin, mula pinyin to chinese character?
+💡 Oo. Mag-type ng tunog at pumili mula sa listahan. Kinikilala rin ang hanyu pinyin.
+❓ Gumagana ba ang pinyin converter sa lahat ng site?
+💡 Sa kahit anong page na may tekstong Tsino, at nasa tabi nito ang side panel.
+
+=== edge
+Converter ng Tsino sa Pinyin - Pinyin Converter
+Hanzi at pinyin sa Edge: translate mandarin to pinyin sa mismong page, kasama ang pinyin converter para sa tekstong ipinaste mo.
+---
+📌 Pinyin sa pahinang binabasa mo
+Nagdaragdag ang Pinyin Converter ng pinyin sa tekstong Tsino na binuksan mo sa Edge. Pareho ang pagtrato sa mga page, subtitle ng video, ipinaste na teksto, at file, at ang English na kahulugan ay puwedeng ilagay sa ilalim ng pagbasa kung pipiliin mo.
+
+🧩 I-set up sa Edge
+1️⃣ Idagdag ang extension mula sa Edge Add-ons at ipakita ito sa toolbar
+2️⃣ I-click ang icon para buksan ang panel ng pinyin converter
+3️⃣ Mag-paste ng teksto, o pindutin ang page button para lagyan ng annotation ang kasalukuyang tab
+4️⃣ Piliin ang hitsura ng pagbasa at kopyahin ito
+
+💼 Sino ang gumagamit ng pinyin converter na ito
+▸ Mga tagasalin na nagche-check ng pangalan bago ilagay sa dokumento
+▸ Mga guro na gumagawa ng reading handout
+▸ Mga estudyante na may listahan ng chinese characters to pinyin na kailangang aralin
+▸ Mga biyahero sa harap ng menu, karatula, o anunsyo sa istasyon
+▸ Mga kasamahan sa trabaho na mabagal magbasa ng Tsino at gusto ng tunog sa tabi ng karakter
+
+🎯 Ano ang kino-convert
+➤ Chinese pinyin mula sa karakter, na may tone marks, tone numbers, o payak na letra
+➤ Mga salita, pangungusap, at mahahabang artikulo
+➤ Pinyin at hanzi sa iisang tanaw, na may English na kahulugan sa ilalim ng salita
+➤ Pinyin to character: mag-type ng pantig at pumili mula sa mga kandidato
+➤ Simplified at Traditional, binabasa ng iisang chinese pinyin converter
+
+Ang konteksto ang nagpapasya sa pagbasa, kaya ang 银行 ay yín háng at ang 行长 ay háng zhǎng. Magkakamali sa dalawa ang hanzi to pinyin converter na hindi pinapansin ang konteksto.
+
+🌐 Magbasa nang hindi umaalis sa tab
+Hinihingi ng mga online na serbisyo na kopyahin mo ang teksto mula sa page at i-paste sa iba. Dito, lumalabas ang pagbasa sa mismong page. Pindutin ang page button, at lalagyan ng pinyin ang bawat linyang Tsino. Pindutin ulit para alisin.
+
+Para sa isang salita, piliin ito at may maliit na icon na lilitaw sa tabi. Isang click ang magpapakita ng tunog.
+
+🧰 Tip para sa Edge
+Nag-iiwan ng puwang ang vertical tabs at ang side panel para sa pagbasa sa tabi ng artikulo. Sa tabi ng page, pinananatili ng pinyin converter ang puwesto mo sa mahabang teksto.
+
+🔤 Pag-type at paghahanap
+May kabaligtaran din. Mag-type ng pantig at ililista ng panel ang mga katugmang karakter, na may pagbasa sa tabi ng bawat kandidato. Puwede ring isulat ang pinyin tones gamit ang marka o numero. Ang pinyin translator sa isang pagpaste lang ay nagsasalin ng buong pangungusap, at ang English na kahulugan sa ilalim ng bawat salita ay nagpupuno sa pinyin to english.
+
+📷 Mga larawan, PDF, at boses
+Magbukas ng screenshot, na-scan na pahina, PDF, o Word document sa panel. Tumatakbo sa device mo ang text recognition, at lumalabas ang pagbasa kapag nakita na ang teksto. Binabasa ng Listen button ang teksto, at ang mikropono ay nagdidikta sa Mandarin.
+
+🛠️ Mga setting ng pinyin converter
+- Hitsura ng pagbasa: tone marks, pinaghiwalay na pantig, tone numbers, o bopomofo
+- Isang kulay para sa bawat tono
+- Panuntunan para sa 一 at 不 para tumugma ang yí gè at bú shì sa pananalita
+- Laki ng teksto para sa panel at sa pagbasa sa mga page
+
+💡 Maikling gawi para sa mga nag-aaral
+Basahin nang malakas ang isang pangungusap habang nakikita ang tono. Itago ang annotation at basahin ulit. Kopyahin sa listahan ang mga salitang nadapa ka. Mas nakakatulong ang sampung minuto kada araw sa pinyin converter na ito kaysa isang mahabang session kada linggo.
+
+🔒 Ano ang nananatili sa computer mo
+Hindi kailangan ng account ang pinyin converter, at walang rehistrasyon para sa pinyin converter na ito. Pino-process sa device ang teksto, larawan, at PDF. Dina-download nang isang beses ang mga model para sa translation, text recognition, at boses na Xiao Ya, at itinatago sa browser. Nagbibilang ang extension ng mga anonymous na event, halimbawa pagpindot ng button, at hindi nito binabasa ang iyong teksto.
+
+❓ What is pinyin, at paano ito naiiba sa hanzi?
+💡 Ang pinyin ay ang tunog na isinulat sa letrang Latin, kasama ang pinyin tones. Ang hanzi ang karakter, at ang hanyu pinyin ang karaniwang sistema ng pagbasa nito.
+❓ Paano ko malalaman ang pinyin pronunciation ng isang pangalan?
+💡 Idikit ang pangalan sa panel ng pinyin converter at tingnan ang marka ng tono sa ibabaw ng bawat karakter.
+❓ Awtomatiko bang binabasa ng pinyin converter ang mga page?
+💡 Nilalagyan nito ng annotation ang page kapag pinindot ang button. Puwedeng i-on sa settings ang awtomatikong annotation para sa lahat ng page.
+❓ Nauunawaan ba ng pinyin generator na ito ang subtitles?
+💡 Oo, nilalagyan ng pagbasa sa ibabaw ng karakter ang subtitle ng video, kapareho ng istilo ng page.
+
+❓ Ano ang pronunciation ng pinyin na makikita ko?
+💡 Lumalabas ang pagbasa sa ibabaw ng karakter, at nasa ilalim ang English na kahulugan. Dapat ding i-check sa dictionary ang mga pangalan at bihirang salita.
+
+=== firefox
+Converter ng Tsino sa Pinyin - Pinyin Converter
+Chinese pinyin para sa Firefox: hanzi to pinyin sa page, at pinyin converter na iniiwan ang teksto mo sa sarili mong device.
+---
+🦊 Pinyin para sa Firefox
+Isinusulat ng Pinyin Converter ang pagbasa sa ibabaw ng mga karakter na Tsino, sa maliit na window na binubuksan mo mula sa toolbar at sa mga page na binabasa mo. Nananatili sa browser ang teksto, at walang ipinapadala sa server para i-convert.
+
+📍 Ang unang minuto
+1️⃣ Idagdag ang extension sa Firefox at i-pin sa toolbar
+2️⃣ Buksan ang window ng pinyin converter at mag-paste ng pangungusap na Tsino
+3️⃣ Basahin ang pinyin sa ibabaw ng bawat karakter, at kopyahin ito
+4️⃣ Pindutin ang page button para lagyan ng annotation ang bukas na tab
+
+🎯 Ano ang kayang gawin ng pinyin converter
+➤ Chinese characters to pinyin na may tone marks, tone numbers, o payak na letra
+➤ Mga salita, pangungusap, hanggang mahabang talata
+➤ Simplified at Traditional sa iisang chinese pinyin converter
+➤ Pinyin to chinese character: mag-type ng pantig at pumili ng hanzi mula sa listahan
+➤ Mismong sa page, sa ibabaw ng bawat linya ng teksto
+
+Sumusunod sa konteksto ang pagbasa. Sa 银行, ang pangalawang karakter ay háng, at sa 行长, háng ang una at zhǎng ang pangalawa. Mapapalampas ito ng converter na binabasa nang isa-isa ang karakter.
+
+🧠 Pagbasa ng page
+Pindutin ang page button at lalagyan ng pinyin ang bawat linyang Tsino sa ibabaw ng karakter. Pindutin ulit at babalik ang page sa dati. Pumili ng isang salita at may maliit na icon na lilitaw sa tabi, kaya makakapag-check ka ng isang tunog nang walang annotation sa buong page.
+
+Nakadikit sa teksto ang pagbasa. Gumagana pa rin gaya ng dati ang pag-scroll, paghahanap, at pagpili, at hindi nagbabago ang layout ng page.
+
+🀄 Dalawang script, isang pagbasa
+Kailangang mabasa ng mandarin pinyin converter ang parehong script. Ang Traditional na teksto mula Taiwan o Hong Kong ay may kaparehong pagbasa ng Simplified mula sa mainland, at hindi ginagalaw ng hanzi to pinyin converter na ito ang English sa dalawahang-wikang page. Hindi nagbabago ang layout.
+
+⌨️ Pag-type ng tunog
+Gumagana ang hanyu pinyin input sa window ng extension. Mag-type ng pantig na may tone number, tone mark, o walang tono, at ililista ng pinyin keyboard na nakapaloob ang mga katugmang karakter. Pumili ng isa, at papasok ang salita sa teksto kasama ang pagbasa. Ang napiling salita ay puwedeng palitan ng ibang kandidato o hatiin sa pantig, kaya hindi na kailangang i-type ang pangalan nang pira-piraso.
+
+✏️ Gamit sa pag-aaral
+• Paghahanda ng reading handout na may pinyin sa ibabaw ng bawat linya gamit ang pinyin converter
+• Pag-check ng tono bago bigkasin ang salita: ang mā, má, mǎ, at mà ay apat na magkakaibang salita
+• Pagkopya ng pinyin lang, o ng karakter kasama ang pinyin, sa listahan ng card
+• Pagbasa ng pahinang Tsino gamit ang pinyin converter kapag mas mabilis ang karakter kaysa sa bokabularyo mo
+• Paghahanap ng karakter mula sa tunog matapos marinig ang salita sa video
+
+🔧 Mga opsyon ng pinyin converter
+- Tone marks (pīnyīn), pinaghiwalay na pantig, tone numbers, o bopomofo
+- May kulay ang mga tono, isang kulay bawat tono
+- Pagbabago ng tono ng 一 at 不 para mabasa ang yí gè at bú shì gaya ng bigkas
+- Laki ng teksto para sa window at sa pagbasa sa web page
+
+🧭 Para sa mga madalas magbasa
+Gamitin ang pinyin converter sa maiikling sipi muna. Sapat na ang isang talata ng balita o mensahe ng kaibigan para sa isang session. Basahin nang malakas habang nakikita ang tone marks, itago ang pagbasa, basahin ulit, at isulat ang mga salitang nadapa ka. Pagkaraan ng isang linggo, ipapakita ng listahan kung aling karakter ang paulit-ulit.
+
+Karaniwang kailangan ng kopya at paste ang mga online na page. Dito, nasa bukas nang page ang pagbasa, at hindi ka nawawala ng puwesto sa mahabang teksto.
+
+🔒 Ang data mo sa Firefox
+Walang account para sa pinyin converter. Sa device mo nangyayari ang conversion. Ang bilang ng paggamit, halimbawa ang pagpindot ng button, ay anonymous at opsyonal: humihingi ng pahintulot mo ang Firefox para sa ganitong data, at walang ipinapadala ang extension kung tatanggi ka. Hindi kailanman kasama ang teksto mo.
+
+❓ Ano ang pinyin, at kailangan ba ng pinyin converter ang internet?
+💡 Isinusulat ng pinyin ang bigkas ng mga karakter na Tsino sa letrang Latin. Sa device nangyayari ang conversion, kaya hindi kailangan ng koneksyon para magbasa ng pangungusap o page.
+❓ Ano ang pinyin meaning, at ano ang pinyin tones?
+💡 Ang pinyin ay ang bigkas na isinulat sa letrang Latin, what is pinyin sa pinakasimpleng sagot. Ang pinyin numbers ay mga numero na nagpapakita ng tono, at makikita ang pinyin pronunciation sa ibabaw ng karakter.
+❓ Anong mga karakter ang binabasa?
+💡 Simplified at Traditional. I-check sa dictionary ang mga pangalan at bihirang salita.
+
+❓ Puwede ba ang pinyin converter sa mahabang artikulo?
+💡 Oo, sa page button. Unti-unting nilalagyan ng annotation ang mahahabang page para manatiling maayos ang page.
+❓ May pinyin translator ba para sa isang karakter?
+💡 Piliin ang karakter at i-click ang maliit na icon sa tabi nito.
+
+=== opera
+Converter ng Tsino sa Pinyin - Pinyin Converter
+Basahin ang mga pahinang Tsino sa Opera: pinyin converter, chinese pinyin to hanzi sa tunog, at pagbasa ng pinyin pronunciation.
+---
+🔠 Tsino na mababasa nang malakas
+Nasa toolbar ng Opera ang Pinyin Converter at isinusulat nito ang pinyin sa ibabaw ng mga karakter na Tsino. Bagay ito sa forum thread, balita, product page, at chat message, o mag-paste ng kahit anong teksto sa window nito.
+
+1. Idagdag ang extension ng pinyin converter sa Opera at i-pin ang icon
+2. Buksan ang window, mag-paste ng tekstong Tsino, at basahin ang pinyin sa ibabaw nito
+3. Pindutin ang page button para lagyan ng annotation ang tab na tinitingnan mo
+4. Kopyahin ang pinyin, o ang karakter kasama ang pinyin
+
+🎯 Sa loob ng pinyin converter
+➤ Hanzi na may pinyin sa ibabaw: ang tono ay marka, numero, o letrang walang tono
+➤ Translate mandarin to pinyin para sa isang salita, pangungusap, o buong artikulo
+➤ Chinese pinyin to hanzi: mag-type ng tunog at lalabas na listahan ang mga katugmang karakter
+➤ Paghahanap ng karakter na may pagbasa sa tabi ng bawat kandidato
+➤ Simplified at Traditional ay binabasa sa parehong paraan
+
+Maaaring may ilang pagbasa ang isang salita, at ang nakapaligid na teksto ang pumipili ng tama. Ang 重 ay chóng sa 重新 at zhòng sa 重要. Magkakamali sa kalahati ng ganitong kaso ang pinyin generator na isang karakter lang ang tinitingnan.
+
+📰 Pagbasa sa page
+Kapag naka-on ang annotation, may pinyin ang bawat linyang Tsino sa ibabaw ng karakter, at hindi nagbabago ang layout ng page. I-off ito at balik sa karaniwan ang page. Para sa isang di-kilalang salita, piliin ito, at ang maliit na icon ang magbubukas ng pagbasa nang hindi ginagalaw ang iba.
+
+Gumagana rin sa subtitle. I-on ang subtitle option at ang mga linya ng video ay magkakaroon ng pagbasa sa ibabaw, para marinig mo ang parirala at makita kung paano ito binibigkas.
+
+⌨️ Pag-type sa halip na pagkopya
+Hindi kailangan ng hiwalay na pinyin keyboard. Ilagay ang pantig na may tone number o tone mark, at piliin ang karakter mula sa listahan. Mas malinaw ang ibig sabihin ng pinyin sa direksyong ito, halimbawa kapag nagpadala ang kaibigan ng voice message at gusto mong sumagot gamit ang karakter.
+
+Mag-type ng salitang English at ibabalik ng window ang mga karakter na Tsino kasama ang pagbasa, kaya agad mahahanap ang maiikling parirala para sa biyahe.
+
+🍎 Para sa mga guro at group chat
+Nakakatipid ng oras ang pinyin converter sa paghahanda ng handout. Para sa reading handout, makokopya agad ang resulta ng chinese characters to pinyin: mag-paste ng teksto, pumili ng istilo, at kopyahin ang pinyin kasama ang karakter sa ibabaw. Tinutulungan ng hanay ng pagbasa ang mga estudyanteng nag-aaral pang kilalanin ang karakter.
+
+🧩 Isang window sa buong araw
+Naaalala ng window ang huling teksto at ang istilo mo, kaya puwede itong isara para magbasa at buksan ulit nang hindi nagsisimula muli. Sabay na umiiral ang mga setting sa window at sa pagbasa sa page, kaya pareho ang hitsura ng pinyin converter kahit saan.
+
+📸 Mga larawan, file, at boses
+Ihulog ang larawan, scan, PDF, o Word file sa window. Hinahanap ng extension ang teksto sa device at saka nagdaragdag ng pagbasa. Pindutin ang Listen para marinig ang teksto, o gamitin ang mikropono para magdikta sa Mandarin. Lumalabas ang English na kahulugan sa ilalim ng salita, kaya makikita nang sabay ang pinyin at kahulugan.
+
+🪄 Mga setting ng pinyin converter sa Opera
+- Istilo ng pagbasa: marka sa ibabaw ng patinig, pinaghiwalay na pantig, numero para sa tono, o bopomofo
+- Hiwalay na kulay para sa bawat tono
+- Panuntunan ng 一 at 不 para sa 一个 at 不是
+- Laki ng font sa window at sa mga page na may annotation
+
+📚 Mga ideya sa pagsasanay
+• Kumuha ng maikling talata, basahin nang malakas na may pinyin, saka wala
+• Isulat ang pinyin at kahulugan ng mga salitang pumalya, at subukin ang sarili
+• Kapag bihira ang karakter, ihambing sa dictionary ang pinyin converter to chinese, at ang pinyin converter para sa Opera ay nasa parehong window
+• Basahin ang chat history na may pagbasa sa tabi ng bawat mensahe, mula sa pinyin converter na naka-on sa tab
+
+🔐 Privacy
+Walang account para sa pinyin converter. Sa device hinahawakan ang teksto, larawan, at PDF mo. Ang translation, text recognition, at boses na Xiao Ya ay gumagamit ng maliliit na model na kinukuha nang isang beses sa unang takbo at itinatago sa browser. Mga anonymous na bilang ng paggamit lang ang lumalabas sa extension, hindi ang teksto ng page.
+
+❓ Gumagana ba ang pinyin converter sa bawat tab?
+💡 Gumagana ito sa mga page na pumapayag sa extension. Hindi malalagyan ng annotation ang mga panloob na page ng browser, at sasabihin ito ng window.
+❓ What is pinyin, at ano ang pinyin tones?
+💡 Ang pinyin ay ang bigkas na isinulat sa letrang Latin, at ang pinyin tones ay ang apat na tono. Magkatabi ang hanzi and pinyin sa bawat linya, kasama ang pinyin pronunciation ng bawat salita.
+❓ Nababasa ba ang Traditional na karakter?
+💡 Oo, parehong uri ng sulat.
+
+❓ Puwede ba ang dikta sa chinese pinyin converter na ito?
+💡 Oo, nagdidikta sa Mandarin ang microphone button at agad lumalabas ang pagbasa.
+❓ Paano kung kakaiba ang pagkabasa ng pangalan?
+💡 I-check ang pangalan sa dictionary, dahil awtomatikong ginagawa ang pagbasa.

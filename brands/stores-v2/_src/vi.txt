@@ -1,0 +1,290 @@
+=== chrome
+Phiên âm Pinyin tiếng Trung - Pinyin Converter
+Chữ Hán sang pinyin trên mọi trang. Công cụ phiên âm pinyin này đặt thanh điệu trên từng chữ và tìm chữ Hán từ âm đọc.
+---
+🔍 Pinyin trên từng chữ Hán
+Pinyin Converter đặt cách đọc phía trên mỗi chữ Hán và, khi bạn muốn, nghĩa tiếng Anh ở phía dưới. Mở bảng bên cạnh trang bất kỳ, dán một câu, hoặc bôi đen vài từ.
+
+🚀 Cách bắt đầu
+1️⃣ Cài tiện ích và ghim vào thanh công cụ
+2️⃣ Mở bảng bên của công cụ phiên âm pinyin và dán đoạn văn tiếng Trung, hoặc vào trang viết bằng chữ Hán
+3️⃣ Xem kết quả, hoặc bật chú thích trang để thấy cách đọc trên mỗi dòng
+4️⃣ Sao chép kết quả theo định dạng ghi chú của bạn cần
+
+🎯 Công cụ phiên âm pinyin làm gì
+➤ Chữ Hán sang pinyin kèm dấu thanh, số thanh hoặc chữ trơn
+➤ Từ đơn, câu đầy đủ và đoạn văn dài
+➤ Giản thể và phồn thể trong cùng một pinyin tiếng trung
+➤ Từ âm sang chữ: gõ âm đọc rồi chọn đúng chữ Hán trong danh sách
+➤ Từ tiếng Anh sang chữ Hán, để xem từ đó viết thế nào
+
+Bảng bên luôn mở khi bạn cuộn trang, nên công cụ phiên âm pinyin nằm cạnh bài viết thay vì che nó đi. Cách đọc theo ngữ cảnh: 银行 đọc là yín háng, còn 行长 đọc là háng zhǎng.
+
+🪟 Vì sao dùng bảng bên
+Bảng bên giữ công cụ phiên âm pinyin cạnh bài viết, nên bạn không phải đổi tab mỗi lần gặp chữ lạ. Với bài báo dài, phiên âm pinyin chạy theo từng phần và trang vẫn mượt. Phần tiếng Anh trên trang song ngữ được giữ nguyên, vì phiên âm pinyin chỉ chạm vào chữ Hán.
+
+📖 Khi nào hữu ích
+• Đọc tin tức và bài đăng mạng xã hội bằng tiếng Trung
+• Kiểm tra thanh điệu trước khi nói một từ, vì mā, má, mǎ, mà là bốn từ khác nhau
+• Chép cách đọc pinyin vào danh sách thẻ ghi nhớ hoặc bài ôn
+• Soạn tin nhắn khi bạn chỉ nhớ âm đọc
+• Tra pinyin cho một chữ lạ trên thực đơn hay biển hiệu, không cần mở tab từ điển
+
+🧭 Hai cách đọc một từ
+Có hôm bạn cần âm đọc, có hôm cần chữ. Bôi đen một từ và bảng hiện cách đọc, hoặc dán cả đoạn và dùng chính bảng đó làm pinyin converter cho toàn văn bản. Đọc pinyin của chữ trên biển hiệu hay thực đơn không còn cần chuyển sang cửa sổ khác.
+
+Với chiều ngược lại, phiên âm pinyin và chữ Hán dùng chung một ô nhập: gõ âm, chọn chữ, rồi sao chép cả hai. Không cần bàn phím pinyin riêng.
+
+🏫 Trong lớp học
+Giáo viên dán một đoạn ngắn, chọn kiểu hiển thị rồi sao chép phiên âm pinyin kèm chữ Hán vào tờ bài đọc. Một cột cách đọc giúp học viên còn đang làm quen mặt chữ, và phiên âm pinyin luôn có nghĩa tiếng Anh bên dưới để đối chiếu.
+
+🎓 Dành cho người học
+Bắt đầu bằng đoạn ngắn. Một đoạn từ trang tin tức là đủ cho buổi đầu. Đọc to khi dấu thanh đang bật, tắt chú thích rồi đọc lại. Những từ bạn không nhớ là những từ nên chép vào danh sách. Học pinyin theo cách này nhanh hơn một buổi dài mỗi tuần.
+
+Chế độ video giúp luyện nghe: phụ đề kèm cách đọc cho phép bạn nghe một câu và thấy cách viết cùng lúc. Luyện đọc pinyin với phụ đề rất hợp khi người nói nhanh.
+
+📷 Ảnh, tệp và giọng nói
+Mở ảnh, bản quét, PDF hoặc tài liệu Word trong bảng. Nhận dạng văn bản chạy ngay trên thiết bị của bạn, và cách đọc hiện ra khi tìm thấy chữ. Nút Nghe đọc to văn bản, còn nút micro cho phép đọc chính tả bằng tiếng Quan Thoại khi gõ chữ Hán quá chậm.
+
+Cần cả nghĩa? Dưới mỗi từ, bảng đặt nghĩa tiếng Anh, nên công cụ dịch pinyin này cho bạn thấy âm đọc và nghĩa cùng nhau.
+
+⚙️ Tùy chọn của pinyin converter
+- Dấu thanh (pīnyīn), âm tiết cách nhau, số thanh hoặc chú âm
+- Thanh điệu có màu để nhận ra nhanh
+- Biến điệu của 一 và 不, để yí gè và bú shì đọc như lời nói thật
+- Cỡ chữ chỉnh được trong bảng và trên các trang web
+
+🔒 Quyền riêng tư
+Không cần tài khoản cho pinyin converter này. Văn bản, ảnh và PDF được xử lý trên thiết bị của bạn. Bản dịch, nhận dạng văn bản và giọng Xiao Ya dùng các mô hình nhỏ tải về một lần khi dùng lần đầu rồi lưu trong trình duyệt. Tiện ích đếm các sự kiện sử dụng ẩn danh và không bao giờ đọc văn bản của bạn.
+
+❓ Pinyin là gì và công cụ phiên âm pinyin dùng để làm gì?
+💡 Pinyin viết cách phát âm chữ Hán bằng chữ Latin kèm dấu thanh. Tiện ích làm việc đó trong bảng bên và trên trang web.
+❓ Có đảo lại được từ pinyin sang chữ Hán không?
+💡 Có. Gõ âm đọc rồi chọn chữ trong danh sách.
+
+❓ Pinyin trung quốc dùng giản thể hay phồn thể?
+💡 Đọc được cả hai. Tên riêng và từ hiếm nên đối chiếu thêm với từ điển vì cách đọc được tạo tự động.
+❓ Tiện ích có chạy trên mọi trang không?
+💡 Trên mọi trang có chữ Hán, và bảng bên nằm ngay cạnh trang đó.
+
+❓ Phiên âm pinyin có đọc được ảnh và PDF không?
+💡 Có, mở tệp trong bảng và cách đọc hiện phía trên chữ.
+❓ Công cụ này có chạy offline không?
+💡 Phiên âm pinyin của văn bản chạy trên thiết bị. Mô hình dịch và nhận dạng cần tải một lần.
+
+=== edge
+Phiên âm Pinyin tiếng Trung - Pinyin Converter
+Chữ Hán sang pinyin trong Edge: dịch pinyin ngay trên trang, cùng bộ phiên âm pinyin cho văn bản bạn dán vào.
+---
+📌 Pinyin trên trang bạn đang đọc
+Pinyin Converter thêm pinyin cho đoạn tiếng Trung bạn mở trong Edge. Trang web, phụ đề video, văn bản dán vào và tệp đều được xử lý như nhau, và nghĩa tiếng Anh có thể nằm dưới cách đọc nếu bạn chọn.
+
+🧩 Cài đặt trong Edge
+1️⃣ Thêm tiện ích từ Edge Add-ons và hiện nó trên thanh công cụ
+2️⃣ Bấm vào biểu tượng để mở bảng phiên âm pinyin
+3️⃣ Dán văn bản, hoặc bấm nút trang để chú thích tab đang mở
+4️⃣ Chọn kiểu hiển thị cách đọc rồi sao chép
+
+💼 Ai dùng công cụ phiên âm pinyin này
+▸ Biên dịch viên kiểm tra tên riêng trước khi đưa vào tài liệu
+▸ Giáo viên soạn tờ bài đọc
+▸ Sinh viên có danh sách từ muốn học pinyin
+▸ Du khách trước thực đơn, biển chỉ đường hoặc bảng thông báo ở ga
+▸ Đồng nghiệp đọc tiếng Trung chậm và muốn thấy âm đọc cạnh chữ
+
+🎯 Những gì được chuyển
+➤ Chữ Hán thành phiên âm pinyin với dấu thanh, số thanh hoặc chữ trơn
+➤ Từ, câu và bài báo dài
+➤ Chữ Hán sang pinyin kèm nghĩa tiếng Anh trong một khung nhìn, nghĩa nằm dưới từng từ
+➤ Gõ âm tiết rồi chọn chữ trong các lựa chọn
+➤ Giản thể và phồn thể được đọc bởi cùng một công cụ phiên âm pinyin
+
+Ngữ cảnh quyết định cách đọc, nên 银行 là yín háng còn 行长 là háng zhǎng. Công cụ bỏ qua ngữ cảnh sẽ đọc sai cả hai từ.
+
+🏢 Cho công việc hằng ngày
+Nếu bạn đọc email, hợp đồng hay trang sản phẩm bằng tiếng Trung, phiên âm pinyin giúp bạn nói đúng tên đối tác ngay khi gặp. Dán tên vào bảng, nhìn dấu thanh, rồi sao chép phiên âm pinyin vào ghi chú cuộc họp. Tên người và địa danh vẫn nên đối chiếu với nguồn gốc của chúng.
+
+🌐 Đọc mà không rời tab
+Dịch vụ trực tuyến bắt bạn sao chép chữ từ trang rồi dán sang nơi khác. Ở đây cách đọc hiện ngay trên trang. Bấm nút trang, mỗi dòng tiếng Trung có pinyin trên đầu chữ. Bấm lần nữa để gỡ. Chữ pinyin hiện thẳng trên bài bạn đang đọc.
+
+Với một từ, bôi đen nó và biểu tượng nhỏ hiện cạnh bên. Một cú bấm cho thấy âm đọc.
+
+🧰 Mẹo cho Edge
+Tab dọc và bảng bên để chừa chỗ cho cách đọc cạnh bài viết. Cạnh trang, pinyin converter giữ vị trí của bạn trong văn bản dài.
+
+🔤 Gõ và tra
+Chiều ngược lại cũng được. Gõ một âm tiết, bảng liệt kê các chữ phù hợp, cách đọc đặt cạnh từng lựa chọn. Đọc pinyin có thể ghi bằng dấu hoặc bằng số. Dịch pinyin cho cả câu chỉ cần dán một lần, và nghĩa tiếng Anh dưới mỗi từ bổ sung cho phần dịch tiếng trung sang pinyin.
+
+📷 Ảnh, PDF và giọng nói
+Mở ảnh chụp màn hình, bản quét, PDF hoặc tài liệu Word trong bảng. Nhận dạng văn bản chạy trên thiết bị, cách đọc hiện sau khi tìm thấy chữ. Nút Nghe đọc văn bản, micro cho phép đọc chính tả bằng tiếng Quan Thoại.
+
+📚 Gợi ý luyện tập
+• Dán một bài ngắn, đọc to với phiên âm pinyin, rồi đọc lại khi đã ẩn
+• Chép từ vấp vào danh sách để luyện đọc pinyin vào hôm sau
+• Đối chiếu phiên âm pinyin của tên riêng với từ điển khi chữ hiếm
+
+🛠️ Cài đặt của pinyin converter
+- Kiểu hiển thị: dấu thanh, âm tiết cách nhau, số thanh hoặc chú âm
+- Một màu cho mỗi thanh
+- Quy tắc cho 一 và 不 để yí gè và bú shì khớp lời nói
+- Cỡ chữ cho bảng và cho cách đọc trên trang
+
+💡 Thói quen ngắn cho người học
+Đọc to một câu khi thấy thanh điệu. Ẩn chú thích và đọc lại. Chép những từ vấp vào danh sách. Mười phút mỗi ngày với công cụ phiên âm pinyin này có ích hơn một buổi dài mỗi tuần.
+
+🔒 Những gì ở lại trên máy tính
+Pinyin converter không cần tài khoản. Văn bản, ảnh và PDF được xử lý trên thiết bị. Mô hình cho bản dịch, nhận dạng văn bản và giọng Xiao Ya được tải một lần khi dùng lần đầu và lưu trong trình duyệt. Tiện ích đếm sự kiện ẩn danh, ví dụ một lần bấm nút, và không đọc văn bản của bạn.
+
+❓ Pinyin là gì và khác gì chữ Hán?
+💡 Pinyin là âm đọc viết bằng chữ Latin. Chữ Hán là ký tự.
+❓ Công cụ phiên âm pinyin có tự đọc trang không?
+💡 Nó chú thích trang khi bạn bấm nút. Có thể bật chú thích tự động cho mọi trang trong phần cài đặt.
+❓ Phiên âm pinyin có làm việc với phụ đề không?
+💡 Có, phụ đề video có cách đọc phía trên chữ theo kiểu giống trang.
+
+❓ Phiên âm pinyin có cần tài khoản không?
+💡 Không, mọi thứ chạy trên thiết bị của bạn.
+❓ Có học pinyin trực tiếp từ kết quả được không?
+💡 Có, hãy chép các từ vấp vào danh sách và đọc lại. Tên riêng và từ hiếm nên kiểm tra với từ điển.
+
+=== firefox
+Phiên âm Pinyin tiếng Trung - Pinyin Converter
+Pinyin cho Firefox: chữ Hán sang pinyin trên trang, công cụ phiên âm pinyin giữ văn bản ở lại trên máy của bạn.
+---
+🦊 Pinyin cho Firefox
+Pinyin Converter viết cách đọc phía trên chữ Hán, trong cửa sổ nhỏ mở từ thanh công cụ và trên các trang bạn đọc. Văn bản ở lại trong trình duyệt, không có gì gửi lên máy chủ để chuyển đổi.
+
+📍 Phút đầu tiên
+1️⃣ Thêm tiện ích vào Firefox và ghim lên thanh công cụ
+2️⃣ Mở cửa sổ phiên âm pinyin và dán một câu tiếng Trung
+3️⃣ Đọc pinyin phía trên từng chữ rồi sao chép
+4️⃣ Bấm nút trang để chú thích tab đang mở
+
+🎯 Công cụ phiên âm pinyin làm được gì
+➤ Chữ Hán sang pinyin với dấu thanh, số thanh hoặc chữ trơn
+➤ Từ đơn, câu và đoạn dài
+➤ Giản thể và phồn thể trong cùng một pinyin tiếng trung
+➤ Gõ âm tiết và chọn chữ Hán trong danh sách
+➤ Tiếng trung pinyin ngay trên trang, phía trên mỗi dòng chữ
+
+Cách đọc theo ngữ cảnh. Trong 银行 chữ thứ hai đọc háng, còn trong 行长 chữ đầu đọc háng, chữ sau zhǎng. Công cụ đọc từng chữ riêng lẻ sẽ bỏ lỡ điều đó.
+
+🀄 Hai kiểu chữ, một cách đọc
+Một công cụ phiên âm pinyin tốt phải đọc cả hai kiểu chữ. Văn bản phồn thể từ Đài Loan hay Hồng Kông nhận cách đọc giống văn bản giản thể từ đại lục, và pinyin converter này để nguyên từ tiếng Anh trên trang song ngữ. Bố cục trang không bị đổi.
+
+🧩 Vì sao một cửa sổ nhỏ là đủ
+Cửa sổ nhỏ của công cụ phiên âm pinyin mở từ thanh công cụ, giữ lại văn bản gần nhất và kiểu hiển thị bạn chọn. Bạn đóng nó để đọc rồi mở lại mà không phải làm lại từ đầu. Cài đặt áp dụng cho cả cửa sổ lẫn cách đọc trên trang, nên phiên âm pinyin trông thống nhất ở mọi nơi.
+
+🧠 Đọc một trang
+Bấm nút trang, mỗi dòng tiếng Trung có pinyin phía trên chữ. Bấm lần nữa, trang trở lại như cũ. Bôi đen một từ, biểu tượng nhỏ hiện cạnh bên, nên bạn kiểm tra được một âm mà không cần chú thích gì.
+
+Phiên âm pinyin gắn vào văn bản. Cuộn, tìm kiếm và bôi đen vẫn hoạt động như trước.
+
+⌨️ Gõ theo âm đọc
+Pinyin input hoạt động trong cửa sổ tiện ích. Gõ âm tiết kèm số thanh, dấu thanh hoặc không thanh, và công cụ liệt kê các chữ phù hợp. Chọn một chữ, từ đó vào văn bản cùng cách đọc. Từ đã chọn có thể đổi sang lựa chọn khác hoặc tách thành âm tiết, nên tên riêng không phải gõ từng mảnh. Không cần bàn phím pinyin riêng.
+
+✏️ Dùng khi học
+• Soạn tờ bài đọc có phiên âm pinyin trên mỗi dòng
+• Kiểm tra thanh điệu trước khi nói một từ: mā, má, mǎ, mà là bốn từ khác nhau
+• Chép chỉ pinyin, hoặc chữ kèm pinyin, vào danh sách thẻ
+• Đọc trang tiếng Trung bằng phiên âm pinyin khi chữ vượt quá vốn từ của bạn
+• Tra chữ từ âm sau khi nghe một từ trong video, đọc pinyin ngay trong cửa sổ
+
+🔧 Tùy chọn của pinyin converter
+- Dấu thanh (pīnyīn), âm tiết cách nhau, số thanh hoặc chú âm
+- Thanh điệu có màu, mỗi thanh một màu
+- Biến điệu của 一 và 不 để yí gè và bú shì đọc như lời nói
+- Cỡ chữ cho cửa sổ và cho cách đọc trên trang web
+
+📎 Sao chép theo nhu cầu
+Bạn có thể chép chỉ phiên âm pinyin, chỉ chữ Hán, hoặc cả hai. Giáo viên dùng phiên âm pinyin cho tờ bài đọc, còn người học dán vào bảng từ vựng của mình. Cách chép nào cũng giữ nguyên dấu thanh.
+
+🧭 Dành cho người đọc nhiều
+Dùng phiên âm pinyin cho đoạn ngắn trước. Một đoạn tin tức hoặc một tin nhắn của bạn bè là đủ cho một buổi. Đọc to khi thấy dấu thanh, ẩn cách đọc, đọc lại, và ghi các từ bị vấp. Một tuần sau danh sách cho thấy chữ nào cứ quay lại.
+
+Trang trực tuyến thường bắt dán và sao chép. Ở đây cách đọc nằm trên trang đã mở, và bạn không mất chỗ trong văn bản dài.
+
+🔒 Dữ liệu của bạn trong Firefox
+Không có tài khoản. Việc chuyển đổi chạy trên thiết bị của bạn. Số liệu sử dụng, ví dụ một lần bấm nút, là ẩn danh và tùy chọn: Firefox xin sự đồng ý của bạn cho loại dữ liệu này, và tiện ích không gửi gì nếu bạn từ chối. Văn bản của bạn không bao giờ nằm trong đó.
+
+❓ Pinyin là gì và pinyin converter có cần mạng không?
+💡 Pinyin viết cách phát âm chữ Hán bằng chữ Latin. Việc chuyển đổi chạy trên thiết bị, nên đọc một câu hay một trang không cần kết nối.
+❓ Đọc được những chữ nào?
+💡 Giản thể và phồn thể. Tên riêng và từ hiếm nên kiểm tra với từ điển.
+
+❓ Phiên âm pinyin có chạy trên mọi trang không?
+💡 Trên mọi trang cho phép tiện ích. Trang nội bộ của Firefox không chú thích được.
+❓ Có hợp với bài viết dài không?
+💡 Có, qua nút trang. Trang dài được chú thích theo từng phần để trang vẫn mượt.
+❓ Có công cụ dịch pinyin cho một chữ không?
+💡 Bôi đen chữ và bấm biểu tượng nhỏ cạnh bên.
+
+=== opera
+Phiên âm Pinyin tiếng Trung - Pinyin Converter
+Đọc trang tiếng Trung trong Opera: phiên âm pinyin, đọc pinyin theo ngữ cảnh và chữ Hán từ âm đọc.
+---
+🔠 Tiếng Trung đọc thành tiếng được
+Pinyin Converter nằm trên thanh công cụ của Opera và viết phiên âm pinyin phía trên chữ Hán. Hợp với chủ đề diễn đàn, tin tức, trang sản phẩm và tin nhắn trò chuyện, hoặc dán bất kỳ văn bản nào vào cửa sổ của nó.
+
+1. Thêm tiện ích phiên âm pinyin vào Opera và ghim biểu tượng
+2. Mở cửa sổ, dán văn bản tiếng Trung và đọc pinyin phía trên
+3. Bấm nút trang để chú thích tab đang xem
+4. Sao chép pinyin, hoặc chữ Hán kèm pinyin
+
+🎯 Bên trong phiên âm pinyin
+➤ Chữ Hán có pinyin phía trên: thanh điệu bằng dấu, số hoặc chữ không thanh
+➤ Dịch pinyin và phiên âm pinyin cho một từ, một câu hoặc cả bài
+➤ Gõ âm, các chữ phù hợp hiện thành danh sách
+➤ Tìm chữ theo âm với cách đọc cạnh từng lựa chọn
+➤ Văn bản giản thể và phồn thể đọc theo cùng cách
+
+Một từ có thể có nhiều cách đọc, và văn bản xung quanh chọn cách đúng. 重 đọc là chóng trong 重新 và zhòng trong 重要. Công cụ chỉ nhìn một chữ sẽ sai ở một nửa các trường hợp như thế.
+
+📰 Đọc trên trang
+Khi chú thích bật, mỗi dòng tiếng Trung có pinyin phía trên chữ, bố cục trang giữ nguyên. Tắt đi, trang lại như thường. Với một từ lạ, bôi đen nó, rồi xem cách đọc pinyin và phát âm pinyin của từ đó: biểu tượng nhỏ mở cách đọc mà không đụng vào phần còn lại.
+
+Phụ đề cũng được. Bật tùy chọn phụ đề và các dòng của video có cách đọc phía trên, để bạn nghe một câu và thấy cách đọc nó.
+
+⌨️ Gõ thay vì sao chép
+Gõ âm tiết kèm số hoặc dấu thanh rồi chọn chữ trong danh sách. Pinyin là gì cũng rõ hơn ở chiều này, ví dụ khi bạn bè gửi tin nhắn thoại và bạn muốn trả lời bằng chữ Hán. Không cần bàn phím pinyin.
+
+Gõ một từ tiếng Anh, cửa sổ trả về chữ Hán kèm cách đọc, nên cụm ngắn cho chuyến đi tra được ngay.
+
+🧩 Một cửa sổ cho cả ngày
+Cửa sổ giữ văn bản gần nhất và kiểu của bạn, nên có thể đóng để đọc rồi mở lại. Cài đặt áp dụng đồng thời cho cửa sổ và cách đọc trên trang, vì vậy phiên âm pinyin đồng nhất ở mọi nơi. Phiên âm pinyin của phụ đề dùng chung kiểu đó.
+
+🍎 Cho giáo viên và nhóm trò chuyện
+Phiên âm pinyin tiết kiệm thời gian khi soạn tờ bài đọc: dán văn bản, chọn kiểu và sao chép pinyin kèm chữ Hán. Cột cách đọc giúp học viên còn đang làm quen mặt chữ.
+
+📸 Ảnh, tệp và giọng nói
+Thả ảnh, bản quét, PDF hoặc tệp Word vào cửa sổ. Tiện ích tìm chữ trên thiết bị rồi thêm cách đọc. Bấm Nghe để nghe văn bản, hoặc dùng micro để đọc chính tả bằng tiếng Quan Thoại. Nghĩa tiếng Anh hiện dưới từ, nên pinyin và nghĩa cùng thấy.
+
+🪄 Cài đặt của pinyin converter
+- Kiểu đọc: dấu trên nguyên âm, âm tiết cách nhau, số cho thanh hoặc chú âm
+- Một màu riêng cho từng thanh
+- Quy tắc cho 一 và 不 theo lời nói
+- Cỡ chữ trong cửa sổ và trên trang đã chú thích
+
+🌏 Hai kiểu chữ
+Văn bản phồn thể từ Đài Loan hay Hồng Kông nhận cách đọc giống văn bản giản thể. Tên bài hát, tiêu đề phim và bình luận video đều đọc được, và phiên âm pinyin của chúng nằm ngay trên chữ. Tiếng trung pinyin của mỗi dòng giữ nguyên bố cục.
+
+📚 Ý tưởng luyện tập
+• Lấy một đoạn ngắn, đọc to khi có phiên âm pinyin rồi đọc lại khi không có, để luyện đọc pinyin đều đặn
+• Ghi pinyin và nghĩa của những từ sai, rồi tự kiểm tra bằng phiên âm pinyin đã ẩn
+• Khi một chữ hiếm, đối chiếu tiếng trung pinyin và chữ pinyin trong cửa sổ với từ điển, kể cả tra pinyin của tên riêng
+• Đọc lịch sử trò chuyện với cách đọc cạnh từng tin nhắn
+
+🔐 Quyền riêng tư
+Pinyin converter không cần tài khoản. Văn bản, ảnh và PDF của bạn được xử lý trên thiết bị. Bản dịch, nhận dạng văn bản và giọng Xiao Ya dùng mô hình nhỏ tải một lần khi chạy lần đầu và lưu trong trình duyệt. Từ tiện ích chỉ ra các số đếm sử dụng ẩn danh, không phải văn bản trang.
+
+❓ Công cụ phiên âm pinyin có chạy ở mọi tab không?
+💡 Chạy ở trang cho phép tiện ích. Trang nội bộ của trình duyệt không chú thích được, và cửa sổ cho bạn biết điều đó.
+❓ Có đọc được chữ phồn thể không?
+💡 Có, cả hai kiểu chữ.
+
+❓ Phiên âm pinyin của pinyin converter có chạy trên Opera mới nhất không?
+💡 Có, bản này đã được thử trên Opera trước khi phát hành.
+❓ Có dùng được đọc chính tả không?
+💡 Có, nút micro đọc chính tả bằng tiếng Quan Thoại và cách đọc hiện ngay.
+❓ Nếu tên riêng đọc lạ thì sao?
+💡 Hãy kiểm tra tên với từ điển, vì cách đọc được tạo tự động.

@@ -1,0 +1,50 @@
+Conversor de pinyin chino - Pinyin Converter
+Fácil — Conversor de pinyin chino en Opera: tonos sobre los hanzi de la página y búsqueda por sonido en la ventana.
+---
+Pinyin Converter se abre desde la barra de Opera y agrega la lectura al chino de foros y noticias. También podés pegar texto en la ventana.
+
+🚀 Cómo empezar
+1️⃣ Instalá la extensión y fijala en la barra de herramientas
+2️⃣ Abrí el ventana emergente, pegá texto en chino o visitá una página en chino
+3️⃣ Leé el resultado, o activá la anotación de la página para ver la lectura sobre cada línea
+4️⃣ Copiá el resultado en el formato que piden tus apuntes
+
+🎯 Qué hace
+➤ Marcas de tono, números de tono o letras simples, como prefieras
+➤ Palabras sueltas, frases enteras y párrafos largos
+➤ Caracteres simplificados y tradicionales en la misma pantalla
+➤ Escribí un sonido y elegí el hanzi de la lista, el camino inverso
+➤ Escribí una palabra en inglés y obtené los hanzi con su lectura
+
+La lectura depende del contexto: 银行 se lee yín háng y 行长 se lee háng zhǎng.
+
+📖 Cuándo ayuda
+• Leer noticias y publicaciones en chino
+• Comprobar el tono antes de hablar: mā, má, mǎ y mà son cuatro palabras distintas
+• Leer carteles y menús sin abrir un diccionario
+• Encontrar el hanzi cuando solo conocés el sonido, como en un pinyin chart dentro del panel
+
+🎓 Para quien estudia
+Empezá con un texto corto. Un párrafo de un sitio de noticias alcanza para la primera sesión. Leé en voz alta con los tonos visibles, después apagá la anotación y volvé a leer. Las palabras que no recordaste son las que van a la lista de estudio. Para escucharlo, usá también el botón Escuchar.
+
+📷 Imágenes, archivos y voz
+Abrí en el panel una imagen, un escaneo, un PDF o un documento Word. El reconocimiento de texto se ejecuta en tu dispositivo y la lectura aparece en cuanto se encuentra el texto. El botón Escuchar lee el texto y el botón del micrófono dicta en mandarín.
+
+⚙️ Ajustes
+- Marcas de tono (pīnyīn), sílabas separadas, números de tono o bopomofo
+- Un color distinto para cada tono
+- Cambio de tono de 一 y 不: yí gè y bú shì se leen como se dicen
+- Tamaño del texto en el panel y en las lecturas de las páginas
+
+🔒 Privacidad
+Sin cuenta. El texto, las imágenes y los PDF se procesan en tu dispositivo. La traducción, el reconocimiento de texto y la voz Xiao Ya usan modelos pequeños que se descargan una vez al primer uso y se guardan en el navegador. La extensión solo cuenta eventos de uso anónimos y no lee tu texto.
+
+❓ ¿Qué es el pinyin chino?
+💡 Es la escritura de la pronunciación de los hanzi con letras latinas y marcas de tono. Funciona en el panel y en las páginas web.
+❓ ¿Se puede usar al revés?
+💡 Sí. Escribí un sonido y elegí el hanzi de la lista.
+
+Sitio oficial: pinyinconvert.com
+
+❓ ¿Funciona en todos los sitios?
+💡 En cualquier página con texto chino. Las páginas internas del navegador no se pueden anotar.

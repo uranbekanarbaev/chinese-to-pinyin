@@ -1,0 +1,50 @@
+Chinesisch in Pinyin - Pinyin Converter
+Einfach — Chinesisch in Pinyin für Firefox: Das Popup setzt Töne über die Hanzi, alles bleibt auf Ihrem Gerät.
+---
+Pinyin Converter schreibt die Lesung über die Hanzi, im Popup der Symbolleiste und auf der Seite, die Sie gerade lesen. Die Umwandlung geschieht im Browser.
+
+🚀 So starten Sie
+1️⃣ Erweiterung installieren und an die Symbolleiste anheften
+2️⃣ Popup-Fenster öffnen, chinesischen Text einfügen oder eine chinesische Seite besuchen
+3️⃣ Das Ergebnis lesen oder die Seitenannotation einschalten, damit über jeder Zeile die Lesung steht
+4️⃣ Das Ergebnis im Format kopieren, das Ihre Notizen brauchen
+
+🎯 Was es kann
+➤ Tonzeichen, Tonnummern oder einfache Buchstaben, ganz nach Wunsch
+➤ Einzelne Wörter, ganze Sätze und lange Absätze
+➤ Vereinfachte und traditionelle Zeichen auf derselben Seite
+➤ Einen Klang eintippen und das Hanzi aus der Liste wählen, der umgekehrte Weg
+➤ Ein englisches Wort eintippen und die Hanzi samt Lesung erhalten
+
+Die Lesung hängt vom Kontext ab: 银行 liest sich yín háng, 行长 liest sich háng zhǎng.
+
+📖 Wann es hilft
+• Chinesische Nachrichten und Beiträge lesen
+• Den Ton prüfen, bevor man spricht: mā, má, mǎ und mà sind vier verschiedene Wörter
+• Schilder und Speisekarten lesen, ohne ein Wörterbuch zu öffnen
+• Das Hanzi finden, wenn man nur den Klang kennt, und dabei pinyin lernen
+
+🎓 Für Lernende
+Beginnen Sie mit einem kurzen Text. Ein Absatz von einer Nachrichtenseite reicht für die erste Sitzung. Lesen Sie laut, solange die Tonzeichen sichtbar sind, schalten Sie dann die Annotation aus und lesen Sie noch einmal. Wörter, an die Sie sich nicht erinnern, kommen auf die Lernliste. Zum Hören gibt es die Schaltfläche Anhören. Wer Pinyin Chinesisch nachschlägt, sieht die Lesung direkt neben dem Zeichen.
+
+📷 Bilder, Dateien und Stimme
+Öffnen Sie im Panel ein Bild, einen Scan, ein PDF oder ein Word-Dokument. Die Texterkennung läuft auf Ihrem Gerät, und die Lesung erscheint, sobald der Text gefunden ist. Die Schaltfläche Anhören liest den Text vor, die Mikrofontaste diktiert auf Mandarin.
+
+⚙️ Einstellungen
+- Tonzeichen (pīnyīn), getrennte Silben, Tonnummern oder Bopomofo
+- Eine eigene Farbe für jeden Ton
+- Tonwechsel bei 一 und 不: yí gè und bú shì werden gelesen, wie man sie spricht
+- Textgröße im Panel und bei den Lesungen auf Seiten
+
+🔒 Datenschutz
+Kein Konto. Text, Bilder und PDFs werden auf Ihrem Gerät verarbeitet. Übersetzung, Texterkennung und die Stimme Xiao Ya nutzen kleine Modelle, die einmal bei der ersten Nutzung geladen und im Browser gespeichert werden. Die Erweiterung zählt nur anonyme Nutzungsereignisse und liest Ihren Text nicht.
+
+❓ Was ist Pinyin?
+💡 Die Schreibung der Aussprache von Hanzi in lateinischen Buchstaben mit Tonzeichen. Es funktioniert im Panel und auf Webseiten.
+❓ Geht es auch umgekehrt?
+💡 Ja. Klang eintippen und das Hanzi aus der Liste wählen.
+
+Offizielle Website: pinyinconvert.com
+
+❓ Funktioniert es auf jeder Seite?
+💡 Auf jeder Seite mit chinesischem Text. Interne Browserseiten lassen sich nicht annotieren.

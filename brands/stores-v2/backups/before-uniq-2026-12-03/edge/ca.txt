@@ -1,0 +1,29 @@
+Convertidor de pinyin - Pinyin Converter
+Pinyin a l'Edge: el tauler lateral posa els tons sobre cada hanzi i el significat en anglès a sota.
+---
+🔍 La lectura sobre cada caràcter
+Pinyin Converter posa la lectura sobre cada caràcter xinès. El tauler lateral de l'Edge queda obert al costat de la pàgina, així que el text es veu i els tons van a sobre.
+
+🚀 En tres passos
+1️⃣ Afegiu l'extensió i fixeu-la des del menú
+2️⃣ Obriu el tauler lateral i enganxeu o seleccioneu text xinès
+3️⃣ Llegiu els tons o activeu l'anotació a la pàgina
+
+🎯 Funcions
+➤ Marques de to, números o lletres senzilles, com preferiu
+➤ Paraules soltes, frases i paràgrafs llargs alhora
+➤ Escriviu un so i trieu el hanzi que buscàveu
+➤ Escriviu una paraula en anglès i obtindreu hanzi amb lectura
+
+📷 Imatges, fitxers i veu
+Imatges, escanejats, PDF i documents de Word es reconeixen al vostre dispositiu. Un botó llegeix en veu alta i el micròfon dicta en mandarí.
+
+Web oficial: pinyinconvert.com
+
+🔒 Privadesa
+Sense compte i sense enviar text. Tot passa al navegador; els models petits de traducció, reconeixement i veu es baixen una vegada. Només es compten esdeveniments anònims.
+
+❓ Què és el pinyin?
+💡 L'escriptura de la pronúncia del xinès amb lletres llatines i marques de to.
+❓ Funciona a totes les pàgines?
+💡 A totes les que tinguin xinès, llevat de les internes del navegador.

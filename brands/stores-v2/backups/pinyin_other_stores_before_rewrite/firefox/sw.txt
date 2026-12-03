@@ -1,0 +1,36 @@
+Kigeuzi cha Pinyin - Pinyin Converter
+Rahisi — Kigeuzi cha pinyin katika paneli ya pembeni: toni juu ya herufi na hanzi hupatikana kwa sauti.
+---
+Pinyin Converter huweka matamshi juu ya kila herufi ya Kichina. Fungua dirisha ibukizi katika Firefox, bandika sentensi au chagua maneno machache.
+
+🚀 Jinsi ya kuanza
+1️⃣ Sakinisha kiendelezi na ukibandike kwenye upau wa zana
+2️⃣ Fungua dirisha ibukizi, bandika maandishi ya Kichina au tembelea ukurasa wa Kichina
+3️⃣ Washa maelezo ya ukurasa ili matamshi yaonekane juu ya kila mstari, kisha nakili matokeo
+
+🎯 Kinachofanya
+➤ Alama za toni, nambari za toni au herufi za kawaida
+➤ Maneno moja, sentensi kamili na aya ndefu
+➤ Herufi zilizorahisishwa na za jadi kwenye skrini moja
+➤ Andika sauti na uchague hanzi kutoka orodha; andika neno la Kiingereza upate hanzi pamoja na matamshi
+
+Matamshi hutegemea muktadha: 银行 husomwa yín háng, na 行长 husomwa háng zhǎng.
+
+📖 Inasaidia lini
+• Kusoma habari na machapisho ya Kichina
+• Kukagua toni kabla ya kuzungumza: mā, má, mǎ na mà ni maneno manne tofauti
+• Kusoma ishara na menyu bila kamusi
+
+🎓 Kwa wanaojifunza
+Anza na maandishi mafupi. Soma kwa sauti huku toni zikionekana, zima maelezo na usome tena. Fungua kwenye paneli picha, skani, PDF au hati ya Word: utambuzi wa maandishi hufanya kazi kwenye kifaa chako. Kitufe cha Sikiliza husoma maandishi, na kipaza sauti huandika ulichosema kwa Kimandarini.
+
+🔒 Faragha
+Hakuna akaunti. Maandishi, picha na PDF huchakatwa kwenye kifaa chako. Mifumo midogo ya tafsiri, utambuzi na sauti ya Xiao Ya hupakuliwa mara moja tu. Kiendelezi huhesabu matukio ya matumizi yasiyo na jina pekee na hakisomi maandishi yako.
+
+❓ Pinyin ni nini?
+💡 Uandishi wa matamshi ya hanzi kwa herufi za Kilatini na alama za toni.
+
+Tovuti rasmi: pinyinconvert.com
+
+❓ Je, inafanya kazi kwenye tovuti zote?
+💡 Kwenye kila ukurasa wenye maandishi ya Kichina. Kurasa za ndani za kivinjari haziwezi kuwekewa maelezo.

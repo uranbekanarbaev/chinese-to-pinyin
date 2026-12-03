@@ -1,0 +1,50 @@
+Conversor de Pinyin - Pinyin Converter
+Fácil — Conversor de pinyin no Opera: tons sobre os hanzi da página e busca do hanzi pelo som no popup.
+---
+O Pinyin Converter abre pela barra do Opera e acrescenta a leitura ao chinês de fóruns e notícias. Você também pode colar texto no popup.
+
+🚀 Como começar
+1️⃣ Instale a extensão e fixe na barra de ferramentas
+2️⃣ Abra o janela popup, cole texto em chinês ou visite uma página em chinês
+3️⃣ Leia o resultado, ou ative a anotação da página para ter a leitura sobre cada linha
+4️⃣ Copie o resultado no formato que suas anotações pedem
+
+🎯 O que faz
+➤ Marcas de tom, números de tom ou letras simples, como preferir
+➤ Palavras soltas, frases inteiras e parágrafos longos
+➤ Caracteres simplificados e tradicionais na mesma tela
+➤ Digite um som e escolha o hanzi na lista: do pinyin to chinese em um clique
+➤ Digite uma palavra em inglês e receba os hanzi com a leitura
+
+A leitura depende do contexto: 银行 se lê yín háng, e 行长 se lê háng zhǎng.
+
+📖 Quando ajuda
+• Ler notícias e postagens de redes sociais em chinês
+• Conferir o tom antes de falar: mā, má, mǎ e mà são quatro palavras diferentes
+• Ler placas e cardápios sem abrir um dicionário
+• Achar o hanzi quando você só sabe o som, como num teclado pinyin dentro do painel
+
+🎓 Para quem estuda
+Comece com um texto curto. Um parágrafo de um site de notícias basta para a primeira sessão. Leia em voz alta com os tons à mostra, depois desligue a anotação e leia de novo. As palavras de que você não lembrou são as que vão para a lista de estudo. Para ouvir, use também o botão Ouvir.
+
+📷 Imagens, arquivos e voz
+Abra no painel uma imagem, um escaneamento, um PDF ou um documento Word. O reconhecimento de texto roda no seu dispositivo e a leitura aparece assim que o texto é achado. O botão Ouvir lê o texto e o botão do microfone dita em mandarim.
+
+⚙️ Configurações
+- Marcas de tom (pīnyīn), sílabas separadas, números de tom ou bopomofo
+- Uma cor diferente para cada tom
+- Mudança de tom de 一 e 不: yí gè e bú shì se leem como se falam
+- Tamanho do texto no painel e nas leituras das páginas
+
+🔒 Privacidade
+Sem conta. Texto, imagens e PDF são processados no seu dispositivo. Tradução, reconhecimento de texto e a voz Xiao Ya usam modelos pequenos baixados uma vez no primeiro uso e guardados no navegador. A extensão só conta eventos de uso anônimos e não lê o seu texto.
+
+❓ O que é pinyin?
+💡 É a escrita da pronúncia dos hanzi com letras latinas e marcas de tom. Funciona no painel e nas páginas da web.
+❓ Dá para usar ao contrário?
+💡 Sim. Digite um som e escolha o hanzi na lista. Também ajuda a decorar o alfabeto pinyin.
+
+Site oficial: pinyinconvert.com
+
+❓ Funciona em todos os sites?
+💡 Em toda página com texto chinês. Páginas internas do navegador não podem ser anotadas.

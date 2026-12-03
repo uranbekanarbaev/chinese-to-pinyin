@@ -23,7 +23,7 @@
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["lib/pinyin-pro.js", "lib/zhuyin.js", "lib/readings.js", "lib/readings-hsk.js", "lib/lexicon.js", "lib/line-overlay.js", "ocr-overlay.js", "content.js", "selection-icon.js"],
+      "js": ["lib/pinyin-pro.js", "lib/zhuyin.js", "lib/readings.js", "lib/readings-hsk.js", "lib/lexicon.js", "lib/line-overlay.js", "ocr-overlay.js", "content.js", "selection-icon.js", "mini-tool.js"],
       "run_at": "document_idle",
       "all_frames": true,
       "match_about_blank": true
@@ -36,7 +36,7 @@
   ],
   "background": {
     "service_worker": "background.js",
-    "scripts": ["lib/amplitude.js", "lib/ga4.js", "i18n/catalog.js", "lib/i18n.js", "background.js"]
+    "scripts": ["lib/amplitude.js", "lib/error-metrics.js", "lib/smart-fallback.js", "lib/cloud.js", "lib/ga4.js", "i18n/catalog.js", "lib/i18n.js", "background.js"]
   },
   "permissions": ["activeTab", "storage", "contextMenus", "scripting", "offscreen"],
   "content_security_policy": {

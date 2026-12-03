@@ -1,0 +1,35 @@
+Konverter Hanzi Mandarin - Pinyin Converter
+Pinyin di Firefox: bilah samping menaruh nada di atas hanzi, dan semuanya tetap di perangkat Anda.
+---
+🔊 Mandarin dengan cara baca di bilah samping
+Ekstensi menampilkan lafal di atas karakter Mandarin. Ia tinggal di bilah samping Firefox yang dibuka dan ditutup tombol bilah alat, dan tetap ada saat Anda berganti tab.
+
+⚙️ Kemampuannya
+▸ Mengubah kata, kalimat, atau paragraf utuh
+▸ Memberi nada sebagai tanda, angka, atau bopomofo
+▸ Menampilkan aksara sederhana dan tradisional berdampingan
+▸ Pinyin to hanzi dari bunyi yang diketik, dan hanzi to pinyin dari teks yang ditempel
+
+💬 Untuk apa
+• Membaca berita dan unggahan berbahasa Mandarin
+• Menerjemahkan papan nama dan menu
+• Memeriksa nada sebelum bicara
+• Mencari hanzi berdampingan dengan cara bacanya dalam satu daftar
+
+📚 Untuk pelajar
+Satu paragraf dari situs berita cukup untuk memulai. Baca keras dulu saat nada terlihat, lalu matikan anotasi dan baca lagi. Yang terlupa masuk daftar Anda. Pinyin adalah alat bantu, bukan pengganti latihan. Cocok untuk hanyu pinyin: hanzi dan pinyin tampil bersama. Untuk berlatih pinyin mandarin, cocokkan dengan pinyin bahasa mandarin di buku Anda. Tombol Dengarkan membacakan kalimat.
+
+✅ Pemasangan
+1️⃣ Pasang ekstensi dan sematkan ikonnya
+2️⃣ Buka bilah samping dan tempel teks
+3️⃣ Salin hasil dalam format yang dibutuhkan catatan Anda
+
+Situs resmi: pinyinconvert.com
+
+🛡️ Privasi
+Tidak meminta akun. Teks, gambar, dan PDF tetap di perangkat, dan ekstensi hanya menghitung peristiwa anonim, tidak pernah teks Anda.
+
+❔ Apa itu pinyin?
+💡 Lafal Mandarin yang ditulis dengan huruf dan nada.
+❔ Bisa sebaliknya?
+💡 Bisa: ketik bunyinya lalu ambil hanzi dari daftar.

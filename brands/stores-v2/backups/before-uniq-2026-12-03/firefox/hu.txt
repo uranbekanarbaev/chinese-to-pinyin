@@ -1,0 +1,34 @@
+Pinyin konverter - Pinyin Converter
+Pinyin a Firefoxban: az oldalsáv a hanzi fölé teszi a hangsúlyt, és minden az eszközén marad.
+---
+🔊 Kínai olvasattal az oldalsávban
+A bővítmény a kiejtést pinyinben mutatja a kínai karakterek fölött. A Firefox oldalsávjában él, amelyet az eszköztár gombja nyit és zár, és lapváltáskor is megmarad.
+
+⚙️ Mit tud
+▸ Szavakat, mondatokat vagy egész bekezdéseket alakít át
+▸ A hangsúlyokat jelként, számként vagy bopomofóként adja
+▸ Egyszerűsített és hagyományos karaktereket mutat egymás mellett
+▸ A beírt hangból hanzi, angol szavakból is
+
+💬 Mire jó
+• Kínai hírek és bejegyzések olvasása
+• Feliratok és étlapok megfejtése
+• Hangsúly ellenőrzése beszéd előtt
+
+📚 Tanulóknak
+Kezdésnek elég egy bekezdés egy hírportálról. Olvassa fel először hangosan, látható hangsúlyokkal, aztán kapcsolja ki a jelölést, és olvassa újra. Ami kiesik, az a listájára kerül. A Hallgatás gomb felolvassa a mondatot.
+
+✅ Telepítés
+1️⃣ Telepítse a bővítményt, és rögzítse az ikont
+2️⃣ Nyissa meg az oldalsávot, és illessze be a szöveget
+3️⃣ Másolja az eredményt abban a formában, amit a jegyzetei kívánnak
+
+Hivatalos weboldal: pinyinconvert.com
+
+🛡️ Adatvédelem
+Nem kér fiókot. A szövegek, képek és PDF-ek az eszközön maradnak, a bővítmény pedig csak névtelen eseményeket számol, a szövegét soha.
+
+❔ Mi a pinyin?
+💡 A kínai kiejtés betűkkel és hangsúlyokkal leírva.
+❔ És fordítva?
+💡 Igen: írja be a hangot, és vegye ki a hanzit a listából.

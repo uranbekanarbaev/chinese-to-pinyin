@@ -1,0 +1,34 @@
+Pinyini teisendaja - Pinyin Converter
+Pinyin Firefoxis: külgriba paneb toonid hanzi kohale ja kõik jääb teie seadmesse.
+---
+🔊 Hiina keel koos lugemisega külgribal
+Laiendus näitab hääldust pinyinis hiina märkide kohal. See elab Firefoxi külgribal, mida tööriistariba nupp avab ja sulgeb, ning jääb alles ka vahelehte vahetades.
+
+⚙️ Mida see teeb
+▸ Teisendab sõnu, lauseid või terveid lõike
+▸ Annab toonid märkide, numbrite või bopomofona
+▸ Näitab lihtsustatud ja traditsioonilisi märke kõrvuti
+▸ Sisestatud helist hanzi'ni, ka ingliskeelsetest sõnadest
+
+💬 Milleks
+• Hiinakeelsete uudiste ja postituste lugemine
+• Siltide ja menüüde lahtimõtestamine
+• Tooni kontrollimine enne rääkimist
+
+📚 Õppijale
+Algusesse piisab ühest lõigust uudisteportaalist. Lugege esmalt valjusti nähtavate toonidega, seejärel lülitage märkimine välja ja lugege uuesti. Mis ununeb, läheb teie nimekirja. Nupp Kuula loeb lause ette.
+
+✅ Paigaldus
+1️⃣ Paigaldage laiendus ja kinnitage ikoon
+2️⃣ Avage külgriba ja kleepige tekst
+3️⃣ Kopeerige tulemus vormingus, mida teie märkmed vajavad
+
+Ametlik koduleht: pinyinconvert.com
+
+🛡️ Privaatsus
+Kontot ei küsi. Tekstid, pildid ja PDF-id jäävad seadmesse ning laiendus loeb ainult anonüümseid sündmusi, mitte kunagi teie teksti.
+
+❔ Mis on pinyin?
+💡 Hiina hääldus tähtede ja toonidega kirja pandud.
+❔ Kas ka vastupidi?
+💡 Jah: kirjutage heli ja võtke nimekirjast hanzi.

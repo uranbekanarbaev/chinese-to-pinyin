@@ -1,0 +1,37 @@
+Converter ng Tsino sa Pinyin - Pinyin Converter
+Para sa Firefox: bigkas na may tone sa itaas ng hanzi, sa sidebar, at sa computer mo mismo ginagawa ang pinyin.
+---
+🦊 Sidebar para sa Chinese
+Lumalabas ang chinese pinyin, ibig sabihin ang bigkas, sa itaas ng bawat hanzi. Nasa sidebar ito ng Firefox. Isang toolbar button ang nagpapakita at nagtatago nito, at hindi ito nawawala kapag lumipat ka ng tab.
+
+✅ Unang gamit
+1️⃣ Idagdag sa Firefox at ilagay ang icon sa toolbar
+2️⃣ Ilabas ang sidebar at doon i-paste ang Chinese
+3️⃣ Kopyahin ang lumabas ayon sa kailangan ng notes mo
+
+🧾 Mga kaya nito
+▸ Gumagana sa isang salita, isang pangungusap, o mahabang teksto
+▸ Isinusulat ang tone bilang tuldik, numero, o bopomofo
+▸ Magkatabi ang Simplified at Traditional na sulat
+▸ Pinyin to chinese mula sa na-type na pantig, at english to pinyin sa parehong panel
+
+🗺️ Mga karaniwang gamit
+• Pagsubaybay sa balita at social media na nasa Chinese
+• Pagbasa ng karatula sa kalye o menu ng kainan
+• Pagtiyak sa tone bago ito sabihin nang malakas
+• Pagtingin sa pinyin meaning at pinyin to english ng isang salita habang nasa pahina
+
+📚 Gawi sa pag-aaral
+Isang talata ng diyaryo ay sobra na. Basahin ito nang malakas habang nakikita ang tone, alisin ang annotation, at ulitin. Isulat ang mga hindi mo nakuha. Para marinig ang pinyin pronunciation, pindutin ang Listen.
+
+Opisyal na website: pinyinconvert.com
+
+🛡️ Privacy
+Walang sign-up. Sa device nabubuo ang pinyin at ang teksto mula sa litrato. Kapag walang model sa device, sa server na pinyinconvert.com dumadaan ang salin at pakikinig, at doon laging isinusulat ang dikta; walang tinatago. Opsyonal ang anonymous na istatistika, tinatanong ka muna, at hindi kasama ang isinusulat mo.
+
+❔ What is pinyin?
+💡 Paraan ng pagsulat ng tunog ng Chinese gamit ang alpabetong Latin at marka ng tone.
+❔ Gumagana ba pabaligtad?
+💡 Oo: i-type ang pantig at piliin ang hanzi sa mga opsyon.
+❔ Puwede ba itong english to chinese pinyin?
+💡 Oo, para sa maiikling parirala sa biyahe.

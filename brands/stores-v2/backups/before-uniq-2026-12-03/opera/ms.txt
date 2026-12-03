@@ -1,0 +1,35 @@
+Penukar Pinyin - Pinyin Converter
+Pinyin di Opera: nada di atas hanzi terus pada halaman, bunyi hanya satu klik di panel.
+---
+🗣️ Sebutan terus pada halaman
+Di Opera sambungan membuka panel pada halaman itu sendiri, tanpa klik pada bar alat. Ia meletakkan bacaan di atas hanzi dan membiarkan teks di tempatnya.
+
+📌 Bila berguna
+- Membaca berita Cina
+- Memahami papan tanda, menu dan sembang
+- Menyemak nada sebelum bercakap, atau hanyu pinyin dan chinese pinyin pada buku pelajaran
+
+🔴 Cara
+① Pasang sambungan dan semat pada menu
+② Pilih atau tampal teks Cina
+③ Baca sebutan atau hidupkan anotasi halaman
+
+✨ Ciri
+• Tanda nada, nombor, huruf atau bopomofo
+• Warna sendiri untuk setiap nada, jadi pinyin tones mudah dikenal
+• Ayat dan perenggan panjang
+• Taip bunyi untuk pinyin to chinese dan pinyin translator dalam satu panel
+
+🖼️ Fail dan suara
+Gambar, imbasan, PDF dan dokumen Word dikenali pada peranti. Butang Dengar membacakan teks, mikrofon mendikte dalam bahasa Mandarin. Panel ini juga ganti pinyin keyboard di sebelah teks.
+
+⚠️ Halaman carian
+Opera menjauhkan sambungan daripada hasil carian sehingga anda membenarkannya: buka opera://extensions, cari Penukar Pinyin dan hidupkan akses ke halaman itu.
+
+Laman web rasmi: pinyinconvert.com
+
+🔐 Data anda
+Tiada akaun. Semuanya kekal pada peranti anda dan hanya peristiwa tanpa nama dikira.
+
+❓ Boleh daripada bahasa Inggeris?
+👉 Boleh: english to chinese pinyin, atau chinese pinyin to chinese bila anda hanya tahu bunyi.

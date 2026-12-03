@@ -1,0 +1,34 @@
+Pinyin-konverter - Pinyin Converter
+Pinyin i Firefox: sidebjælken sætter toner over hanzi, og alt bliver på din enhed.
+---
+🔊 Kinesisk med udtale i sidebjælken
+Udvidelsen viser udtalen i pinyin over de kinesiske tegn. Den bor i Firefoxs sidebjælke, som knappen på værktøjslinjen åbner og lukker, og den bliver stående, når du skifter fane.
+
+⚙️ Hvad den gør
+▸ Omsætter ord, sætninger eller hele afsnit
+▸ Giver toner som tegn, tal eller bopomofo
+▸ Viser forenklede og traditionelle tegn side om side
+▸ Fra indtastet lyd til hanzi, også ud fra engelske ord
+
+💬 Hvad man bruger den til
+• Læse kinesiske nyheder og indlæg
+• Tyde skilte og spisekort
+• Kontrollere en tone, før du taler
+
+📚 Til dig, der studerer
+Et afsnit fra en nyhedsside er nok til at komme i gang. Læs først højt med tonerne synlige, slå så annoteringen fra og læs igen. Det, du glemmer, havner på din liste. Knappen Lyt læser sætningen.
+
+✅ Installation
+1️⃣ Installér udvidelsen og fastgør ikonet
+2️⃣ Åbn sidebjælken og indsæt teksten
+3️⃣ Kopiér resultatet i det format, dine noter kræver
+
+Officiel hjemmeside: pinyinconvert.com
+
+🛡️ Privatliv
+Beder ikke om konto. Tekster, billeder og PDF-filer bliver på enheden, og udvidelsen tæller kun anonyme hændelser, aldrig din tekst.
+
+❔ Hvad er pinyin?
+💡 Udtalen af kinesisk skrevet med bogstaver og toner.
+❔ Kan det gå den anden vej?
+💡 Ja: skriv lyden og tag hanzi fra listen.

@@ -1,0 +1,38 @@
+Convertitore Pinyin Cinese - Pinyin Converter
+Pinyin cinese per Firefox: la barra laterale mette i toni sugli hanzi e tutto resta sul dispositivo.
+---
+🔊 Cinese con lettura nella barra laterale
+Questa estensione mostra la pronuncia sopra i caratteri cinesi. Vive nella barra laterale di Firefox, che il pulsante della barra degli strumenti apre e chiude, e resta al cambio di scheda.
+
+⚙️ Cosa fa
+▸ Converte parole, frasi o interi paragrafi
+▸ Dà i toni come segni, numeri o bopomofo
+▸ Mostra caratteri semplificati e tradizionali affiancati
+▸ Dal suono scritto all’hanzi, anche da parole inglesi
+▸ Annotazione di pagina sopra ogni riga di un articolo
+
+💬 A cosa serve
+• Leggere notizie e post in cinese
+• Decifrare insegne e menu
+• Controllare un tono prima di parlare e imparare un pin yin alla volta
+• Fare un convert pinyin di un testo da incollare, come con un pinyin generator
+
+📚 Per chi studia
+Un paragrafo di un sito di notizie basta per iniziare. Prima leggi a voce alta con i toni visibili, poi spegni l’annotazione e rileggi. Ciò che non ricordi va nella tua lista. Il pulsante Ascolta legge la frase.
+
+✅ Installazione
+1️⃣ Installa l’estensione e fissa l’icona
+2️⃣ Apri la barra laterale e incolla il testo
+3️⃣ Copia il risultato nel formato che servono ai tuoi appunti
+
+Sito ufficiale: pinyinconvert.com
+
+🛡️ Privacy
+Non chiede un account. Testi, immagini e PDF restano sul dispositivo, i modelli si scaricano una volta e l’estensione conta solo eventi anonimi, mai il tuo testo.
+
+❔ Che cos’è il pinyin?
+💡 La pronuncia del cinese in lettere, con i toni.
+❔ E al contrario?
+💡 Sì: scrivi il suono e prendi l’hanzi dall’elenco.
+❔ Su quali pagine funziona?
+💡 Su ogni pagina con cinese, tranne quelle interne del browser.

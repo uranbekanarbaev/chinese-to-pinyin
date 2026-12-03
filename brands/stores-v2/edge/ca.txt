@@ -1,0 +1,29 @@
+Convertidor de pinyin - Pinyin Converter
+Per a Microsoft Edge: al panell de la dreta, la pronúncia surt damunt de cada hanzi i el sentit en anglès, a sota.
+---
+📖 Per a què serveix
+Teniu davant 学生 i no sabeu com es diu? L'extensió hi escriu xué shēng a sobre. A l'Edge, el panell queda obert a la dreta de la web i el text original no es mou.
+
+🛠️ Per començar
+1️⃣ Instal·leu-la des de la botiga i deixeu la icona a la barra de l'Edge
+2️⃣ Obriu el panell i copieu-hi una línia en xinès, o marqueu-la a la web
+3️⃣ Mireu la pronúncia al panell o feu que aparegui damunt de les línies de la web
+
+🔤 En els dos sentits
+➤ Tons amb accents (mā), amb xifres (ma1) o sense cap signe
+➤ D'una sola paraula a un article sencer, d'un cop
+➤ Només en sabeu el so? Teclegeu-lo i escolliu el caràcter correcte
+➤ A partir d'un mot anglès, us dona els caràcters xinesos amb la pronúncia
+
+🎙️ Fotos, documents i so
+El text d'una foto, d'una pàgina escanejada, d'un PDF o d'un Word es llegeix a l'ordinador mateix. Amb un botó escolteu la frase. Si parleu en mandarí al micròfon, surt escrit.
+
+Web oficial: pinyinconvert.com
+
+🛡️ Les vostres dades
+No cal registrar-se. El pinyin i el text de les fotos es treuen a l'ordinador mateix. Si el model local de traducció o de lectura encara no és a punt, el text va a pinyinconvert.com, i allà també s'escriu el que dicteu. Es processa en memòria i no s'emmagatzema; les estadístiques no porten cap nom.
+
+❓ Què vol dir pinyin?
+💡 És com s'escriu el so dels caràcters xinesos amb l'alfabet llatí, amb accents per als tons.
+❓ Va en qualsevol web?
+💡 Allà on hi hagi xinès. Les pàgines pròpies de l'Edge, com la configuració, queden fora.

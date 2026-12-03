@@ -1,0 +1,34 @@
+Pinyin pārveidotājs - Pinyin Converter
+Pinyin pārlūkā Firefox: sānjosla liek toņus virs hanzi, un viss paliek jūsu ierīcē.
+---
+🔊 Ķīniešu valoda ar izrunu sānjoslā
+Paplašinājums rāda izrunu pinyin rakstībā virs ķīniešu rakstzīmēm. Tas mīt Firefox sānjoslā, ko rīkjoslas poga atver un aizver, un saglabājas, mainot cilni.
+
+⚙️ Ko tas dara
+▸ Pārveido vārdus, teikumus vai veselas rindkopas
+▸ Dod toņus kā zīmes, ciparus vai bopomofo
+▸ Rāda vienkāršotās un tradicionālās rakstzīmes blakus
+▸ No ievadītas skaņas līdz hanzi, arī no angļu vārdiem
+
+💬 Kam der
+• Lasīt ķīniešu ziņas un ierakstus
+• Izprast izkārtnes un ēdienkartes
+• Pārbaudīt toni pirms runāšanas
+
+📚 Tiem, kas mācās
+Sākumam pietiek ar rindkopu no ziņu vietnes. Vispirms lasiet skaļi ar redzamiem toņiem, tad izslēdziet atzīmēšanu un lasiet vēlreiz. Ko aizmirsīsit, nonāks jūsu sarakstā. Poga Klausīties nolasa teikumu.
+
+✅ Instalēšana
+1️⃣ Instalējiet paplašinājumu un piespraudiet ikonu
+2️⃣ Atveriet sānjoslu un ielīmējiet tekstu
+3️⃣ Nokopējiet rezultātu formātā, ko prasa jūsu piezīmes
+
+Oficiālā vietne: pinyinconvert.com
+
+🛡️ Privātums
+Neprasa kontu. Teksti, attēli un PDF paliek ierīcē, un paplašinājums skaita tikai anonīmus notikumus, nekad jūsu tekstu.
+
+❔ Kas ir pinyin?
+💡 Ķīniešu izruna, pierakstīta burtiem un toņiem.
+❔ Un otrādi?
+💡 Jā: ievadiet skaņu un izvēlieties hanzi no saraksta.

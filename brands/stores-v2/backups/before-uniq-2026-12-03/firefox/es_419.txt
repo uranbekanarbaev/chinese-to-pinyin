@@ -1,0 +1,38 @@
+Conversor de pinyin chino - Pinyin Converter
+Pinyin chino en Firefox: la barra lateral pone los tonos sobre el hanzi y todo queda en tu dispositivo.
+---
+🔊 Chino con lectura en la barra lateral
+La extensión muestra la pronunciación en pinyin sobre los caracteres chinos. Vive en la barra lateral de Firefox, que el botón de la barra de herramientas abre y cierra, y se queda al cambiar de pestaña.
+
+⚙️ Qué hace
+▸ Convierte palabras, frases o párrafos enteros
+▸ Da los tonos como marcas, números o bopomofo
+▸ Muestra caracteres simplificados y tradicionales juntos
+▸ Del sonido escrito al hanzi, también desde palabras en inglés
+▸ Anotación de página sobre cada línea de un artículo
+
+💬 Para qué
+• Leer noticias y publicaciones en chino
+• Descifrar carteles y cartas de restaurante
+• Revisar el tono antes de hablar
+• Repasar una pinyin chart sin salir de la página
+
+📚 Si estás aprendiendo
+Un párrafo de un sitio de noticias basta para empezar. Primero lee en voz alta con los tonos a la vista y luego apaga la anotación y vuelve a leer. Lo que no recuerdes pasa a tu lista de estudio. El botón Escuchar lee la frase.
+
+✅ Puesta en marcha
+1️⃣ Instalá la extensión y fija el icono
+2️⃣ Abrí la barra lateral y pegá el texto
+3️⃣ Copiá el resultado en el formato que pidan tus apuntes
+
+Sitio web oficial: pinyinconvert.com
+
+🛡️ Privacidad
+No pide cuenta. Los textos, las imágenes y los PDF se quedan en el dispositivo, los modelos se descargan una vez y la extensión solo cuenta eventos anónimos, nunca tu texto.
+
+❔ ¿Qué es el pinyin?
+💡 La pronunciación del chino escrita con letras y marcas de tono.
+❔ ¿Funciona al revés?
+💡 Sí: escribe el sonido y toma el hanzi de la lista.
+❔ ¿Va en cualquier sitio?
+💡 En cualquier página con chino; las páginas internas del navegador no se pueden anotar.

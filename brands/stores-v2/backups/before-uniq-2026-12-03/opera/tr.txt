@@ -1,0 +1,36 @@
+Çinceden Pinyine Çevirici - Pinyin Converter
+Opera'da okunuş sayfanın üstünde: tonlar hanzinin üzerinde, ses panelde tek tıkla.
+---
+🗣️ Okunuş doğrudan sayfada
+Opera'da uzantı paneli sayfanın içinde açar, araç çubuğuna tıklamak gerekmez. Okunuşu hanzinin üstüne koyar, metni yerinde bırakır. Bir pinyin çevirici için sekme değiştirmenize gerek kalmaz. Pinyin nedir diye merak ediyorsanız, cevabı metnin üstünde görürsünüz.
+
+📌 Ne zaman işe yarar
+- Çince haberleri okurken
+- Tabela, menü ve sohbetleri çözerken
+- Konuşmadan önce tonları denetlerken
+- Yalnızca sesi biliyorsanız, pinyin alfabesi tablosuna bakmadan hanziyi bulurken
+
+🔴 Nasıl yapılır
+① Uzantıyı kurun ve menüde sabitleyin
+② Çince metni seçin ya da yapıştırın
+③ Okunuşu okuyun ya da sayfa notunu açın
+
+✨ Özellikler
+• Ton işaretleri, numaralar, harfler ya da bopomofo
+• Her ton için ayrı renk
+• Cümleler ve uzun paragraflar
+• İngilizce kelimeden chinese pinyin sonucu
+
+🖼️ Dosya ve ses
+Görseller, taramalar, PDF ve Word belgeleri cihazda tanınır. Dinle düğmesi sesli okur, mikrofon Mandarin dikte eder.
+
+⚠️ Arama sayfaları
+Opera, siz izin verene kadar uzantıları arama sonuçlarından uzak tutar: opera://extensions adresini açın, Pinyin Converter'ı bulun ve bu sayfalara erişimi açın.
+
+Resmi web sitesi: pinyinconvert.com
+
+🔐 Verileriniz
+Hesap yok. Her şey cihazınızda kalır, yalnızca anonim olaylar sayılır.
+
+❓ Pinyin ne demek?
+👉 Çince söylenişin Latin harfleriyle yazılmasıdır.

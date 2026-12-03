@@ -1,0 +1,36 @@
+Çinceden Pinyine Çevirici - Pinyin Converter
+Firefox'ta okunuş yan çubukta: tonlar hanzinin üstünde, her şey cihazınızda kalır.
+---
+🔊 Yan çubukta okunuşlu Çince
+Uzantı, Çince karakterlerin üstünde söylenişi gösterir. Firefox'un yan çubuğunda durur; araç çubuğu düğmesi açıp kapatır, sekme değiştirseniz de yerinde kalır.
+
+⚙️ Ne yapar
+▸ Kelimeleri, cümleleri ve paragrafları çevirir
+▸ Tonları işaret, numara ya da bopomofo olarak verir
+▸ Basit ve geleneksel karakterleri yan yana gösterir
+▸ Yazdığınız sesten hanziye gider, İngilizce kelimeden chinese pinyin olarak da
+
+💬 Ne işe yarar
+• Çince haber ve gönderileri okumak
+• Tabela ve menüleri çözmek
+• Konuşmadan önce tonu denetlemek
+• Bir pinyin çevirici sekmesi açmadan metnin yanında kalmak
+
+📚 Öğrenenler için
+Bir haber sitesinden tek paragraf başlamak için yeter. Önce tonlar görünürken sesli okuyun, sonra notu kapatıp yeniden okuyun. Unuttuklarınız listenize girer; pinyin alfabesi tablosu ezberlemeniz gerekmez. Pinyin nedir diye soranlara en iyi cevap, bir metnin üstünde görmektir. Dinle düğmesi cümleyi okur.
+
+✅ Kurulum
+1️⃣ Uzantıyı kurun ve simgeyi sabitleyin
+2️⃣ Yan çubuğu açın ve metni yapıştırın
+3️⃣ Sonucu notlarınızın istediği biçimde kopyalayın
+
+Resmi web sitesi: pinyinconvert.com
+
+🛡️ Gizlilik
+Hesap istemez. Metin, görsel ve PDF'ler cihazda kalır; uzantı yalnızca anonim olayları sayar, metninizi asla.
+
+❔ Pinyin ne demek?
+💡 Çince söylenişin Latin harfleriyle yazılmasıdır.
+
+❔ Ters yönde olur mu?
+💡 Evet: sesi yazın, hanziyi listeden alın.

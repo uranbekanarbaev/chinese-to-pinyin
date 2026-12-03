@@ -1,0 +1,70 @@
+Pinyin Converter
+Easy hanyu pinyin converter for Opera. A pinyin converter that writes hanzi to pinyin and turns chinese pinyin to hanzi on request.
+---
+🔠 Chinese you can read aloud
+Pinyin Converter sits in the Opera toolbar and writes tone marks above Chinese characters. Use it on forum threads, news, product pages and chat messages, or paste any text into its popup.
+
+1. Add the extension to Opera and pin its icon
+2. Open the popup, paste Chinese text and see the tones above it
+3. Press the page button to annotate the tab you are viewing
+4. Copy the romanization, or the characters together with it
+
+🎯 Inside the popup
+➤ Hanzi with the sound above, in tone marks, tone numbers or letters without tones
+➤ Translate hanzi to pinyin for a word, a sentence or a whole article
+➤ Type a sound and the matching characters are listed
+➤ Pinyin to character lookups that keep the reading beside every candidate
+➤ Simplified and Traditional text, both read the same way
+
+A word can have several readings, and the surrounding text picks the right one. 重 is chóng in 重新 and zhòng in 重要. A hanyu pinyin generator that looks at one character at a time gets half of these wrong.
+
+📰 Reading on the page
+With annotation on, each Chinese line carries its sound above the characters, and the page layout stays as it was. Turn it off and the page is plain again. For one unfamiliar word, select it, and a small icon opens its reading without touching the rest of the page.
+
+Subtitles work too. Switch on the subtitle option and the lines of a video get readings above them, so you can hear a phrase and see how it is said.
+
+⌨️ Typing instead of copying
+Han yu pin yin to Chinese typing is handled in the popup. Enter a syllable with a tone number or a tone mark, then pick the character from the list. In this direction a mandarin pinyin converter helps most, for example when a friend sends a voice message and you want to write back in characters.
+
+Type a word in English and the popup returns Chinese characters with their readings, so translate english to chinese pinyin works for short travel phrases.
+
+🍎 For teachers and group chats
+For a handout, a chinese pinyin converter saves time: paste the text, pick the style, and copy the result with the characters above it. Output from the characters to pinyin converter goes into a class chat or a slide, and a hanzi to pinyin converter result is worth checking against a word list before a handout is printed. A column of readings helps students who are still learning to recognize the characters.
+
+🪟 One popup for the whole day
+The popup keeps your last text and your style, so you can close it to read and open it again without starting over. Settings apply to the popup and to the page readings at once, which means a change of tone color shows up everywhere.
+
+📸 Pictures, files and voice
+Drop a photo, a scan, a PDF or a Word file into the popup. It finds the text on your device and then adds the readings. Press Listen to hear the text, or use the microphone to dictate in Mandarin.
+
+🪄 Settings
+- Reading style: marks over vowels, spaced syllables, digits for tones, or bopomofo
+- A separate color for each tone
+- Sandhi for 一 and 不, so 一个 and 不是 follow speech
+- Font size in the popup and on annotated pages
+
+📚 Ideas for practice
+• Take a short paragraph and say it aloud with the tone marks showing, then without
+• Choose a text you know well, translate pinyin back into meaning in your head, and compare it with the original
+• Convert hanzi to pinyin one line at a time, and write down the words you missed
+• When a character is rare, check the reading against a dictionary
+• Go through a chat history after a pass puts the readings beside each message
+
+🔐 Privacy
+There is no account. Your text, photos and PDFs are handled on the device. Translation, text recognition and the Xiao Ya voice use small models fetched once on first use and stored in the browser. Only anonymous usage counts leave the extension, never page text.
+
+❓ Does it work in every tab?
+💡 It works on pages that allow extensions. Browser pages such as the new tab page cannot be annotated, and the popup says so.
+❓ Can it read Traditional text?
+💡 Yes, both scripts are read.
+❓ Is the mandarin to pinyin converter limited to Chinese pages?
+💡 No. Paste text from anywhere into the popup.
+
+Official website: pinyinconvert.com
+
+❓ Is there an english to pinyin translator view?
+💡 Type the English word and the Chinese characters come back with their tones, and the meaning shows below each word.
+❓ Does it follow standard Mandarin?
+💡 Yes, the sound follows standard Mandarin, with tone change rules applied.
+❓ What if a name looks wrong?
+💡 A name may need a dictionary check, as readings are generated automatically.

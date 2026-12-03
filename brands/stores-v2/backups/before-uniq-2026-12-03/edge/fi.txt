@@ -1,0 +1,29 @@
+Pinyin-muunnin - Pinyin Converter
+Pinyin Edgessä: sivupaneeli laittaa äänteet jokaisen hanzin päälle ja englanninkielisen merkityksen alle.
+---
+🔍 Lukutapa jokaisen merkin päällä
+Pinyin Converter asettaa lukutavan jokaisen kiinalaisen merkin päälle. Edgen sivupaneeli pysyy auki sivun vieressä, joten teksti on näkyvissä ja äänteet sen yläpuolella.
+
+🚀 Kolmessa vaiheessa
+1️⃣ Lisää laajennus ja kiinnitä se valikosta
+2️⃣ Avaa sivupaneeli ja liitä tai valitse kiinankielinen teksti
+3️⃣ Lue äänteet tai kytke sivun merkintä päälle
+
+🎯 Ominaisuudet
+➤ Äänteen merkit, numerot tai tavalliset kirjaimet, kuten haluat
+➤ Yksittäiset sanat, lauseet ja pitkät kappaleet kerralla
+➤ Kirjoita ääni ja valitse etsimäsi hanzi
+➤ Kirjoita englanninkielinen sana ja saat hanzit lukutapoineen
+
+📷 Kuvat, tiedostot ja ääni
+Kuvat, skannaukset, PDF-tiedostot ja Word-asiakirjat tunnistetaan laitteellasi. Painike lukee ääneen ja mikrofoni sanelee mandariinia.
+
+Virallinen sivusto: pinyinconvert.com
+
+🔒 Yksityisyys
+Ei tiliä eikä tekstin lähettämistä. Kaikki tapahtuu selaimessa; pienet käännös-, tunnistus- ja äänimallit ladataan kerran. Lasketaan vain anonyymeja tapahtumia.
+
+❓ Mikä pinyin on?
+💡 Kiinan ääntäminen kirjoitettuna latinalaisin kirjaimin ja äänteen merkein.
+❓ Toimiiko se joka sivulla?
+💡 Jokaisella kiinaa sisältävällä sivulla, selaimen sisäisiä sivuja lukuun ottamatta.

@@ -1,0 +1,34 @@
+Pretvornik pinyin - Pinyin Converter
+Pinyin v Operi: toni nad hanzi kar na strani, glas pa en klik stran v podoknu.
+---
+🗣️ Pinyin kar na strani
+V Operi razširitev odpre podokno kar na strani, brez klika v orodni vrstici. Postavi branje nad hanzi in pusti besedilo, kjer je bilo.
+
+📌 Kdaj prav pride
+- Branje kitajskih novic
+- Razbiranje tabel, jedilnikov in klepetov
+- Preverjanje tonov pred govorjenjem
+
+🔴 Kako
+① Namestite razširitev in jo pripnite v meniju
+② Označite ali prilepite kitajsko besedilo
+③ Berite izgovorjavo ali vklopite označevanje strani
+
+✨ Funkcije
+• Oznake tonov, številke, črke ali bopomofo
+• Posebna barva za vsak ton
+• Stavki in dolgi odstavki
+
+🖼️ Datoteke in glas
+Slike, skeni, PDF-ji in dokumenti Word se prepoznajo v napravi. Gumb Poslušaj bere na glas, mikrofon pa narekuje v mandarinščini.
+
+⚠️ Iskalne strani
+Opera drži razširitve stran od rezultatov iskanja, dokler ne dovolite: odprite opera://extensions, poiščite Pinyin Converter in vklopite dostop do teh strani.
+
+Uradna stran: pinyinconvert.com
+
+🔐 Vaši podatki
+Brez računa. Vse ostane v vaši napravi, štejejo se le anonimni dogodki.
+
+❓ Kaj je pinyin?
+👉 Zapis kitajske izgovorjave z latinico.

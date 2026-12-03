@@ -1,0 +1,34 @@
+Pinyin konverter - Pinyin Converter
+Pinyin az Operában: hangsúlyok a hanzi fölött az oldalon, a hang egy kattintásra a panelben.
+---
+🗣️ Kiejtés közvetlenül az oldalon
+Az Operában a bővítmény magán az oldalon nyit panelt, az eszköztárra kattintás nélkül. Az olvasatot a hanzi fölé teszi, a szöveget pedig hagyja a helyén.
+
+📌 Mikor hasznos
+- Kínai hírek olvasása
+- Feliratok, étlapok és csevegések megfejtése
+- Hangsúlyok ellenőrzése beszéd előtt
+
+🔴 Hogyan
+① Telepítse a bővítményt, és rögzítse a menüben
+② Jelöljön ki vagy illesszen be kínai szöveget
+③ Olvassa a kiejtést, vagy kapcsolja be az oldal jelölését
+
+✨ Funkciók
+• Hangsúlyjelek, számok, betűk vagy bopomofo
+• Minden hangsúlynak saját színe
+• Mondatok és hosszú bekezdések
+
+🖼️ Fájlok és hang
+A képeket, szkenneléseket, PDF-eket és Word-dokumentumokat az eszközön ismeri fel. A Hallgatás gomb felolvas, a mikrofon mandarinul diktál.
+
+⚠️ Keresőoldalak
+Az Opera a bővítményeket kizárja a keresési találatokból, amíg nem engedélyezi: nyissa meg az opera://extensions oldalt, keresse meg a Pinyin Convertert, és kapcsolja be a hozzáférést ezekhez az oldalakhoz.
+
+Hivatalos weboldal: pinyinconvert.com
+
+🔐 Az Ön adatai
+Fiók nincs. Minden az eszközén marad, és csak névtelen eseményeket számol.
+
+❓ Mi a pinyin?
+👉 A kínai kiejtés latin betűkkel leírva.

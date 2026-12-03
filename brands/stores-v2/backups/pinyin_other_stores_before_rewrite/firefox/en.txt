@@ -1,0 +1,68 @@
+Pinyin Converter
+Easy hanyu pinyin converter for Firefox: a pinyin converter that puts pinyin above characters, all on your device.
+---
+🦊 Made for Firefox
+Pinyin Converter writes the reading above Chinese characters, in a popup you open from the toolbar and on the pages you read. Text stays in the browser, and nothing is sent anywhere to be converted.
+
+📍 First minute
+1️⃣ Add the extension to Firefox and pin it to the toolbar
+2️⃣ Open the popup and paste a sentence in Chinese
+3️⃣ Check the tones above each character, then copy them
+4️⃣ Press the page button to annotate the tab you have open
+
+🎯 What it does
+➤ Tone marks, tone numbers or plain letters
+➤ Mandarin characters to pinyin for single words, sentences and long paragraphs
+➤ Simplified and Traditional characters in the same chinese pinyin converter
+➤ Pinyin into characters: type a syllable and pick the hanzi from a list
+➤ Chinese into pinyin on the page itself, above every line of text
+
+The context decides the sound. In 银行 the second one is háng, and in 行长 the first one is háng and the second zhǎng. A tool that works one character at a time would miss that.
+
+🧠 Reading a page
+Press the page button and every Chinese line gets its tones above the text. Press it again and the page returns to normal. Select a single word and a small icon appears beside it, so you can check one sound without annotating anything.
+
+The annotation stays attached to the text. Scrolling, searching and selecting work as before, and the layout of the page keeps its shape.
+
+⌨️ Typing a sound
+Hanyu pinyin input works in the popup. Type syllables with tone numbers, tone marks or no tones, and the mandarin pinyin converter lists the matching characters, a pinyin to chinese characters lookup with the reading shown beside each one. Choose one, and the word goes into your text with its reading. A chinese pinyin input like this is useful when you know how a word sounds and cannot recall how it is written.
+
+A word you picked can be swapped for another candidate or split into its syllables, so a name does not have to be typed in pieces.
+
+✏️ Where it fits into study
+• Preparing a handout with the sound above every line
+• Checking a tone before you say a word, since mā, má, mǎ and mà are four different words
+• Copying the romanization alone, or the characters with it, from the popup into a flashcard list
+• Going through a Chinese page when the characters are ahead of your vocabulary
+• Looking up a character from pinyin to mandarin characters after hearing it in a video
+
+🔧 Options
+- Tone marks over vowels, spaced syllables, tone numbers or bopomofo
+- Colored tones, one color for each tone
+- Tone change of 一 and 不, so yí gè and bú shì read as they are spoken
+- Text size for the popup and for annotations on web pages
+
+🀄 Two scripts, one reading
+Any converter has to handle both scripts. Traditional text from Taiwan or Hong Kong gets the same readings as Simplified text from the mainland, and a mandarin to pinyin converter pass over a bilingual page leaves the English alone.
+
+🧭 For frequent learners
+On short passages, start small. A news paragraph or a message from a friend is enough for one session. Say it aloud with tone marks showing, hide the annotation, say it again, and write down the words you stumbled on. After a week the list shows which words keep coming back.
+
+A pinyin online page needs copying and pasting. Here the reading sits on the page you already have open, which keeps your place in a long text.
+
+🔒 Your data in Firefox
+There is no account. Conversion happens on your device. Usage counts, such as a button press, are anonymous and optional: Firefox asks for your consent for this kind of data, and the extension sends nothing when you decline. Your text is never part of it.
+
+❓ Does it need an internet connection?
+💡 Conversion runs on your device, so reading a sentence or a page does not need a connection.
+❓ Which characters does it read?
+💡 Simplified and Traditional. Names and rare words can deserve a second look in a dictionary.
+❓ Can I use it as a chinese character to pinyin tool for whole articles?
+💡 Yes, through the page button. Long pages are annotated in portions so the page stays responsive.
+
+Official website: pinyinconvert.com
+
+❓ Is there a hanzi to pinyin converter option for single characters?
+💡 Select the character and click the small icon beside it.
+❓ Can I go from chinese pinyin to characters with it?
+💡 Yes. Type the syllables in the popup and choose the character you meant.

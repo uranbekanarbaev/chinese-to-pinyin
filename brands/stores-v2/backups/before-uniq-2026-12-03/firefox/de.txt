@@ -1,0 +1,38 @@
+Chinesisch in Pinyin - Pinyin Converter
+Pinyin Chinesisch für Firefox: Die Seitenleiste setzt Töne über die Hanzi, alles bleibt auf dem Gerät.
+---
+🔊 Chinesisch mit Lesung in der Seitenleiste
+Die Erweiterung zeigt über chinesischen Zeichen die Aussprache in Pinyin. Sie wohnt in der Seitenleiste von Firefox, die die Symbolleistenschaltfläche öffnet und schließt, und bleibt beim Wechsel der Tabs stehen.
+
+⚙️ Das kann sie
+▸ Einzelne Wörter, Sätze oder ganze Absätze umwandeln
+▸ Töne als Zeichen, Zahlen oder Bopomofo ausgeben
+▸ Vereinfachte und traditionelle Zeichen nebeneinander
+▸ Von einem eingetippten Klang zum Hanzi, auch von englischen Wörtern aus
+▸ Seitenannotation für jede Zeile eines Artikels
+
+💬 Wofür
+• Nachrichten und Beiträge auf Chinesisch lesen
+• Schilder und Speisekarten entziffern
+• Töne prüfen, bevor man spricht, und nebenbei pinyin lernen
+• Eine Pinyin Tabelle ersetzen, die man sonst ausdruckt
+
+📚 Für Lernende
+Ein Absatz einer Nachrichtenseite genügt für den Anfang. Erst laut lesen, solange die Töne zu sehen sind, dann die Annotation ausschalten und noch einmal lesen. Was nicht hängen bleibt, kommt auf die Lernliste. Mit der Taste Anhören hört man den Satz dazu.
+
+✅ Einrichtung
+1️⃣ Erweiterung installieren, Symbol anheften
+2️⃣ Seitenleiste öffnen und Text einfügen
+3️⃣ Ergebnis in dem Format kopieren, das Ihre Notizen brauchen
+
+Offizielle Website: pinyinconvert.com
+
+🛡️ Privatsphäre
+Es gibt kein Konto. Texte, Bilder und PDFs bleiben auf dem Gerät, die Modelle werden einmal geladen, und die Erweiterung zählt nur anonyme Ereignisse, nie den Text.
+
+❔ Was ist Pinyin?
+💡 Chinesische Aussprache in Buchstaben, mit Tonzeichen darüber.
+❔ Geht es auch umgekehrt?
+💡 Ja, Klang eintippen und Hanzi aus der Liste nehmen.
+❔ Läuft es auf jeder Seite?
+💡 Auf jeder Seite mit Chinesisch, nur nicht auf internen Browserseiten.

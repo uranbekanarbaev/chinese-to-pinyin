@@ -1,0 +1,50 @@
+Çinceden Pinyine Çevirici - Pinyin Converter
+Firefox’ta pinyin çevirici: açılır pencere tonları hanzilerin üstüne koyar, her şey cihazınızda kalır.
+---
+Pinyin Converter okunuşu hanzilerin üstüne araç çubuğundaki pencerede ve okuduğunuz sayfada yazar. Dönüştürme tarayıcının içinde olur.
+
+🚀 Nasıl başlanır
+1️⃣ Uzantıyı kurun ve araç çubuğuna sabitleyin
+2️⃣ açılır pencereyi açın, Çince metin yapıştırın ya da Çince bir sayfayı ziyaret edin
+3️⃣ Sonucu okuyun ya da sayfa notunu açın, böylece her satırın üstünde okunuş görünür
+4️⃣ Sonucu notlarınızın istediği biçimde kopyalayın
+
+🎯 Neler yapar
+➤ Ton işaretleri, ton numaraları ya da düz harfler, istediğinize göre
+➤ Tek kelimeler, tam cümleler ve uzun paragraflar
+➤ Basitleştirilmiş ve geleneksel karakterler aynı ekranda
+➤ Bir ses yazın ve listeden hanziyi seçin, ters yönde de çalışır
+➤ İngilizce bir kelime yazın, hanzileri okunuşuyla birlikte alın
+
+Okunuş bağlama göre değişir: 银行 yín háng, 行长 ise háng zhǎng diye okunur.
+
+📖 Ne zaman işe yarar
+• Çince haberleri ve gönderileri okurken
+• Konuşmadan önce tonu denetlerken: mā, má, mǎ ve mà dört ayrı kelimedir
+• Tabelaları ve menüleri sözlük açmadan okurken
+• Yalnızca sesi biliyorsanız hanziyi bulurken, üstelik pinyin alfabesi gibi bir tabloya bakmadan
+
+🎓 Öğrenenler için
+Kısa bir metinle başlayın. Bir haber sitesinden tek paragraf ilk oturum için yeter. Ton işaretleri görünürken sesli okuyun, sonra notu kapatıp yeniden okuyun. Hatırlayamadığınız kelimeler çalışma listesine girmesi gerekenlerdir. Dinlemek için Dinle düğmesi de var. Pinyin nedir diye merak edenler için en iyi cevap bir metin üstünde görmektir; chinese pinyin için de aynı panel yeter.
+
+📷 Görseller, dosyalar ve ses
+Panelde bir görsel, tarama, PDF ya da Word belgesi açın. Metin tanıma cihazınızda çalışır ve metin bulunur bulunmaz okunuş görünür. Dinle düğmesi metni okur, mikrofon düğmesi Mandarin dikte eder.
+
+⚙️ Ayarlar
+- Ton işaretleri (pīnyīn), ayrı heceler, ton numaraları ya da bopomofo
+- Her ton için ayrı renk
+- 一 ve 不 için ton değişimi: yí gè ve bú shì söylendiği gibi okunur
+- Paneldeki ve sayfalardaki okunuşların yazı boyutu
+
+🔒 Gizlilik
+Hesap gerekmez. Metin, görseller ve PDF’ler cihazınızda işlenir. Çeviri, metin tanıma ve Xiao Ya sesi, ilk kullanımda bir kez indirilen ve tarayıcıda saklanan küçük modeller kullanır. Uzantı yalnızca anonim kullanım olaylarını sayar ve metninizi okumaz.
+
+❓ Pinyin ne demek?
+💡 Hanzilerin söylenişinin Latin harfleri ve ton işaretleriyle yazılmasıdır. Panelde ve web sayfalarında çalışır.
+❓ Ters yönde kullanılabilir mi?
+💡 Evet. Bir ses yazın ve listeden hanziyi seçin.
+
+Resmi web sitesi: pinyinconvert.com
+
+❓ Her sitede çalışır mı?
+💡 Çince metin içeren her sayfada. Tarayıcının iç sayfalarına not eklenemez.

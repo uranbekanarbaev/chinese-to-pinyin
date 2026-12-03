@@ -1,0 +1,50 @@
+Konverter Hanzi Mandarin - Pinyin Converter
+Mudah — Hanzi to pinyin di Firefox: jendela popup menaruh nada di atas hanzi, semua diproses di perangkat Anda.
+---
+Pinyin Converter menulis cara baca di atas hanzi lewat jendela popup di bilah alat dan di halaman yang sedang Anda baca. Konversi terjadi di dalam peramban.
+
+🚀 Cara mulai
+1️⃣ Pasang ekstensi dan sematkan di bilah alat
+2️⃣ Buka jendela popup, tempel teks Mandarin, atau kunjungi halaman berbahasa Mandarin
+3️⃣ Baca hasilnya, atau aktifkan anotasi halaman agar setiap baris punya cara baca di atasnya
+4️⃣ Salin hasil dalam format yang dibutuhkan catatan Anda
+
+🎯 Fitur
+➤ Tanda nada, angka nada, atau huruf biasa, sesuai pilihan Anda
+➤ Kata tunggal, kalimat utuh, dan paragraf panjang
+➤ Aksara sederhana dan tradisional dalam satu layar
+➤ Ketik bunyi, lalu pilih hanzi dari daftar: dari pinyin to hanzi cukup satu klik
+➤ Ketik kata bahasa Inggris, dan hanzi muncul bersama cara bacanya
+
+Cara baca bergantung pada konteks: 银行 dibaca yín háng, sedangkan 行长 dibaca háng zhǎng.
+
+📖 Kapan berguna
+• Membaca berita dan unggahan media sosial berbahasa Mandarin
+• Memeriksa nada sebelum bicara: mā, má, mǎ, dan mà adalah empat kata berbeda
+• Membaca papan nama dan menu tanpa membuka kamus
+• Mencari hanzi saat Anda hanya tahu bunyinya, seperti hanzi dan pinyin dalam satu daftar
+
+🎓 Untuk pelajar
+Mulailah dengan teks pendek. Satu paragraf dari situs berita sudah cukup untuk sesi pertama. Baca keras-keras saat tanda nada tampil, lalu matikan anotasi dan baca lagi. Kata yang tidak teringat adalah kata yang perlu masuk daftar belajar. Pinyin adalah alat bantu, jadi cocokkan juga dengan suara lewat tombol Dengarkan. Cocok juga untuk belajar pinyin mandarin dan hanyu pinyin; cocokkan dengan pinyin bahasa mandarin di buku Anda.
+
+📷 Gambar, berkas, dan suara
+Buka gambar, hasil pindai, PDF, atau dokumen Word di panel. Pengenalan teks berjalan di perangkat Anda, dan cara baca muncul begitu teks ditemukan. Tombol Dengarkan membacakan teks, tombol mikrofon mendikte dalam bahasa Mandarin.
+
+⚙️ Pengaturan
+- Tanda nada (pīnyīn), suku kata dipisah, angka nada, atau bopomofo
+- Warna berbeda untuk setiap nada
+- Perubahan nada 一 dan 不: yí gè dan bú shì dibaca seperti ucapan
+- Ukuran teks panel dan cara baca di halaman
+
+🔒 Privasi
+Tanpa akun. Teks, gambar, dan PDF diproses di perangkat Anda. Terjemahan, pengenalan teks, dan suara Xiao Ya memakai model kecil yang diunduh sekali saat pertama dipakai dan disimpan di peramban. Ekstensi hanya menghitung peristiwa penggunaan anonim dan tidak membaca teks Anda.
+
+❓ Apa itu pinyin?
+💡 Cara menulis lafal hanzi dengan huruf Latin dan tanda nada. Bisa dipakai di panel dan di halaman web.
+❓ Bisakah dipakai sebaliknya?
+💡 Bisa. Ketik bunyi, lalu pilih hanzi dari daftar.
+
+Situs resmi: pinyinconvert.com
+
+❓ Apakah jalan di semua situs?
+💡 Di setiap halaman yang berisi teks Mandarin. Halaman internal peramban tidak bisa dianotasi.

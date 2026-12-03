@@ -1,0 +1,40 @@
+Convertidor de chino a pinyin - Pinyin Converter
+Pinyin chino en Edge: el panel lateral pone los tonos sobre cada hanzi y el significado en inglés debajo.
+---
+🔍 Cómo suena cada carácter
+La extensión escribe cómo suena cada carácter chino justo encima. El panel lateral de Edge queda abierto junto a la página, de modo que el texto sigue a la vista y los tonos van encima.
+
+🚀 En tres pasos
+1️⃣ Añade la extensión y fíjala desde el menú
+2️⃣ Abre el panel lateral y pega o marca texto en chino
+3️⃣ Lee los tonos o activa la anotación en la página
+
+🎯 Funciones
+➤ Tonos como marcas, como números o como letras llanas: lo decides tú
+➤ Desde una palabra hasta un párrafo entero, todo junto
+➤ Teclea un sonido y toca el hanzi que andabas buscando
+➤ Teclea una palabra inglesa y salen los hanzi con su pronunciación
+
+🧠 El contexto decide
+銀行 se lee yín háng y 行长 se lee háng zhǎng. La conversión mira lo que rodea al carácter y pone la sílaba correcta.
+
+📷 Imágenes, archivos y voz
+Fotos, páginas escaneadas, PDF y archivos de Word pasan por el reconocimiento de texto dentro de tu equipo. Un botón lo lee en voz alta; el micrófono transcribe lo que dices en mandarín.
+
+⚙️ Ajustes
+- Tono en marcas, números o bopomofo
+- Colores distintos según el tono
+- Cambios de tono de 一 y 不 al hablar
+- Tamaño de letra del panel y de las páginas
+
+Sitio web oficial: pinyinconvert.com
+
+🔒 Privacidad
+Sin cuenta ni envío de texto. Todo ocurre en el navegador; los modelos pequeños de traducción, reconocimiento y voz se descargan una vez. Solo se cuentan eventos anónimos.
+
+❓ ¿Pinyin que es?
+💡 Es el modo de escribir cómo se pronuncia el chino usando letras latinas y signos de tono.
+❓ ¿Hay una tabla pinyin?
+💡 La tabla se sustituye por el panel: escribes el sonido y eliges el hanzi.
+❓ ¿Sirve en cualquier web?
+💡 En toda página que tenga chino, menos las páginas internas del navegador.

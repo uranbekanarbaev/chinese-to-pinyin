@@ -1,0 +1,34 @@
+Pinyin pārveidotājs - Pinyin Converter
+Pinyin pārlūkā Opera: toņi virs hanzi tieši lapā, skaņa vienā klikšķī panelī.
+---
+🗣️ Izruna tieši lapā
+Operā paplašinājums atver paneli tieši lapā, neklikšķinot rīkjoslā. Tas liek izrunu virs hanzi un atstāj tekstu savā vietā.
+
+📌 Kad noder
+- Ķīniešu ziņu lasīšana
+- Izkārtņu, ēdienkaršu un sarunu atšifrēšana
+- Toņu pārbaude pirms runāšanas
+
+🔴 Kā
+① Instalējiet paplašinājumu un piespraudiet to izvēlnē
+② Atlasiet vai ielīmējiet ķīniešu tekstu
+③ Lasiet izrunu vai ieslēdziet lapas atzīmēšanu
+
+✨ Iespējas
+• Toņu zīmes, cipari, burti vai bopomofo
+• Katram tonim sava krāsa
+• Teikumi un garas rindkopas
+
+🖼️ Faili un balss
+Attēli, skenējumi, PDF un Word dokumenti tiek atpazīti ierīcē. Poga Klausīties nolasa skaļi, un mikrofons diktē mandarīnu valodā.
+
+⚠️ Meklēšanas lapas
+Opera notur paplašinājumus ārpus meklēšanas rezultātiem, kamēr neatļausiet: atveriet opera://extensions, atrodiet Pinyin Converter un ieslēdziet piekļuvi šīm lapām.
+
+Oficiālā vietne: pinyinconvert.com
+
+🔐 Jūsu dati
+Konta nav. Viss paliek jūsu ierīcē, un tiek skaitīti tikai anonīmi notikumi.
+
+❓ Kas ir pinyin?
+👉 Ķīniešu izruna, pierakstīta ar latīņu burtiem.

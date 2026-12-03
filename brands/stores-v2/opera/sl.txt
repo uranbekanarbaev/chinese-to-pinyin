@@ -1,0 +1,34 @@
+Pretvornik pinyin - Pinyin Converter
+Za Opero: izgovorjava s toni se izpiše nad hanzi na sami strani, glasno branje pa je en gumb stran.
+---
+🧭 Kako je videti
+Odprete kitajski članek v Operi in nad vsakim hanzi se pojavi zlog s tonom. Plošča se odpre na sami strani, ni vam treba klikati v orodno vrstico, besedilo pa ostane na svojem mestu.
+
+🛠️ Možnosti
+• Ton kot strešica nad samoglasnikom, kot številka, brez oznake ali v bopomofu
+• Vsak od štirih tonov lahko dobi svojo barvo
+• Gre tudi za cel članek, ne le za nekaj besed
+
+✍️ Začetek
+① Dodajte razširitev in jo pritrdite v meniju Opere
+② Kopirajte kitajski odlomek ali ga izberite z miško
+③ Preberite zloge ali pustite, da se opombe izpišejo kar na strani
+
+🍜 Primeri iz vsakdana
+- Jedilni list v restavraciji, recimo 麻婆豆腐
+- Napisi na ulici in sporočila v klepetu
+- Kratek časopisni članek
+
+📄 Fotografije, PDF in govor
+Fotografijo, skeniran list, PDF ali Wordov dokument razširitev prebere na računalniku. S tipko Poslušaj slišite stavek, mikrofon pa zapiše, kar izgovorite po mandarinsko.
+
+🔎 Google in drugi iskalniki
+Opera razširitvam privzeto ne dovoli dostopa do rezultatov iskanja. Če ga želite, v naslovno vrstico vpišite opera://extensions, pri Pinyin Converter pa vklopite to možnost.
+
+Uradna stran: pinyinconvert.com
+
+🔐 Podatki
+Računa ni treba ustvariti. Pinyin in prepoznavanje slik ostaneta v računalniku. Narek ter prevod ali glas, kadar jih računalnik ne zmore, obdela naš strežnik brez shranjevanja; beležimo samo število uporab brez osebnih podatkov.
+
+❓ Kaj pomeni pinyin?
+👉 Gre za uradni način, kako kitajske glasove zapišemo z našo abecedo.

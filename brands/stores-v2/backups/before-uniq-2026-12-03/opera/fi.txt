@@ -1,0 +1,34 @@
+Pinyin-muunnin - Pinyin Converter
+Pinyin Operassa: äänteet hanzin päällä suoraan sivulla ja ääni yhden napsautuksen päässä paneelissa.
+---
+🗣️ Ääntäminen suoraan sivulla
+Operassa laajennus avaa paneelin suoraan sivulle, ilman napsautusta työkalupalkissa. Se asettaa lukutavan hanzin päälle ja jättää tekstin paikalleen.
+
+📌 Milloin hyötyä
+- Kiinankielisten uutisten lukeminen
+- Kylttien, ruokalistojen ja keskustelujen selvittäminen
+- Äänteiden tarkistaminen ennen puhumista
+
+🔴 Näin
+① Asenna laajennus ja kiinnitä se valikossa
+② Valitse tai liitä kiinankielinen teksti
+③ Lue ääntäminen tai kytke sivun merkintä päälle
+
+✨ Ominaisuudet
+• Äänteen merkit, numerot, kirjaimet tai bopomofo
+• Oma väri jokaiselle äänteelle
+• Lauseet ja pitkät kappaleet
+
+🖼️ Tiedostot ja ääni
+Kuvat, skannaukset, PDF-tiedostot ja Word-asiakirjat tunnistetaan laitteella. Kuuntele-painike lukee ääneen ja mikrofoni sanelee mandariinia.
+
+⚠️ Hakusivut
+Opera pitää laajennukset poissa hakutuloksista, kunnes sallit: avaa opera://extensions, etsi Pinyin Converter ja salli pääsy näille sivuille.
+
+Virallinen sivusto: pinyinconvert.com
+
+🔐 Tietosi
+Ei tiliä. Kaikki pysyy laitteellasi ja lasketaan vain anonyymeja tapahtumia.
+
+❓ Mikä pinyin on?
+👉 Kiinan ääntäminen kirjoitettuna latinalaisin kirjaimin.

@@ -1,0 +1,37 @@
+Pinyin pārveidotājs - Pinyin Converter
+Viegli — Pinyin pārveidotājs sānu panelī: toņi virs rakstzīmēm, un hanzi atrodami pēc skaņas.
+---
+🔍 Izruna virs katras rakstzīmes
+Pinyin Converter liek izrunu virs katras rakstzīmes. Atveriet sānu paneli pārlūkā Chrome, ielīmējiet teikumu vai atlasiet dažus vārdus.
+
+🚀 Kā sākt
+1️⃣ Instalējiet paplašinājumu un piespraudiet to rīkjoslai
+2️⃣ Atveriet sānu paneli, ielīmējiet ķīniešu tekstu vai apmeklējiet ķīniešu lapu
+3️⃣ Ieslēdziet lapas anotēšanu, lai izruna būtu virs katras rindas, un nokopējiet rezultātu
+
+🎯 Ko tas dara
+➤ Toņu zīmes, toņu numuri vai parasti burti
+➤ Atsevišķi vārdi, veseli teikumi un garas rindkopas
+➤ Vienkāršotās un tradicionālās rakstzīmes vienā ekrānā
+➤ Ievadiet skaņu un izvēlieties hanzi no saraksta; ievadiet angļu vārdu un saņemiet hanzi ar izrunu
+
+Izruna ir atkarīga no konteksta: 银行 lasa yín háng, bet 行长 lasa háng zhǎng.
+
+📖 Kad palīdz
+• Lasīt ķīniešu ziņas un ierakstus
+• Pārbaudīt toni pirms runāšanas: mā, má, mǎ un mà ir četri dažādi vārdi
+• Lasīt izkārtnes un ēdienkartes bez vārdnīcas
+
+🎓 Mācoties
+Sāciet ar īsu fragmentu. Lasiet skaļi ar redzamiem toņiem, izslēdziet anotēšanu un lasiet vēlreiz. Panelī atveriet attēlu, skenējumu, PDF vai Word dokumentu: teksta atpazīšana darbojas jūsu ierīcē. Poga Klausīties nolasa skaļi, un mikrofons diktē mandarīnu valodā.
+
+🔒 Privātums
+Bez konta. Teksts, attēli un PDF tiek apstrādāti jūsu ierīcē. Mazie tulkošanas, atpazīšanas un Xiao Ya balss modeļi tiek lejupielādēti tikai vienreiz. Paplašinājums skaita tikai anonīmus lietošanas notikumus un nelasa jūsu rakstīto.
+
+❓ Kas ir pinyin?
+💡 Hanzi izrunas pieraksts ar latīņu burtiem un toņu zīmēm.
+
+Oficiālā vietne: pinyinconvert.com
+
+❓ Vai darbojas visās vietnēs?
+💡 Katrā lapā ar ķīniešu tekstu. Pārlūka iekšējās lapas nevar anotēt.

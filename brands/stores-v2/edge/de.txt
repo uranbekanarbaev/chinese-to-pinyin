@@ -1,0 +1,40 @@
+Chinesisch in Pinyin - Pinyin Converter
+Für Microsoft Edge: Das Seitenpanel zeigt zu jedem Hanzi die Aussprache darüber und die englische Bedeutung darunter.
+---
+📌 Worum es geht
+Sie stoßen auf 长城 und wissen nicht, wie man es ausspricht? Pinyin Converter schreibt cháng chéng direkt darüber. In Edge bleibt das Panel rechts neben der Webseite geöffnet. Der Originaltext ändert sich dabei nicht.
+
+🧭 Erste Schritte
+1️⃣ Aus dem Add-on-Store installieren und das Symbol in Edge anheften
+2️⃣ Panel aufklappen, dann eine Zeile auf Chinesisch hineinkopieren oder auf der Webseite markieren
+3️⃣ Aussprache im Panel ablesen oder direkt über die Zeilen der Webseite legen lassen
+
+🔤 Eingabe in beide Richtungen
+➤ Ausgabe mit Akzenten, mit Ziffern (ma1) oder ganz ohne Zeichen
+➤ Ein Wort genauso wie ein ganzer Artikel
+➤ Sie kennen nur den Klang? Tippen Sie ihn, und wählen Sie das richtige Hanzi
+➤ Ein englisches Wort ergibt die chinesischen Zeichen mitsamt Aussprache
+
+🧩 Ein Zeichen, zwei Lesarten
+In 长城 steht 长 für cháng, in 长大 dagegen für zhǎng. Das Programm schaut auf die Nachbarzeichen und wählt danach.
+
+🎙️ Fotos, Dokumente, Ton
+Ein Foto, eine eingescannte Seite, eine PDF- oder Word-Datei wird lokal auf dem Rechner ausgelesen. Per Knopfdruck hören Sie den Satz vorgelesen. Wer auf Hochchinesisch etwas ins Mikro sagt, bekommt es als Text.
+
+🛠️ Anpassen
+- Akzente, Ziffern oder das taiwanische Zhuyin
+- Jeder Ton in einer anderen Farbe
+- 一 und 不 ändern ihren Ton je nach Folgesilbe, das wird berücksichtigt
+- Schriftgröße für Panel und Webseiten einstellbar
+
+Offizielle Website: pinyinconvert.com
+
+🛡️ Ihre Daten
+Eine Anmeldung gibt es nicht. Pinyin und der Text aus Fotos entstehen im Rechner selbst. Ist das lokale Modell fürs Übersetzen oder Vorlesen noch nicht bereit, geht der Text an pinyinconvert.com; dort wird auch Gesprochenes ins Mikro zu Text. Verarbeitet wird im Arbeitsspeicher, abgelegt wird nichts. Statistisch erfasst werden nur namenlose Ereignisse.
+
+❓ Was bedeutet Pinyin?
+💡 So notiert man den Klang von Hanzi mit lateinischem Alphabet, samt Akzenten für die Töne.
+❓ Ich fange gerade an. Wie übe ich am besten?
+💡 Nehmen Sie ein paar Zeilen, lesen Sie sie zuerst mit Aussprache und danach ohne.
+❓ Brauche ich eine Pinyin-Tabelle?
+💡 Nicht unbedingt: Klang ins Panel tippen und das Zeichen auswählen.

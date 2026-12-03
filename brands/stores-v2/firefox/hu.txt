@@ -1,0 +1,34 @@
+Pinyin konverter - Pinyin Converter
+Pinyin a Firefoxban: az oldalsáv a hanzi fölé teszi a hangsúlyt, a pinyin az eszközén készül.
+---
+🔊 Kínai olvasattal az oldalsávban
+Minden írásjegy fölé odaírja, hogyan kell kiejteni. Firefoxban oldalsávként működik: az eszköztáron lévő gomb nyitja és zárja, és akkor sem tűnik el, ha másik lapra vált.
+
+⚙️ Mit tud
+▸ Szavakat, mondatokat vagy egész bekezdéseket alakít át
+▸ A hangsúlyokat jelként, számként vagy bopomofóként adja
+▸ Az egyszerűsített és a hagyományos írásmód egy nézetben látszik
+▸ A beírt hangból hanzi, angol szavakból is
+
+💬 Mire jó
+• Egy kínai hírcikk vagy közösségi poszt, amit végig szeretne érteni
+• Egy étterem étlapja vagy utcai tábla, amit begépelt
+• Egy szó, például 妈 vagy 马, amelynek a hangsúlyát megnézné, mielőtt kimondja
+
+📚 Tanulóknak
+Az első napra válasszon egy rövid hírt. Mondja ki hangosan a szöveget úgy, hogy a tónusjelek látszanak. Utána rejtse el őket, és próbálja meg újra fejből. Amelyik szónál elakadt, azt írja fel. Ha kíváncsi a helyes kiejtésre, a Hallgatás gombbal meghallgathatja.
+
+✅ Telepítés
+1️⃣ Adja hozzá a Firefoxhoz, az ikont tűzze ki az eszköztárra
+2️⃣ Kattintson a gombra, és másolja be a kínai mondatot
+3️⃣ Másolja az eredményt abban a formában, amit a jegyzetei kívánnak
+
+Hivatalos weboldal: pinyinconvert.com
+
+🛡️ Adatvédelem
+Regisztráció nincs. A pinyin és a képek szövege az eszközön készül. Helyi modell nélkül a fordítás és a felolvasás a pinyinconvert.com szerveren át megy, a diktálást pedig mindig ott írják le; semmit nem tárolnak. A névtelen statisztika választható, előbb megkérdezzük, és sosem tartalmazza a szövegét.
+
+❔ Mi a pinyin?
+💡 A kínai kiejtés betűkkel és hangsúlyokkal leírva.
+❔ És fordítva?
+💡 Igen: írja be a hangot, és vegye ki a hanzit a listából.

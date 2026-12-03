@@ -1,0 +1,36 @@
+Pinyin pretvarač - Pinyin Converter
+Jednostavno — Pinyin pretvarač u bočnoj ploči: tonovi iznad znakova i hanzi pronađeni po zvuku.
+---
+Pinyin Converter stavlja izgovor iznad svakog znaka. Otvorite skočni prozor u pregledniku Opera, zalijepite rečenicu ili označite nekoliko riječi.
+
+🚀 Kako početi
+1️⃣ Instalirajte proširenje i prikvačite ga na alatnu traku
+2️⃣ Otvorite skočni prozor, zalijepite kineski tekst ili posjetite kinesku stranicu
+3️⃣ Uključite bilješke na stranici da se izgovor prikaže iznad svakog retka i kopirajte rezultat
+
+🎯 Što radi
+➤ Oznake tonova, brojevi tonova ili obična slova
+➤ Pojedine riječi, cijele rečenice i dugi odlomci
+➤ Pojednostavljeni i tradicionalni znakovi na istom zaslonu
+➤ Utipkajte zvuk i odaberite hanzi s popisa; utipkajte englesku riječ i dobit ćete hanzi s izgovorom
+
+Izgovor ovisi o kontekstu: 银行 se čita yín háng, a 行长 se čita háng zhǎng.
+
+📖 Kada pomaže
+• Kineske vijesti i objave
+• Provjera tona prije govora: mā, má, mǎ i mà četiri su različite riječi
+• Natpisi i jelovnici bez rječnika
+
+🎓 Za one koji uče
+Počnite kratkim tekstom. Čitajte naglas s vidljivim tonovima, isključite bilješke i ponovite. U ploči otvorite sliku, skenirani dokument, PDF ili Word: prepoznavanje teksta radi na vašem uređaju. Gumb Slušaj čita naglas, a mikrofon diktira na mandarinskom.
+
+🔒 Privatnost
+Bez računa. Tekst, slike i PDF obrađuju se na vašem uređaju. Mali modeli za prijevod, prepoznavanje i glas Xiao Ya preuzimaju se samo jednom. Proširenje broji samo anonimne događaje korištenja i ne čita vaš tekst.
+
+❓ Što je pinyin?
+💡 Izgovor hanzija zapisan latiničnim slovima i oznakama tonova.
+
+Službena stranica: pinyinconvert.com
+
+❓ Radi li na svim stranicama?
+💡 Na svakoj stranici s kineskim tekstom. Interne stranice preglednika ne mogu se označiti.

@@ -1,0 +1,34 @@
+Pinyin pretvarač - Pinyin Converter
+Pinyin u Firefoxu: bočna traka daje tonove iznad hanzija, a sve ostaje na vašem uređaju.
+---
+🔊 Kineski s čitanjem u bočnoj traci
+Proširenje prikazuje izgovor u pinyinu iznad kineskih znakova. Živi u bočnoj traci Firefoxa, koju gumb na alatnoj traci otvara i zatvara, a ostaje i pri promjeni kartice.
+
+⚙️ Što radi
+▸ Pretvara riječi, rečenice ili cijele odlomke
+▸ Tonove daje kao oznake, brojeve ili bopomofo
+▸ Prikazuje pojednostavljene i tradicionalne znakove jedne uz druge
+▸ Od upisanog glasa do hanzija, i iz engleskih riječi
+
+💬 Za što
+• Čitanje kineskih vijesti i objava
+• Odgonetavanje natpisa i jelovnika
+• Provjera tona prije govora
+
+📚 Za one koji uče
+Za početak je dovoljan odlomak s portala s vijestima. Prvo čitajte naglas s vidljivim tonovima, zatim isključite bilježenje i čitajte opet. Što zaboravite, ide na vaš popis. Gumb Slušaj čita rečenicu.
+
+✅ Instalacija
+1️⃣ Instalirajte proširenje i prikvačite ikonu
+2️⃣ Otvorite bočnu traku i zalijepite tekst
+3️⃣ Kopirajte rezultat u obliku koji vaše bilješke traže
+
+Službena stranica: pinyinconvert.com
+
+🛡️ Privatnost
+Ne traži račun. Tekstovi, slike i PDF-ovi ostaju na uređaju, a proširenje broji samo anonimne događaje, nikad vaš tekst.
+
+❔ Što je pinyin?
+💡 Kineski izgovor zapisan slovima s tonovima.
+❔ A obrnuto?
+💡 Da: upišite glas i uzmite hanzi s popisa.

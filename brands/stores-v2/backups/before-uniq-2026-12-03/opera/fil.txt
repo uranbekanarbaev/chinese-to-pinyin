@@ -1,0 +1,38 @@
+Converter ng Tsino sa Pinyin - Pinyin Converter
+Pinyin sa Opera: tone sa ibabaw ng hanzi mismo sa pahina, at tunog sa isang click lang sa panel.
+---
+🗣️ Bigkas mismo sa pahina
+Sa Opera, binubuksan ng extension ang panel sa mismong pahina, hindi na kailangang mag-click sa toolbar. Inilalagay nito ang basa sa ibabaw ng hanzi at iniiwan ang teksto sa dati nitong pwesto.
+
+📌 Kailan nakakatulong
+- Pagbasa ng balita sa Chinese
+- Pag-intindi ng karatula, menu, at chat
+- Pag-check ng mga tone bago magsalita
+- Pag-alam ng chinese pinyin ng pangalan o address
+
+🔴 Paano
+① I-install ang extension at i-pin sa menu
+② Pumili o mag-paste ng Chinese text
+③ Basahin ang bigkas o i-on ang page annotation
+
+✨ Mga tampok
+• Tone marks, numero, letra, o bopomofo
+• Sariling kulay sa bawat tone
+• Mga pangungusap at mahahabang talata, pati pinyin to chinese, pinyin to english, at english to pinyin sa iisang panel
+
+🖼️ File at boses
+Nakikilala sa device ang larawan, scan, PDF, at Word document. Binabasa ng Listen button ang teksto, at nagdidikta ang mikropono sa Mandarin. Pakinggan ang pinyin pronunciation, at gamitin ito bilang english to chinese pinyin sa biyahe.
+
+⚠️ Mga pahina ng paghahanap
+Iniiwas ng Opera ang mga extension sa resulta ng paghahanap hanggang payagan mo: buksan ang opera://extensions, hanapin ang Pinyin Converter, at i-on ang access sa mga pahinang iyon.
+
+Opisyal na website: pinyinconvert.com
+
+🔐 Ang data mo
+Walang account. Nananatili ang lahat sa device mo at anonymous na event lang ang binibilang.
+
+❓ What is pinyin?
+👉 Bigkas ng Chinese na isinulat gamit ang Latin letters.
+
+❓ Ano ang pinyin meaning?
+👉 Bigkas ng Chinese na isinulat gamit ang Latin letters.

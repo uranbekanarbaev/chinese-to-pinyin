@@ -1,0 +1,38 @@
+Chinees naar Pinyin - Pinyin Converter
+Chinees pinyin in Firefox: de zijbalk zet tonen boven het hanzi en alles blijft op je apparaat.
+---
+🔊 Chinees met uitspraak in de zijbalk
+De extensie toont de uitspraak in pinyin boven Chinese tekens. Ze woont in de zijbalk van Firefox, die de werkbalkknop opent en sluit, en blijft staan als je van tabblad wisselt.
+
+⚙️ Wat ze doet
+▸ Zet woorden, zinnen of hele alinea’s om
+▸ Geeft tonen als tekens, cijfers of bopomofo
+▸ Toont vereenvoudigde en traditionele tekens naast elkaar
+▸ Van een getypte klank naar het hanzi, ook vanuit Engelse woorden
+▸ Paginaannotatie boven elke regel van een artikel
+
+💬 Waarvoor
+• Chinees nieuws en berichten lezen
+• Borden en menukaarten ontcijferen
+• Een toon controleren voordat je spreekt
+• Vertalen nederlands chinees pinyin, ook zonder losse chinese pinyin generator
+
+📚 Voor wie leert
+Een alinea van een nieuwssite is genoeg om te beginnen. Lees eerst hardop met zichtbare tonen, zet dan de annotatie uit en lees opnieuw. Wat je vergeet, gaat op je lijst. Met de knop Luisteren hoor je de zin.
+
+✅ Installeren
+1️⃣ Installeer de extensie en zet het pictogram vast
+2️⃣ Open de zijbalk en plak de tekst
+3️⃣ Kopieer het resultaat in de vorm die je notities vragen
+
+Officiële website: pinyinconvert.com
+
+🛡️ Privacy
+Geen account nodig. Teksten, beelden en pdf’s blijven op het apparaat, modellen worden eenmaal geladen en de extensie telt alleen anonieme gebeurtenissen, nooit je tekst.
+
+❔ Wat is pinyin?
+💡 De Chinese uitspraak in letters, met tonen.
+❔ Kan het ook omgekeerd?
+💡 Ja: typ de klank en pak het hanzi uit de lijst.
+❔ Op welke pagina’s?
+💡 Op elke pagina met Chinees, behalve interne browserpagina’s. Een pin yin per zin lukt overal.

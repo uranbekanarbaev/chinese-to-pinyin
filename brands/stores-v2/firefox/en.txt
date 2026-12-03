@@ -1,0 +1,68 @@
+Pinyin Converter
+Hanyu pinyin converter for Firefox. A sidebar from the toolbar button shows pinyin over Chinese characters.
+---
+🦊 Built with Firefox in mind
+Click the toolbar button and a sidebar opens. It takes Chinese text and prints its romanization, tone by tone, on top of every hanzi. It can do that to websites too, and pinyin conversion itself runs inside Firefox.
+
+▶️ Getting started
+1️⃣ Add it from Firefox Add-ons, then pin it
+2️⃣ Drop a Chinese sentence into that sidebar
+3️⃣ Look over its tones, then copy them
+4️⃣ Hit the page switch so whatever tab is open gets marked up
+
+📋 Features
+➤ Romanization as accents, as digits, or toneless
+➤ Mandarin characters to pinyin, from one word up to a long passage
+➤ A chinese pinyin converter for both scripts, mainland and Taiwan
+➤ Pinyin into characters: key in a syllable, choose among candidates
+➤ Chinese into pinyin straight on websites, line by line
+
+Many hanzi carry two sounds, and neighbours settle which. 乐 is lè in 快乐 but yuè in 音乐. Tools going one glyph at a time often slip here.
+
+🔡 Writing from what you hear
+That sidebar accepts hanyu pinyin input. Key syllables with digits, with accents, or bare; a mandarin pinyin converter then offers matches, a pinyin to chinese characters lookup that labels every option with its tones. Choose one, it joins your line along with its romanization. Such chinese pinyin input helps whenever you recall how a word sounds but not its shape.
+
+After that, swap a word for some other candidate, or break it apart into syllables. Long names needn't go in bit by bit.
+
+🌍 Marking up websites
+Our page switch lays tones over all Chinese on a site; hit it once more to clear them. Curious about one word only? Highlight it, then tap a little icon beside it. Nothing else changes.
+
+Annotations stick to their text. Scrolling, Ctrl+F, highlighting: all behave normally, and layouts stay put.
+
+📓 Study uses
+• Print worksheets where tones sit over every line
+• Confirm a tone before speaking, since mā, má, mǎ, mà mean four separate things
+• Move romanization only, or hanzi plus tones, from sidebar to flashcards
+• Get through a Chinese site slightly above your level
+• Find a word from pinyin to mandarin characters after hearing it in some clip
+
+🀄 Mainland and Taiwan scripts
+Both kinds are covered. Something from Taipei or Hong Kong gets identical tones to something from Beijing. Run a mandarin to pinyin converter pass over a site mixing Chinese with English, and English stays untouched.
+
+⚙️ Settings
+- Accents on vowels, gaps between syllables, digits as tones, or bopomofo
+- Tones painted in four colours
+- 一 and 不 shifts applied: yí gè, bú shì, as spoken
+- Font size inside that sidebar and on annotated sites
+
+📈 A habit that sticks
+Short passages work best. A single news paragraph or one friend's message will do. Speak it with tones on, hide them, speak once more, jot down whatever tripped you. Seven days later, your jottings reveal which words keep returning.
+
+With pinyin online sites you shuttle text back and forth. This add-on puts romanization onto whatever site you're on, so your spot in a long article stays put.
+
+🔒 Privacy in Firefox
+There is no sign-up step. Pinyin and reading text from pictures happen in Firefox on your machine. Translation and Listen use a local model when one is ready, otherwise our server pinyinconvert.com replies; dictation is always written down there. That server keeps nothing. Anonymous tallies, like "a switch got pressed", are optional and Firefox asks first; what you read never forms part of them.
+
+❓ Do I need to be online?
+💡 Not for pinyin, which runs on your computer. Translation and Listen may need the connection, and dictation always does.
+❓ Is it a chinese character to pinyin tool for long articles too?
+💡 Yes, via our page switch. Big sites get handled in chunks, so scrolling stays smooth.
+❓ Which scripts?
+💡 Mainland simplified plus Traditional. Names or uncommon words merit a dictionary look.
+
+Official website: pinyinconvert.com
+
+❓ How do I use the hanzi to pinyin converter on one character?
+💡 Highlight it, tap that icon beside it.
+❓ Does it go from chinese pinyin to characters?
+💡 Yes. Key syllables into that sidebar, choose whichever hanzi you meant.

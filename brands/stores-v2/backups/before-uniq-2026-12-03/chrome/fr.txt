@@ -1,0 +1,51 @@
+Convertisseur de chinois en pinyin - Pinyin Converter
+Facile — Convertisseur pinyin dans le panneau latéral : tons sur chaque caractère et hanzi retrouvés au son.
+---
+🔍 La lecture au-dessus de chaque caractère
+Pinyin Converter pose la lecture au-dessus de chaque caractère. Ouvrez le panneau latéral à côté de la page, collez une phrase ou sélectionnez quelques mots.
+
+🚀 Pour commencer
+1️⃣ Installez l’extension et épinglez-la dans la barre d’outils
+2️⃣ Ouvrez le panneau latéral, collez du texte chinois ou visitez une page en chinois
+3️⃣ Lisez le résultat, ou activez l’annotation de la page pour voir la lecture au-dessus de chaque ligne
+4️⃣ Copiez le résultat dans le format qu’exigent vos notes
+
+🎯 Ce que ça fait
+➤ Marques de ton, numéros de ton ou simples lettres, au choix
+➤ Mots isolés, phrases entières et longs paragraphes
+➤ Caractères simplifiés et traditionnels sur le même écran
+➤ Tapez un son et choisissez le hanzi dans la liste, le chemin inverse
+➤ Tapez un mot anglais et obtenez les hanzi avec leur lecture
+
+La lecture dépend du contexte : 银行 se lit yín háng et 行长 se lit háng zhǎng.
+
+📖 Quand ça aide
+• Lire des actualités et des publications en chinois
+• Vérifier le ton avant de parler : mā, má, mǎ et mà sont quatre mots différents
+• Lire enseignes et menus sans ouvrir un dictionnaire
+• Retrouver le hanzi quand on ne connaît que le son, comme un traducteur pinyin sous la main
+
+🎓 Pour qui apprend
+Commencez par un texte court. Un paragraphe d’un site d’actualités suffit pour la première séance. Lisez à voix haute avec les tons visibles, puis coupez l’annotation et relisez. Les mots dont vous ne vous souveniez pas sont ceux à mettre dans la liste d’étude. Pour les entendre, il y a aussi le bouton Écouter. Pour la pinyin pronunciation, le bouton Écouter lit le texte à voix haute.
+
+📷 Images, fichiers et voix
+Ouvrez dans le panneau une image, un scan, un PDF ou un document Word. La reconnaissance de texte s’exécute sur votre appareil et la lecture apparaît dès que le texte est trouvé. Le bouton Écouter lit le texte et le bouton du micro dicte en mandarin.
+
+⚙️ Réglages
+- Marques de ton (pīnyīn), syllabes séparées, numéros de ton ou bopomofo
+- Une couleur différente pour chaque ton
+- Changement de ton de 一 et 不 : yí gè et bú shì se lisent comme on les dit
+- Taille du texte dans le panneau et dans les lectures des pages
+
+🔒 Confidentialité
+Pas de compte. Le texte, les images et les PDF sont traités sur votre appareil. La traduction, la reconnaissance de texte et la voix Xiao Ya utilisent de petits modèles téléchargés une fois à la première utilisation et conservés dans le navigateur. L’extension ne compte que des événements d’usage anonymes et ne lit pas votre texte.
+
+❓ Qu’est-ce que le pinyin chinois ?
+💡 C’est l’écriture de la prononciation des hanzi en lettres latines avec des marques de ton. Cela fonctionne dans le panneau et sur les pages web.
+❓ Peut-on l’utiliser à l’envers ?
+💡 Oui. Tapez un son et choisissez le hanzi dans la liste, comme dans un chinois pinyin inversé.
+
+Site officiel : pinyinconvert.com
+
+❓ Est-ce que ça marche sur tous les sites ?
+💡 Sur toute page contenant du texte chinois. Les pages internes du navigateur ne peuvent pas être annotées.

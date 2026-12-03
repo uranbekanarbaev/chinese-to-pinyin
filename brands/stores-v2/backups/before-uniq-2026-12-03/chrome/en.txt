@@ -1,0 +1,64 @@
+Pinyin Converter
+Easy hanyu pinyin converter for any page: chinese to pinyin with tone marks, plus english to chinese characters.
+---
+🔍 Readings above every character
+Put the reading right above each Chinese character, and the English meaning below when you want it. This pinyin converter sits in a side panel beside the page, so you paste a sentence or select a few words and keep reading. Use it as a chinese pinyin converter for news, menus and chats, or as a pinyin to chinese lookup when you only know the sound.
+
+🚀 How to start
+1️⃣ Install the extension and pin it to the toolbar
+2️⃣ Open the pinyin converter panel and paste Chinese text, or visit a page in Chinese
+3️⃣ Check the result, or switch on page annotation to see tones above every line
+4️⃣ Copy the result in the format your notes need
+
+🎯 What it does
+➤ Tone marks, tone numbers or plain letters, whichever you prefer
+➤ Single words, full sentences and long paragraphs, from chinese words to pinyin in one pass
+➤ Simplified and Traditional text on the same screen
+➤ Type a sound and pick the hanzi you meant, pinyin to hanzi without a chart
+➤ Characters in a table for a vocabulary sheet
+
+The panel stays open while you scroll. It sits beside the article and does not replace it. The context picks the sound: 银行 is yín háng, and 行长 is háng zhǎng.
+
+📖 When it helps
+• Following news and social posts in Chinese
+• Checking how a single character to pinyin reads before you put it in a message
+• Making handouts and slides with a mandarin pinyin converter open beside your document
+• Looking up the hanzi when you only know the sound
+• Copying a short phrase for a friend who is learning Mandarin
+
+🧭 Ways to read a word
+Select any word and the panel shows its reading. Paste a paragraph and the same panel works as a pinyin translator for the whole text, with the English gloss under each word, so pinyin to english sits on the same screen.
+
+For the other direction, one input also takes a hanzi to pinyin converter job: type a sound, pick the character and copy both.
+
+🎓 For learners
+Start with a short text. A paragraph from a news site is enough for a first session. Say it aloud with the tone marks on, then switch annotation off and try again. The words you could not recall are the ones to copy into your study list.
+
+Use the video mode for listening practice. Subtitles with tone marks let you hear a phrase and see it written at the same moment.
+
+📷 Pictures, files and voice
+Open a picture, a scanned page, a PDF or a Word document in the panel. Text recognition runs on your device, and the readings appear as soon as the text is found. A Listen button reads the text aloud, and the microphone button dictates in Mandarin when typing characters is slow.
+
+To turn a whole page into readings, translate chinese to pinyin with page annotation, or paste a paragraph and convert chinese characters to pinyin in the field.
+
+⚙️ Reading options
+- Tone marks over vowels, spaced syllables, tone numbers or bopomofo
+- Colored tones, so each tone is recognizable at a glance
+- Tone change of 一 and 不, so yí gè and bú shì read the way people say them
+- Adjustable text size in the panel and for readings on web pages
+
+Official website: pinyinconvert.com
+
+🔒 Privacy
+There is no account. Text, pictures and PDFs are processed on your device. Translation, text recognition and the Xiao Ya voice use small models that are downloaded once, on first use, and kept in your browser. The extension counts anonymous usage events and never your text.
+
+❓ What does it do?
+💡 It writes the pronunciation of Chinese characters in Latin letters, with tone marks. It works in the side panel and on web pages.
+❓ Does it work on every site?
+💡 It runs on any page that has Chinese text and works as a chinese to pinyin converter there, with the side panel next to the page.
+❓ Can I type English?
+💡 Yes. Type an English word and the Chinese characters come back with their readings, an english to chinese pinyin lookup for travel phrases.
+❓ Can I go from a sound to the character?
+💡 Yes: pinyin to characters works by typing a sound and choosing from the list.
+❓ Which characters does it read?
+💡 Simplified and Traditional. Readings are generated automatically, so names and rare words can deserve a second look in a dictionary.

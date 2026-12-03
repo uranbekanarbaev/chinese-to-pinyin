@@ -1,0 +1,32 @@
+Converter ng Tsino sa Pinyin - Pinyin Converter
+Madali — Chinese pinyin sa Edge: inilalagay ng side panel ang tone sa ibabaw ng hanzi at English sa ilalim.
+---
+🔍 Basa sa ibabaw ng bawat karakter
+Isinusulat ng extension ang bigkas sa mismong itaas ng bawat Chinese na karakter. Nakabukas ang side panel ng Edge sa tabi ng pahina, kaya kita ang teksto at nasa itaas ang mga tone.
+
+🚀 Tatlong hakbang
+1️⃣ Idagdag ang extension at i-pin mula sa menu
+2️⃣ Buksan ang side panel, mag-paste o pumili ng Chinese text
+3️⃣ Basahin ang mga tone o i-on ang annotation sa pahina
+
+🎯 Mga tampok
+➤ Tone sa anyong marka, numero, o payak na letra, ikaw ang pipili
+➤ Mula isang salita hanggang buong talata, sabay-sabay
+➤ Mag-type ng tunog at piliin ang hanzi: pinyin to chinese sa isang click
+➤ Mag-type ng salitang English: english to pinyin sa isang hakbang, at pinyin to english kapag kabaligtaran
+
+📷 Larawan, file, at boses
+Binabasa sa mismong device mo ang mga larawan, scan, PDF, at Word file. Isang button ang bumabasa nang malakas, at isinusulat ng mikropono ang sinasabi mo sa Mandarin. Pakinggan ang pinyin pronunciation sa Listen button; gumagana rin ito bilang english to chinese pinyin.
+
+Opisyal na website: pinyinconvert.com
+
+🔒 Privacy
+Walang account at walang ipinapadalang teksto. Sa browser nangyayari ang lahat; minsan lang dina-download ang maliliit na model. Anonymous na event lang ang binibilang.
+
+❓ Ano ang pinyin meaning?
+💡 Pagsulat ng bigkas ng Chinese gamit ang Latin letters at tone marks.
+
+❓ What is pinyin?
+💡 Ito ang paraan ng pagsulat kung paano binibigkas ang bawat salitang Chinese, gamit ang alpabetong Latin.
+❓ Sa lahat ba ng pahina ito gagana?
+💡 Sa anumang pahinang may Chinese text, maliban sa mga internal page ng browser.

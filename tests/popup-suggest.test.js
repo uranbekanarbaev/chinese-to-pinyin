@@ -42,32 +42,37 @@ beforeAll(async () => {
 
 afterEach(async () => { await leave(); click($('clear')); await sleep(30); $('suggest').classList.add('hidden'); });
 
+const waitForChips = async () => { for (let i = 0; i < 60 && !document.querySelector('#suggest-cands .cand'); i++) await sleep(50); };
+const chips = () => [...document.querySelectorAll('#suggest-cands .cand')].map(b => b.textContent);
+const caretAt = n => { const node = [...$('source').childNodes].find(x => x.nodeType === 3) || $('source').firstChild; const r = document.createRange(); r.setStart(node, n); r.collapse(true); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+
+// owner, 2026-12-02: letters typed in the text get candidates at once (characters as pinyin, the Chinese as English), never a "switch to…" button
 describe('in the plain text view', () => {
-  test('pinyin typed there offers Pinyin → 汉字, and the button moves it over', async () => {
-    type($('source'), 'nihao'); await waitForHint();
-    expect(hint()).toEqual({ shown: true, label: 'Looks like pinyin', buttons: ['Pinyin → 汉字'] });
-    click($('suggest-1')); await sleep(60);
-    expect(inMode()).toBe('pinyin');
-    expect($('pinyin-input').value).toBe('nihao');
-    expect(editorText()).toBe('你好');                              // the characters are in the text; the letters left the field
-    expect($('pinyin-preview').textContent).toBe('你好');
-    expect(hint().shown).toBe(false);
+  test('pinyin typed there offers the characters at once, and a tap puts them in the text', async () => {
+    type($('source'), 'nihao'); await waitForHint(); await waitForChips();
+    expect(hint().shown).toBe(true);
+    expect(hint().buttons).toEqual([]);
+    expect(chips()[0]).toBe('1 你好');
+    document.querySelector('#suggest-cands .cand').click(); await sleep(60);
+    expect(inMode()).toBe('chinese');
+    expect(editorText()).toBe('你好');
   });
-  test('a word that is both pinyin and English (you, he, can) offers both', async () => {
-    type($('source'), 'you'); await waitForHint();
-    expect(hint().buttons).toEqual(['Pinyin → 汉字', 'English → 汉字']);
+  test('pinyin with tone marks gets the characters too', async () => {
+    type($('source'), 'nǐ hǎo'); await waitForHint(); await waitForChips();
+    expect(chips()).toContain('1 你好');
   });
-  test('pinyin with tones offers only Pinyin → 汉字', async () => {
-    type($('source'), 'nǐ hǎo'); await waitForHint();
-    expect(hint().buttons).toEqual(['Pinyin → 汉字']);
+  test('English gets its Chinese, marked EN, and a tap puts it in the text', async () => {
+    type($('source'), 'thank you'); await waitForHint(); await sleep(60);
+    expect(chips()).toContain('EN 谢谢');
+    expect(hint().buttons).toEqual([]);
+    document.querySelector('#suggest-cands .cand-en').click(); await sleep(60);
+    expect(editorText()).toBe('谢谢');
   });
-  test('English offers English → 汉字 and the button moves the words into the English box', async () => {
-    type($('source'), 'thank you'); await waitForHint();
-    expect(hint()).toEqual({ shown: true, label: 'Looks like English', buttons: ['English → 汉字'] });
-    click($('suggest-1')); await sleep(80);
-    expect(inMode()).toBe('english');
-    expect($('english-input').value).toBe('thank you');
-    expect(editorText()).toBe('');
+  test('letters typed in the middle of the text are replaced right there', async () => {
+    type($('source'), '你好nihao世界'); caretAt(7); $('source').dispatchEvent(new Event('input', { bubbles: true })); await waitForHint();
+    expect(chips()[0]).toBe('1 你好');
+    document.querySelector('#suggest-cands .cand').click(); await sleep(60);
+    expect(editorText()).toBe('你好你好世界');
   });
   test('Chinese, one letter and an empty field offer nothing; the hint goes when the text is gone', async () => {
     type($('source'), '你好'); await waitForHint(); expect(hint().shown).toBe(false);

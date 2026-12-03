@@ -1,0 +1,50 @@
+Kinesiska till pinyin-konverterare - Pinyin Converter
+Enkelt — Kinesiska till pinyin i Opera: toner över hanzi på sidan, och hanzi hittas via ljud i popup-fönstret.
+---
+Pinyin Converter öppnas från Operas verktygsfält och lägger till uttalet i kinesisk text på forum och nyhetssidor. Text kan också klistras in i popup-fönstret.
+
+🚀 Så kommer du igång
+1️⃣ Installera tillägget och fäst det i verktygsfältet
+2️⃣ Öppna popup-fönstret, klistra in kinesisk text eller besök en kinesisk sida
+3️⃣ Läs resultatet, eller slå på sidannotering så att uttalet står över varje rad
+4️⃣ Kopiera resultatet i det format dina anteckningar behöver
+
+🎯 Vad det gör
+➤ Tontecken, tonnummer eller vanliga bokstäver, som du vill
+➤ Enskilda ord, hela meningar och långa stycken
+➤ Förenklade och traditionella tecken på samma skärm
+➤ Skriv ett ljud och välj hanzi i listan, den omvända vägen
+➤ Skriv ett engelskt ord och få hanzi med uttal, som chinese pinyin i ett steg
+
+Uttalet beror på sammanhanget: 银行 läses yín háng och 行长 läses háng zhǎng.
+
+📖 När det hjälper
+• Läsa kinesiska nyheter och inlägg
+• Kontrollera tonen innan du talar: mā, má, mǎ och mà är fyra olika ord
+• Läsa skyltar och menyer utan att öppna en ordbok
+• Hitta hanzi när du bara kan ljudet, och se chinese pinyin to english på samma skärm
+
+🎓 För dig som lär dig
+Börja med en kort passage. Ett stycke från en nyhetssida räcker för första passet. Läs högt medan tontecknen syns, stäng sedan av annoteringen och läs igen. Orden du inte mindes är de som ska in på studielistan. För att höra dem finns också knappen Lyssna. Som hanzi to pinyin converter fungerar panelen även för långa stycken.
+
+📷 Bilder, filer och röst
+Öppna en bild, en skanning, en PDF eller ett Word-dokument i panelen. Textigenkänningen körs på din enhet och uttalet visas så fort texten hittats. Knappen Lyssna läser upp texten och mikrofonknappen dikterar på mandarin.
+
+⚙️ Inställningar
+- Tontecken (pīnyīn), åtskilda stavelser, tonnummer eller bopomofo
+- En egen färg för varje ton
+- Tonväxling hos 一 och 不: yí gè och bú shì läses som man säger dem
+- Storlek i panelen och i uttalen på sidor
+
+🔒 Integritet
+Inget konto. Text, bilder och PDF-filer behandlas på din enhet. Översättning, textigenkänning och rösten Xiao Ya använder små modeller som hämtas en gång vid första användningen och sparas i webbläsaren. Tillägget räknar bara anonyma användningshändelser och läser inte din text.
+
+❓ Vad är pinyin?
+💡 Det är uttalet av hanzi skrivet med latinska bokstäver och tontecken. Det fungerar i panelen och på webbsidor.
+❓ Går det att använda åt andra hållet?
+💡 Ja. Skriv ett ljud och välj hanzi i listan.
+
+Officiell webbplats: pinyinconvert.com
+
+❓ Fungerar det på alla sidor?
+💡 På varje sida med kinesisk text. Webbläsarens interna sidor går inte att annotera.

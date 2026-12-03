@@ -1,0 +1,266 @@
+=== chrome
+Penukar Pinyin - Pinyin Converter
+Chinese characters to pinyin di panel sisi. Penukar pinyin yang menanda nada pada teks Cina dan mencari hanzi daripada bunyi.
+---
+🔍 Pinyin di atas setiap aksara
+Pinyin Converter meletakkan bacaan di atas setiap aksara Cina dan, jika anda mahu, maksud bahasa Inggeris di bawahnya. Buka panel sisi di sebelah mana-mana halaman, tampal satu ayat, atau pilih beberapa perkataan.
+
+🚀 Cara bermula
+1️⃣ Pasang sambungan dan semat pada bar alat
+2️⃣ Buka panel sisi penukar pinyin dan tampal teks Cina, atau lawati halaman dalam bahasa Cina
+3️⃣ Baca hasilnya, atau hidupkan anotasi halaman supaya bacaan muncul di atas setiap baris
+4️⃣ Salin hasil dalam format yang sesuai dengan nota anda
+
+🎯 Apa yang dilakukan penukar pinyin ini
+➤ Chinese characters to pinyin dengan tanda nada, nombor nada, atau huruf biasa
+➤ Satu perkataan, ayat penuh, sehingga perenggan panjang
+➤ Aksara ringkas dan tradisional dalam satu chinese pinyin converter
+➤ Pinyin to chinese: taip bunyi dan pilih hanzi yang anda maksudkan daripada senarai
+➤ English to chinese pinyin: taip perkataan Inggeris untuk melihat cara ia ditulis
+
+Panel kekal terbuka semasa anda menatal, jadi penukar pinyin berada di sebelah artikel dan tidak menutupnya. Bacaan mengikut konteks: 银行 dibaca yín háng, manakala 行长 dibaca háng zhǎng.
+
+🪟 Mengapa panel sisi
+Panel sisi mengekalkan penukar pinyin di sebelah artikel, jadi anda tidak bertukar tab setiap kali bertemu aksara asing. Untuk artikel panjang, penukar pinyin bekerja sedikit demi sedikit supaya halaman kekal lancar, dan teks Inggeris pada halaman dwibahasa tidak diubah.
+
+📖 Bila ia berguna
+• Membaca berita dan hantaran media sosial dalam bahasa Cina
+• Menyemak nada sebelum menyebut perkataan, kerana mā, má, mǎ, dan mà ialah empat perkataan berbeza
+• Menyalin bacaan ke senarai kad imbas atau lembaran belajar
+• Menulis mesej apabila anda hanya ingat bunyinya
+• Mencari bacaan pinyin pada menu atau papan tanda dengan penukar pinyin, tanpa membuka tab kamus
+
+🧭 Dua cara membaca satu perkataan
+Kadangkala bunyi yang diperlukan, kadangkala aksara. Pilih mana-mana perkataan dan bacaannya muncul, atau tampal satu perenggan dan guna panel yang sama sebagai penukar pinyin untuk seluruh teks. Hanyu pinyin yang ditulis di atas aksara membantu menyebut nama dengan betul.
+
+Untuk arah sebaliknya, penukar pinyin dan aksara berkongsi satu ruang input: taip bunyi, pilih aksara, dan salin kedua-duanya. Pinyin keyboard berasingan tidak diperlukan.
+
+🎓 Untuk pelajar
+Mulakan dengan teks pendek. Satu perenggan daripada laman berita sudah cukup untuk sesi pertama. Baca kuat dengan tanda nada dihidupkan, matikan anotasi, kemudian baca sekali lagi. Perkataan yang anda tidak ingat ialah perkataan yang patut masuk ke senarai belajar. Mod video membantu latihan mendengar kerana sarikata yang ada bacaan membolehkan anda mendengar frasa dan melihat tulisannya serentak.
+
+📷 Gambar, fail, dan suara
+Buka foto, imbasan, PDF, atau dokumen Word dalam panel. Pengecaman teks berjalan pada peranti anda, dan bacaan muncul sebaik sahaja teks ditemui. Butang Dengar membacakan teks, dan butang mikrofon mendikte dalam bahasa Mandarin apabila menaip aksara terasa perlahan.
+
+Perlukan maksud juga? Di bawah setiap perkataan, panel meletakkan maksud bahasa Inggeris, jadi pinyin translator ini menunjukkan bunyi dan makna bersama.
+
+⚙️ Pilihan penukar pinyin
+- Tanda nada (pīnyīn), suku kata berjarak, nombor nada, atau bopomofo
+- Nada berwarna supaya mudah dikenali
+- Perubahan nada bagi 一 dan 不, supaya yí gè dan bú shì dibaca seperti sebutan sebenar
+- Saiz teks boleh laras dalam panel dan pada bacaan halaman web
+
+🔒 Privasi
+Tiada akaun diperlukan untuk penukar pinyin ini. Teks, gambar, dan PDF diproses pada peranti anda. Terjemahan, pengecaman teks, dan suara Xiao Ya menggunakan model kecil yang dimuat turun sekali semasa penggunaan pertama dan disimpan dalam pelayar. Sambungan ini mengira peristiwa penggunaan tanpa nama dan tidak pernah membaca teks anda.
+
+❓ Apakah pinyin, dan apa fungsi penukar pinyin?
+💡 Pinyin menulis sebutan aksara Cina dalam huruf Latin dengan tanda nada. Sambungan ini melakukannya dalam panel sisi dan pada halaman web.
+❓ Boleh dibalikkan daripada pinyin ke aksara?
+💡 Boleh. Taip bunyi dan pilih daripada senarai. Pinyin tones juga dikenali dalam bentuk nombor.
+❓ Adakah penukar pinyin berfungsi di semua laman?
+💡 Pada mana-mana halaman yang mengandungi teks Cina, dan panel sisi berada di sebelahnya.
+❓ Bagaimana dengan teks tradisional?
+💡 Ringkas dan tradisional kedua-duanya dibaca. Nama dan perkataan jarang patut disemak dalam kamus kerana bacaan dijana secara automatik.
+
+=== edge
+Penukar Pinyin - Pinyin Converter
+Hanzi dan pinyin dalam Edge: translate chinese to pinyin terus pada halaman, dengan penukar pinyin untuk teks yang anda tampal.
+---
+📌 Pinyin pada halaman yang sedang dibaca
+Pinyin Converter menambah pinyin pada teks Cina yang anda buka dalam Edge. Halaman, sarikata video, teks tampalan, dan fail dilayan dengan cara yang sama, dan maksud bahasa Inggeris boleh diletakkan di bawah bacaan jika anda memilihnya.
+
+🧩 Sediakan dalam Edge
+1️⃣ Tambah sambungan daripada Edge Add-ons dan paparkan pada bar alat
+2️⃣ Klik ikon untuk membuka panel penukar pinyin
+3️⃣ Tampal teks, atau tekan butang halaman untuk menganotasi tab semasa
+4️⃣ Pilih rupa bacaan dan salin
+
+💼 Siapa yang menggunakan penukar pinyin ini
+▸ Penterjemah yang menyemak nama sebelum dimasukkan ke dokumen
+▸ Guru yang menyediakan lembaran bacaan
+▸ Pelajar dengan senarai chinese characters to pinyin untuk dihafal
+▸ Pelancong di hadapan menu, papan tanda, atau pengumuman stesen
+▸ Rakan sekerja yang membaca bahasa Cina perlahan dan mahukan bunyi di sebelah aksara
+
+🎯 Apa yang ditukar
+➤ Chinese pinyin daripada aksara, dengan tanda nada, nombor nada, atau huruf biasa
+➤ Perkataan, ayat, dan artikel panjang
+➤ Pinyin dan hanzi dalam satu paparan, dengan maksud bahasa Inggeris di bawah perkataan
+➤ Pinyin to chinese: taip suku kata dan pilih aksara daripada calon
+➤ Aksara ringkas dan tradisional dibaca oleh penukar pinyin yang sama
+
+Konteks menentukan bacaan, jadi 银行 ialah yín háng dan 行长 ialah háng zhǎng. Alat yang mengabaikan konteks akan tersilap pada kedua-dua perkataan itu.
+
+🌐 Membaca tanpa meninggalkan tab
+Perkhidmatan dalam talian meminta anda menyalin teks daripada halaman dan menampalnya di tempat lain. Di sini bacaan muncul pada halaman itu sendiri. Tekan butang halaman, dan setiap baris Cina mendapat pinyin di atas aksara. Tekan sekali lagi untuk mengalihkannya.
+
+Untuk satu perkataan, pilihnya dan ikon kecil muncul di sebelah. Satu klik menunjukkan bunyinya.
+
+🏢 Kegunaan di tempat kerja
+Apabila membaca e-mel, kontrak, atau halaman produk dalam bahasa Cina, penukar pinyin membantu anda menyebut nama rakan niaga dengan betul. Tampal nama ke dalam panel, lihat nadanya, dan salin hasil penukar pinyin ke nota mesyuarat. Nama orang dan tempat tetap patut disemak pada sumbernya.
+
+🧰 Petua untuk Edge
+Tab menegak dan panel sisi meninggalkan ruang untuk bacaan di sebelah artikel. Di sebelah halaman, penukar pinyin mengekalkan kedudukan anda dalam teks panjang.
+
+🔤 Menaip dan mencari
+Arah sebaliknya juga ada. Taip satu suku kata dan panel menyenaraikan aksara yang sepadan, dengan bacaan di sebelah setiap calon. Pinyin tones boleh ditulis dengan tanda atau nombor. Pinyin translator dengan satu tampalan menterjemah ayat penuh, dan maksud bahasa Inggeris di bawah setiap perkataan melengkapkan chinese pinyin to english.
+
+📷 Gambar, PDF, dan suara
+Buka tangkapan skrin, imbasan, PDF, atau dokumen Word dalam panel. Pengecaman teks berjalan pada peranti anda, dan bacaan muncul selepas teks ditemui. Butang Dengar membacakan teks, dan mikrofon mendikte dalam bahasa Mandarin.
+
+🛠️ Tetapan penukar pinyin
+- Rupa bacaan: tanda nada, suku kata berjarak, nombor nada, atau bopomofo
+- Satu warna bagi setiap nada
+- Peraturan untuk 一 dan 不 supaya yí gè dan bú shì sepadan dengan pertuturan
+- Saiz teks untuk panel dan untuk bacaan pada halaman
+
+💡 Tabiat ringkas untuk pelajar
+Baca kuat satu ayat sambil nada kelihatan. Sembunyikan anotasi dan baca lagi. Salin perkataan yang tersangkut ke senarai. Sepuluh minit sehari dengan penukar pinyin ini lebih berguna daripada satu sesi panjang setiap minggu.
+
+🔒 Apa yang kekal pada komputer anda
+Penukar pinyin tidak memerlukan akaun. Teks, gambar, dan PDF diproses pada peranti. Model untuk terjemahan, pengecaman teks, dan suara Xiao Ya dimuat turun sekali semasa penggunaan pertama dan disimpan dalam pelayar. Sambungan ini mengira peristiwa tanpa nama, misalnya penekanan butang, dan tidak membaca teks anda.
+
+❓ Adakah penukar pinyin memerlukan akaun?
+💡 Tidak, semuanya berjalan pada peranti anda.
+❓ Apakah pinyin, dan apa bezanya dengan hanzi?
+💡 Pinyin ialah bunyi yang ditulis dengan huruf Latin. Hanzi ialah aksaranya.
+❓ Adakah penukar pinyin membaca halaman secara automatik?
+💡 Ia menganotasi halaman apabila butang ditekan. Anotasi automatik untuk semua halaman boleh dihidupkan dalam tetapan.
+❓ Adakah penukar pinyin memahami sarikata?
+💡 Ya, sarikata video mendapat bacaan di atas aksara dengan gaya yang sama seperti halaman.
+❓ Bolehkah hanyu pinyin nama diketahui?
+💡 Bacaan muncul di atas aksara, dan maksud bahasa Inggeris di bawah. Nama dan perkataan jarang patut disemak dalam kamus.
+
+=== firefox
+Penukar Pinyin - Pinyin Converter
+Chinese pinyin untuk Firefox: hanzi to pinyin pada halaman, penukar pinyin yang mengekalkan teks anda pada peranti sendiri.
+---
+🦊 Pinyin untuk Firefox
+Pinyin Converter menulis bacaan di atas aksara Cina, dalam tetingkap kecil yang anda buka daripada bar alat dan pada halaman yang anda baca. Teks kekal dalam pelayar, dan tiada apa dihantar ke pelayan untuk ditukar.
+
+📍 Minit pertama
+1️⃣ Tambah sambungan ke Firefox dan semat pada bar alat
+2️⃣ Buka tetingkap penukar pinyin dan tampal satu ayat Cina
+3️⃣ Baca pinyin di atas setiap aksara, kemudian salin
+4️⃣ Tekan butang halaman untuk menganotasi tab yang terbuka
+
+🎯 Apa yang boleh dilakukan penukar pinyin
+➤ Chinese characters to pinyin dengan tanda nada, nombor nada, atau huruf biasa
+➤ Perkataan, ayat, sehingga perenggan panjang
+➤ Aksara ringkas dan tradisional dalam satu chinese pinyin converter
+➤ Pinyin to chinese: taip suku kata dan pilih aksara daripada senarai
+➤ Terus pada halaman, di atas setiap baris teks
+
+Bacaan mengikut konteks. Dalam 银行 aksara kedua dibaca háng, dan dalam 行长 aksara pertama háng, kedua zhǎng. Alat yang membaca satu aksara demi satu aksara akan terlepas perkara itu.
+
+🧩 Mengapa tetingkap kecil sudah cukup
+Tetingkap kecil penukar pinyin dibuka daripada bar alat dan mengingati teks terakhir serta gaya pilihan anda. Tutup untuk membaca, buka semula tanpa mula dari awal. Tetapan terpakai pada tetingkap dan bacaan pada halaman, jadi penukar pinyin kelihatan seragam di mana-mana.
+
+🧠 Membaca halaman
+Tekan butang halaman dan setiap baris Cina mendapat pinyin di atas aksara. Tekan sekali lagi dan halaman kembali seperti asal. Pilih satu perkataan dan ikon kecil muncul di sebelah, jadi anda boleh menyemak satu bunyi tanpa menganotasi apa-apa.
+
+Bacaan melekat pada teks. Menatal, mencari, dan memilih berfungsi seperti biasa, dan susun atur halaman tidak berubah.
+
+🀄 Dua tulisan, satu bacaan
+Penukar pinyin yang baik mesti membaca kedua-dua tulisan. Teks tradisional dari Taiwan atau Hong Kong mendapat bacaan yang sama seperti teks ringkas dari tanah besar, dan hanzi to pinyin pada halaman dwibahasa membiarkan perkataan Inggeris tidak diusik.
+
+⌨️ Menaip bunyi
+Hanyu pinyin boleh ditaip dalam tetingkap sambungan. Tulis suku kata dengan nombor nada, tanda nada, atau tanpa nada, dan pinyin keyboard terbina dalam menyenaraikan aksara yang sepadan. Pilih satu, dan perkataan itu masuk ke teks bersama bacaannya. Perkataan yang dipilih boleh ditukar kepada calon lain atau dipecahkan kepada suku kata, jadi nama tidak perlu ditaip sekeping-sekeping.
+
+✏️ Kegunaan untuk belajar
+• Menyediakan lembaran bacaan dengan pinyin di atas setiap baris menggunakan penukar pinyin
+• Menyemak nada sebelum menyebut perkataan: mā, má, mǎ, dan mà ialah empat perkataan berbeza
+• Menyalin pinyin sahaja, atau aksara bersama pinyin, ke senarai kad
+• Membaca halaman Cina dengan penukar pinyin apabila aksara mendahului perbendaharaan kata anda
+• Mencari aksara daripada bunyi selepas mendengar perkataan dalam video, terus dalam penukar pinyin
+
+🔧 Pilihan penukar pinyin
+- Tanda nada (pīnyīn), suku kata berjarak, nombor nada, atau bopomofo
+- Nada berwarna, satu warna bagi setiap nada
+- Perubahan nada bagi 一 dan 不 supaya yí gè dan bú shì dibaca seperti pertuturan
+- Saiz teks untuk tetingkap dan untuk bacaan pada halaman web
+
+🧭 Untuk yang banyak membaca
+Gunakan penukar pinyin pada petikan pendek dahulu. Satu perenggan berita atau mesej daripada kawan sudah cukup untuk satu sesi. Baca kuat dengan tanda nada kelihatan, sembunyikan bacaan, baca lagi, dan catat perkataan yang membuat anda tersangkut. Seminggu kemudian senarai itu menunjukkan aksara mana yang terus berulang.
+
+Halaman dalam talian biasanya memerlukan salin dan tampal. Di sini bacaan berada pada halaman yang sudah terbuka, dan anda tidak kehilangan kedudukan dalam teks panjang.
+
+🔒 Data anda dalam Firefox
+Tiada akaun untuk penukar pinyin. Penukaran berjalan pada peranti anda. Kiraan penggunaan, misalnya penekanan butang, tanpa nama dan pilihan: Firefox meminta persetujuan anda untuk data seperti ini, dan sambungan tidak menghantar apa-apa jika anda menolak. Teks anda tidak pernah termasuk di dalamnya.
+
+❓ Apakah pinyin, dan adakah penukar pinyin perlukan internet?
+💡 Pinyin menulis sebutan aksara Cina dalam huruf Latin. Penukaran berjalan pada peranti, jadi membaca satu ayat atau halaman tidak memerlukan sambungan.
+❓ Aksara apa yang dibaca?
+💡 Ringkas dan tradisional. Nama dan perkataan jarang patut disemak dalam kamus.
+❓ Sesuaikah untuk artikel panjang?
+💡 Ya, melalui butang halaman. Halaman panjang dianotasi sedikit demi sedikit supaya halaman kekal lancar.
+❓ Ada pinyin translator untuk satu aksara?
+💡 Pilih aksara dan klik ikon kecil di sebelahnya.
+
+=== opera
+Penukar Pinyin - Pinyin Converter
+Baca halaman Cina dalam Opera: penukar pinyin, english to chinese pinyin untuk frasa pendek, dan hanzi melalui bunyi.
+---
+🔠 Bahasa Cina yang boleh dibaca kuat
+Pinyin Converter berada pada bar alat Opera dan menulis pinyin di atas aksara Cina. Sesuai untuk utas forum, berita, halaman produk, dan mesej sembang, atau tampal apa-apa teks ke dalam tetingkapnya.
+
+1. Tambah sambungan penukar pinyin ke Opera dan semat ikonnya
+2. Buka tetingkap, tampal teks Cina, dan baca pinyin di atasnya
+3. Tekan butang halaman untuk menganotasi tab yang sedang anda lihat
+4. Salin pinyin, atau aksara bersama pinyinnya
+
+🎯 Di dalam penukar pinyin
+➤ Hanzi dengan pinyin di atasnya: nada dalam bentuk tanda, nombor, atau huruf tanpa nada
+➤ Translate chinese to pinyin untuk satu perkataan, ayat, atau artikel penuh
+➤ Chinese pinyin to chinese: taip bunyi dan aksara yang sepadan muncul sebagai senarai
+➤ Carian aksara dengan bacaan di sebelah setiap calon
+➤ Teks ringkas dan tradisional dibaca dengan cara yang sama
+
+Satu perkataan boleh mempunyai beberapa bacaan, dan teks sekelilingnya memilih yang betul. 重 dibaca chóng dalam 重新 dan zhòng dalam 重要. Alat yang hanya melihat satu aksara akan salah pada separuh kes sebegini.
+
+📰 Membaca pada halaman
+Apabila anotasi dihidupkan, setiap baris Cina membawa pinyin di atas aksara, dan susun atur halaman kekal sama. Matikan, dan halaman kembali biasa. Untuk satu perkataan asing, pilihnya, dan ikon kecil membuka bacaannya tanpa menyentuh bahagian lain.
+
+Sarikata juga boleh. Hidupkan pilihan sarikata dan baris video mendapat bacaan di atasnya, supaya anda dapat mendengar frasa dan melihat cara membacanya.
+
+⌨️ Menaip, bukan menyalin
+Pinyin keyboard tambahan tidak diperlukan. Masukkan suku kata dengan nombor atau tanda nada, kemudian pilih aksara daripada senarai. Dalam arah ini penukar pinyin paling membantu, misalnya apabila kawan menghantar mesej suara dan anda mahu membalas dengan aksara.
+
+Taip satu perkataan Inggeris dan tetingkap mengembalikan aksara Cina beserta bacaannya, jadi frasa pendek untuk perjalanan boleh dicari terus.
+
+🍎 Untuk guru dan sembang kumpulan
+Penukar pinyin menjimatkan masa semasa menyediakan lembaran bacaan: tampal teks, pilih gaya, dan salin pinyin dengan aksara di atasnya. Lajur bacaan membantu pelajar yang masih belajar mengenali aksara.
+
+🧩 Satu tetingkap sepanjang hari
+Tetingkap menyimpan teks terakhir dan gaya anda, jadi boleh ditutup untuk membaca dan dibuka semula tanpa mengulang. Tetapan terpakai serentak pada tetingkap dan bacaan pada halaman, jadi penukar pinyin kelihatan seragam di mana-mana.
+
+📸 Foto, fail, dan suara
+Jatuhkan foto, imbasan, PDF, atau fail Word ke dalam tetingkap. Sambungan menemui teks pada peranti kemudian menambah bacaan. Tekan Dengar untuk mendengar teks, atau guna mikrofon untuk mendikte dalam bahasa Mandarin. Maksud bahasa Inggeris dipaparkan di bawah perkataan, jadi pinyin dan maknanya kelihatan bersama.
+
+🪄 Tetapan penukar pinyin di Opera
+- Gaya bacaan: tanda di atas vokal, suku kata berjarak, nombor untuk nada, atau bopomofo
+- Warna berasingan bagi setiap nada
+- Peraturan untuk 一 dan 不 merangkumi 一个 dan 不是
+- Saiz fon dalam tetingkap dan pada halaman beranotasi
+
+🌏 Dua tulisan
+Teks tradisional dari Taiwan atau Hong Kong mendapat bacaan yang sama seperti teks ringkas. Tajuk lagu, tajuk filem, dan komen video boleh dibaca, dan penukar pinyin tidak mengubah susun atur halaman apabila anotasi dihidupkan. Pinyin tones diwarnakan jika anda mahu, dan chinese pinyin to english tersedia melalui maksud di bawah perkataan, manakala hanzi to pinyin berlaku pada baris yang sama.
+
+📚 Idea latihan
+• Ambil satu perenggan pendek, baca kuat dengan pinyin, kemudian tanpa pinyin
+• Tulis pinyin dan maksud perkataan yang tersilap, kemudian uji diri sendiri
+• Apabila aksara jarang, bandingkan penukar pinyin dengan kamus
+• Baca sejarah sembang dengan bacaan di sebelah setiap mesej
+
+🔐 Privasi
+Penukar pinyin tidak memerlukan akaun. Teks, foto, dan PDF anda dikendalikan pada peranti. Terjemahan, pengecaman teks, dan suara Xiao Ya menggunakan model kecil yang diambil sekali semasa larian pertama dan disimpan dalam pelayar. Hanya kiraan penggunaan tanpa nama yang keluar daripada sambungan, bukan teks halaman.
+
+❓ Adakah penukar pinyin untuk Opera sudah diuji?
+💡 Ya, versi ini diuji pada Opera sebelum diterbitkan.
+❓ Adakah penukar pinyin berfungsi dalam setiap tab?
+💡 Ia berfungsi pada halaman yang membenarkan sambungan. Halaman dalaman pelayar tidak boleh dianotasi, dan tetingkap memberitahu perkara itu.
+❓ Bolehkah ia membaca aksara tradisional?
+💡 Boleh, kedua-dua jenis tulisan.
+❓ Bolehkah dikte digunakan dengan penukar pinyin?
+💡 Boleh, butang mikrofon mendikte dalam bahasa Mandarin dan bacaan muncul serta-merta.
+❓ Bagaimana jika nama dibaca pelik?
+💡 Semak nama dalam kamus, kerana bacaan dijana secara automatik.

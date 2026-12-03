@@ -1,0 +1,34 @@
+Convertor pinyin - Pinyin Converter
+Pinyin în Opera: tonurile peste hanzi chiar pe pagină, sunetul la un clic distanță în panou.
+---
+🗣️ Pinyin chiar pe pagină
+În Opera extensia deschide un panou chiar pe pagină, fără clic în bara de instrumente. Pune citirea peste hanzi și lasă textul acolo unde era.
+
+📌 Când ajută
+- Citirea știrilor chinezești
+- Descifrarea indicatoarelor, meniurilor și conversațiilor
+- Verificarea tonurilor înainte de a vorbi
+
+🔴 Cum
+① Instalați extensia și lăsați-o fixată în meniu
+② Selectați sau lipiți text chinezesc
+③ Citiți pronunția sau porniți adnotarea paginii
+
+✨ Funcții
+• Tonuri ca semne, ca cifre, ca litere simple sau ca bopomofo
+• Câte o culoare pentru fiecare ton
+• Propoziții și paragrafe lungi
+
+🖼️ Fișiere și voce
+Fotografiile, paginile scanate, PDF-urile și fișierele Word trec prin recunoașterea textului, chiar pe dispozitiv. Apăsați Ascultă pentru citirea cu voce tare sau vorbiți la microfon, care scrie în mandarină.
+
+⚠️ Paginile de căutare
+Opera ține extensiile departe de rezultatele căutării până permiteți: deschideți opera://extensions, găsiți Pinyin Converter și activați accesul la aceste pagini.
+
+Site-ul oficial: pinyinconvert.com
+
+🔐 Datele dvs.
+Fără cont. Totul rămâne pe dispozitivul dvs., iar în statistici intră doar evenimente anonime.
+
+❓ Ce este pinyin?
+👉 Felul de a scrie cum se spune fiecare cuvânt chinezesc, cu alfabetul latin.

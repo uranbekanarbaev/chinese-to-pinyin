@@ -1,0 +1,70 @@
+Pinyin Converter
+Hanyu pinyin converter in the Opera toolbar. Writes hanzi to pinyin, and turns chinese pinyin to hanzi when you type.
+---
+📢 Say Chinese out loud
+This Opera add-on writes the sound of every hanzi with its tone mark on top. Click its toolbar button. It handles a Weibo thread, a shop listing, a classmate's message, or anything you drop into its little window.
+
+1. Get it for Opera, then pin the button
+2. Drop some Chinese in the small window and look at the tones
+3. Hit the page switch to mark up the open tab
+4. Grab only the romanization, or hanzi plus sound
+
+🧰 What the small window offers
+➤ Sound over hanzi as accents, digits, or bare Latin letters
+➤ Translate hanzi to pinyin for a word, a line or an entire story
+➤ Type a syllable, get a list of matching hanzi
+➤ Pinyin to character results, each choice labelled with its sound
+➤ Simplified script and Traditional script treated alike
+
+Some hanzi shift their sound with the word around them. 得 is dé inside 得到 but de inside 跑得快. A hanyu pinyin generator blind to neighbours mixes those up.
+
+🖥️ Marking up a whole site
+Flip the switch, and each Chinese line gets its sound printed above it. Layout? Untouched. Flip it back, and you have the plain site again. Only one word puzzling you? Highlight it, tap the tiny icon that pops up.
+
+Videos too. Enable subtitles mode: each caption line shows its sound on top, so you hear a phrase while seeing it spelled.
+
+💬 Write in hanzi
+That small window also goes from han yu pin yin to Chinese. Key in a syllable with a digit or an accent, choose from what pops up. A mandarin pinyin converter earns its keep in this direction, say when you'd like to answer a voice note in hanzi.
+
+Key in an English word: out come hanzi plus their sound. So translate english to chinese pinyin covers quick phrases on a trip.
+
+🏫 In class
+Teachers lean on a chinese pinyin converter for quick worksheets: drop text in, choose a style, grab the output with sound on top. Output from a characters to pinyin converter can go right into a WeChat class group or onto a slide. Before printing, compare what that hanzi to pinyin converter gives against your vocabulary list. Pupils still weak with hanzi get a lot from a column of sounds.
+
+💾 It keeps your last session
+Shut that small window to go read, reopen it later: your last text and style wait for you. Any option you change covers both places, so a new tone colour appears on sites as well.
+
+🖼️ Photos, documents, voice
+Drag in a photo, a scan, a PDF or a .docx. Opera finds its words locally, then adds sounds. Listen speaks it; a mic button takes Mandarin dictation.
+
+🔧 Options
+- Accents on vowels, syllables split by gaps, digits as tones, or bopomofo
+- Tones painted different colours
+- Sandhi for 一 and 不, so 一个 and 不是 match real speech
+- Font size inside that small window and on sites
+
+✅ Practice ideas
+• Speak a short paragraph with tones visible, then once more with them hidden
+• Choose a familiar text, translate pinyin back to meaning silently, compare against its source
+• Convert hanzi to pinyin line after line, list every word you missed
+• Confirm rare hanzi against a dictionary
+• Scroll back through a chat with sounds beside each message
+
+🔐 Your privacy
+Nobody asks you to sign up. Pinyin and photo text recognition stay on your computer. When Opera can't translate or speak a line itself, and every time you dictate, pinyinconvert.com does the job in memory and keeps no copy. Usage tallies are anonymous and never include site text.
+
+❓ Any tab at all?
+💡 Any site where add-ons may run. Opera's start page can't get marked up, and that small window says as much.
+❓ Is Traditional Chinese supported?
+💡 Sure, both scripts.
+❓ Does that mandarin to pinyin converter need a Chinese site?
+💡 No. Paste from wherever you like.
+
+Official website: pinyinconvert.com
+
+❓ Can I use it as an english to pinyin translator?
+💡 Key in English. Hanzi come back with tones, plus a gloss below every word.
+❓ Which standard?
+💡 Putonghua, tone change rules included.
+❓ A name looks off. Now what?
+💡 Look it up. Sounds are produced by software, so names deserve a double check.

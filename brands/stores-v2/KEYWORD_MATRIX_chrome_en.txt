@@ -1,0 +1,30 @@
+brands/stores-v2/chrome/en.txt
+ name : Pinyin Converter
+ short: Easy hanyu pinyin converter for any page: chinese to pinyin with tone marks, plus english to chinese characters. (112)
+  MAIN  hanyu pinyin converter               vol   880 raw  1 own 1 (name 0, short 1) 
+  MAIN  pinyin converter                     vol   880 raw  8 own 3 (name 1, short 1) 
+  MAIN  chinese pinyin converter             vol   260 raw  1 own 1 (name 0, short 0) 
+  MAIN  chinese to pinyin converter          vol   210 raw  1 own 1 (name 0, short 0) 
+  MAIN  mandarin pinyin converter            vol   210 raw  1 own 1 (name 0, short 0) 
+  MAIN  hanzi to pinyin converter            vol   110 raw  1 own 1 (name 0, short 0) 
+  EXTRA pinyin to chinese                    vol  2900 raw  1 own 1 (name 0, short 0) 
+  EXTRA chinese to pinyin                    vol  1600 raw  3 own 1 (name 0, short 1) 
+  EXTRA pinyin to english                    vol   880 raw  1 own 1 (name 0, short 0) 
+  EXTRA english to chinese characters        vol   880 raw  1 own 1 (name 0, short 1) 
+  EXTRA pinyin translator                    vol   590 raw  1 own 1 (name 0, short 0) 
+  EXTRA chinese characters to pinyin         vol   480 raw  1 own 0 (name 0, short 0) 
+  EXTRA character to pinyin                  vol   390 raw  1 own 1 (name 0, short 0) 
+  EXTRA characters to pinyin                 vol   320 raw  1 own 0 (name 0, short 0) 
+  EXTRA chinese words to pinyin              vol   320 raw  1 own 1 (name 0, short 0) 
+  EXTRA pinyin to characters                 vol   210 raw  1 own 1 (name 0, short 0) 
+  EXTRA english to chinese pinyin            vol   210 raw  1 own 1 (name 0, short 0) 
+  EXTRA hanzi to pinyin                      vol   210 raw  1 own 0 (name 0, short 0) 
+  EXTRA translate chinese to pinyin          vol   170 raw  1 own 1 (name 0, short 0) 
+  EXTRA pinyin to hanzi                      vol   140 raw  1 own 1 (name 0, short 0) 
+  EXTRA convert chinese characters to pinyin vol    50 raw  1 own 1 (name 0, short 0) 
+ words 1; top: 
+ FLAGS: 0
+brands/stores-v2/chrome/en.txt: 750 words
+  piny*  20 (2.7%)  forms: pinyin 19, pinyinconvert 1
+  chin*  16 (2.1%)  forms: chinese 16
+  read*  15 (2.0%)  forms: readings 6, reading 4, read 3, reads 2

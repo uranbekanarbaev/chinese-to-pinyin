@@ -1,0 +1,34 @@
+Pinyin-muunnin - Pinyin Converter
+Pinyin Firefoxissa: sivupalkki laittaa äänteet hanzin päälle ja kaikki pysyy laitteellasi.
+---
+🔊 Kiina ja lukutapa sivupalkissa
+Laajennus näyttää ääntämyksen pinyininä kiinalaisten merkkien päällä. Se asuu Firefoxin sivupalkissa, jonka työkalupalkin painike avaa ja sulkee, ja se pysyy paikallaan välilehteä vaihtaessa.
+
+⚙️ Mitä se tekee
+▸ Muuntaa sanoja, lauseita tai kokonaisia kappaleita
+▸ Antaa äänteet merkkeinä, numeroina tai bopomofona
+▸ Näyttää yksinkertaistetut ja perinteiset merkit rinnakkain
+▸ Kirjoitetusta äänestä hanziin, myös englanninkielisistä sanoista
+
+💬 Mihin se sopii
+• Kiinankielisten uutisten ja julkaisujen lukeminen
+• Kylttien ja ruokalistojen selvittäminen
+• Äänteen tarkistaminen ennen puhumista
+
+📚 Opiskelijalle
+Alkuun riittää kappale uutissivustolta. Lue ensin ääneen äänteet näkyvissä, kytke sitten merkintä pois ja lue uudelleen. Mitä unohdat, siirtyy listallesi. Kuuntele-painike lukee lauseen.
+
+✅ Asennus
+1️⃣ Asenna laajennus ja kiinnitä kuvake
+2️⃣ Avaa sivupalkki ja liitä teksti
+3️⃣ Kopioi tulos muodossa, jota muistiinpanosi vaativat
+
+Virallinen sivusto: pinyinconvert.com
+
+🛡️ Yksityisyys
+Ei vaadi tiliä. Tekstit, kuvat ja PDF-tiedostot pysyvät laitteella, ja laajennus laskee vain anonyymeja tapahtumia, ei koskaan tekstiäsi.
+
+❔ Mikä pinyin on?
+💡 Kiinan ääntäminen kirjaimin ja äänteen merkein kirjoitettuna.
+❔ Entä toisin päin?
+💡 Kyllä: kirjoita ääni ja ota hanzi listasta.

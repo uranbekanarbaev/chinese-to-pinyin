@@ -1,0 +1,32 @@
+Pinyin-konverter - Pinyin Converter
+Udvidelse til Opera, der skriver udtalen over kinesiske ord og kan læse dem højt for dig.
+---
+📖 Når du læser kinesisk
+Over 你好 står der nǐ hǎo. I Opera vises panelet oven på selve siden, og den oprindelige tekst bliver hvor den er.
+
+🛠️ Kom i gang
+① Installér Pinyin Converter og sæt den fast i menuen
+② Kopiér et kinesisk ord ind i feltet, eller træk musen hen over det på siden
+③ Læs udtalen i panelet eller over linjerne på siden
+
+🎨 Indstillinger
+• Udtale med tonetegn (mā), tal (ma1), bogstaver uden tegn eller bopomofo
+• Hver tone har sin egen farve
+• Virker på et enkelt ord og på et langt afsnit
+
+🎧 Dokumenter, oplæsning og diktat
+Billeder, scannede sider, PDF og Word-filer kan åbnes, og skriften genkendes lokalt på computeren. Tryk på Lyt for at høre sætningen. Taler du mandarin i mikrofonen, bliver ordene skrevet ned.
+
+👀 Hvor det hjælper
+Ved en kinesisk artikel, et menukort eller en sms. Og til at tjekke tonen, før du taler.
+
+🔎 Virker den ikke i søgeresultater?
+Som standard lader Opera ikke udvidelser køre på søgesider. Åbn opera://extensions, find Pinyin Converter og giv adgang til søgesiderne.
+
+Officiel hjemmeside: pinyinconvert.com
+
+🛡️ Privatliv
+Ingen tilmelding. Pinyin og tekst fra billeder forlader ikke din computer. Kan enheden ikke oversætte eller udtale selv, og altid ved diktat, hjælper pinyinconvert.com; teksten behandles i hukommelsen og gemmes ikke. Statistikken er helt uden navne.
+
+❓ Hvad betyder pinyin?
+👉 Lyden af kinesiske tegn gengivet med vores alfabet.

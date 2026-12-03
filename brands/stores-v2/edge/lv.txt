@@ -1,0 +1,29 @@
+Pinyin pārveidotājs - Pinyin Converter
+Microsoft Edge sānu panelis: virs hanzi parādās izruna, zem tā angliskā nozīme.
+---
+🧭 Ko rāda Edge sānu panelis
+Sānu panelis atveras raksta labajā pusē, un pati lapa paliek redzama. Katrai ķīniešu rakstzīmei iekopētajā teikumā virspusē uzrodas tās lasījums.
+
+🧩 Kas tajā ir
+➤ Tonis pēc jūsu izvēles: ar zīmi, ar ciparu vai bez toņa
+➤ No viena vārda līdz garam rakstam
+➤ Ja zināt tikai skanējumu, piemēram "xie xie", uzrakstiet to un paņemiet 谢谢
+➤ Angliski ierakstot "water", saņemsiet 水 un shuǐ
+
+🪜 Lietošanas secība
+1️⃣ Pievienojiet no Edge Add-ons un izvēlnē piespraudiet ikonu
+2️⃣ Atveriet paneli. Iezīmējiet rindu lapā vai iekopējiet to
+3️⃣ Lasiet turpat panelī vai uzlieciet lasījumu visai lapai
+
+🎤 Foto un runa
+Ekrānuzņēmumā, skenējumā, PDF vai Word failā burtus atrod jūsu dators pats. Skaļruņa poga nolasa teikumu. Ja mikrofonā runājat ķīniski, runātais kļūst par tekstu.
+
+🔒 Kur nonāk jūsu teksts?
+Pinyin un attēlu atpazīšana paliek datorā. Ja ierīce nespēj iztulkot vai nolasīt balsī, teikumu apstrādā pinyinconvert.com serveris, un diktēto ierakstu tas pārvērš tekstā un uzreiz aizmirst. Reģistrēties nevajag, un tiek fiksēts tikai bezvārda klikšķu skaits.
+
+Oficiālā vietne: pinyinconvert.com
+
+❓ Ko nozīmē pinyin?
+💡 Ķīniešu skanējuma pierakstu romiešu alfabētā kopā ar toņa atzīmēm.
+❓ Kur tas nedarbojas?
+💡 Tikai pārlūka iekšējās lapās, kas sākas ar edge://. Citās lapās ar ķīniešu tekstu darbojas.

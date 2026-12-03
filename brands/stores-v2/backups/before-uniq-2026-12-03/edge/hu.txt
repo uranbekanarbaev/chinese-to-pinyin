@@ -1,0 +1,29 @@
+Pinyin konverter - Pinyin Converter
+Pinyin az Edge-ben: az oldalpanel minden hanzi fölé hangsúlyt, alá angol jelentést tesz.
+---
+🔍 Az olvasat minden karakter fölött
+A Pinyin Converter minden kínai karakter fölé teszi az olvasatot. Az Edge oldalpanelje nyitva marad az oldal mellett, így a szöveg szem előtt van, a hangsúlyok pedig fölötte.
+
+🚀 Három lépésben
+1️⃣ Adja hozzá a bővítményt, és rögzítse a menüből
+2️⃣ Nyissa meg az oldalpanelt, és illesszen be vagy jelöljön ki kínai szöveget
+3️⃣ Olvassa a hangsúlyokat, vagy kapcsolja be az oldali jelölést
+
+🎯 Funkciók
+➤ Hangsúlyjelek, számok vagy sima betűk, ahogy kényelmes
+➤ Egyes szavak, mondatok és hosszú bekezdések egyszerre
+➤ Írjon be egy hangot, és válassza ki a keresett hanzit
+➤ Írjon be egy angol szót, és megkapja a hanzit olvasattal
+
+📷 Képek, fájlok és hang
+A képeket, szkenneléseket, PDF-eket és Word-dokumentumokat az eszközén ismeri fel. Egy gomb felolvas, a mikrofon pedig mandarinul diktál.
+
+Hivatalos weboldal: pinyinconvert.com
+
+🔒 Adatvédelem
+Fiók nélkül, szöveg elküldése nélkül. Minden a böngészőben történik; a kis fordító-, felismerő- és hangmodellek egyszer töltődnek le. Csak névtelen események számítanak.
+
+❓ Mi a pinyin?
+💡 A kínai kiejtés latin betűkkel és hangsúlyjelekkel leírva.
+❓ Minden oldalon működik?
+💡 Minden kínai szöveget tartalmazó oldalon, a böngésző belső oldalait kivéve.

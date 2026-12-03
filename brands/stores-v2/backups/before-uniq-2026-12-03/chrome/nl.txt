@@ -1,0 +1,51 @@
+Chinees naar Pinyin - Pinyin Converter
+Eenvoudig — Chinees naar pinyin in het zijpaneel: tonen boven elk teken en hanzi vinden aan de hand van het geluid.
+---
+🔍 De uitspraak boven elk teken
+Pinyin Converter zet de lezing boven elk teken. Open het zijpaneel naast de pagina, plak een zin of selecteer een paar woorden.
+
+🚀 Zo begint u
+1️⃣ Installeer de extensie en zet hem vast op de werkbalk
+2️⃣ Open het zijpaneel, plak Chinese tekst of bezoek een Chinese pagina
+3️⃣ Lees het resultaat, of zet paginaannotatie aan zodat boven elke regel de lezing staat
+4️⃣ Kopieer het resultaat in het formaat dat uw aantekeningen nodig hebben
+
+🎯 Wat het doet
+➤ Toontekens, toonnummers of gewone letters, naar keuze
+➤ Losse woorden, hele zinnen en lange alinea’s
+➤ Vereenvoudigde en traditionele tekens in hetzelfde scherm
+➤ Typ een geluid en kies de hanzi uit de lijst, de omgekeerde weg
+➤ Typ een Engels woord en krijg de hanzi met lezing terug
+
+De lezing hangt af van de context: 银行 leest u als yín háng en 行长 als háng zhǎng.
+
+📖 Wanneer het helpt
+• Chinees nieuws en berichten lezen
+• De toon controleren voor u spreekt: mā, má, mǎ en mà zijn vier verschillende woorden
+• Borden en menu’s lezen zonder een woordenboek te openen
+• De hanzi vinden als u alleen het geluid kent, ook handig als pin yin in uw aantekeningen
+
+🎓 Voor wie leert
+Begin met een korte tekst. Eén alinea van een nieuwssite is genoeg voor de eerste sessie. Lees hardop terwijl de toontekens zichtbaar zijn, zet de annotatie dan uit en lees opnieuw. De woorden die u niet meer wist, horen op de leerlijst. Om het te horen is er ook de knop Luisteren. Als chinese pinyin generator werkt het paneel voor een heel stuk tekst in één keer.
+
+📷 Afbeeldingen, bestanden en stem
+Open in het paneel een afbeelding, een scan, een pdf of een Word-document. De tekstherkenning draait op uw apparaat en de lezing verschijnt zodra de tekst is gevonden. De knop Luisteren leest de tekst voor en de microfoonknop dicteert in het Mandarijn.
+
+⚙️ Instellingen
+- Toontekens (pīnyīn), gescheiden lettergrepen, toonnummers of bopomofo
+- Een eigen kleur voor elke toon
+- Toonwisseling bij 一 en 不: yí gè en bú shì worden gelezen zoals ze klinken
+- Tekstgrootte in het paneel en bij de lezingen op pagina’s
+
+🔒 Privacy
+Geen account. Tekst, afbeeldingen en pdf’s worden op uw apparaat verwerkt. Vertaling, tekstherkenning en de stem Xiao Ya gebruiken kleine modellen die één keer bij het eerste gebruik worden gedownload en in de browser bewaard. De extensie telt alleen anonieme gebruiksgebeurtenissen en leest uw tekst niet.
+
+❓ Wat is pinyin?
+💡 Het schrijven van de uitspraak van hanzi in Latijnse letters met toontekens. Het werkt in het paneel en op webpagina’s.
+❓ Kan het ook andersom?
+💡 Ja. Typ een geluid en kies de hanzi uit de lijst.
+
+Officiële website: pinyinconvert.com
+
+❓ Werkt het op elke site?
+💡 Op elke pagina met Chinese tekst. Interne browserpagina’s kunnen niet worden geannoteerd.

@@ -1,0 +1,32 @@
+Konwerter Pinyin - Pinyin Converter
+Chiński tekst w Edge z wymową nad hanzi i angielskim znaczeniem pod spodem, w panelu z boku strony.
+---
+📌 O co chodzi
+Masz przed sobą chiński artykuł i nie wiesz, jak przeczytać połowę słów? Otwierasz panel z boku okna Edge i widzisz sylaby z tonami nad każdym hanzi. Strona zostaje tam, gdzie była.
+
+🧩 Przykład z wieloznacznym znakiem
+Znak 长 w słowie 长城 brzmi cháng, a w 校长 już zhǎng. Rozszerzenie patrzy na sąsiednie znaki i dobiera sylabę do słowa.
+
+🛠️ Co dostajesz
+➤ Tony jako kreski nad literami, jako cyfry albo bez nich
+➤ Jedno słowo albo kilka długich fragmentów za jednym razem
+➤ Wyszukiwanie znaku po brzmieniu: piszesz sylabę, klikasz hanzi
+➤ Angielskie słowo zamienione na hanzi razem z wymową
+
+▶️ Pierwsze użycie
+1️⃣ Dodaj dodatek i przypnij go w menu Edge
+2️⃣ Kliknij ikonę, żeby otworzyć panel, i wklej tekst albo go zaznacz
+3️⃣ Czytaj w panelu albo włącz opis bezpośrednio na stronie
+
+🎙️ Zdjęcia, dokumenty, mowa
+Panel przyjmie zdjęcie, skan, PDF albo plik Word i odczyta z nich tekst na komputerze. Jeden przycisk czyta zdanie na głos, drugi zapisuje to, co powiesz po mandaryńsku.
+
+Oficjalna strona: pinyinconvert.com
+
+🛡️ Twoje dane
+Nie zakładasz konta. Pinyin i rozpoznawanie tekstu na obrazkach zostają na komputerze. Gdy urządzenie nie da rady przetłumaczyć albo przeczytać zdania na głos, zajmuje się nim serwer pinyinconvert.com; nagranie z dyktowania zamienia na tekst i od razu zapomina. Statystyki nie mówią, kim jesteś, i nie zawierają treści.
+
+❓ Czym jest pinyin?
+💡 Zapisem chińskiej wymowy, z oznaczeniem tonu.
+❓ Na jakich stronach to działa?
+💡 Wszędzie, gdzie jest chiński tekst. Wyjątkiem są wewnętrzne strony samego Edge.

@@ -1,0 +1,34 @@
+Convertidor de pinyin - Pinyin Converter
+Pinyin al Firefox: la barra lateral posa tons sobre el hanzi i tot es queda al vostre dispositiu.
+---
+🔊 Xinès amb lectura a la barra lateral
+L'extensió mostra la pronúncia en pinyin sobre els caràcters xinesos. Viu a la barra lateral del Firefox, que el botó de la barra d'eines obre i tanca, i es manté en canviar de pestanya.
+
+⚙️ Què fa
+▸ Converteix paraules, frases o paràgrafs sencers
+▸ Dona els tons com a marques, números o bopomofo
+▸ Mostra caràcters simplificats i tradicionals un al costat de l'altre
+▸ Del so escrit al hanzi, també a partir de paraules angleses
+
+💬 Per a què
+• Llegir notícies i publicacions en xinès
+• Desxifrar rètols i cartes de restaurant
+• Comprovar un to abans de parlar
+
+📚 Per a qui estudia
+Un paràgraf d'un web de notícies n'hi ha prou per començar. Llegiu primer en veu alta amb els tons visibles, després apagueu l'anotació i torneu a llegir. El que oblideu va a la vostra llista. El botó Escolta llegeix la frase.
+
+✅ Instal·lació
+1️⃣ Instal·leu l'extensió i fixeu la icona
+2️⃣ Obriu la barra lateral i enganxeu el text
+3️⃣ Copieu el resultat en el format que demanin els vostres apunts
+
+Web oficial: pinyinconvert.com
+
+🛡️ Privadesa
+No demana compte. Textos, imatges i PDF es queden al dispositiu, i l'extensió només compta esdeveniments anònims, mai el vostre text.
+
+❔ Què és el pinyin?
+💡 La pronúncia del xinès escrita amb lletres i tons.
+❔ I a l'inrevés?
+💡 Sí: escriviu el so i agafeu el hanzi de la llista.

@@ -1,0 +1,34 @@
+Kigeuzi cha Pinyin - Pinyin Converter
+Pinyin kwenye Firefox: utepe wa pembeni huweka toni juu ya hanzi na kila kitu hubaki kwenye kifaa chako.
+---
+🔊 Kichina chenye matamshi kwenye utepe wa pembeni
+Kiendelezi huonyesha matamshi kwa pinyin juu ya herufi za Kichina. Kinakaa kwenye utepe wa pembeni wa Firefox, ambao kitufe cha upau wa zana hufungua na kufunga, na hubaki unapobadilisha kichupo.
+
+⚙️ Kinachofanya
+▸ Hubadilisha maneno, sentensi au aya nzima
+▸ Hutoa toni kama alama, namba au bopomofo
+▸ Huonyesha herufi rahisi na za jadi kando kwa kando
+▸ Kutoka sauti iliyoandikwa hadi hanzi, pia kutoka maneno ya Kiingereza
+
+💬 Kinafaa kwa nini
+• Kusoma habari na machapisho ya Kichina
+• Kuelewa vibao na menyu
+• Kuangalia toni kabla ya kuongea
+
+📚 Kwa wanaojifunza
+Aya moja kutoka tovuti ya habari inatosha kuanza. Soma kwanza kwa sauti toni zikionekana, kisha zima maelezo na usome tena. Unachosahau huenda kwenye orodha yako. Kitufe cha Sikiliza husoma sentensi.
+
+✅ Usakinishaji
+1️⃣ Sakinisha kiendelezi na ubandike ikoni
+2️⃣ Fungua utepe wa pembeni na ubandike maandishi
+3️⃣ Nakili matokeo katika muundo ambao maelezo yako yanahitaji
+
+Tovuti rasmi: pinyinconvert.com
+
+🛡️ Faragha
+Haiombi akaunti. Maandishi, picha na PDF hubaki kwenye kifaa, na kiendelezi huhesabu matukio yasiyojulikana pekee, kamwe si maandishi yako.
+
+❔ Pinyin ni nini?
+💡 Matamshi ya Kichina yaliyoandikwa kwa herufi na toni.
+❔ Na kinyume chake?
+💡 Ndiyo: andika sauti na uchukue hanzi kutoka kwenye orodha.

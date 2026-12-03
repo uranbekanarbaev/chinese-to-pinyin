@@ -1,0 +1,37 @@
+Convertidor de pinyin - Pinyin Converter
+Fàcil — Convertidor de pinyin al panell lateral: els tons sobre cada caràcter i el hanzi trobat pel so.
+---
+🔍 Lectura sobre cada caràcter
+Pinyin Converter posa la lectura sobre cada caràcter. Obre el panell lateral a Chrome, enganxa una frase o selecciona unes paraules.
+
+🚀 Com començar
+1️⃣ Instal·la l'extensió i fixa-la a la barra d'eines
+2️⃣ Obre el panell lateral, enganxa text xinès o visita una pàgina en xinès
+3️⃣ Activa l'anotació de la pàgina per veure la lectura sobre cada línia i copia el resultat
+
+🎯 Què fa
+➤ Marques de to, números de to o lletres simples
+➤ Paraules soltes, frases senceres i paràgrafs llargs
+➤ Caràcters simplificats i tradicionals a la mateixa pantalla
+➤ Escriu un so i tria el hanzi de la llista; escriu una paraula en anglès i obtindràs els hanzi amb la lectura
+
+La lectura depèn del context: 银行 es llegeix yín háng i 行长 es llegeix háng zhǎng.
+
+📖 Quan ajuda
+• Llegir notícies i publicacions en xinès
+• Comprovar el to abans de parlar: mā, má, mǎ i mà són quatre paraules diferents
+• Llegir cartells i menús sense obrir un diccionari
+
+🎓 Per a qui estudia
+Comença amb un text curt. Llegeix en veu alta amb els tons visibles, apaga l'anotació i torna a llegir. Obre imatges, escanejos, PDF o documents Word al panell: el reconeixement del text funciona al teu dispositiu. El botó Escolta llegeix el text i el micròfon dicta en mandarí.
+
+🔒 Privadesa
+Sense compte. Text, imatges i PDF es processen al teu dispositiu. Els models petits de traducció, reconeixement i veu Xiao Ya es baixen una sola vegada. L'extensió només compta esdeveniments d'ús anònims i no llegeix el teu text.
+
+❓ Què és el pinyin?
+💡 L'escriptura de la pronúncia dels hanzi amb lletres llatines i marques de to.
+
+Lloc web oficial: pinyinconvert.com
+
+❓ Funciona a tots els llocs?
+💡 A qualsevol pàgina amb text xinès. Les pàgines internes del navegador no es poden anotar.

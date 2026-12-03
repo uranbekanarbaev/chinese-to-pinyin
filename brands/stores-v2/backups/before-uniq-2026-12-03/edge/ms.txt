@@ -1,0 +1,31 @@
+Penukar Pinyin - Pinyin Converter
+Mudah — Pinyin to chinese di Edge: panel sisi letak nada di atas hanzi dan makna Inggeris di bawahnya.
+---
+🔍 Bacaan di atas setiap aksara
+Sambungan ini meletakkan bacaan di atas setiap aksara Cina. Panel sisi Edge terbuka di sebelah halaman, jadi teks kekal kelihatan dan nada berada di atasnya.
+
+🚀 Tiga langkah
+1️⃣ Tambah sambungan dan semat daripada menu
+2️⃣ Buka panel sisi, kemudian tampal atau pilih teks Cina
+3️⃣ Baca nada atau hidupkan anotasi pada halaman
+
+🎯 Ciri
+➤ Tanda nada, nombor atau huruf biasa, ikut kehendak anda
+➤ Perkataan tunggal, ayat dan perenggan panjang sekali gus
+➤ Hanyu pinyin dengan tanda nada di atas setiap hanzi
+➤ Taip perkataan Inggeris untuk dapat hanzi, seperti english to chinese pinyin dalam satu langkah
+
+📷 Gambar, fail dan suara
+Gambar, imbasan, PDF dan dokumen Word dikenali pada peranti anda. Satu butang membacakan teks, mikrofon mendikte dalam bahasa Mandarin. Sebagai pinyin translator, panel menunjukkan makna Inggeris di bawah perkataan.
+
+Laman web rasmi: pinyinconvert.com
+
+🔒 Privasi
+Tanpa akaun dan tanpa menghantar teks. Semuanya berjalan dalam pelayar; model kecil untuk terjemahan, pengecaman dan suara dimuat turun sekali. Hanya peristiwa tanpa nama dikira.
+
+❓ Apakah chinese pinyin?
+💡 Sebutan bahasa Cina yang ditulis dengan huruf Latin dan tanda nada.
+❓ Boleh digunakan sebaliknya?
+💡 Boleh: taip bunyi dan pilih hanzi, iaitu chinese pinyin to chinese.
+❓ Perlukah papan kekunci khas?
+💡 Tidak, tiada pinyin keyboard untuk dipasang; tampal sahaja teks dan lihat pinyin tones di atasnya.

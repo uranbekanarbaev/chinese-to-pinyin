@@ -1,0 +1,34 @@
+Pinyin tiếng Trung - Pinyin Converter
+Thanh bên trong Firefox, mở bằng nút trên thanh công cụ, ghi cách đọc lên đầu chữ Hán. Không cần tài khoản.
+---
+✅ Cài trước đã
+1️⃣ Thêm vào Firefox rồi kéo biểu tượng ra thanh công cụ
+2️⃣ Bấm biểu tượng để thanh bên hiện ra, dán câu tiếng Trung vào
+3️⃣ Chép kết quả về theo kiểu sổ tay của bạn hay dùng
+
+🔊 Trông nó ra sao
+Thanh bên nằm sát mép cửa sổ Firefox. Trên đầu mỗi chữ Hán có ghi âm đọc, ví dụ 学生 là xué sheng. Bấm lại nút cũ thì nó đóng. Chuyển sang tab khác, thanh bên vẫn ở đó.
+
+⚙️ Chỉnh kết quả
+▸ Đưa một chữ hay cả trang, nó đều chuyển hết
+▸ Thanh hiện bằng dấu, bằng số hoặc bằng chú âm
+▸ Giản thể và phồn thể đặt cạnh nhau để so
+▸ Gõ theo âm sẽ ra chữ Hán, gõ từ tiếng Anh cũng được
+
+💬 Ai sẽ cần
+Người hay lướt báo hoặc mạng xã hội Trung Quốc. Người đứng trước biển hiệu hay thực đơn mà không đọc nổi. Người muốn chắc thanh của một từ rồi mới nói ra.
+
+📚 Cách tập
+Lấy một đoạn ngắn, đọc to khi dấu thanh còn hiện. Sau đó ẩn phần chú thích và đọc lại. Từ nào không nhớ sẽ nằm trong danh sách của bạn. Muốn nghe câu nào thì bấm Nghe rồi so với giọng mình.
+
+Trang web chính thức: pinyinconvert.com
+
+🛡️ Dữ liệu cá nhân
+Không cần đăng nhập. Pinyin và chữ lấy từ ảnh được tạo ngay trên máy. Dịch và đọc to chỉ gửi tới máy chủ của chúng tôi khi máy không tự làm được, còn đọc chính tả thì luôn gửi; máy chủ chỉ giữ dữ liệu trong bộ nhớ và không lưu trữ. Thống kê ẩn danh là tùy chọn, tiện ích hỏi bạn trước, và nội dung bạn viết không bao giờ nằm trong đó.
+
+❔ Pinyin là gì?
+💡 Âm tiếng Quan Thoại viết bằng chữ La Mã, có dấu chỉ thanh.
+❔ Từ âm có tra ngược ra chữ được không?
+💡 Được. Gõ âm vào rồi chọn chữ đúng trong danh sách hiện ra.
+❔ Có phải cài bộ gõ riêng không?
+💡 Không, cứ dán văn bản vào thanh bên là đủ.

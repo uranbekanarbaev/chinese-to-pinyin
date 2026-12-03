@@ -1,0 +1,40 @@
+Convertitore Pinyin Cinese - Pinyin Converter
+Hanzi con il pinyin in Edge: apri il pannello di lato e leggi tono e significato inglese di ogni parola.
+---
+📌 A cosa serve
+Ti capita un articolo cinese e metà degli hanzi non sai pronunciarli? Questa estensione ti dice come si leggono, carattere per carattere. In Edge si apre di fianco al sito, e così l'articolo rimane sotto gli occhi.
+
+🧠 Esempio: 重
+重要 fa zhòng yào, 重新 fa chóng xīn. Uno stesso ideogramma può suonare in due modi, e la scelta dipende da quelli accanto.
+
+🛠️ Primo utilizzo
+1️⃣ Aggiungila dallo store di Edge e appunta l'icona
+2️⃣ Evidenzia una frase cinese o copiala dentro la finestra laterale
+3️⃣ Guarda i toni, o fai comparire la lettura direttamente sulla pagina
+
+✏️ Che cosa puoi fare
+➤ Scegliere tra segni di tono, numeri e lettere senza accenti
+➤ Trasformare una parola o un intero brano, e copiare il pin yin ottenuto
+➤ Partire dal suono: scrivi "shui" e scegli 水 o 睡 dall'elenco
+➤ Partire dall'inglese: scrivi "water" e ricevi 水 con la sua lettura
+
+🖼️ Foto, documenti, audio
+Puoi aprire anche foto, fogli scansionati, PDF e file Word: gli ideogrammi vengono individuati sul computer stesso. Un tasto fa sentire la frase, un altro permette di dettarla in mandarino.
+
+🎨 Opzioni
+- Toni come accenti, come numeri o in bopomofo
+- Colori diversi per i quattro toni
+- 一 e 不 letti con il tono che cambia nel parlato
+- Grandezza dei caratteri regolabile
+
+Sito ufficiale: pinyinconvert.com
+
+🛡️ Dati personali
+Non serve registrarsi. Pinyin e lettura del testo nelle foto restano in Edge. Se sul computer non ci sono ancora traduttore o voce pronti, la frase va a pinyinconvert.com e torna tradotta o letta; le registrazioni della dettatura vengono sempre trascritte lì. L'elaborazione avviene in memoria e niente viene salvato. Le statistiche raccolte sono anonime.
+
+❓ Il pinyin, in breve?
+💡 Lettere latine con accenti: indicano come suona il cinese.
+❓ Va usato su testi particolari?
+💡 No, va bene qualunque brano cinese.
+❓ Posso cercare un carattere che so solo pronunciare?
+💡 Sì, come con un pinyin generator: digiti come suona e ti escono i caratteri possibili.

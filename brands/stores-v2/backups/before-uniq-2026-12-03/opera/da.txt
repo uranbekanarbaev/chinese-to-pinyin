@@ -1,0 +1,34 @@
+Pinyin-konverter - Pinyin Converter
+Pinyin i Opera: toner over hanzi direkte på siden og lyden et klik væk i panelet.
+---
+🗣️ Udtale direkte på siden
+I Opera åbner udvidelsen et panel på selve siden, uden klik på værktøjslinjen. Den lægger udtalen over hanzi og lader teksten stå, hvor den var.
+
+📌 Gode øjeblikke
+- Læse kinesiske nyheder
+- Tyde skilte, menuer og samtaler
+- Kontrollere toner, før du siger noget
+
+🔴 Sådan gør du
+① Installér udvidelsen og fastgør den i menuen
+② Markér eller indsæt kinesisk tekst
+③ Læs udtalen, eller slå sideannotering til
+
+✨ Funktioner
+• Tonetegn, tal, bogstaver eller bopomofo
+• En farve til hver tone
+• Sætninger og lange afsnit
+
+🖼️ Filer og stemme
+Billeder, scanninger, PDF-filer og Word-dokumenter genkendes på enheden. Knappen Lyt læser højt, og mikrofonen dikterer på mandarin.
+
+⚠️ Søgesider
+Opera holder udvidelser ude af søgeresultater, til du tillader det: åbn opera://extensions, find Pinyin Converter og slå adgang til disse sider til.
+
+Officiel hjemmeside: pinyinconvert.com
+
+🔐 Dine data
+Ingen konto. Alt bliver på din enhed, og kun anonyme hændelser tælles.
+
+❓ Hvad er pinyin?
+👉 Kinesisk udtale skrevet med latinske bogstaver.

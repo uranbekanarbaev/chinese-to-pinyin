@@ -1,0 +1,38 @@
+Konwerter Pinyin - Pinyin Converter
+Pinyin w Firefoksie: pasek boczny stawia tony nad hanzi, a wszystko zostaje na Twoim urządzeniu.
+---
+🔊 Chiński z odczytem w pasku bocznym
+To rozszerzenie pokazuje wymowę nad chińskimi znakami. Mieszka w pasku bocznym Firefoksa, który otwiera i zamyka przycisk paska narzędzi, i zostaje przy zmianie karty.
+
+⚙️ Co potrafi
+▸ Zamienia słowa, zdania lub całe akapity
+▸ Podaje tony jako znaki, cyfry lub bopomofo
+▸ Pokazuje znaki uproszczone i tradycyjne obok siebie
+▸ Od wpisanego dźwięku do hanzi, także z angielskich słów
+▸ Adnotacja strony nad każdą linią artykułu
+
+💬 Do czego
+• Czytanie chińskich wiadomości i wpisów
+• Rozszyfrowywanie szyldów i menu
+• Sprawdzenie tonu przed mówieniem, czyli han yu pin yin bez tablicy
+• Alternatywa dla programów typu klawiatura pinyin przy wklejaniu tekstu
+
+📚 Dla uczących się
+Akapit z serwisu informacyjnego wystarczy na początek. Najpierw czytaj na głos przy widocznych tonach, potem wyłącz adnotację i przeczytaj jeszcze raz. Co zapomnisz, trafia na Twoją listę. Przycisk Słuchaj czyta zdanie.
+
+✅ Instalacja
+1️⃣ Zainstaluj dodatek i przypnij ikonę
+2️⃣ Otwórz pasek boczny i wklej tekst
+3️⃣ Skopiuj wynik w formacie, którego potrzebują Twoje notatki
+
+Oficjalna strona: pinyinconvert.com
+
+🛡️ Prywatność
+Nie wymaga konta. Teksty, obrazy i PDF-y zostają na urządzeniu, modele pobierają się raz, a dodatek liczy tylko anonimowe zdarzenia, nigdy Twój tekst.
+
+❔ Co to jest pinyin?
+💡 Chińska wymowa zapisana literami z tonami.
+❔ Czy to działa w drugą stronę?
+💡 Tak: wpisz dźwięk i weź hanzi z listy.
+❔ Na jakich stronach?
+💡 Na każdej z chińskim tekstem, poza stronami wewnętrznymi. Hanyu pinyin wszędzie tak samo.

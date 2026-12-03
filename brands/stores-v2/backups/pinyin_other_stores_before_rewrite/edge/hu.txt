@@ -1,0 +1,36 @@
+Pinyin konverter - Pinyin Converter
+Egyszerűen — Pinyin konverter az oldalpanelben: hangsúlyjelek a karakterek felett, hanzi keresése hang alapján.
+---
+A Pinyin Converter minden karakter fölé teszi a kiejtést. Nyissa meg az oldalsávot a(z) Edge böngészőben, illesszen be egy mondatot, vagy jelöljön ki néhány szót.
+
+🚀 Hogyan kezdje
+1️⃣ Telepítse a bővítményt, és tűzze az eszköztárra
+2️⃣ Nyissa meg az oldalsávot, illesszen be kínai szöveget, vagy látogasson el egy kínai weboldalra
+3️⃣ Kapcsolja be a jelölést, hogy a kiejtés minden sor fölött megjelenjen, majd másolja ki az eredményt
+
+🎯 Mit tud
+➤ Ékezetjelek, tónusszámok vagy sima betűk
+➤ Egyes szavak, teljes mondatok és hosszú bekezdések
+➤ Egyszerűsített és hagyományos karakterek ugyanazon a képernyőn
+➤ Írjon be egy hangot, és válasszon hanzit a listából; írjon be angol szót, és megkapja a hanzit kiejtéssel
+
+A kiejtés a környező szavaktól függ: a 银行 yín háng, a 行长 háng zhǎng.
+
+📖 Mikor segít
+• Kínai hírek és bejegyzések olvasása
+• A tónus ellenőrzése beszéd előtt: a mā, má, mǎ és mà négy különböző szó
+• Táblák és étlapok olvasása szótár nélkül
+
+🎓 Tanulóknak
+Kezdjen rövid szöveggel. Olvasson hangosan a látható jelekkel, kapcsolja ki a jelölést, és olvassa újra. A panelben megnyithat képet, szkennelt oldalt, PDF-et vagy Word-dokumentumot: a szövegfelismerés az eszközén fut. A Hallgatás gomb hangosan felolvassa, a mikrofon pedig mandarinul diktál.
+
+🔒 Adatvédelem
+Nincs fiók. A szöveget, a képeket és a PDF-eket az eszköz dolgozza fel. A fordítás, a felismerés és a Xiao Ya felolvasó kis modelljei csak egyszer töltődnek le. A bővítmény csak névtelen használati eseményeket számol, nem olvassa el, amit ír.
+
+❓ Mi a pinyin?
+💡 A hanzi kiejtésének leírása latin betűkkel és hangjelekkel.
+
+Hivatalos weboldal: pinyinconvert.com
+
+❓ Minden oldalon működik?
+💡 Minden kínai szöveget tartalmazó oldalon. A böngésző belső oldalait nem lehet jelölni.

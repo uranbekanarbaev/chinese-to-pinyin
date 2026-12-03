@@ -1,0 +1,39 @@
+Convertitore Pinyin Cinese - Pinyin Converter
+Pinyin cinese per Opera: i toni sugli hanzi nella pagina stessa, il suono a un clic nel pannello.
+---
+🗣️ Pinyin nella pagina stessa
+In Opera l’estensione apre un pannello sulla pagina stessa, senza fare clic sulla barra degli strumenti. Pone la lettura sopra gli hanzi e lascia il testo dov’è.
+
+📌 Momenti giusti
+- Leggere notizie cinesi
+- Decifrare insegne, menu e chat
+- Non dover cercare un pin yin in una tabella
+- Controllare i toni prima di parlare e fare un convert pinyin al volo
+
+🔴 Come si fa
+① Installa l’estensione e lasciala fissata nel menu
+② Seleziona o incolla testo cinese
+③ Leggi la pronuncia o attiva l’annotazione di pagina
+
+✨ Funzioni
+• Toni come segni, come numeri, come lettere semplici o come bopomofo
+• Un colore per ogni tono
+• Frasi e lunghi paragrafi
+• Scrivere un suono e scegliere l’hanzi, anche da una parola inglese
+• Un pinyin generator pronto per ogni sito
+
+🖼️ File e voce
+Foto, pagine scansionate, PDF e file Word passano per il riconoscimento del testo, direttamente sul dispositivo. Premi Ascolta per la lettura a voce alta, oppure parla al microfono: scrive in mandarino.
+
+⚠️ Pagine di ricerca
+Opera tiene le estensioni fuori dai risultati di ricerca finché non lo consenti: apri opera://extensions, trova Pinyin Converter e attiva l’accesso a queste pagine.
+
+Sito ufficiale: pinyinconvert.com
+
+🔐 I tuoi dati
+Nessun account. Tutto resta sul dispositivo e entrano nei conteggi solo eventi anonimi.
+
+❓ Che cos’è il pinyin?
+👉 È il modo di scrivere come si dice ogni parola cinese, con l’alfabeto latino.
+❓ Devo scaricare qualcosa?
+👉 Una sola volta, piccoli modelli di traduzione, riconoscimento del testo e voce.

@@ -1,0 +1,29 @@
+Kinesiska till pinyin-konverterare - Pinyin Converter
+Enkelt — Pinyin-konverterare i Edge: sidopanelen lägger tonerna över hanzi och engelsk betydelse under.
+---
+🔍 Uttalet över varje tecken
+Tillägget lägger uttalet över varje kinesiskt tecken. Edges sidopanel står öppen bredvid sidan, så texten syns och tonerna ligger över den.
+
+🚀 I tre steg
+1️⃣ Lägg till tillägget och fäst det i menyn
+2️⃣ Öppna sidopanelen och klistra in eller markera kinesisk text
+3️⃣ Läs tonerna eller slå på markering på sidan
+
+🎯 Funktioner
+➤ Tontecken, siffror eller vanliga bokstäver, som du vill
+➤ Enstaka ord, meningar och långa stycken på en gång
+➤ Skriv ett ljud och välj hanzi i listan
+➤ Ett engelskt ord ger hanzi plus uttal, som chinese pinyin direkt
+
+📷 Bilder, filer och röst
+Bilder, skanningar, PDF-filer och Word-dokument känns igen på din enhet. En knapp läser högt och mikrofonen dikterar på mandarin. Som hanzi to pinyin converter klarar panelen även långa stycken, och chinese pinyin to english visas med engelsk betydelse under varje ord.
+
+Officiell webbplats: pinyinconvert.com
+
+🔒 Integritet
+Du behöver inget konto. Omvandlingen till pinyin och läsningen av bilder sker direkt i webbläsaren. Är översättaren eller rösten på enheten inte redo än tar vår server hand om meningen, likaså inspelningen vid diktering, och inget av det behålls. Bara anonyma klickräkningar utan innehåll loggas.
+
+❓ Vad är pinyin?
+💡 Kinesiskt uttal skrivet med latinska bokstäver och tontecken.
+❓ Var kan jag använda det?
+💡 På varje sida med kinesisk text, utom webbläsarens egna sidor.

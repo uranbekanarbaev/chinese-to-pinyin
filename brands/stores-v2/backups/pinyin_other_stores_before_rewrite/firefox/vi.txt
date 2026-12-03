@@ -1,0 +1,52 @@
+Pinyin tiếng Trung - Pinyin Converter
+Dễ dàng — Pinyin tiếng Trung trên Firefox: bật cửa sổ nhỏ để thêm phiên âm phía trên chữ Hán, mọi thứ xử lý trên máy.
+---
+Pinyin Converter viết cách đọc phía trên chữ Hán trong cửa sổ nhỏ trên thanh công cụ và ngay trên trang bạn đang đọc. Việc chuyển đổi diễn ra trong trình duyệt.
+
+🚀 Bắt đầu
+1️⃣ Cài tiện ích và ghim lên thanh công cụ
+2️⃣ Mở cửa sổ nhỏ, dán tiếng Trung hoặc vào một trang tiếng Trung
+3️⃣ Đọc kết quả, hoặc bật chú thích trang để mỗi dòng có cách đọc phía trên
+4️⃣ Sao chép kết quả theo định dạng ghi chú của bạn cần
+
+🎯 Làm được gì
+➤ Dấu thanh, số thanh hoặc chữ cái không thanh, tùy bạn chọn
+➤ Từ đơn, cả câu và đoạn dài
+➤ Chữ giản thể và phồn thể trong cùng một màn hình
+➤ Gõ âm, chọn chữ Hán trong danh sách, kiểu bàn phím pinyin để tìm chữ
+➤ Gõ một từ tiếng Anh, nhận lại chữ Hán kèm cách đọc
+
+Cách đọc phụ thuộc ngữ cảnh: 银行 đọc là yín háng, còn 行长 đọc là háng zhǎng.
+
+📖 Khi nào hữu ích
+• Đọc tin tức và bài đăng mạng xã hội bằng tiếng Trung
+• Kiểm tra thanh điệu trước khi nói: mā, má, mǎ và mà là bốn từ khác nhau
+• Đọc biển hiệu, thực đơn mà không phải mở từ điển, rồi dịch pinyin từng từ ngay bên dưới
+• Dịch phiên âm pinyin của cả câu chỉ bằng một lần dán
+• Xem phiên âm pinyin và nghe phát âm pinyin cùng lúc
+• Tìm chữ Hán khi bạn chỉ biết âm, để học pinyin nhanh hơn
+
+🎓 Dành cho người học
+Bắt đầu bằng một đoạn ngắn. Một đoạn tin tức là đủ cho buổi đầu. Đọc to khi dấu thanh đang hiện, rồi tắt chú thích và đọc lại. Những từ bạn không nhớ là những từ nên đưa vào danh sách học. Muốn nghe thì dùng luyện đọc pinyin với nút Nghe.
+
+📷 Ảnh, tệp và giọng nói
+Mở ảnh, bản quét, PDF hoặc tài liệu Word trong bảng. Nhận dạng chữ chạy ngay trên thiết bị, tìm thấy chữ là cách đọc hiện ra. Nút Nghe đọc to văn bản, nút micro cho phép nhập bằng giọng nói tiếng Trung phổ thông.
+
+⚙️ Cài đặt
+- Dấu thanh (pīnyīn), tách âm tiết, số thanh hoặc chú âm
+- Màu riêng cho từng thanh
+- Biến điệu của 一 và 不: yí gè, bú shì đọc như người ta nói
+- Cỡ chữ của bảng và của cách đọc trên trang
+
+🔒 Quyền riêng tư
+Không cần tài khoản. Văn bản, ảnh và PDF được xử lý trên thiết bị. Bản dịch, nhận dạng chữ và giọng Xiao Ya dùng các mô hình nhỏ, tải một lần khi dùng lần đầu và lưu trong trình duyệt. Tiện ích chỉ đếm sự kiện sử dụng ẩn danh và không đọc văn bản của bạn.
+
+❓ Pinyin là gì?
+💡 Là cách viết phát âm chữ Hán bằng chữ cái Latin và dấu thanh. Có thể dùng trong bảng và trên trang web.
+❓ Dùng ngược lại được không?
+💡 Được. Gõ âm rồi chọn chữ trong danh sách.
+
+Trang web chính thức: pinyinconvert.com
+
+❓ Có chạy trên mọi trang không?
+💡 Trang nào có tiếng Trung đều chạy. Trang nội bộ của trình duyệt thì không chú thích được.

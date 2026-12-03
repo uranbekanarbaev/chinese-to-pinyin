@@ -1,3 +1,4 @@
+const telemetry = require('./backend-telemetry.cjs');
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -18,8 +19,8 @@ try {
   }
 } catch {}
 const PDFDocument = require('pdfkit');
-const { openDb, validUser, hanziCount, list, save } = require('./db');
-const { MODES, chooseExercise, isCorrect } = require('./exercises');
+const { openDb, validUser, hanziCount, list, save, remove, attempts, saveAttempt, saveEvent, speechUsage, reserveSpeech, releaseSpeech, VOCABULARY_LIMIT, SPEECH_PORTION_LIMIT, SPEECH_DAILY_LIMIT } = require('./db');
+const { MODES, chooseExercise, isCorrect, pinyinVariants } = require('./exercises');
 const { entryFor, DEFAULT_EXERCISES } = require('./data');
 const tts = require('./tts');
 
@@ -27,12 +28,16 @@ const SITE = path.resolve(__dirname, '../website');
 const EXT = path.resolve(__dirname, '../extension/lib');
 const FONT = process.env.CTP_PDF_FONT || '/System/Library/Fonts/Supplemental/Arial Unicode.ttf';
 const MIME = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.svg':'image/svg+xml', '.png':'image/png' };
-function recordEvent(db, user, name, properties = {}) {
+async function recordEvent(db, user, name, properties = {}) {
   const safeProps = JSON.stringify(properties).slice(0, 5000);
-  db.prepare('INSERT INTO events(user_id,name,properties,created_at) VALUES(?,?,?,?)').run(validUser(user) ? user : null, name, safeProps, Date.now());
+  await saveEvent(db, user, name, safeProps);
+  // Keep buffered browser occurrence times; server-originated events use receipt time.
+  const receivedAt = Date.now();
+  const originalTime = typeof properties.occurred_at === 'string' ? Date.parse(properties.occurred_at) : NaN;
+  const eventTime = Number.isFinite(originalTime) && originalTime >= receivedAt - 7 * 86400000 && originalTime <= receivedAt + 60000 ? originalTime : receivedAt;
   const apiKey = process.env.CTP_AMPLITUDE_API_KEY;
   if (apiKey && process.env.CTP_DISABLE_REMOTE_METRICS !== '1') {
-    fetch('https://api2.amplitude.com/2/httpapi', { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({api_key:apiKey,events:[{event_type:name,user_id:validUser(user)?user:undefined,platform:'CTP Web',app_version:'2.0.0',time:Date.now(),event_properties:properties}]}) }).catch(() => {});
+    fetch('https://api2.amplitude.com/2/httpapi', { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({api_key:apiKey,events:[{event_type:name,user_id:validUser(user)?user:undefined,platform:'CTP Web',app_version:'2.0.0',time:eventTime,event_properties:properties}]}) }).catch(() => {});
   }
 }
 function json(res, status, value) { res.writeHead(status, { 'content-type':'application/json; charset=utf-8', 'cache-control':'no-store' }); res.end(JSON.stringify(value)); }
@@ -89,8 +94,9 @@ function createHandler(db) {
 
       // OAuth 2.0 login → redirect to Google
       if (pathname === '/api/oauth/login' && req.method === 'GET') {
+        await telemetry.emit('oauth_start','oauth',{},req,'started');
         const clientId = process.env.GOOGLE_CLIENT_ID;
-        if (!clientId) return json(res, 500, { error:'OAuth not configured' });
+        if (!clientId) {await telemetry.emit('oauth_failure','oauth',{error_code:'OAUTH_NOT_CONFIGURED'},req,'failure');return json(res, 500, { error:'OAuth not configured' });}
         const redirectUri = (process.env.CTP_OAUTH_REDIRECT || 'http://localhost:8787') + '/oauth/callback';
         const authUrl = new URL('https://accounts.google.com/o/oauth2/v2/auth');
         authUrl.searchParams.set('client_id', clientId);
@@ -105,9 +111,10 @@ function createHandler(db) {
 
       // OAuth 2.0 callback from Google
       if (pathname === '/oauth/callback' && req.method === 'GET') {
+        await telemetry.emit('oauth_callback','oauth',{},req,'started');
         const code = url.searchParams.get('code');
         const baseUrl = process.env.CTP_OAUTH_REDIRECT || 'http://localhost:8787';
-        if (!code) { res.writeHead(302, { location: baseUrl + '/?oauth_error=no_code' }); return res.end(); }
+        if (!code) { await telemetry.emit('oauth_failure','oauth',{error_code:'OAUTH_CODE_MISSING'},req,'failure');res.writeHead(302, { location: baseUrl + '/?oauth_error=no_code' }); return res.end(); }
         try {
           const tokenResp = await fetch('https://oauth2.googleapis.com/token', {
             method: 'POST',
@@ -127,7 +134,8 @@ function createHandler(db) {
           const info = await userResp.json();
           const userId = 'google_' + (info.sub || '').replace(/\D/g, '').slice(0, 64);
           if (!validUser(userId)) throw new Error('invalid_sub');
-          recordEvent(db, userId, 'oauth_login', { email: info.email, provider: 'google' });
+          telemetry.bindAnonymous(req,userId);
+          await recordEvent(db, userId, 'oauth_login', { email: info.email, provider: 'google' });
           const dest = new URL(baseUrl + '/');
           dest.searchParams.set('oauth_user', userId);
           dest.searchParams.set('oauth_name', info.name || info.email || 'User');
@@ -136,8 +144,10 @@ function createHandler(db) {
           // Cookie lets other surfaces on this origin (e.g. the browser extension, via /api/whoami)
           // recognize the same signed-in identity without sharing localStorage across contexts.
           res.setHeader('set-cookie', `ctp_user=${userId}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax`);
+          await telemetry.emit('oauth_success','oauth',{provider:'google'},req);
           res.writeHead(302, { location: dest.toString() });
         } catch (e) {
+          await telemetry.emit('oauth_failure','oauth',{error_code:'OAUTH_CALLBACK_FAILED'},req,'failure');
           res.writeHead(302, { location: baseUrl + '/?oauth_error=' + encodeURIComponent(e.message) });
         }
         return res.end();
@@ -164,48 +174,50 @@ function createHandler(db) {
           const body = await readBody(req);
           if (!/^[a-z0-9_.-]{3,80}$/i.test(body.name || '')) return json(res, 400, { error:'Invalid event' });
           const props = JSON.stringify(body.properties || {}).slice(0, 5000);
-          recordEvent(db, user, body.name, JSON.parse(props));
+          await recordEvent(db, user, body.name, JSON.parse(props));
           return json(res, 200, { ok:true });
         }
         if (!validUser(user)) return json(res, 400, { error:'Missing/invalid local user ID' });
+        telemetry.bindAnonymous(req,user);
         if (pathname === '/api/vocabulary' && req.method === 'GET') {
           if (!isGoogleUser(user)) return json(res, 401, { error:'Sign in with Google to use My dictionary' });
-          const rows = list(db, user); return json(res, 200, { items:rows, used:rows.reduce((n, r) => n + hanziCount(r.text), 0), limit:500 });
+          const rows = await list(db, user); return json(res, 200, { items:rows, used:rows.reduce((n, r) => n + hanziCount(r.text), 0), limit:VOCABULARY_LIMIT });
         }
         if (pathname === '/api/vocabulary' && req.method === 'POST') {
           if (!isGoogleUser(user)) return json(res, 401, { error:'Sign in with Google before saving vocabulary' });
-          const item = await readBody(req); const result = save(db, user, item); recordEvent(db,user,result.ok?'backend_vocabulary_saved':'backend_vocabulary_save_failed',{status:result.status||200,hanzi_count:hanziCount(item.text||''),source:item.source||'unknown'}); return json(res, result.status || 200, result);
+          const item = await readBody(req); const result = await save(db, user, item); await recordEvent(db,user,result.ok?'backend_vocabulary_saved':'backend_vocabulary_save_failed',{status:result.status||200,hanzi_count:hanziCount(item.text||''),source:item.source||'unknown'}); return json(res, result.status || 200, result);
         }
         if (pathname === '/api/vocabulary' && req.method === 'DELETE') {
           if (!isGoogleUser(user)) return json(res, 401, { error:'Sign in with Google to edit My dictionary' });
-          const body = await readBody(req); db.prepare('DELETE FROM vocabulary WHERE user_id=? AND text=?').run(user, String(body.text || '')); return json(res, 200, { ok:true });
+          const body = await readBody(req); await remove(db, user, String(body.text || '')); return json(res, 200, { ok:true });
         }
         if (pathname === '/api/lookup' && req.method === 'GET') return json(res, 200, entryFor((url.searchParams.get('text') || '').slice(0, 20)));
         if (pathname === '/api/exercises/next' && req.method === 'GET') {
           const mode = url.searchParams.get('mode') || 'pinyin';
           if (!MODES.has(mode)) return json(res, 400, { error:'Invalid mode' });
-          const attempts = db.prepare('SELECT * FROM attempts WHERE user_id=? ORDER BY created_at DESC LIMIT 300').all(user);
-          const selected = chooseExercise(list(db, user), attempts, mode);
+          const recentAttempts = await attempts(db, user);
+          const selected = chooseExercise(await list(db, user), recentAttempts, mode);
           return json(res, 200, selected);
         }
         if (pathname === '/api/exercises/answer' && req.method === 'POST') {
           const body = await readBody(req);
           if (!MODES.has(body.mode)) return json(res, 400, { error:'Invalid mode' });
-          const saved = list(db, user); const known = saved.some(r => r.text === body.text) || DEFAULT_EXERCISES.some(r => r.text === body.text);
+          const saved = await list(db, user); const known = saved.some(r => r.text === body.text) || DEFAULT_EXERCISES.some(r => r.text === body.text);
           if (!known) return json(res, 400, { error:'Unknown exercise' });
           const exercise = saved.find(r => r.text === body.text) || DEFAULT_EXERCISES.find(r => r.text === body.text) || entryFor(body.text);
           const correct = isCorrect(body.mode, body.answer, exercise);
-          db.prepare('INSERT INTO attempts(user_id,text,mode,correct,created_at) VALUES(?,?,?,?,?)').run(user, body.text, body.mode, correct ? 1 : 0, Date.now());
-          recordEvent(db,user,'backend_exercise_answered',{mode:body.mode,correct});
-          return json(res, 200, { correct, answer:exercise });
+          await saveAttempt(db, user, body.text, body.mode, correct);
+          await telemetry.emit('exercise_answered','practice',{score:correct?1:0},req);
+          await recordEvent(db,user,'backend_exercise_answered',{mode:body.mode,correct});
+          return json(res, 200, { correct, answer:{ ...exercise, variants:pinyinVariants(exercise.pinyin) } });
         }
         if (pathname === '/api/export/anki' && req.method === 'GET') {
           if (!isGoogleUser(user)) return json(res, 401, { error:'Sign in with Google before exporting vocabulary' });
-          const rows=list(db,user);const body = ankiTsv(rows);recordEvent(db,user,'backend_export_completed',{format:'anki',item_count:rows.length});res.writeHead(200, { 'content-type':'text/tab-separated-values; charset=utf-8', 'content-disposition':'attachment; filename="ctp-vocabulary-anki.tsv"' }); return res.end(body);
+          const rows=await list(db,user);const body = ankiTsv(rows);await recordEvent(db,user,'backend_export_completed',{format:'anki',item_count:rows.length});res.writeHead(200, { 'content-type':'text/tab-separated-values; charset=utf-8', 'content-disposition':'attachment; filename="ctp-vocabulary-anki.tsv"' }); return res.end(body);
         }
         if (pathname === '/api/export/pdf' && req.method === 'GET') {
           if (!isGoogleUser(user)) return json(res, 401, { error:'Sign in with Google before exporting vocabulary' });
-          const rows=list(db,user);recordEvent(db,user,'backend_export_completed',{format:'pdf',item_count:rows.length});const pdf = new PDFDocument({ size:'A4', margin:42, info:{Title:'Vocabulary - pinyin.hsk-tutor.com', Author:'pinyin.hsk-tutor.com'} });
+          const rows=await list(db,user);await recordEvent(db,user,'backend_export_completed',{format:'pdf',item_count:rows.length});const pdf = new PDFDocument({ size:'A4', margin:42, info:{Title:'Vocabulary - pinyinconvert.com', Author:'pinyinconvert.com'} });
           res.writeHead(200, { 'content-type':'application/pdf', 'content-disposition':'attachment; filename="ctp-vocabulary.pdf"' }); pdf.pipe(res);
           if (fs.existsSync(FONT)) pdf.font(FONT);
           const page={width:pdf.page.width,height:pdf.page.height,left:42,right:42,top:42,bottom:42};
@@ -217,7 +229,7 @@ function createHandler(db) {
             pageNumber+=1;
             pdf.fillColor('#2458d6').roundedRect(page.left,page.top,21,21,4).fill();
             pdf.fillColor('#ffffff').fontSize(13).text('拼',page.left,page.top+3,{width:21,align:'center',lineBreak:false});
-            pdf.fillColor('#172033').fontSize(9).text('pinyin.hsk-tutor.com',page.left+29,page.top+6,{lineBreak:false});
+            pdf.fillColor('#172033').fontSize(9).text('pinyinconvert.com',page.left+29,page.top+6,{lineBreak:false});
             const metadata=`Page ${pageNumber}   ${date}   ${rows.length} ${rows.length===1?'entry':'entries'}`;
             pdf.fontSize(9).text(metadata,page.left,page.top+6,{width:printableWidth,align:'right',lineBreak:false});
             pdf.strokeColor('#2458d6').lineWidth(1.4).moveTo(page.left,page.top+30).lineTo(columns.right,page.top+30).stroke();
@@ -247,10 +259,22 @@ function createHandler(db) {
         }
         if (pathname === '/api/tts' && req.method === 'POST') {
           const body = await readBody(req); const text = String(body.text || '').trim();
-          if (!text || text.length > 500) return json(res, 400, { error:'TTS text must be 1–500 characters' });
-          const { audio, provider } = await tts.synthesize(text, { voice: body.voice, rate: body.rate || 1.0 });
-          recordEvent(db,user,'backend_tts_completed',{length:text.length,provider});
-          res.writeHead(200, { 'content-type':'audio/mpeg', 'cache-control':'no-store', 'x-tts-provider': provider }); return res.end(audio);
+          const characters = Array.from(text).length;
+          if (!characters) return json(res, 400, { error:'TTS text must not be empty' });
+          if (characters > SPEECH_PORTION_LIMIT) return json(res, 400, { error:`Voice portions are limited to ${SPEECH_PORTION_LIMIT} characters`, limit:SPEECH_PORTION_LIMIT });
+          // Every user has a daily allowance of speech; it is booked before the paid call and given back if the call fails.
+          if (!(await reserveSpeech(db, user, characters))) {
+            const usage = await speechUsage(db, user);
+            await recordEvent(db,user,'backend_tts_limit_reached',{used:usage.used,limit:usage.limit});
+            await telemetry.emit('limit_blocked','tts',{limit_type:'daily'},req,'blocked');
+            return json(res, 429, { error:`Daily voice limit reached (${SPEECH_DAILY_LIMIT.toLocaleString('en-US')} characters). Try again tomorrow.`, ...usage });
+          }
+          let speech;
+          try { speech = await tts.synthesize(text, { voice: body.voice, rate: body.rate || 1.0 }); }
+          catch (e) { await releaseSpeech(db, user, characters); throw e; }
+          await recordEvent(db,user,'backend_tts_completed',{length:characters,provider:speech.provider});
+          await telemetry.emit('generation_completed','tts',{chars_generated:characters,provider:['google','tencent','iflytek','azure','openai','elevenlabs'].includes(speech.provider)?speech.provider:'other'},req);
+          res.writeHead(200, { 'content-type':'audio/mpeg', 'cache-control':'no-store', 'x-tts-provider': speech.provider }); return res.end(speech.audio);
         }
         return json(res, 404, { error:'Unknown API endpoint' });
       }
@@ -264,11 +288,12 @@ function createHandler(db) {
     } catch (e) { if (!res.headersSent) json(res, e.status || 500, { error:e.message }); else res.destroy(e); }
   };
 }
-function start(port = Number(process.env.CTP_PORT || 8787), file = process.env.CTP_DB_PATH) {
-  const db = openDb(file);
-  const server = http.createServer(createHandler(db));
-  server.listen(port, '127.0.0.1', () => console.log(`CTP local backend + website: http://127.0.0.1:${server.address().port}`));
+async function start(port = Number(process.env.CTP_PORT || 8787), file = process.env.CTP_DB_PATH) {
+  const db = await openDb(file);
+  const server = http.createServer(telemetry.instrumentHandler(createHandler(db)));
+  // Docker gateway reaches this container over infra_net; the public listener remains Nginx only.
+  server.listen(port, '0.0.0.0', () => console.log(`CTP backend listening on :${server.address().port}`));
   return { server, db };
 }
-if (require.main === module) start();
+if (require.main === module) start().catch(error => { console.error(error); process.exitCode = 1; });
 module.exports = { createHandler, start, ankiTsv, proxyTts };

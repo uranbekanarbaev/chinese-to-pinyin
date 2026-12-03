@@ -1,0 +1,64 @@
+Pinyin tiếng Trung - Pinyin Converter
+Dễ dàng chuyển đổi pinyin trên mọi trang: tiếng Trung sang pinyin có dấu thanh, kèm tìm chữ Hán từ tiếng Anh.
+---
+🔍 Phiên âm nằm trên từng chữ Hán
+Đặt phiên âm ngay phía trên mỗi chữ Hán, và hiện nghĩa tiếng Anh bên dưới khi bạn cần. Pinyin Converter chạy trong bảng điều khiển bên cạnh trang web: dán một câu hoặc chọn vài từ rồi đọc tiếp. Dùng cho tin tức, thực đơn, tin nhắn, hoặc tra ngược khi bạn chỉ biết âm.
+
+🚀 Cách bắt đầu
+1️⃣ Cài tiện ích và ghim lên thanh công cụ
+2️⃣ Mở bảng điều khiển bên cạnh, dán văn bản tiếng Trung hoặc truy cập một trang tiếng Trung
+3️⃣ Xem kết quả, hoặc bật chú thích trang để thấy thanh điệu phía trên mỗi dòng
+4️⃣ Sao chép kết quả theo định dạng ghi chú của bạn cần
+
+🎯 Tính năng
+➤ Dấu thanh, số thanh hoặc chữ cái thường, tùy bạn chọn
+➤ Từ đơn, câu đầy đủ và đoạn dài trong một lần
+➤ Chữ giản thể và phồn thể trên cùng một màn hình
+➤ Gõ âm rồi chọn chữ Hán bạn muốn từ danh sách, không cần bảng tra
+➤ Xếp chữ thành bảng để làm bảng từ vựng
+
+Bảng bên cạnh vẫn mở khi bạn cuộn trang. Nó nằm cạnh bài viết và không che bài. Ngữ cảnh quyết định cách đọc: 银行 đọc là yín háng, còn 行长 đọc là háng zhǎng.
+
+📖 Khi nào hữu ích
+• Theo dõi tin tức và bài đăng mạng xã hội bằng tiếng Trung
+• Kiểm tra một chữ đọc thế nào trước khi gửi tin nhắn
+• Làm tài liệu phát tay và bài trình chiếu khi bảng đặt cạnh tài liệu
+• Tìm chữ Hán khi bạn chỉ biết âm
+• Sao chép một cụm ngắn cho người bạn đang học tiếng Quan Thoại
+
+🧭 Các cách đọc một từ
+Chọn một từ bất kỳ và bảng sẽ hiện phiên âm của nó. Dán một đoạn văn, cùng bảng đó sẽ chú phiên âm cho toàn bộ văn bản, kèm nghĩa tiếng Anh dưới mỗi từ, nên tra pinyin sang tiếng Anh ngay trên một màn hình.
+
+Chiều ngược lại dùng cùng một ô nhập: gõ âm, chọn chữ và sao chép cả hai.
+
+🎓 Dành cho người học
+Hãy bắt đầu bằng một đoạn ngắn. Một đoạn từ trang tin tức là đủ cho buổi đầu. Đọc to khi đang bật thanh điệu, sau đó tắt chú thích và thử lại. Những từ bạn không nhớ ra là những từ nên chép vào danh sách ôn tập.
+
+Dùng chế độ video để luyện nghe. Phụ đề có thanh điệu giúp bạn vừa nghe một cụm vừa thấy cách viết cùng lúc.
+
+📷 Hình ảnh, tệp và giọng nói
+Mở hình ảnh, trang quét, PDF hoặc tài liệu Word trong bảng. Nhận dạng văn bản chạy trên thiết bị của bạn, và phiên âm hiện ra ngay khi tìm thấy văn bản. Nút Nghe đọc to văn bản, còn nút micro đọc chính tả bằng tiếng Quan Thoại khi gõ chữ quá chậm.
+
+Để thêm phiên âm cho cả trang, hãy dùng chú thích trang, hoặc dán một đoạn vào ô nhập để chuyển chữ Hán sang pinyin.
+
+⚙️ Tùy chọn hiển thị
+- Dấu thanh trên nguyên âm, tách âm tiết, số thanh hoặc chú âm phù hiệu
+- Thanh điệu có màu, nhìn là nhận ra từng thanh
+- Biến điệu của 一 và 不, để yí gè và bú shì được đọc đúng như người ta nói
+- Chỉnh cỡ chữ trong bảng và phiên âm trên trang web
+
+Trang web chính thức: pinyinconvert.com
+
+🔒 Quyền riêng tư
+Không cần tài khoản. Văn bản, hình ảnh và PDF được xử lý trên thiết bị của bạn. Dịch, nhận dạng văn bản và giọng Xiao Ya dùng các mô hình nhỏ, tải về một lần khi dùng lần đầu và lưu trong trình duyệt. Tiện ích chỉ đếm sự kiện sử dụng ẩn danh và không bao giờ đọc văn bản của bạn.
+
+❓ Tiện ích làm gì?
+💡 Viết cách phát âm của chữ Hán bằng chữ cái Latinh kèm dấu thanh. Hoạt động trong bảng bên cạnh và trên trang web.
+❓ Có dùng được trên mọi trang web không?
+💡 Dùng được trên mọi trang có văn bản tiếng Trung, bảng nằm ngay cạnh trang.
+❓ Tôi có thể gõ tiếng Anh không?
+💡 Có. Gõ một từ tiếng Anh và chữ Hán sẽ hiện ra cùng phiên âm, tiện cho các câu du lịch.
+❓ Tôi có thể đi từ âm sang chữ không?
+💡 Có. Gõ âm rồi chọn chữ trong danh sách.
+❓ Tiện ích đọc những chữ nào?
+💡 Giản thể và phồn thể. Phiên âm được tạo tự động nên tên riêng và từ hiếm nên được kiểm tra thêm trong từ điển.

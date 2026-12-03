@@ -1,0 +1,35 @@
+Konverter Hanzi Mandarin - Pinyin Converter
+Pinyin di Opera: nada di atas hanzi langsung di halaman, bunyi hanya satu klik di panel.
+---
+🗣️ Lafal langsung di halaman
+Di Opera ekstensi membuka panel di halaman itu sendiri, tanpa klik di bilah alat. Ia menaruh cara baca di atas hanzi dan membiarkan teks di tempatnya. Pinyin adalah cara menulis lafal, cocok untuk pinyin mandarin dan hanyu pinyin.
+
+📌 Kapan berguna
+- Membaca berita Mandarin
+- Menerjemahkan papan nama, menu, dan obrolan
+- Memeriksa nada sebelum bicara, atau hanzi dan pinyin dalam buku pinyin bahasa mandarin
+
+🔴 Caranya
+① Pasang ekstensi dan sematkan di menu
+② Pilih atau tempel teks Mandarin
+③ Baca lafalnya atau aktifkan anotasi halaman
+
+✨ Fitur
+• Tanda nada, angka, huruf, atau bopomofo
+• Warna sendiri untuk tiap nada
+• Kalimat dan paragraf panjang
+• Pinyin to hanzi dan sebaliknya hanzi to pinyin dalam satu panel
+
+🖼️ Berkas dan suara
+Gambar, hasil pindai, PDF, dan dokumen Word dikenali di perangkat. Tombol Dengarkan membacakan teks, mikrofon mendikte dalam bahasa Mandarin.
+
+⚠️ Halaman pencarian
+Opera menjauhkan ekstensi dari hasil pencarian sampai Anda mengizinkan: buka opera://extensions, cari Pinyin Converter, dan aktifkan akses ke halaman tersebut.
+
+Situs resmi: pinyinconvert.com
+
+🔐 Data Anda
+Tanpa akun. Semua tetap di perangkat Anda dan hanya peristiwa anonim yang dihitung.
+
+❓ Apa itu pinyin?
+👉 Lafal Mandarin yang ditulis dengan huruf Latin.

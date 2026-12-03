@@ -1,0 +1,29 @@
+Pinyin pārveidotājs - Pinyin Converter
+Pinyin pārlūkā Edge: sānu panelis liek toņus virs katra hanzi un angļu nozīmi zem tā.
+---
+🔍 Izruna virs katras rakstzīmes
+Pinyin Converter liek izrunu virs katras ķīniešu rakstzīmes. Edge sānu panelis paliek atvērts blakus lapai, tāpēc teksts ir redzams, bet toņi tam virs.
+
+🚀 Trīs soļos
+1️⃣ Pievienojiet paplašinājumu un piespraudiet to izvēlnē
+2️⃣ Atveriet sānu paneli un ielīmējiet vai atlasiet ķīniešu tekstu
+3️⃣ Lasiet toņus vai ieslēdziet atzīmēšanu lapā
+
+🎯 Iespējas
+➤ Toņu zīmes, cipari vai parasti burti, kā vēlaties
+➤ Atsevišķi vārdi, teikumi un garas rindkopas uzreiz
+➤ Ievadiet skaņu un izvēlieties meklēto hanzi
+➤ Ievadiet angļu vārdu un saņemiet hanzi ar izrunu
+
+📷 Attēli, faili un balss
+Attēli, skenējumi, PDF un Word dokumenti tiek atpazīti jūsu ierīcē. Poga nolasa skaļi, un mikrofons diktē mandarīnu valodā.
+
+Oficiālā vietne: pinyinconvert.com
+
+🔒 Privātums
+Bez konta un bez teksta sūtīšanas. Viss notiek pārlūkā; mazie tulkošanas, atpazīšanas un balss modeļi tiek lejupielādēti vienu reizi. Tiek skaitīti tikai anonīmi notikumi.
+
+❓ Kas ir pinyin?
+💡 Ķīniešu izruna, pierakstīta ar latīņu burtiem un toņu zīmēm.
+❓ Vai darbojas visās lapās?
+💡 Visās lapās ar ķīniešu valodu, izņemot pārlūka iekšējās lapas.

@@ -1,0 +1,29 @@
+Pretvornik pinyin - Pinyin Converter
+Pinyin v Edgeu: stranska vrstica daje tone nad vsak hanzi in angleški pomen pod njega.
+---
+🔍 Branje nad vsakim znakom
+Pinyin Converter postavi branje nad vsak kitajski znak. Stranska vrstica v Edgeu ostane odprta ob strani, tako da je besedilo pred očmi, toni pa nad njim.
+
+🚀 V treh korakih
+1️⃣ Dodajte razširitev in jo pripnite v meniju
+2️⃣ Odprite stransko vrstico ter prilepite ali označite kitajsko besedilo
+3️⃣ Berite tone ali vklopite označevanje na strani
+
+🎯 Funkcije
+➤ Oznake tonov, številke ali navadne črke, kot želite
+➤ Posamezne besede, stavki in dolgi odstavki naenkrat
+➤ Vpišite glas in izberite hanzi, ki ga iščete
+➤ Vpišite angleško besedo in dobite hanzi z branjem
+
+📷 Slike, datoteke in glas
+Slike, skeni, PDF-ji in dokumenti Word se prepoznajo v vaši napravi. Gumb bere na glas, mikrofon pa narekuje v mandarinščini.
+
+Uradna stran: pinyinconvert.com
+
+🔒 Zasebnost
+Brez računa in brez pošiljanja besedila. Vse se dogaja v brskalniku; majhni modeli za prevod, prepoznavanje in glas se prenesejo enkrat. Štejejo se le anonimni dogodki.
+
+❓ Kaj je pinyin?
+💡 Zapis kitajske izgovorjave z latinico in oznakami tonov.
+❓ Ali deluje povsod?
+💡 Na vseh straneh s kitajščino, razen na notranjih straneh brskalnika.

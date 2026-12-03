@@ -1,0 +1,34 @@
+Prevodník pinyin - Pinyin Converter
+Pinyin v Opere: tóny nad hanzi priamo na stránke, zvuk na jedno kliknutie v paneli.
+---
+🗣️ Pinyin priamo na stránke
+V Opere rozšírenie otvorí panel priamo na stránke, bez kliknutia na lište nástrojov. Kladie čítanie nad hanzi a nechá text tam, kde bol.
+
+📌 Kedy sa hodí
+- Čítanie čínskych správ
+- Lúštenie tabúľ, jedálnych lístkov a chatov
+- Kontrola tónov pred hovorením
+
+🔴 Ako na to
+① Nainštalujte rozšírenie a pripnite ho v ponuke
+② Označte alebo vložte čínsky text
+③ Čítajte výslovnosť alebo zapnite anotáciu stránky
+
+✨ Funkcie
+• Značky tónov, čísla, písmená alebo bopomofo
+• Vlastná farba pre každý tón
+• Vety a dlhé odseky
+
+🖼️ Súbory a hlas
+Obrázky, skeny, PDF a dokumenty Wordu sa rozpoznávajú v zariadení. Tlačidlo Počúvať číta nahlas a mikrofón diktuje v mandarínčine.
+
+⚠️ Stránky vyhľadávania
+Opera drží rozšírenia mimo výsledkov vyhľadávania, kým to nepovolíte: otvorte opera://extensions, nájdite Pinyin Converter a zapnite prístup k týmto stránkam.
+
+Oficiálna stránka: pinyinconvert.com
+
+🔐 Vaše dáta
+Žiadny účet. Všetko ostáva vo vašom zariadení a počítajú sa len anonymné udalosti.
+
+❓ Čo je pinyin?
+👉 Zápis čínskej výslovnosti latinkou.

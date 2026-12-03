@@ -1,0 +1,31 @@
+Pinyin tiếng Trung - Pinyin Converter
+Dành cho Edge: mở bảng cạnh màn hình là thấy thanh điệu trên từng chữ Hán, nghĩa tiếng Anh nằm bên dưới.
+---
+👀 Vừa xem web vừa thấy âm đọc
+Bạn đang mở một bài viết tiếng Trung. Bảng cạnh màn hình của Edge nằm yên bên phải, bài viết vẫn ở chỗ cũ, còn mỗi chữ Hán có pinyin ghi phía trên. Chẳng hạn 谢谢 sẽ hiện xiè xie.
+
+🧰 Dùng thử như sau
+1️⃣ Thêm tiện ích này rồi ghim lại qua menu
+2️⃣ Mở bảng cạnh màn hình, dán hoặc bôi đen câu tiếng Trung
+3️⃣ Xem thanh điệu trong bảng, hoặc cho chú thích cả trang
+
+🧩 Những gì chỉnh được
+➤ Thanh điệu hiện bằng dấu trên nguyên âm, bằng số 1 đến 4, hoặc bỏ trống
+➤ Một từ hay cả đoạn đều xử lý một lượt
+➤ Chỉ nhớ âm thì gõ âm đó rồi chọn đúng chữ
+➤ Gõ từ tiếng Anh như thank you sẽ ra chữ Hán kèm cách đọc
+
+🎤 Ảnh, tài liệu và micro
+Có ảnh thực đơn hay giấy tờ đã quét, PDF hay Word, cứ mở cho nó đọc. Việc nhận chữ trong ảnh làm ngay trên máy bạn. Bấm loa để nghe câu, hoặc nói tiếng Quan Thoại vào micro để nó gõ hộ. Dưới mỗi từ có nghĩa tiếng Anh ngắn gọn.
+
+Trang web chính thức: pinyinconvert.com
+
+🔒 Chuyện dữ liệu
+Không cần tạo tài khoản. Việc chuyển sang pinyin và đọc ảnh diễn ra ngay trong trình duyệt. Nếu bộ dịch hay giọng đọc trên máy chưa sẵn sàng, câu đó và bản ghi âm khi đọc chính tả sẽ do máy chủ của chúng tôi xử lý, xong là bỏ, không giữ lại. Hệ thống chỉ ghi số lượt bấm ẩn danh, không có nội dung.
+
+❓ Pinyin nghĩa là gì?
+💡 Hệ thống ghi âm tiếng Quan Thoại bằng chữ La Mã, có dấu cho cao độ.
+❓ Có cần bộ gõ pinyin riêng không?
+💡 Không, dán văn bản vào bảng là được.
+❓ Học bằng cách nào?
+💡 Đọc to khi thanh điệu đang hiện, tắt chú thích rồi đọc lại. Bấm Nghe để nghe từng câu.
